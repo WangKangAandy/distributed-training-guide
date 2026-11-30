@@ -20,7 +20,7 @@ API、配置键、命令参数、论文名称和日志输出保留原文，便�
 1. [第 1 章](./01-single-gpu/)：标准的因果语言模型训练脚本，在**单张 GPU** 上运行。
 2. [第 2 章](./02-distributed-data-parallel/)：把训练脚本升级为支持**多张 GPU，并使用 DDP**。
 3. [第 3 章](./03-job-launchers/)：介绍如何在多节点集群上**启动训练任务**。
-4. [第 4 章](./04-fully-sharded-data-parallel/)：把训练脚本从 DDP 升级为 **FSDP**，以更合理地使用显存。
+4. [第 4 章](./04-fully-sharded-data-parallel/)：使用 FSDP 实现参数分片训练。
 5. [第 5 章](./05-training-llama-405b/)：把训练脚本升级为可以**训练 Llama-405B**。
 6. [第 6 章](./06-tensor-parallel/)：把单卡训练脚本升级为支持**张量并行**。
 7. [第 7 章](./07-2d-parallel/)：把张量并行脚本升级为 **2D 并行（FSDP + TP）**。
