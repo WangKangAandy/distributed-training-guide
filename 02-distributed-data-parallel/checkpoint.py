@@ -35,26 +35,26 @@ def resume_if_available(
     """
     同名实验目录里已有 state.json → 视为续训：权重 + 进度一并读回。
     返回 (state, resumed)。
-    load_optimizer=False：跳过优化器（例如本章 ZeRO 未保存优化器状态时）。
-    此时只恢复权重 / scheduler / 进度，Adam 动量等会重新初始化，不是完整 resume。
+    load_optimizer=False：跳过优化器（少见；完整续训应保持默认 True）。
     """
     resumed = False
     # 没有 state.json 就当作新实验，原样返回调用方传入的 state
     if not (exp_dir / "state.json").exists():
         return state, resumed
 
-    # map_location：把保存时的张量加载到当前 device
-    # weights_only=True：只反序列化张量，降低恶意 pickle 风险
-    def _load_to_device(p):
-        return torch.load(p, map_location=device, weights_only=True)
-
-    # 模型权重（DDP 包装下 state_dict 键通常带 module. 前缀，保存/加载需一致）
-    model.load_state_dict(_load_to_device(exp_dir / "model.pt"))
-    # 可选：恢复优化器；本章 ZeRO 路径传 load_optimizer=False
+    # 模型权重只有张量：weights_only=True 只反序列化张量
+    # DDP 包装下 state_dict 键通常带 module. 前缀，保存/加载需一致
+    model.load_state_dict(
+        torch.load(exp_dir / "model.pt", map_location=device, weights_only=True)
+    )
+    # 优化器 / 调度器的 state_dict 含步数、param_groups 等非张量，不能用 weights_only
     if load_optimizer:
-        optimizer.load_state_dict(_load_to_device(exp_dir / "optimizer.pt"))
-    # 学习率调度器（当前步数、余弦相位等）
-    lr_scheduler.load_state_dict(_load_to_device(exp_dir / "lr_scheduler.pt"))
+        optimizer.load_state_dict(
+            torch.load(exp_dir / "optimizer.pt", map_location=device, weights_only=False)
+        )
+    lr_scheduler.load_state_dict(
+        torch.load(exp_dir / "lr_scheduler.pt", map_location=device, weights_only=False)
+    )
     # 训练进度：epoch / global_step / epoch_step
     with open(exp_dir / "state.json") as fp:
         state = json.load(fp)
@@ -83,10 +83,9 @@ def save_checkpoint(
     """
     写入模型 /（可选）优化器 / 调度器 / 进度。
     有 state.json 启动时才会走恢复逻辑。
-    include_optimizer=False：跳过 optimizer.pt（本章 ZeRO 默认如此）。
+    ZeRO 调用方须先 consolidate_state_dict()，再由 rank 0 调用本函数。
     """
     LOGGER.info("Saving checkpoint.")
-    # 可选写优化器；关闭时续训无法恢复 Adam 动量等
     if include_optimizer:
         torch.save(optimizer.state_dict(), exp_dir / "optimizer.pt")
     # 模型权重（若 model 是 DDP，保存的是包装后的 state_dict）
