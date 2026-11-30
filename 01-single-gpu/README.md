@@ -73,8 +73,6 @@ python train_llm.py -d tatsu-lab/alpaca -m openai-community/gpt2
 
 必填 `-d/--dataset-name` 与 `-m/--model-name`；`-e/--experiment-name` 可选（省略则不存盘）。其余参数见 `python train_llm.py --help`。默认用 INFO 级别 `logging`；环境与 `args` 的详细信息在 DEBUG 下才会打印。
 
-脚本使用 `local_files_only=True`：训练启动前请先把对应模型 config / tokenizer 与数据集准备到本地或 `$HF_HOME` 缓存；训练阶段不负责联网下载。
-
 ### 2.1 初始化模型与设备
 
 使用 PyTorch 时，在初始化其他对象之前有几件有用的事要做：
@@ -91,11 +89,8 @@ torch.manual_seed(args.seed)
 
 ```python
 with device:
-    # 只读本地配置；local_files_only 禁止训练阶段联网下载
-    # use_cache=False 关掉 KV Cache（训练不需要）
-    config = AutoConfig.from_pretrained(
-        args.model_name, local_files_only=True, use_cache=False
-    )
+    # 只加载配置，不下载权重；use_cache=False 关掉 KV Cache（训练不需要）
+    config = AutoConfig.from_pretrained(args.model_name, use_cache=False)
     # 按配置随机初始化（本指南练的是未训练模型，不是加载预训练权重）
     model = AutoModelForCausalLM.from_config(config, dtype=dtype)
 ```

@@ -35,24 +35,21 @@ def resume_if_available(
     """
     同名实验目录里已有 state.json → 视为续训：权重 + 进度一并读回。
     返回 (state, resumed)。
-    load_optimizer=False：跳过优化器（少见；完整续训应保持默认 True）。
+    load_optimizer=False：跳过优化器（例如 ZeRO 未保存优化器状态时）。
     """
     resumed = False
     if not (exp_dir / "state.json").exists():
         return state, resumed
 
-    # 模型权重只有张量：weights_only=True 只反序列化张量
-    model.load_state_dict(
-        torch.load(exp_dir / "model.pt", map_location=device, weights_only=True)
-    )
-    # 优化器 / 调度器的 state_dict 含步数、param_groups 等非张量，不能用 weights_only
+    # map_location：把保存时的张量加载到当前 device
+    # weights_only=True：只反序列化张量，降低恶意 pickle 风险
+    def _load_to_device(p):
+        return torch.load(p, map_location=device, weights_only=True)
+
+    model.load_state_dict(_load_to_device(exp_dir / "model.pt"))
     if load_optimizer:
-        optimizer.load_state_dict(
-            torch.load(exp_dir / "optimizer.pt", map_location=device, weights_only=False)
-        )
-    lr_scheduler.load_state_dict(
-        torch.load(exp_dir / "lr_scheduler.pt", map_location=device, weights_only=False)
-    )
+        optimizer.load_state_dict(_load_to_device(exp_dir / "optimizer.pt"))
+    lr_scheduler.load_state_dict(_load_to_device(exp_dir / "lr_scheduler.pt"))
     with open(exp_dir / "state.json") as fp:
         state = json.load(fp)
     state.pop("running_loss", None)  # 旧 checkpoint 可能带该字段；累加器不落盘
