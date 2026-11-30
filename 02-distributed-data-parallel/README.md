@@ -224,9 +224,7 @@ torch.cuda.set_device(local_rank)
 +model = DistributedDataParallel(model, device_ids=[local_rank])
 ```
 
-你可能会以为 DDP 模块负责把 batch 分给各个进程，其实完全不是。
-
-它是一个模型包装类，确保**调用** `optimizer.step()` **之前先同步梯度**。建议阅读文档，内容很有帮助：https://pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html。
+DDP 是模型包装类，不负责把 batch 分给各个进程。反向时，它在 autograd hook 里对各 rank 的梯度做归约；调用 `optimizer.step()` 时，各进程用的已经是同步后的梯度，这次同步不是由 `step()` 发起的。说明见 https://pytorch.org/docs/stable/generated/torch.nn.parallel.DistributedDataParallel.html。
 
 这个类还保证**构造时各进程的模型参数相同**。
 
