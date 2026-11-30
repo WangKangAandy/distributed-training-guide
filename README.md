@@ -9,7 +9,7 @@ API、配置键、命令参数、论文名称和日志输出保留原文，便�
 - [PyTorch Conference 2025 幻灯片](https://docs.google.com/presentation/d/126BQcCJti_z3NQ7cGbm2iMBDVG7-0ekitxU3pvJ_WQw/edit?usp=sharing)
 - [NeurIPS 2024 幻灯片](https://docs.google.com/presentation/d/1ANMmkOGaruYKTvhnsAbZgI9GrdMliNvibWGuNYw6HX8/edit?usp=sharing)
 
-<img src="https://lambdalabs.com/hubfs/distriubuted-training-guide.png" width="400px" />
+![分布式训练指南](images/cover.png)
 
 想知道如何在大型集群上训练一个大神经网络？看这篇就够了。
 
@@ -18,7 +18,7 @@ API、配置键、命令参数、论文名称和日志输出保留原文，便�
 指南全部使用非常精简的标准 PyTorch 编写，模型用 `transformers`，数据用 `datasets`。分布式相关代码不再依赖其他库，全部写在 PyTorch 里。
 
 1. [第 1 章](./01-single-gpu/)：标准的因果语言模型训练脚本，在**单张 GPU** 上运行。
-2. [第 2 章](./02-distributed-data-parallel/)：把训练脚本升级为支持**多张 GPU，并使用 DDP**。
+2. [第 2 章](./02-distributed-data-parallel/)：使用 DDP 实现多 GPU 训练。
 3. [第 3 章](./03-job-launchers/)：介绍如何在多节点集群上**启动训练任务**。
 4. [第 4 章](./04-fully-sharded-data-parallel/)：把训练脚本从 DDP 升级为 **FSDP**，以更合理地使用显存。
 5. [第 5 章](./05-training-llama-405b/)：把训练脚本升级为可以**训练 Llama-405B**。

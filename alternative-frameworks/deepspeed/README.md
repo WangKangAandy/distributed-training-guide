@@ -2,7 +2,7 @@
 
 安装 DeepSpeed：`pip install deepspeed`
 
-<img width="583" alt="image" src="https://github.com/user-attachments/assets/c2966a46-1807-4a56-92d4-977798087dd6">
+![ZeRO 各阶段的单卡显存占用](images/overview.png)
 
 它实际上是一组逐步分片更多内存的模式：
 
