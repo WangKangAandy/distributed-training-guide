@@ -20,7 +20,7 @@
 
 ## PyTorch FullyShardedDataParallel（FSDP）
 
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/1c470f25-2e48-4786-9588-1b28bc42344b" />
+![FSDP 前向：all-gather、计算、再分片](images/overview.png)
 
 从高层看，FSDP 的工作方式是：
 
@@ -38,7 +38,7 @@
 
 PyTorch 文档中的流程说明：
 
-![image](https://pytorch.org/assets/images/fsdp_workflow.png)
+![FSDP 前向与反向流程](images/fsdp-workflow.png)
 
 参考资料：
 

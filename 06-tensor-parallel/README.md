@@ -110,7 +110,7 @@ for layer in model.model.layers:
 
 自注意力中的前三个线性层（q/k/v 投影）都是按列切分的线性层。由于权重以转置格式存储，这表示沿维度 0 切分层内的权重矩阵。注意力层的其余部分（包括自注意力）使用这个已切分的输出运行，因此注意力实际运行在更小的张量上。
 
-<image src="https://storage.googleapis.com/lightning-avatars/litpages/01hyz8vg94nc6nk7t10rt8jpt1/a2fe38f3-4a73-4b0f-80da-c273d14cadd9.jpeg" width="640px" />
+![按列切分线性层](images/diagram-a.jpeg)
 
 图片来源：[PyTorchLightning](https://lightning.ai/lightning-ai/studios/tensor-parallelism-supercharging-large-model-training-with-pytorch-lightning#column-wise-parallel)
 
@@ -118,7 +118,7 @@ for layer in model.model.layers:
 
 自注意力的最后一层是另一个线性层（`o_proj`）。这里使用按行并行。如下图所示，它可以在 TP 维度上「重新合并」：
 
-<image src="https://storage.googleapis.com/lightning-avatars/litpages/01hyz8vg94nc6nk7t10rt8jpt1/a1bc6e8a-7146-44c6-b6cf-eec124cfbf74.jpeg" width="640px" />
+![按列切分再按行合并](images/diagram-b.jpeg)
 
 图片来源：[PyTorchLightning](https://lightning.ai/lightning-ai/studios/tensor-parallelism-supercharging-large-model-training-with-pytorch-lightning#combined-parallel-layers)
 
@@ -297,9 +297,9 @@ with tp.loss_parallel(), timers["backward"]:
 HF_HOME=/home/ubuntu/.cache/huggingface OMP_NUM_THREADS=26 torchrun --standalone --nproc-per-node gpu train_llm.py --experiment-name tp-llama-8b --dataset-name tatsu-lab/alpaca --model-name meta-llama/Llama-3.1-8B --log-freq 10 --batch-size 16 --seq-length 1024 --num-epochs 1
 ```
 
-<img src="https://github.com/user-attachments/assets/4bafada2-beea-4e37-a341-62d7f4639014" width="480px" />
+![Llama 8B 张量并行的 running loss](images/layout-a.png)
 
-<img src="https://github.com/user-attachments/assets/c6e67666-db7c-4b67-bae4-98480382557f" width="480px" />
+![Llama 8B 张量并行的吞吐（tok/s）](images/layout-b.png)
 
 ## 有用的参考资料
 

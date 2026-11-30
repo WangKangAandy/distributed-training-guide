@@ -4,7 +4,7 @@
 
 两者一起使用究竟是什么意思？下面用 6 张 GPU、2 路 FSDP 和 3 路 TP 作为例子：
 
-<img width="894" alt="image" src="https://github.com/user-attachments/assets/c384756a-66a9-4056-be1b-018fb046e275" />
+![6 张 GPU 上的 2 路 FSDP 与 3 路 TP](images/overview.png)
 
 一开始，每张 GPU 都持有完整模型。然后把模型切成 3 份，也就是 TP 维度。上图中的 3 个分片是红+橙、黄+绿、蓝+紫。注意 GPU 0 和 GPU 3 **持有完全相同的分片**。这是因为它们的张量并行 rank 相同，但数据并行 rank 不同。这意味着模型沿数据并行维度被**复制**了一份。
 
@@ -60,8 +60,8 @@ parser.add_argument("--tp", default=8, type=int)
 
 注意：这些运行使用相同的 `--lr`，但 batch size 不同，因此 loss 曲线会略有差异。
 
-<img src="https://github.com/user-attachments/assets/8645b7d2-992f-4f49-9214-f6c5d4d42c37" width="480px" />
+![不同 TP 配置的吞吐（tok/s）](images/layout-a.png)
 
-<img src="https://github.com/user-attachments/assets/1b9269ce-c1db-43e4-9fd7-0bbf11871b11" width="480px" />
+![不同 TP 配置的 running loss](images/layout-b.png)
 
 > 译注：上述配置按 `DP大小 × TP大小` 记，例如 2×4 表示每个 DP/FSDP 通信组有 2 个 rank，每个 TP 组有 4 个 rank。原文的“2 组 FSDP”是指 DP 维度大小为 2；实际有 4 个各含 2 个 rank 的 FSDP 通信组。

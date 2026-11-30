@@ -1,4 +1,4 @@
-# 单节点多 GPU
+# 使用 DDP 实现多 GPU 训练
 
 本章目标：从单卡训练扩展到**单节点多 GPU 数据并行**，讲清三件事——`torchrun` 的进程启动、`DistributedDataParallel` 的梯度同步、`DistributedSampler` 的数据分片。
 
@@ -43,7 +43,7 @@ optimizer.zero_grad(set_to_none=True)
 
 `backward()` **时，DDP 通过 autograd hook 做梯度归约（先按进程数平均，再求和），并尽量让通信和反向计算重叠**。`optimizer.step()` 只用已经同步好的梯度。依据见 [PyTorch DDP 设计说明](https://docs.pytorch.org/docs/stable/notes/ddp.html)。
 
-![DDP 一步训练](https://github.com/user-attachments/assets/a988f513-a5b3-4e5f-bf0d-019e796ee4e0)
+![DDP 一步训练](images/ddp-one-step.png)
 
 这张图按逻辑顺序画：各卡本地梯度 → AllReduce 平均 → 各卡用同一份梯度更新。实现里这次归约挂在 `backward()` 的 hook 上，和反向计算重叠，不是整段反向结束后再单独通信一轮。
 
