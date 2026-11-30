@@ -4,7 +4,7 @@ import multiprocessing
 import os
 
 import torch
-from torch import distributed as dist
+from torch import distributed as dist   # 分布式通信模块
 from torch.distributed.elastic.multiprocessing.errors import record
 from torch.distributed.optim import ZeroRedundancyOptimizer
 from torch.nn.parallel import DistributedDataParallel
@@ -41,17 +41,18 @@ def main():
     local_rank = int(os.environ["LOCAL_RANK"])  # 本机内编号，用来绑 GPU
     world_size = int(os.environ["WORLD_SIZE"])  # 进程总数（≈ GPU 数，单节点时）
 
-    # 本进程只用一张卡：cuda:local_rank（不要用 rank % 卡数，多节点会绑错）
+    # 本进程只用一张卡：cuda:local_rank
     device = torch.device(f"cuda:{local_rank}")
     torch.cuda.set_device(device)  # 设当前默认 CUDA 设备，后续分配落在这张卡
 
-    # 初始化进程组：阻塞直到 WORLD_SIZE 个进程都到齐
+    # dist.init_process_group(...) 的作用是把 torchrun 拉起的各个进程登记进同一个进程组，之后这些进程才能互相发数据
+    # 初始化进程组：阻塞直到 WORLD_SIZE 个进程都到齐（返回值为 None，组登记在 dist 内部）
     # backend=nccl：GPU 常用通信后端；device_id：告知进程组本进程对应哪张 GPU
     dist.init_process_group(
-        backend="nccl",
-        rank=rank,
-        world_size=world_size,
-        device_id=device,
+        backend="nccl",  # cuda 对应 nccl，cpu 对应 gloo
+        rank=rank,  # 本进程在进程组中的编号
+        world_size=world_size,  # 进程组中的进程总数
+        device_id=device,  # 本进程对应的 GPU 设备
     )
 
     # 日志带上 rank，多进程写同一文件时也好区分
@@ -72,7 +73,6 @@ def main():
 
     # 训练阶段只读本地/缓存制品（local_files_only），不负责联网下载。
     # from_config：按配置随机初始化（从头训练），不加载预训练权重。
-    # 本章不引入 torch.compile，避免把编译器优化混入 DDP 入门主线。
     # with device: 新建参数默认落在本进程 GPU，省去再 .to(device)
     with device:
         # 只读模型配置（层数、隐层等）；use_cache=False 关掉 KV Cache（训练不需要）
@@ -102,7 +102,7 @@ def main():
     # 标准 PyTorch DataLoader；分布式下用 sampler 分片，不要再设 shuffle=True
     dataloader = DataLoader(
         train_data,
-        batch_size=args.batch_size,  # 每进程 batch；全局 ≈ batch_size * world_size
+        batch_size=args.batch_size,  # 每进程 batch；GBS = batch_size * world_size
         num_workers=2,  # 每进程额外 2 个取数 worker（可与 GPU 计算重叠）
         prefetch_factor=2,  # 每个 worker 预取 2 个 batch（仅 num_workers>0 时有效）
         pin_memory=True,  # 页锁定内存，便于后面 non_blocking 异步 H2D
@@ -112,7 +112,7 @@ def main():
     )
     LOGGER.info(f"{len(dataloader)} batches per epoch")
 
-    # ZeRO：把优化器状态切分到各 GPU 以省显存；本章不保存/不恢复优化器 state（非完整 resume）
+    # ZeRO：把优化器状态切分到各 GPU 以省显存；存盘前需 consolidate，续训时各 rank 再 load
     optimizer = ZeroRedundancyOptimizer(
         model.parameters(),
         optimizer_class=torch.optim.AdamW,  # 底层仍是 AdamW
@@ -137,15 +137,9 @@ def main():
     running_loss = torch.zeros((), device=device, dtype=torch.float32)
 
     if is_experiment:
-        # 恢复模型权重、scheduler 与进度；load_optimizer=False → Adam 动量等会重新初始化
+        # 各 rank 都加载完整 checkpoint；ZRO.load_state_dict 会只恢复本 rank 分片
         state, resumed = resume_if_available(
-            exp_dir,
-            device,
-            model,
-            optimizer,
-            lr_scheduler,
-            state,
-            load_optimizer=False,
+            exp_dir, device, model, optimizer, lr_scheduler, state
         )
         # 只让 rank 0 打续训日志，避免刷屏
         if rank == 0:
@@ -219,18 +213,12 @@ def main():
                 # 清零累加器，下一段 log_freq 步重新统计平均 loss
                 running_loss.zero_()
 
-            # 仅实验模式：每隔 ckpt_freq 步由 rank 0 写断点
+            # 仅实验模式：每隔 ckpt_freq 步写断点（含优化器）
             if is_experiment and state["global_step"] % args.ckpt_freq == 0:
+                # 全体 rank 参与：把各卡上的优化器分片汇总到 rank 0
+                optimizer.consolidate_state_dict()
                 if rank == 0:
-                    # 不写 optimizer.pt：省时间；续训时优化器状态会重初始化（非完整 resume）
-                    save_checkpoint(
-                        exp_dir,
-                        model,
-                        optimizer,
-                        lr_scheduler,
-                        state,
-                        include_optimizer=False,
-                    )
+                    save_checkpoint(exp_dir, model, optimizer, lr_scheduler, state)
                 # 等 rank 0 写完，其他进程再继续，避免读到半截文件
                 dist.barrier()
 

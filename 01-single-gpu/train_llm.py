@@ -49,8 +49,11 @@ def main():
     model: torch.nn.Module
     # with device: 让新建的张量/参数默认放到该 GPU 上（省去再 .to(device)）
     with device:
-        # 只加载模型配置（层数、隐层大小等），不下载权重；use_cache=False 关掉 KV Cache（训练不需要）
-        config = AutoConfig.from_pretrained(args.model_name, use_cache=False)
+        # 只读本地/缓存里的模型配置；local_files_only 禁止训练阶段联网下载
+        # use_cache=False 关掉 KV Cache（训练不需要）
+        config = AutoConfig.from_pretrained(
+            args.model_name, local_files_only=True, use_cache=False
+        )
         # 按配置随机初始化一个 Causal LM（因果语言模型），权重是新的，不是预训练权重
         model = AutoModelForCausalLM.from_config(config, dtype=dtype)
     LOGGER.info(
