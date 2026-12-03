@@ -1,0 +1,35 @@
+Model
+Parameters
+Company
+Year
+Kimi K2.6
+1T
+Moonshot AI
+2026
+DeepSeek-V4-Pro
+1.6T
+DeepSeek
+2026
+Grok V9 Medium
+1.5T
+xAI
+2026
+Claude Mythos 5
+~10T
+Anthropic
+2026
+Table 1.1: Comparison of Large AI Models
+The scale challenge
+Take a 70B parameter model
+idx_c5e08d91 as an example. In full precision (FP32), the model weights alone
+need 280GB of memory. No mainstream datacenter GPU holds that much today—even H200
+(141 GB) and B200 (192 GB) fall short (Chapter 2 discusses GPU generations and memory
+trends). You need multiple GPUs just to load the model, let alone train it.
+Training these models takes thousands of GPU-hours. A single GPU training run would take
+months. The datasets are massive too—trillions of tokens. Loading and preprocessing this data
+efficiently requires distributed pipelines.
+The mismatch is clear: model size and compute requirements have grown exponentially, while
+single-GPU memory and compute have grown linearly at best.
+Figure 1.2: Growth Mismatch: Exponential Model Growth vs. Linear GPU Growth
+Chapter 1
+4

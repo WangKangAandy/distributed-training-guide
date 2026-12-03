@@ -1,0 +1,35 @@
+This fault tolerance comes naturally from the architecture. In contrast, TP/PP deployments
+require all ranks to be available—a single GPU failure can bring down the entire serving group.
+Expert for MoE models
+We covered the fundamentals of 
+idx_48a67539MoE architecture and expert parallelism in Chapters 5 and 6
+—how tokens are routed to experts, how experts are distributed across GPUs, and the all-to-all
+communication pattern this requires. Here we focus on SGLang's specific optimizations for
+MoE inference.
+The challenge with MoE inference is that all-to-all communication can dominate runtime,
+especially at large batch sizes. SGLang addresses this through specialized backends and
+communication overlap techniques.
+For all-to-all communication, SGLang offers multiple backends. DeepEP is optimized for cross-
+node MoE deployments and is the recommended choice for multi-node setups. Mooncake
+extends DeepEP with RDMA support for even lower latency on InfiniBand networks. For hybrid
+EP+TP configurations where you want all-reduce instead of all-to-all, the "none" backend
+provides that option.
+For the actual expert computation (the matrix multiplications inside each expert), SGLang
+provides DeepGEMM (optimized specifically for MoE patterns), Triton (flexible and portable),
+and CUTLASS (NVIDIA's high-performance GEMM library). The "auto" setting selects the best
+option based on your hardware.
+A basic MoE deployment looks like this:
+python -m sglang.launch_server \
+    --model-path microsoft/Phi-tiny-MoE-instruct \
+    --ep 8 \
+    --moe-a2a-backend deepep \
+    --moe-runner-backend deep_gemm
+For larger models like Qwen3-235B, you'll combine EP with other parallelism dimensions:
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen3-235B-A22B \
+    --tp 4 --ep 16 --pp 2 \
+    --moe-a2a-backend deepep \
+    --moe-runner-backend deep_gemm \
+    --enable-dp-attention
+Chapter 7
+346

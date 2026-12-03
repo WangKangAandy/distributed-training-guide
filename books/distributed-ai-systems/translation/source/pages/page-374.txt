@@ -1,0 +1,40 @@
+Start a decode worker on a different GPU:
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --disaggregation-mode decode \
+    --port 30001 \
+    --base-gpu-id 1 \
+    --disaggregation-ib-device mlx5_roce0
+Finally, start the router with PD disaggregation enabled:
+python -m sglang_router.launch_router \
+    --pd-disaggregation \
+    --prefill http://127.0.0.1:30000 \
+    --decode http://127.0.0.1:30001 \
+    --host 0.0.0.0 \
+    --port 30000
+For NIXL backend (which works across different network fabrics), replace 
+‑‑disaggregation‑ib‑device mlx5_roce0 with ‑‑disaggregation‑transfer‑backend nixl.
+Distributed inference architecture and parallelism
+strategies
+SGLang's core innovations (RadixAttention, zero-overhead scheduler) work at the execution
+engine level. For scaling, SGLang supports both traditional parallelism strategies (TP/PP/EP)
+and router-based request distribution. Understanding when to use each approach—and how
+they can combine—is crucial for building scalable inference systems.
+SGLang supports four parallelism 
+idx_4f72bb65dimensions, which can be combined as needed. Tensor
+Parallelism (TP) splits model 
+idx_64a28175weights across GPUs within a node, using all-reduce for
+synchronization. Pipeline Parallelism (PP) splits model layers across GPUs or nodes, using
+point-to-point communication
+idx_c3722395 between stages. Data Parallelism (DP) replicates
+idx_5a749566 the model
+across workers, each processing different requests independently. Expert Parallelism (EP)
+distributes
+idx_feddcff1 MoE experts across devices, using all-to-all communication for token routing.
+These dimensions multiply: with TP=8, PP=2, DP=4, and EP=2, you'd use 8 × 2 × 4 × 2 = 128
+GPUs. But the key insight is that SGLang's router-based architecture provides an alternative to
+traditional DP—instead of replicating models with synchronized training-style data
+parallelism, you can run independent workers behind a router with no synchronization
+overhead.
+337
+Cross-Request Optimization with SGLang

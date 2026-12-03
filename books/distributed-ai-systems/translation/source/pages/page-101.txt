@@ -1,0 +1,27 @@
+Central Processing Unit (CPU)
+While GPUs 
+idx_7ccd2ff7do the heavy lifting in distributed training, CPUs play a crucial supporting role.
+Understanding CPU architecture helps you optimize data loading, manage GPU coordination,
+and debug performance bottlenecks.
+CPU Architecture Basics
+CPUs are built around the von Neumann architecture: a central processing unit with
+arithmetic logic unit (ALU), control unit (CU), and 
+idx_95fa1f87memory idx_07ddd4aeunit (registers). Unlike GPUs
+optimized for throughput, CPUs optimize for latency—fast single-threaded execution with
+complex control logic.
+The key difference: CPUs spend most of their silicon on control logic and cache, not compute
+units. A modern CPU might have 8-64 cores, each with complex out-of-order execution,
+branch prediction, and multi-level caches. GPUs have thousands of simple cores optimized for
+parallel workloads.
+For distributed training, CPUs handle:
+Data loading and preprocessing: Reading from disk, decoding images, tokenizing text
+Orchestration: Launching GPU kernels, managing process groups, handling
+communication
+System management: Memory allocation, process scheduling, network stack
+If your CPU is the bottleneck, GPUs sit idle waiting for data. This is why data loading pipelines
+matter—you need enough CPU cores and fast storage to keep GPUs fed.
+• 
+• 
+• 
+Chapter 2
+64

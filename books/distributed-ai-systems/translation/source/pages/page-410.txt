@@ -1,0 +1,24 @@
+The middle section sets up the distributed training environment. The critical piece is 
+MASTER_ADDR—the hostname where rank 0 runs and where all other ranks connect to establish
+the process group. The scontrol show hostnames command converts SLURM's compressed
+node list format (e.g., node[6‑7]) into individual hostnames, and head ‑n 1 extracts the first
+one as the master. The corresponding Python training script is in code/train_ddp.py.
+Submit the job with sbatch, and SLURM returns a job ID immediately:
+sbatch code/train_ddp.sh
+You can then monitor your job's progress through the queue:
+squeue                    # List all jobs
+squeue -u $USER          # List your jobs
+scontrol show job <job_id>  # Detailed job info
+Figure 8.3: SLURM job state lifecycle
+Figure 8.3 shows 
+idx_15b9d4e3the job state transitions. Jobs start in PENDING while waiting for resources,
+move to RUNNING when allocated, then COMPLETING during cleanup, and finally
+COMPLETED on success. Jobs can also transition to FAILED (on error), CANCELLED (user
+intervention), or TIMEOUT (exceeded time limit). Use squeue to see the current state and 
+sacct for historical job information.
+Understanding SLURM environment variables
+When SLURM launches your job, it
+idx_dc398122 automatically populates environment variables that your
+training script can read to configure distributed communication. Understanding these
+373
+Running Distributed Training with SLURM

@@ -1,0 +1,29 @@
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "meta-llama/Llama-3.2-1B-Instruct",
+    "messages": [{"role": "user", "content": "Hello!"}],
+    "max_tokens": 50
+  }'
+Figure 9.6: vLLM response from Kubernetes deployment
+Figure 9.6 shows a
+idx_72d12e2c successful response from the vLLM server running in Kubernetes. The JSON 
+idx_c92e6accresponse follows the OpenAI chat completions format, including the model name, generated
+content, and token usage statistics.
+Looking at the deployment manifests (code/k3d/vllm/llama‑3.2‑1b.yaml and code/k3d/
+vllm/phi‑tiny‑moe.yaml), you'll notice several configuration patterns worth understanding.
+The ‑‑gpu‑memory‑utilization 0.2 flag tells vLLM to reserve only 20% of GPU memory—
+well below the default of about 0.85. That conservative setting suits shared-GPU or multi-
+model clusters; for a single model where you want maximum throughput, use 0.8–0.9 instead.
+The health probes deserve special attention. Kubernetes uses liveness and readiness probes to
+determine if a pod is healthy, but LLM models take significant time to load into GPU memory
+—often several minutes for larger models. The manifests set initialDelaySeconds to 120-180
+seconds to give the model time to load; without that delay, Kubernetes restarts the pod in an
+endless loop. Allow several consecutive failures (failureThreshold of 3 or higher) so a single
+slow probe during GC does not look like a crash.
+The volume mount at /models persists downloaded model weights across pod restarts. This is
+important because downloading a 7B-parameter model from Hugging Face takes considerable
+time and bandwidth. Once cached, subsequent pod restarts load the model directly from disk.
+Shared memory at /dev/shm is easy to overlook. Docker's default segment is only 64MB, yet
+tensor-parallel vLLM workers route NCCL and IPC buffers through it—too little space and
+423
+Production LLM Serving Stack

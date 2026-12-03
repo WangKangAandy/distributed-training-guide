@@ -1,0 +1,27 @@
+Prefill Phase
+The first phase, called prefill (also known as the "prompt processing" or "context encoding"
+phase), processes the entire prompt 
+idx_70649d24sequence in parallel. This is where the model "reads" and
+"understands" the input before generating any output. During prefill, all L2 prompt tokens are
+processed simultaneously through every transformer layer.
+Figure 6.3 shows the prefill stage in detail. The input X0 (the embedded prompt tokens with
+shape B × L2 × D) passes through all transformer layers. At each layer, the self-attention
+mechanism allows every token to attend to all other tokens in the prompt, building up
+contextual representations. The model produces logits for every position—a tensor of shape B
+× L2 × V where V is the vocabulary size (e.g., 32,000 for LLaMA). However, we only care about
+the logits at the last position (B × 1 × V), as these give us the probability distribution over the
+vocabulary for the first generated token Y0.
+Crucially, during prefill we also compute and store the Key and Value projections for all prompt
+tokens at every layer. For a model with N layers, we cache 2N tensors (one K and one V per
+layer), each of shape B × L2 × Dqk (or Dv for values). This KV cache will be reused in
+subsequent decoding steps, avoiding redundant computation of these projections. The prefill
+stage is compute-bound: we process L2 tokens in parallel, performing O(L2
+2) attention
+operations per layer (each token attends to all L2 tokens).
+The prefill stage has high arithmetic intensity—the ratio of compute operations to memory
+accesses is favorable because we're doing dense matrix multiplications over many tokens. For a
+batch of long prompts, the GPU's tensor cores are kept busy with large matrix operations,
+achieving high utilization. This is similar to the forward pass during training, where we also
+process sequences in parallel.
+Chapter 6
+280

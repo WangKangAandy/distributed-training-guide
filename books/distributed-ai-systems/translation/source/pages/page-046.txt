@@ -1,0 +1,24 @@
+Consider a simple 3-layer DNN SimpleDNN as below:
+Figure 1.3: SimpleDNN
+The data flow is 
+ with Linear → Sigmoid → Linear layers, where input x passes
+through the first linear layer to produce z, then through the sigmoid activation to produce h,
+and finally through the second linear layer to produce the prediction ŷ. The code in PyTorch
+would be as follows:
+class SimpleDNN(nn.Module):
+def __init__(self, input_dim, output_dim, hidden_dim=1, bias=False):
+super(SimpleDNN, self).__init__()
+self.linear1 = nn.Linear(input_dim, hidden_dim, bias=bias)  # x -> z
+self.activation = nn.Sigmoid()                              # z -> h
+self.linear2 = nn.Linear(hidden_dim, output_dim, bias=bias) # h -> y_hat
+def forward(self, x):
+        z = self.linear1(x)      # z = W_1 * x
+        h = self.activation(z)   # h = sigmoid(z)
+        y_hat = self.linear2(h)  # y_hat = W_2 * h
+return y_hat
+The forward pass is:
+To compute gradients using backpropagation, we apply the chain rule.
+For 
+:
+9
+Introduction to Modern Distributed AI

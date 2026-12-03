@@ -1,0 +1,40 @@
+Before diving into NCCL-specific profiling, use standard network tools to establish baseline
+connectivity. iftop shows real-time traffic per connection, nload displays bandwidth graphs,
+and iperf3 measures raw TCP bandwidth between nodes. If iperf3 shows 100 Gbps but your
+training only achieves 20 Gbps effective bandwidth, the bottleneck is in your communication
+pattern, not the network hardware.
+AllReduce is the 
+idx_a0bef4c5dominant communication 
+idx_ef2a2daboperation in distributed training—it synchronizes
+gradients across all GPUs. Testing AllReduce bandwidth separately from training helps isolate
+network issues from compute issues. Small messages have high overhead (latency-bound),
+while large messages approach peak bandwidth (bandwidth-bound). If your large-message
+bandwidth is significantly below hardware specs, check for topology issues or NCCL
+configuration problems.
+See code/network_diagnostics.py for AllReduce bandwidth tests and communication
+overhead analysis functions.
+Scaling bottleneck analysis
+Once you know your scaling efficiency is 
+idx_d2b17392poor, the next step is identifying why. Amdahl's Law
+provides the theoretical limit: even with infinite processors, speedup is bounded by the serial
+portion of your workload. With 10% serial work, even infinite GPUs can only provide 10×
+speedup.
+Common bottleneck patterns include:
+Data loading not scaling: Your DataLoader can't keep up with multiple GPUs.
+Increase num_workers or use faster storage.
+High communication overhead: Network is the bottleneck. Consider gradient
+compression, larger batch sizes, or better interconnect.
+Low GPU utilization: GPUs are waiting for something—usually data or
+synchronization.
+Once identified, apply the appropriate fix. DDP uses gradient bucketing to overlap backward
+computation with gradient synchronization—start with 25MB buckets and tune based on
+profiling. For data loading, set num_workers to 2-4x your CPU cores per GPU with 
+pin_memory=True. If communication overhead is high, gradient accumulation reduces
+synchronization frequency by accumulating over multiple micro-batches.
+See code/scaling_bottlenecks.py for Amdahl's Law calculations, bottleneck analysis
+functions, and optimization strategy implementations.
+• 
+• 
+• 
+Chapter 10
+460

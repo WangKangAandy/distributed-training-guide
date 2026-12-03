@@ -1,0 +1,29 @@
+one-off commands without creating a permanent environment, uv run provides a convenient
+alternative:
+uv run --with vllm vllm --help
+Method 2: Using conda
+If you're already using 
+idx_68099b44conda for environment management, you can create a dedicated
+environment for vLLM:
+conda create -n vllm-env python=3.12 -y
+conda activate vllm-env
+pip install --upgrade uv
+uv pip install vllm --torch-backend=auto
+Note that we still recommend using uv for the actual package installation even within a conda
+environment, as it handles vLLM's complex dependencies more reliably.
+Method 3: Using pip directly
+For a traditional 
+idx_58b10adaPython setup, you can use pip with a standard virtual environment:
+python3.12 -m venv vllm-env
+source vllm-env/bin/activate
+pip install vllm
+Verifying Installation
+Regardless of which installation method you chose, verify that vLLM is correctly installed by
+checking the version and testing the command-line interface:
+python -c "import vllm; print(vllm.__version__)"
+vllm --help
+When using pip directly, ensure you have the correct PyTorch version installed for your
+CUDA version. Mismatched versions can cause cryptic runtime errors.
+Note
+273
+Distributed Inference and vLLM

@@ -1,0 +1,35 @@
+The hybrid format uses E4M3 (4 exponent bits, 3 mantissa bits) for the forward pass and
+E5M2 (5 exponent bits, 2 mantissa bits) for the backward—a balance between range and
+precision that works well in practice. The ‑‑fp8‑param‑gather flag is particularly useful with
+distributed optimizer: parameters are gathered in FP8 format, reducing all-gather
+communication volume by half.
+FP8 requires hardware support: NVIDIA H100, RTX 4090, or newer GPUs, plus Transformer
+Engine 1.1 or later. If you have the hardware, the speedup is substantial—often 1.5-2x over BF16
+for large matrix multiplications.
+When do you need Megatron?
+After all this discussion of tensor parallelism, pipeline parallelism, context parallelism, and
+expert parallelism, a natural question is: when do you actually need any of this? The answer
+depends on your model and hardware.
+If a single Transformer layer fits comfortably on one GPU and computes fast enough, you don't
+need Megatron. State sharding (FSDP2 or ZeRO) handles memory, and data parallelism
+handles scaling. Most models under 10B parameters fall into this category on modern GPUs.
+Megatron becomes necessary when you hit one of these walls. First, layer size: if your hidden
+dimension is 16K or larger, a single attention layer's weight matrices may not fit on one GPU, or
+the computation may be too slow. Tensor parallelism solves this. Second, sequence length: if
+you're training with 8K+ token contexts, activation memory explodes, and context parallelism
+or sequence parallelism becomes essential. Third, MoE models: expert parallelism is the
+natural way to distribute hundreds of experts. Fourth, scale: when you're using hundreds of
+GPUs, the efficiency gains from Megatron's optimized communication patterns compound
+significantly.
+If none of these apply—your layers fit, your sequences are moderate, you're not using MoE,
+and you're training on a handful of GPUs—state sharding alone is simpler and sufficient.
+Real-World training configurations
+Concrete configurations help 
+idx_405091ddsolidify understanding. The examples below are based on actual
+Megatron training scripts. The pretrain_gpt.py script is part of the Megatron-LM repository:
+git clone https://github.com/NVIDIA/Megatron-LM.git && cd Megatron-LM
+The repository contains documentation in docs/ and example scripts organized by model in 
+examples/ (e.g., examples/llama/, examples/gpt3/, examples/mixtral/).
+LLaMA-3 8B with Long Context (8 × 80GB GPUs):
+245
+Beyond State Sharding with DeepSpeed and Megatron

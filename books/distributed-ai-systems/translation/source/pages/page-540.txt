@@ -1,0 +1,32 @@
+Endpoint
+Method
+Description
+Usage
+/health
+GET
+Health check
+endpoint
+curl http://localhost:8000/
+health
+/metrics
+GET
+Prometheus
+metrics
+curl http://localhost:8000/
+metrics
+/docs
+GET
+API
+documentation
+(Swagger UI)
+Open in browser: 
+http://localhost:8000/docs
+Note: The default port is 8000 for vLLM and 30000 for SGLang. Adjust the port in the
+examples above accordingly. For detailed API documentation and model-specific
+requirements, refer to the respective documentation:
+vLLM API Reference
+SGLang Documentation
+• 
+• 
+503
+Appendix

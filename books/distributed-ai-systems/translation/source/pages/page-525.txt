@@ -1,0 +1,33 @@
+can't just run arbitrary code anywhere. A web browser might need GPU acceleration for
+rendering. A simple calculator, on the other hand, can run on any worker with spare cycles.
+The DistributedToolExecutor in code/agentic_inference.py handles this routing. Tools
+register themselves with optional worker constraints: "I need sandboxing," "I require GPU," or
+"I'm stateless, run me anywhere." When an agent requests a tool, the executor finds an
+appropriate worker, dispatches the call, and returns the result.
+This opens up sophisticated placement strategies. Frequently-used tools get replicated across
+workers for load balancing. Stateful tools—like a database connection or a browser session—
+get pinned to specific workers so state persists between calls. Resource-intensive tools get
+isolated to dedicated workers, preventing them from starving other operations. The executor
+tracks execution statistics, learning over time which placements work best.
+Reasoning agents
+The most sophisticated agents don't just
+idx_4bce163a respond—they think. Given a complex problem, they
+break it down, try approaches, observe results, and adjust. This is the territory of reasoning
+agents like o1 and DeepSeek-R1, where inference isn't a single forward pass but an extended
+deliberation that might span dozens of steps.
+The ReasoningAgent in code/agentic_inference.py captures this pattern. It maintains a
+reasoning trace—a running record of thoughts, tool calls, and observations. At each step, the
+agent faces a choice: think more deeply about the current state, call a tool to gather
+information, or commit to a final answer. When it calls a tool, the result becomes a new
+observation that feeds into the next thought. The loop continues until the agent is confident
+enough to answer or hits a step limit.
+This is a simplified version of what production reasoning systems do, but it captures the
+essential dynamic: the interplay between thinking and acting, between internal deliberation
+and external observation, that enables agents to solve problems too complex for a single
+inference pass.
+The economics of scale
+As distributed AI matures, economic considerations become increasingly important. The days
+of "just throw more GPUs at it" are ending; efficiency and cost optimization are now first-class
+concerns.
+Chapter 11
+488

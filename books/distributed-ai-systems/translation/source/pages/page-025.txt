@@ -1,0 +1,56 @@
+PD disaggregation with Mooncake • 350
+Testing session affinity • 351
+MoE model with EP+TP • 352
+Summary
+..........................................................................................................
+ 353
+Code summary
+.................................................................................................
+ 354
+Useful links
+.......................................................................................................
+ 355
+Reference
+.........................................................................................................
+ 356
+Exercises
+..........................................................................................................
+ 356
+Implement RadixAttention cache • 356
+Benchmark prefix caching • 357
+Implementing constrained decoding • 359
+Implement Multi-turn conversation with state • 360
+Implement parallel generation with fork • 361
+Expected learning outcomes • 363
+Chapter 8: Running Distributed Training with SLURM
+365
+Introduction to clusters for HPC and AI training
+................................................
+ 365
+Why SLURM for AI training? • 366
+SLURM architecture: A brief overview • 367
+Setting up SLURM for Multi-GPU training
+.........................................................
+ 368
+Simulating a Multi-Node cluster • 369
+Quick setup and verification • 370
+Submitting distributed training jobs
+..................................................................
+ 371
+Interactive execution with srun
+.........................................................................
+ 371
+Batch submission with sbatch • 372
+Understanding SLURM environment variables • 373
+Launching distributed training frameworks with SLURM
+..................................
+ 376
+DDP with SLURM • 377
+FSDP with SLURM {#sec:slurm-fsdp-example} • 379
+DeepSpeed with SLURM • 380
+Megatron-LM with SLURM • 383
+Advanced SLURM features for training
+..............................................................
+ 387
+Table of Contents
+xxiv

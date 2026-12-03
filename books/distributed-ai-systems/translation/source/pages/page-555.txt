@@ -1,0 +1,157 @@
+performance
+benchmarking
+464
+pipeline bubble problem
+298
+policy
+184
+power-of-two-choices
+policy
+345
+prediction/generation
+phase
+20
+prefetching
+191, 192
+backward prefetching
+192
+forward prefetching
+191
+prefill/decode (PD)
+disaggregation
+334, 335
+architecture
+335
+setup
+336
+transfer engines
+336
+process group
+34
+initializing
+34, 35
+production LLM serving system
+anatomy
+407 – 411
+production deployment
+patterns
+348
+production serving stack
+API gateway
+408
+Model Runner
+408
+monitoring and
+observability
+408
+Tokenizer Service
+(optional)
+408
+production system
+21
+programming models
+81
+Q
+quantization
+291, 490
+quantized gradients
+(qgZ)
+227
+quantized weights (qwZ)
+226
+R
+RDMA (Remote Direct
+Memory Access)
+80
+RNG state
+saving
+154
+ROCm
+85
+RadixAttention
+319, 326 – 328
+ReMoE
+475
+Reduce
+40, 41
+ReduceScatter
+45, 85
+Replicated Data
+Parallelism (DDP)
+89 – 91
+Request Queue
+324
+Requests per Second
+(RPS)
+462
+ResNet18
+26
+RoCE (RDMA over
+Converged Ethernet)
+80
+Router
+325
+ranks
+34
+reduce-scatter
+172, 173
+reliability metrics
+63, 415
+rendezvous
+160
+rendezvous backend
+161
+request-level parallelism
+94
+request-level routing
+320
+resource management
+489
+resource utilization
+62
+ring AllReduce
+115
+ring attention
+234, 479
+ring topology
+115
+round-robin
+344, 412
+router-based DP
+341
+routing
+A/B traffic splits
+412
+dynamic model selection
+412
+feature-based routing
+412
+row parallelism
+294
+row-parallel linear
+229
+S
+SGLang
+319, 320
+architecture
+324, 325
+basic multi-node
+deployment
+349
+Data Parallel Attention (DP
+Attention)
+348
+Data Parallelism
+339, 340
+Docker setup
+320 – 323
+expert for MoE models
+346, 347
+Hybrid Parallelism
+341
+installation
+320
+MoE model, with EP+TP
+352
+Index
+518

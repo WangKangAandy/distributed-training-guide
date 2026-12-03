@@ -1,0 +1,33 @@
+for i, fork in enumerate(forks):
+        fork += sgl.assistant(
+            sgl.gen(f"response_{i}", max_tokens=200, temperature=0.8)
+        )
+# Join forks
+    s += sgl.join(forks)
+@sgl.function
+def best_of_n(s, prompt: str, n: int = 4):
+"""Generate N responses and select the best one."""
+    s += sgl.user(prompt)
+# Generate N candidates
+    forks = s.fork(n)
+    responses = []
+for i, fork in enumerate(forks):
+        fork += sgl.assistant(sgl.gen(f"candidate_{i}", max_tokens=200))
+        responses.append(fork[f"candidate_{i}"])
+# Score and select best (simplified: longest response)
+    best_idx = max(range(n), key=lambda i: len(responses[i]))
+    s += sgl.select("best", responses[best_idx])
+# Test parallel generation
+runtime = sgl.Runtime(model_path="Qwen/Qwen2.5-0.5B-Instruct")
+import time
+# Sequential baseline
+start = time.time()
+for i in range(4):
+    state = runtime.generate("Explain quantum computing", max_new_tokens=200)
+sequential_time = time.time() - start
+# Parallel with fork
+start = time.time()
+state = parallel_generation.run(prompt="Explain quantum computing", num_samples=4)
+parallel_time = time.time() - start
+Chapter 7
+362

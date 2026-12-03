@@ -1,0 +1,48 @@
+Korthikanti et al., "Reducing Activation Recomputation in Large Transformer Models,"
+MLSys 2023. https://arxiv.org/abs/2205.05198
+Liu et al., "Ring Attention with Blockwise Transformers for Near-Infinite Context,"
+ICLR 2024. https://arxiv.org/abs/2310.01889
+Jacobs et al., "DeepSpeed Ulysses: System Optimizations for Enabling Training of
+Extreme Long Sequence Transformer Models," arXiv 2023. https://arxiv.org/abs/
+2309.14509
+DeepEP is DeepSeek's open-source expert-parallel communication library. https://
+github.com/deepseek-ai/DeepEP
+Colossal-AI: https://colossalai.org/
+Colossal-AI Gemini heterogeneous memory manager (not Google's Gemini): https://
+colossalai.org/docs/advanced_tutorials/meet_gemini/
+NVIDIA Megatron Core, "Megatron-FSDP." https://docs.nvidia.com/megatron-
+core/developer-guide/latest/user-guide/features/megatron_fsdp.html
+Exercises
+Compare ZeRO stages
+Implement a benchmark comparing DeepSpeed ZeRO stages 1, 2, and 3 on the same model.
+Requirements:
+Train a 7B parameter model (or smaller if GPU-limited)
+Test ZeRO Stage 1 (optimizer state partitioning)
+Test ZeRO Stage 2 (+ gradient partitioning)
+Test ZeRO Stage 3 (+ parameter partitioning)
+Measure for each stage: 
+Peak GPU memory per device
+Training throughput (tokens/second)
+Communication overhead
+Generate comparison table and memory breakdown
+Test your implementation:
+import deepspeed
+import torch
+7. 
+8. 
+9. 
+10. 
+11. 
+12. 
+13. 
+• 
+• 
+• 
+• 
+• 
+◦ 
+◦ 
+◦ 
+• 
+Chapter 5
+258

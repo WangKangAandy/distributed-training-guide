@@ -1,0 +1,41 @@
+Next-Generation Communication: Torchcomms, PyTorch's new API, is designed for 100K+
+GPU scale with heterogeneous hardware support. NCCLX/RCCLX (Meta's enhanced backends)
+deliver a 10-50% speedup on AllReduce operations. Async checkpointing is now 6x faster with
+cached plans and reduced GIL contention.
+Inference Engine Evolution: SGLang achieves 16,215 tok/s on H100, with RadixAttention for
+automatic prefix reuse and pipeline parallelism for million-token contexts. vLLM's
+PagedAttention reduces KV cache waste from 60-80% to under 4%. Both now support AMD
+MI355/MI300, Intel Xeon, Google TPUs, and Ascend NPUs.
+Mixture of experts: the dominant architecture
+We covered MoE fundamentals in 
+idx_c270e39eChapter 5 (expert parallelism for training, see Figure 5.8)
+and Chapter 6 (MoE inference with vLLM). Here we focus on the research frontier pushing
+MoE capabilities further.
+Research continues to push MoE capabilities beyond what we covered in earlier chapters:
+LatentMoE[2] uses 
+idx_1cb29280hardware-software co-design to optimize accuracy per FLOP across
+different inference scenarios. Adopted by Nvidia's Nemotron-3 models, it demonstrates that
+the right co-design can significantly improve efficiency without sacrificing capability.
+MoSE (Mixture of Slimmable Experts)[3] allows 
+idx_bc48f0d3variable-width expert execution. Instead of
+fixed-size experts, MoSE can dynamically adjust expert width at inference time, enabling
+continuous accuracy-compute trade-offs. This is particularly valuable for deployment
+scenarios where latency requirements vary.
+Elastic MoE[4] scales the
+idx_a9f2a743 number of active experts beyond training-time values. A model
+trained with top-2 routing can use top-4 or top-6 at inference time, achieving 2-3x the
+training-time expert count while improving performance. This decouples training and
+inference configurations.
+ReMoE[5] replaces 
+idx_2344ad0athe non-differentiable TopK+Softmax routing with fully differentiable
+ReLU-based routing. This enables more efficient
+idx_d5146cc5 dynamic computation allocation and
+simplifies the training dynamics.
+The code in code/moe_layer.py provides implementations that extend the concepts from 
+Chapter 5, including load-balanced routing with the auxiliary-loss-free approach.
+The Edge-cloud continuum
+One of the most profound shifts in distributed AI is the blurring of the boundary between
+cloud and edge. For years, the assumption was simple: train in the cloud, maybe serve in the
+cloud, and edge devices are for consumption. That model is breaking down.
+475
+The Evolving Landscape of Distributed AI

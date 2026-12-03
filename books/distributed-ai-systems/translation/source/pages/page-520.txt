@@ -1,0 +1,18 @@
+Figure 11.2: Federated learning: data stays on clients
+The canonical algorithm is FedAvg[10]. Each round, the server sends the current model to a
+subset of clients. Clients train locally for several epochs, then send updated weights back. The
+server averages these weights to produce a new global model. Simple as it sounds, this protocol
+has proven remarkably effective—and the field has built many refinements on top of it.
+Where federated learning thrives
+Federated learning has found 
+idx_3999f589strong adoption in specific verticals:
+Healthcare: Hospitals can collaboratively train diagnostic models without sharing patient
+records. Projects like NVIDIA FLARE[11] enable multi-institutional medical imaging research
+while maintaining HIPAA compliance. A model trained across 20 hospitals sees more diverse
+pathology than any single institution could provide.
+Mobile Keyboards: Google's Gboard uses federated learning to improve next-word prediction
+without uploading what users type. The model learns from millions of devices while keeping
+text on-device. This was one of the first large-scale production deployments of federated
+learning.
+483
+The Evolving Landscape of Distributed AI

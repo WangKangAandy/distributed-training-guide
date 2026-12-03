@@ -1,0 +1,39 @@
+Implement canary deployment with automated rollback
+Create a canary deployment system that gradually shifts traffic and automatically rolls back on
+errors.
+Requirements:
+Class signature: 
+class CanaryDeployment:
+def __init__(self, stable_endpoint: str, canary_endpoint: str):
+"""Initialize with stable and canary endpoints."""
+pass
+def set_canary_percentage(self, percentage: float):
+"""Set percentage of traffic to route to canary (0-100)."""
+pass
+    @property
+def canary_percentage(self) -> float:
+"""Current canary traffic percentage (0-100)."""
+pass
+async def route_request(self, request: dict) -> dict:
+"""Route request to stable or canary based on percentage."""
+pass
+def record_result(self, is_canary: bool, success: bool, latency_ms: 
+float):
+"""Record request result for monitoring."""
+pass
+def should_rollback(self, error_threshold: float = 0.05) -> bool:
+"""Return True if canary error rate exceeds threshold."""
+pass
+Route traffic based on configured percentage
+Track success/failure rates for both stable and canary
+Calculate error rate difference between canary and stable
+Trigger rollback when canary error rate exceeds threshold
+Support gradual traffic increase (10% -> 25% -> 50% -> 100%)
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 9
+446

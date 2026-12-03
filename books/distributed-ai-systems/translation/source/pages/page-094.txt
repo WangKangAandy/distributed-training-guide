@@ -1,0 +1,22 @@
+2
+GPU Hardware, Networking, and
+Parallelism Strategies
+Understanding hardware topology and parallelism strategies for distributed AI
+The innovation isn't just about chips, it's about the entire stack.
+Jensen Huang
+Computational power: AI clusters and metrics
+In Chapter 1, we established why distributed AI is essential—models have grown beyond
+single-GPU capacity, and the computational gap between model requirements and hardware
+capabilities continues to widen. Now we need to understand the hardware foundation that
+makes distributed training possible. Before diving into GPU specifics, let's step back and
+understand what we're really building: AI clusters that deliver massive computational power.
+The numbers matter here—when you're training a 70B parameter model, you're not just using
+a few GPUs. You're orchestrating hundreds or thousands of them, and the way they're
+connected determines whether your training job finishes in days or weeks.
+What is computational power?
+Computational power, or 
+idx_5ed5c138compute capacity, measures how many operations a system can
+perform per second. For AI workloads, we care about floating-point operations per second
+(FLOPS). Theidx_d732d333 scale is exponential: a single modern GPU like the H200 delivers around 1,000
+TFLOPS (teraFLOPS, or 1012 operations per second) for FP16 operations. A cluster with 1000
+such GPUs gives you roughly 1,000 PFLOPS (petaFLOPS, 1015 operations per second), or 1

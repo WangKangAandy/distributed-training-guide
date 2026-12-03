@@ -1,0 +1,36 @@
+Profiling with Nsight Systems
+Before committing to a parallelism 
+idx_485af7eaconfiguration, profile your workload to understand where
+time is spent. Nsight Systems captures GPU activity, CUDA kernels, and NCCL communication,
+revealing whether you're compute-bound or communication-bound.
+# Profile vLLM to understand communication overhead
+nsys profile \
+    --trace=cuda,nvtx \
+    --output=profile.qdrep \
+    python -m vllm.entrypoints.api_server \
+        --model meta-llama/Llama-2-70b-hf \
+        --tensor-parallel-size 4
+# Analyze results
+nsys-ui profile.qdrep
+In the Nsight Systems UI, look for NCCL operations (all-reduce, all-gather) and compare their
+duration to compute kernels. If communication dominates, consider reducing TP size or
+switching to PP. If compute dominates, you have room to increase TP for lower latency. The
+profile also reveals pipeline bubbles—gaps where GPUs sit idle—which indicate opportunities
+to tune chunked prefill or request group sizes.
+Best practices
+Before deploying, profile your workload with Nsight Systems to understand the
+communication-to-computation ratio. Tune max_num_batched_tokens based on your prefill-
+to-decode mix: larger values are more efficient for prefill-heavy workloads, while smaller
+values reduce latency for decode-heavy workloads. Consider your hardware: NVLink makes TP
+attractive, while PCIe-only systems may benefit from PP even within a single node. Calculate
+available KV cache space to determine optimal TP size—sometimes more parallelism means
+more cache capacity, which translates to higher throughput. And remember: what works for
+one deployment may not work for another. Experiment, measure, and iterate.
+Summary
+This chapter covered the fundamentals of distributed inference with vLLM, from the memory
+management innovations that make efficient serving possible to the parallelism strategies that
+scale beyond single GPUs.
+We started with PagedAttention, vLLM's breakthrough contribution to LLM serving. By
+treating KV cache like virtual memory—allocating fixed-size blocks that can be scattered
+Chapter 6
+308

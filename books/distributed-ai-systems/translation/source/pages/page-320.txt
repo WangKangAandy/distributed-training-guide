@@ -1,0 +1,33 @@
+Figure 6.4 illustrates this naive approach. The query needs to attend to the entire context so far.
+For example, if our prompt X0 is "Time flies" and Y0 is "like", we use "like" to query the context
+"Time flies like" and predict the next token, probably "an". Then we use "an" to query "Time
+flies like an" and get "arrow". This process continues: each newly generated token must attend
+to all previous tokens (both the original prompt and all previously generated tokens) to
+maintain context and generate coherent text. However, at each step, we need to recompute the
+Key and Value vectors for the entire sequence history, even though most of these computations
+were already performed in previous steps.
+From the above figure, we can 
+idx_61f039aaeasily see the inefficiency arises because we need to construct X̂
+= [ X0 , X1 ] and multiply it with WK and WV, even though the X0 part has already been
+multiplied with these weight matrices during the prefill phase. This duplication occurs at every
+generation step, requiring recomputation of Key and Value vectors for all previous tokens
+through the entire transformer stack.
+Without caching, this naive approach has time complexity O(Ltotal
+2) per step, where Ltotal is
+the total sequence length L2 + Lt including prompt and generated tokens. For long sequences,
+this becomes computationally prohibitive.
+KV cache solution
+KV cache solves this 
+idx_aa3a1be6inefficiency by storing precomputed Key and Value vectors for all
+previously processed tokens. Instead of concatenating and recomputing, we can simply use X1
+as input for K and V calculation, as long as we cache the previous results. Take Key vector as an
+example, we only calculate Knew which has shape of B × 1 × Dqk and the time complexity is
+reduced dramatically.
+Figure 6.5: KV cache grows with each decode step
+Figure 6.5 shows how the KV cache grows with each generated token. With KV cache, the
+decoding stage becomes much more efficient.
+The input shape is B × 1 × D and output shape is also B × 1 × D. The key insight is that only the
+new token needs attention computation, while all previous tokens reuse their cached K and V
+vectors.
+283
+Distributed Inference and vLLM

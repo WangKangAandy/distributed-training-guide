@@ -1,0 +1,36 @@
+        }
+    },
+"aio": {
+"block_size": 1048576,
+"queue_depth": 16,
+"thread_count": 2
+    }
+}
+The aio section configures async I/O for NVMe—queue_depth and thread_count control
+parallelism for overlapping reads/writes with computation.
+To check if you have an NVMe SSD and find where it's mounted:
+# List NVMe devices and partitions with mount points
+lsblk -o NAME,SIZE,MOUNTPOINT | grep nvme
+# Example output:
+# nvme0n1       1.9T
+# └─nvme0n1p7   1.8T /home
+The nvme_path must be a directory on a mounted filesystem, not the raw device path (like /
+dev/nvme0n1p7). NVMe offloading also requires the libaio library for async I/O:
+# Install libaio (required for NVMe offloading)
+sudo apt install libaio-dev  # Ubuntu/Debian
+# or: sudo yum install libaio-devel  # CentOS/RHEL
+# Increase open file limit (NVMe offloading opens many file handles)
+ulimit -n 65535
+# Use a directory path, NOT /dev/nvme*
+deepspeed --num_gpus=1 code/zero_offload_example.py \
+    --offload_device nvme --nvme_path /home/$USER/nvme_offload
+Replace /home/$USER/nvme_offload with a directory on your NVMe filesystem. The example
+trains a 354M parameter model by default—adjust ‑‑hidden_size and ‑‑num_layers to
+experiment with larger models. Make sure your
+idx_8f415817 chosen path has enough free space (roughly
+2-4× the model size for optimizer states and parameter buffers).
+NVMe offloading is slower than CPU offloading (expect a 30-50% throughput reduction),
+which is itself slower than GPU-only training. The value of ZeRO-Infinity isn't performance—
+it's feasibility. It lets you train models that simply wouldn't fit otherwise.
+225
+Beyond State Sharding with DeepSpeed and Megatron

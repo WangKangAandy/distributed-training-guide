@@ -1,0 +1,24 @@
+Hierarchical sharding
+Beyond these per-call idx_38e0b22cparameters, FSDP2 gives you control over where in the model hierarchy
+sharding boundaries are placed. You can apply fully_shard() at different levels—for example,
+wrapping individual transformer blocks while leaving the embedding layer unsharded:
+# Shard each transformer layer individually
+for layer in model.transformer.layers:
+    fully_shard(layer, mesh=mesh)
+# Don't shard the embedding layer (it's small)
+# fully_shard(model.embedding, mesh=mesh)  # Skip this
+This gives you fine-grained control over what gets sharded. Small layers (like embeddings)
+might not benefit from sharding and can add communication overhead, so you can leave them
+unsharded.
+Figure 4.6 contrasts the two approaches. Both panels show a transformer model with an
+embedding layer (Embed), four transformer blocks (Block 0–3), and an output head (Head).
+The red dashed boxes indicate FSDP unit boundaries. With hierarchical sharding (left), each
+transformer block is wrapped as a separate FSDP unit by calling fully_shard(block) in a loop,
+while the embedding and head remain unsharded. This means all-gather and reduce-scatter
+happen at block boundaries, enabling prefetching (the next block's parameters can be gathered
+while the current block computes) and fine-grained memory management (only one block's
+full parameters need to be in memory at a time). With flat sharding (right), a single 
+fully_shard(model) call wraps the entire model as one FSDP unit. This is simpler but requires
+gathering all parameters at once, leading to higher peak memory.
+181
+Scaling with Fully Sharded Data Parallel (FSDP)

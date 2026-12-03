@@ -1,0 +1,37 @@
+def forward(self, x):
+for layer in self.layers:
+            x = layer(x)
+return x
+class PipelineParallel:
+def __init__(self, model: nn.Module, num_stages: int, num_microbatches: int):
+self.stages = self.split_model(model, num_stages)
+self.num_microbatches = num_microbatches
+def split_model(self, model, num_stages) -> list:
+"""Split model into pipeline stages."""
+pass
+def forward_backward(self, batch):
+"""Execute 1F1B schedule."""
+pass
+# Test pipeline parallel
+model = create_transformer(num_layers=24)
+pp = PipelineParallel(model, num_stages=4, num_microbatches=8)
+batch = torch.randn(64, 512, 1024).cuda()
+loss = pp.forward_backward(batch)
+print(f"Pipeline loss: {loss.item():.4f}")
+Configure Hybrid Parallelism
+Set up a training configuration combining data, tensor, and pipeline parallelism.
+Requirements:
+Configure 3D parallelism (DP × TP × PP)
+Example: 8 GPUs with DP=2, TP=2, PP=2
+Verify correct process group setup
+Measure scaling efficiency vs single-dimension parallelism
+Document communication patterns for each dimension
+Test your implementation:
+import torch.distributed as dist
+• 
+• 
+• 
+• 
+• 
+263
+Beyond State Sharding with DeepSpeed and Megatron

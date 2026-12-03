@@ -1,0 +1,42 @@
+The key point is DDP synchronizes gradients after they're scaled. Each process scales its own
+gradients, then DDP sums the scaled gradients. After AllReduce, all processes have the same
+scaled gradients, which are then unscaled before the optimizer step.
+If you're using FP16 AMP with DDP, use GradScaler: create it before wrapping the model with
+DDP, and call scaler.step() and scaler.update() on every process (not just rank 0). For
+BF16 training you typically omit the scaler.
+Buffer Synchronization
+DDP doesn't just synchronize gradients—it also 
+idx_7a248ad1synchronizes buffers. Buffers are model
+parameters that don't require
+idx_0cc011be gradients, like BatchNorm running mean and variance. During
+the forward pass, DDP broadcasts buffers from rank 0 to all other ranks to ensure consistency.
+This happens automatically, but there's a performance consideration: buffer synchronization
+adds communication overhead. If your model has many buffers or large buffers, this can slow
+down training. You can disable it with broadcast_buffers=False, but only if you're sure
+buffers don't need synchronization (e.g., you're not using BatchNorm, or you're manually
+synchronizing buffers).
+For most models, keeping broadcast_buffers=True (the default) is the right choice.
+BatchNorm and similar layers need synchronized statistics to work correctly in distributed
+training.
+DDP forward pass implementation details
+Understanding how DDP maintains model 
+idx_e7dc1fb9consistency during the forward pass helps when
+debugging. In PyTorch, all models inherit from torch.nn.Module, which maintains two key
+dictionaries:
+_parameters: Network parameters that require gradients
+_buffers: Non-parameter data that persists (e.g., BatchNorm's running mean and
+variance)
+DDP ensures model consistency through _sync_module_states, which synchronizes both 
+_parameters and _buffers across all processes. This happens in two places:
+During DDP initialization: When you create a DDP model, it synchronizes initial
+parameters and buffers from rank 0 to all other ranks
+Before each forward pass: If broadcast_buffers=True (the default), DDP
+synchronizes buffers before 
+idx_f37eaa15forward pass to ensure all processes have the same buffer
+values
+• 
+• 
+1. 
+2. 
+117
+Distributed Training with PyTorch DDP

@@ -1,0 +1,24 @@
+7
+Cross-Request Optimization with
+SGLang
+RadixAttention, structured generation, and request-level routing for low-latency
+inference
+The best way to predict the future is to invent it.
+Alan Kay, Computer Scientist
+A different philosophy for distributed inference
+In the previous chapter, we
+idx_8e78790d explored vLLM's approach to distributed inference: model
+parallelism. When a model is too large for a single GPU, vLLM splits the model weights across
+multiple GPUs using tensor parallelism (TP) or pipeline parallelism (PP). Workers must
+synchronize—all-reduce operations for TP, pipeline stages for PP—and the system optimizes
+for throughput by batching as many requests as possible.
+SGLangidx_ec5d9a65 takes a different approach. It supports TP, PP, and Expert Parallelism (EP) just like
+vLLM, but elevates cross-request optimization to a first-class concern. While vLLM primarily
+focuses on intra-request execution efficiency (how efficiently a single request is processed),
+SGLang additionally optimizes inter-request execution efficiency (how requests interact and
+share resources).
+The core 
+idx_2a358f6ainnovations that enable this 
+idx_43c94aacare RadixAttention[1] and the zero-overhead
+scheduler. RadixAttention organizes KV cache as a radix tree, allowing requests with common
+prefixes to share cached computations. The scheduler overlaps CPU work with GPU

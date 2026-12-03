@@ -1,0 +1,39 @@
+return functools.partial(
+        transformer_auto_wrap_policy,
+        transformer_layer_cls={T5Block},
+    )
+# Apply FSDP (T5_training_FSDP1.py): model already from setup_model()
+mixed_precision_policy, t5_auto_wrap_policy = get_policies(train_config, rank)
+model = FSDP(model,
+    auto_wrap_policy=t5_auto_wrap_policy,
+    mixed_precision=mixed_precision_policy,
+    sharding_strategy=fsdp_config.sharding_strategy,
+    device_id=torch.cuda.current_device(),
+    limit_all_gathers=fsdp_config.limit_all_gathers)
+FSDP2: mixed precision policy. FSDP2 uses MixedPrecisionPolicy (not the FSDP1 
+MixedPrecision object). The script calls get_policies(train_config, rank) to build the
+policy from config; that policy is then passed into
+idx_971012f8 every fully_shard(...) call via 
+fsdp_kwargs["mp_policy"]. The code snippet below is from T5_training_FSDP2.py.
+from torch.distributed.fsdp import fully_shard, MixedPrecisionPolicy
+def get_policies(cfg, rank):
+"""Establish mixed precision policy for FSDP2 (no wrap policy; sharding is 
+explicit)."""
+    mp_policy = None
+if cfg.mixed_precision:
+        bfloat_available = bfloat_support()
+if bfloat_available and not cfg.use_fp16:
+            mp_policy = MixedPrecisionPolicy(
+                param_dtype=torch.bfloat16,
+                reduce_dtype=torch.bfloat16,
+            )
+if rank == 0:
+print("bFloat16 enabled for mixed precision - using 
+MixedPrecisionPolicy")
+elif cfg.use_fp16:
+            mp_policy = MixedPrecisionPolicy(
+                param_dtype=torch.float16,
+                reduce_dtype=torch.float16,
+            )
+185
+Scaling with Fully Sharded Data Parallel (FSDP)

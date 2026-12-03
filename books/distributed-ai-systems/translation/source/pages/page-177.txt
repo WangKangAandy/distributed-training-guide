@@ -1,0 +1,34 @@
+print(prof.key_averages().table(sort_by="cuda_time_total"))
+Inefficient NCCL topology: NCCL might pick a suboptimal algorithm or the wrong
+network interface (see the multi-node checklist under Setting Up Multi-Node DDP) 
+# Set NCCL debug to see what algorithm is used
+export NCCL_DEBUG=INFO
+# Force specific algorithm (advanced, usually not needed)
+export NCCL_IB_DISABLE=0
+export NCCL_SOCKET_IFNAME=ib0  # cluster fabric NIC, not management 
+Ethernet
+Debugging performance:
+Use PyTorch 
+idx_23af6444profiler to identify bottlenecks:
+from torch.profiler import profile, record_function, ProfilerActivity
+with profile(
+    activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
+    record_shapes=True,
+    profile_memory=True,
+) as prof:
+with record_function("training_step"):
+# Your training step
+        output = model(data)
+        loss = criterion(output, target)
+        loss.backward()
+        optimizer.step()
+# Print results
+print(prof.key_averages().table(sort_by="cuda_time_total", row_limit=20))
+Check GPU utilization:
+# Monitor GPU utilization
+watch -n 1 nvidia-smi
+# Or use dstat
+dstat -cdngy
+4. 
+Chapter 3
+140

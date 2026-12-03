@@ -1,0 +1,28 @@
+Then verify that GPUs are
+idx_1e0d65b4 accessible to the cluster:
+kubectl describe nodes | grep nvidia.com/gpu
+Figure 9.4: kubectl describe nodes
+Figure 9.4 shows a sample output from an 8-GPU A100 node (complete output available at 
+code/k3d/kubectl_describe_node.txt). In the output, Capacity indicates total GPUs
+detected, Allocatable shows how many are available for pod scheduling, and Allocated
+displays current usage as requests/limits (zeros indicate no pods are using GPUs yet). Since k3d
+passes all host GPUs to each container, every node reports the same
+idx_2396f8d4 GPU count—this is
+expected behavior for local development.
+For cluster customization options such as mounting model directories or selecting specific
+GPUs, refer to code/k3d/README.md.
+Deploying vLLM on k3d
+With the GPU cluster 
+idx_453b3fb0running, we can now deploy vLLM to serve LLM inference. The code/
+k3d/vllm/ directory contains ready-to-use Kubernetes manifests for several models, so you
+don't need toidx_247c1892 write YAML from scratch.
+Many popular models on Hugging Face are "gated," meaning you need to accept their license
+terms and authenticate to download them. Llama models fall into this category. If you're
+deploying a gated model, first create a Kubernetes secret using the HF_TOKEN environment
+variable we set earlier:
+kubectl create secret generic hf-token-secret --from-literal=token="$HF_TOKEN"
+Now you can deploy a model. In production, model selection depends on both your available
+GPU memory and business requirements such as latency, throughput, and output quality. For
+this demonstration, we use smaller models. Phi-tiny-MoE is a lightweight option that works
+421
+Production LLM Serving Stack

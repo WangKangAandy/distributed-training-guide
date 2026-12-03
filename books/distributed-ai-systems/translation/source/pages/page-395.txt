@@ -1,0 +1,44 @@
+Requirements:
+Create test workloads with varying prefix sharing: 
+No sharing (random prompts)
+Moderate sharing (same system prompt)
+High sharing (few-shot examples)
+Measure: 
+Time to first token (TTFT)
+Cache hit rate
+Memory usage
+Overall throughput
+Generate comparison plots
+Test your implementation:
+import sglang as sgl
+from vllm import LLM
+def create_shared_prefix_workload(num_requests: int, prefix_len: int, unique_len: 
+int):
+"""Create workload with shared prefix."""
+    shared_prefix = "You are a helpful assistant. " * (prefix_len // 30)
+    prompts = [
+        shared_prefix + f"Question {i}: What is {i}?"
+for i in range(num_requests)
+    ]
+return prompts
+def benchmark_sglang(prompts: list[str]) -> dict:
+"""Benchmark SGLang with prefix caching."""
+# Initialize SGLang runtime
+    runtime = sgl.Runtime(model_path="Qwen/Qwen2.5-0.5B-Instruct")
+import time
+    start = time.time()
+# Process requests
+for prompt in prompts:
+        response = runtime.generate(prompt, max_new_tokens=50)
+• 
+◦ 
+◦ 
+◦ 
+• 
+◦ 
+◦ 
+◦ 
+◦ 
+• 
+Chapter 7
+358

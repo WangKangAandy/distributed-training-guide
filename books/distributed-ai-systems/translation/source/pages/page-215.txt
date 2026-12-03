@@ -1,0 +1,25 @@
+Device mesh: the foundation
+The DeviceMesh is a new
+idx_8bb0fc09 abstraction in PyTorch that represents a logical arrangement of
+devices. For FSDP, you typically use a 1D mesh (all GPUs in a single dimension):
+from torch.distributed.device_mesh import init_device_mesh
+# 1D mesh for standard FSDP (4 GPUs)
+mesh = init_device_mesh("cuda", (4,))
+This creates a mesh where all GPUs are arranged in a single dimension. For 4 GPUs, this is
+[0, 1, 2, 3].
+For very large clusters, full sharding across all GPUs can create excessive cross-node
+communication. Hybrid Sharded Data Parallel (HSDP) addresses this by sharding parameters
+only within each node while replicating across nodes—trading some memory for reduced
+inter-node traffic. We cover HSDP in detail in Hybrid sharding; for now, here's how to set up a
+2D mesh:
+# 2D mesh for hybrid sharding
+# 2 nodes × 4 GPUs per node = 8 GPUs total
+mesh = init_device_mesh("cuda", (2, 4))
+This arranges GPUs in a 2D grid, which is useful for very large-scale training where you want to
+shard within a node but replicate across nodes.
+Figure 4.4: Device Mesh: 1D (FSDP) vs 2D (HSDP)
+Figure 4.4 shows the two mesh configurations. In the 1D mesh (left panel), four GPUs labeled
+R0–R3 form a single sharding group—each GPU holds a different shard of every parameter. In
+the 2D mesh (right panel), N0 and N1 represent two physical nodes (e.g., two servers
+Chapter 4
+178

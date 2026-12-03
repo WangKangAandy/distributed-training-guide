@@ -1,0 +1,761 @@
+{
+  "images": [
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-001-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-002-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-004-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-036-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-037-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-037-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-037-image-03.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-039-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-041-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-043-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-044-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-046-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-046-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-046-image-03.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-046-image-04.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-046-image-05.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-047-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-047-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-047-image-03.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-047-image-04.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-047-image-05.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-047-image-06.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-047-image-07.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-047-image-08.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-047-image-09.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-048-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-049-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-049-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-049-image-03.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-049-image-04.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-049-image-05.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-049-image-06.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-050-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-050-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-050-image-03.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-052-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-056-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-060-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-061-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-061-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-062-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-064-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-066-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-069-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-073-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-074-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-076-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-078-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-079-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-080-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-082-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-083-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-093-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-093-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-095-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-096-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-102-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-104-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-130-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-133-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-149-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-151-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-151-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-152-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-153-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-158-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-158-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-161-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-166-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-181-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-207-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-207-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-210-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-211-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-212-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-215-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-216-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-219-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-228-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-255-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-261-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-263-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-267-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-269-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-272-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-274-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-276-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-290-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-302-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-302-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-314-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-315-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-315-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-316-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-318-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-319-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-320-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-322-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-324-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-325-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-325-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-326-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-327-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-327-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-329-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-330-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-335-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-337-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-355-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-361-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-362-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-364-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-365-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-365-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-366-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-368-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-371-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-372-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-380-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-400-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-400-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-405-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-407-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-410-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-413-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-413-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-446-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-455-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-457-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-458-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-459-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-460-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-462-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-466-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-470-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-474-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-487-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-487-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-492-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-495-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-496-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-498-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-499-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-499-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-500-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-500-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-500-image-03.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-501-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-514-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-520-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-524-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-534-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-534-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-536-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-537-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-538-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-538-image-02.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-541-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-542-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-543-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-544-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-545-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-546-image-01.png",
+      "ok": true
+    },
+    {
+      "src": "file:///C:/Users/andy.wang/Desktop/repo/distributed-training-guide/translation/assets/original/page-547-image-01.png",
+      "ok": true
+    }
+  ],
+  "math": 445,
+  "mathErrors": [],
+  "chapters": [
+    {
+      "id": "frontmatter",
+      "text": 23638,
+      "code": 0,
+      "tables": 0
+    },
+    {
+      "id": "preface",
+      "text": 3527,
+      "code": 2,
+      "tables": 1
+    },
+    {
+      "id": "chapter-01",
+      "text": 50793,
+      "code": 42,
+      "tables": 12
+    },
+    {
+      "id": "chapter-02",
+      "text": 47826,
+      "code": 34,
+      "tables": 7
+    },
+    {
+      "id": "chapter-03",
+      "text": 59796,
+      "code": 92,
+      "tables": 0
+    },
+    {
+      "id": "chapter-04",
+      "text": 46597,
+      "code": 57,
+      "tables": 2
+    },
+    {
+      "id": "chapter-05",
+      "text": 47623,
+      "code": 46,
+      "tables": 1
+    },
+    {
+      "id": "chapter-06",
+      "text": 48230,
+      "code": 44,
+      "tables": 3
+    },
+    {
+      "id": "chapter-07",
+      "text": 41827,
+      "code": 36,
+      "tables": 2
+    },
+    {
+      "id": "chapter-08",
+      "text": 39908,
+      "code": 49,
+      "tables": 1
+    },
+    {
+      "id": "chapter-09",
+      "text": 44000,
+      "code": 49,
+      "tables": 2
+    },
+    {
+      "id": "chapter-10",
+      "text": 17823,
+      "code": 3,
+      "tables": 0
+    },
+    {
+      "id": "chapter-11",
+      "text": 22070,
+      "code": 0,
+      "tables": 4
+    },
+    {
+      "id": "chapter-12",
+      "text": 1280,
+      "code": 0,
+      "tables": 2
+    },
+    {
+      "id": "appendix",
+      "text": 892,
+      "code": 0,
+      "tables": 2
+    },
+    {
+      "id": "backmatter",
+      "text": 34111,
+      "code": 0,
+      "tables": 34
+    }
+  ],
+  "javascript_errors": []
+}

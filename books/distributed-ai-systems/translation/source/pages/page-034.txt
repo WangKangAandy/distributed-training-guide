@@ -1,0 +1,32 @@
+Download the example code files
+You can download the example code files for this book from GitHub at https://github.com/
+PacktPublishing/Distributed-AI-Systems. If code has been updated since publication, you
+will find the latest version on GitHub. You can also download the code files by visiting the
+book's page on Packt's website and entering the name of the book in the search box. Follow the
+link to the book's product page and check the Support section.
+We also have other code bundles from our rich catalog of books and videos available at 
+https://github.com/PacktPublishing/. Check them out!
+Download the color images
+We also provide a PDF file that has color images of the screenshots/diagrams used in this book.
+You can download it here: https://packt.link/gbp/9781807301712.
+Conventions used
+There are a number of text conventions used throughout this book.
+CodeInText: Indicates code words in text, database table names, folder names, filenames, file
+extensions, pathnames, dummy URLs, user input, and Twitter handles. For example: Mount
+the downloaded WebStorm‑10*.dmg disk image file as another disk in your system.
+A block of code is set as follows:
+import json
+from sglang import Engine
+llm = Engine(model_path="Qwen/Qwen2.5-0.5B-Instruct")
+schema = {
+"type": "object",
+"properties": {"name": {"type": "string"}, "age": {"type": "number"}},
+"required": ["name", "age"],
+}
+Any command-line input or output is written as follows:
+docker pull lmsysorg/sglang:latest-runtime
+Bold: Indicates a new term, an important word, or important information. For instance, words
+in menus or dialog boxes appear in the text like this. For example: The wordByWord() function
+uses regular expressions to separate the words found in each line of the input file.
+xxxiii
+Preface

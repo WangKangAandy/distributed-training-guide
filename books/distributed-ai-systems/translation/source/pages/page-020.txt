@@ -1,0 +1,60 @@
+Summary
+.........................................................................................................
+ 207
+Code Summary
+.................................................................................................
+ 208
+Useful links
+......................................................................................................
+ 208
+Notes and references
+.........................................................................................
+ 209
+Exercises
+..........................................................................................................
+ 210
+Implement manual parameter sharding • 210
+Compare FSDP sharding strategies • 211
+Implement custom FSDP wrapping policy • 212
+Implement mixed precision with FSDP • 213
+Implement FSDP checkpointing • 214
+Expected learning outcomes • 215
+Chapter 5: Beyond State Sharding with DeepSpeed and Megatron
+217
+Beyond state sharding
+.......................................................................................
+ 217
+ZeRO stage 1: optimizer state partitioning
+..........................................................
+ 218
+ZeRO stage 2: optimizer state and gradient partitioning
+....................................
+ 220
+ZeRO stage 3: full sharding (like FSDP)
+...............................................................
+ 221
+ZeRO-Offload: CPU memory extension
+..............................................................
+ 222
+ZeRO-Infinity: NVMe offload for massive models
+...............................................
+ 223
+ZeRO++: Communication-Optimized ZeRO
+.......................................................
+ 226
+Megatron: computation parallelism as a second axis
+.........................................
+ 228
+State sharding vs. computation sharding • 228
+Tensor Parallelism: sharding the layer • 229
+Pipeline Parallelism: sharding the depth • 231
+Sequence parallelism and context parallelism: long contexts • 233
+DeepSpeed-Ulysses: an alternative to ring attention • 236
+Expert Parallelism: scaling MoE models • 238
+Why FSDP2 cannot replace Megatron • 240
+Hybrid Parallelism: combining state and computation sharding • 241
+Megatron core: Production-Ready library • 242
+Megatron-FSDP: optimized state sharding • 242
+Distributed optimizer: Memory-Efficient optimization • 243
+xix
+Table of Contents

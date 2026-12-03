@@ -1,0 +1,19 @@
+Deployment architecture
+Having covered llm-d's key features—intelligent
+idx_49c7a1b8 scheduling, prefill/decode disaggregation,
+distributed caching, and variant autoscaling—let's see how these components fit together in a
+production deployment.
+Figure 9.9 illustrates the complete architecture. To understand how it works, let's trace a
+request through the system.
+Every production API needs a front door—something that handles the messy realities of
+internet traffic: TLS encryption, authentication, rate limiting, and graceful handling of
+misbehaving clients. In llm-d, this role falls to Envoy Proxy[7], a high-performance edge proxy
+widely used in cloud-native deployments. You may already have Envoy in your infrastructure
+(it powers Istio[9] service mesh and many API gateways); llm-d simply leverages it as the entry
+point for all inference requests.
+Figure 9.9: llm-d deployment architecture on Kubernetes
+From Envoy, requests flow to the Inference Gateway (IGW)[6]—the "brain" of llm-d. While
+Envoy handles generic HTTP concerns, the IGW understands LLM inference. It examines each
+request's characteristics: How long is the prompt? Which model is requested? Does any
+433
+Production LLM Serving Stack

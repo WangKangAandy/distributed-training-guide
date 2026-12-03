@@ -1,0 +1,39 @@
+disjoint. Teams that prefer not to assemble Megatron and DeepSpeed manually can also
+evaluate integrated frameworks such 
+idx_1fadfee8as Colossal-AI[11], which bundles hybrid parallelism (DP
++ TP + PP), ZeRO-style
+idx_29d9ff11 sharding, and Gemini[12] heterogeneous memory management (GPU,
+CPU, and NVMe).
+Megatron core: Production-Ready library
+Throughout this chapter, we've discussed Megatron's parallelism strategies conceptually. But
+how do you actually use them in practice? The answer is Megatron Core, a 
+idx_b2c3eae1library extracted
+from the original Megatron-LM research codebase and refined for production use.
+Megatron Core provides GPU-optimized building blocks: attention layers with tensor
+parallelism built in, MLP blocks that understand pipeline boundaries, embedding layers that
+handle vocabulary parallelism. You don't implement the column-parallel and row-parallel
+patterns yourself—you use ColumnParallelLinear and RowParallelLinear from the library,
+and the communication is handled automatically.
+Beyond the basic building blocks, Megatron Core includes the infrastructure that large-scale
+training requires: activation recomputation to trade compute for memory, distributed
+checkpointing that saves and loads sharded model states efficiently, and FP8 precision support
+optimized for NVIDIA's latest GPUs (Hopper, Ada, Blackwell). The distributed optimizer shards
+optimizer states across data-parallel ranks, complementing the computation sharding we've
+discussed.
+Megatron Core requires the Python package pybind11 and the system libraries cuDNN and
+NCCL. Install them first, then:
+pip install --no-build-isolation megatron-core[mlm,dev] pybind11
+# Or use NVIDIA's container with cuDNN and NCCL pre-installed
+docker run --gpus all -it nvcr.io/nvidia/pytorch:25.04-py3
+The code/megatron_gpt_pretrain.sh script in this chapter's code directory demonstrates a
+production configuration: tensor parallelism across GPUs, distributed optimizer for memory
+efficiency, flash attention for speed, and the various flags we've discussed throughout this
+chapter.
+Megatron-FSDP: optimized state sharding
+We've established that state sharding (FSDP/ZeRO) and computation sharding (Megatron) are
+complementary. But when you combine them, the implementation details matter. PyTorch's
+FSDP2 is a general-purpose solution; it doesn't know about Megatron's tensor parallelism or
+the specific communication patterns 
+idx_5ce6382cinvolved. This is where Megatron-FSDP comes in.
+Chapter 5
+242

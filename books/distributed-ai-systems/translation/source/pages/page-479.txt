@@ -1,0 +1,47 @@
+Useful links
+LLM Serving Frameworks
+vLLM GitHub: https://github.com/vllm-project/vllm
+vLLM Production Stack: https://github.com/vllm-project/production-stack
+SGLang GitHub: https://github.com/sgl-project/sglang
+Kubernetes and llm-d
+Llm-d GitHub: https://github.com/llm-d/llm-d
+Llm-d Documentation: https://www.llm-d.ai/
+Inference Gateway: https://github.com/kserve/inference-gateway
+k3d (k3s in Docker): https://k3d.io/
+NVIDIA Device Plugin for Kubernetes: https://github.com/NVIDIA/k8s-device-
+plugin
+Observability and Monitoring
+OpenTelemetry: https://opentelemetry.io/
+Prometheus: https://prometheus.io/
+Grafana: https://grafana.com/
+API Gateway and Routing
+Envoy Proxy: https://www.envoyproxy.io/
+FastAPI: https://fastapi.tiangolo.com/
+Kubernetes Gateway API: https://gateway-api.sigs.k8s.io/
+Tutorials and Guides
+vLLM Kubernetes Deployment: https://docs.vllm.ai/en/stable/deployment/k8s/
+NVIDIA Container Toolkit: https://docs.nvidia.com/datacenter/cloud-native/
+container-toolkit/
+References
+KServe: https://kserve.github.io/website/
+KubeAI: https://www.kubeai.org/
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+1. 
+2. 
+Chapter 9
+442

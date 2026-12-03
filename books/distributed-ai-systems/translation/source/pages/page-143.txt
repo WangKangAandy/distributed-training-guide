@@ -1,0 +1,44 @@
+Requirements:
+Function signature: 
+calculate_training_memory(num_params, precision='bf16', optimizer='adam', 
+batch_size=1, seq_length=2048)
+Calculate memory for: 
+Model parameters (weights)
+Gradients (same size as parameters)
+Optimizer states: 
+Adam: 2× parameter size (momentum + variance)
+SGD: 1× parameter size (momentum only)
+Activations: approximate as batch_size × seq_length × hidden_size ×
+num_layers × bytes_per_element
+Precision options: 'fp32' (4 bytes), 'bf16'/'fp16' (2 bytes), 'int8' (1 byte)
+Return a dictionary with breakdown: {'parameters': ..., 'gradients': ...,
+'optimizer': ..., 'activations': ..., 'total': ...}
+All values in GB
+Test your function:
+# 70B parameter model with BF16, Adam optimizer
+memory = calculate_training_memory(
+    num_params=70e9,
+    precision='bf16',
+    optimizer='adam',
+    batch_size=4,
+    seq_length=2048
+)
+print("Memory Requirements (GB):")
+for key, value in memory.items():
+print(f"  {key}: {value:.2f} GB")
+Topology detection and analysis
+Implement a function that parses nvidia‑smi topo ‑m output to detect GPU interconnect
+topology.
+• 
+• 
+◦ 
+◦ 
+◦ 
+▪ 
+▪ 
+◦ 
+• 
+• 
+• 
+Chapter 2
+106

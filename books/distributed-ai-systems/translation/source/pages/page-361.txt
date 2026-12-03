@@ -1,0 +1,20 @@
+For alternative installation methods (pip, uv, or from source), refer to the SGLang installation
+guide https://docs.sglang.io/get_started/install.html. The documentation also covers
+model-specific requirements and advanced configuration options.
+Overview of the SGLang architecture
+SGLang's architecture follows a frontend-backend design 
+idx_e4008387pattern. The frontend (API Server)
+handles client requests, while the backend (SGLang Runtime, or SRT) executes inference. This
+separation allows the system to optimize each layer independently.
+Figure 7.1: SGLang Architecture
+Figure 7.1 illustrates
+idx_5c363960 the flow of requests through SGLang. Clients (either SGLang programs
+using the native interpreter or standard HTTP clients) send requests to the API Server, which
+serves as the entry point. The SGLang Runtime (SRT) then 
+idx_415dbf22processes these requests through a
+pipeline of components. The Tokenizer converts
+idx_af1117c2 incoming text into numerical tokens that the
+model can 
+idx_49a5fd4aprocess. The Request Queue buffers these tokenized requests, managing
+Chapter 7
+324

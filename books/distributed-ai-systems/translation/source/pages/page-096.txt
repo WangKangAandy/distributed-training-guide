@@ -1,0 +1,33 @@
+Why clusters?
+A single GPU, even a high-end one, isn't enough for modern AI workloads. A 70B parameter
+model with FP16 weights takes about 140 GB just to store the model. Add gradients, optimizer
+states, and activations, and you're looking at 500+ GB per training step. That's beyond what
+any single GPU can hold.
+A cluster is a group
+idx_ddf3c286 of computers (nodes) connected by high-speed networks, working
+together as a single system. Each node typically has multiple GPUs, CPUs, memory, and
+storage. The key insight is that by coordinating work across many nodes, you can:
+Scale memory: Distribute
+idx_62ba57d0 model parameters, gradients, and optimizer states across
+GPUs
+Scale compute: Process
+idx_c4a78809 larger batches or train faster by parallelizing work
+Scale storage: Handle 
+idx_7a39418cdatasets that don't fit on a single machine
+Figure 2.2: AI Cluster
+As illustrated in Figure 2.2, an AI cluster consists of multiple nodes, each containing multiple
+CPUs and GPUs (typically 8 GPUs per node in modern systems). Intra-node, GPUs are
+connected via NVSwitch, providing all-to-all connectivity at NVLink speeds (300–900 GB/s per
+GPU on Ampere–Hopper systems, up to 1.8 TB/s on Blackwell B200; all figures aggregate
+bidirectional per GPU). Inter-node, GPUs communicate via high-speed networks such as
+InfiniBand (200-400 Gb/s per link), enabling distributed training and inference across the
+entire cluster. This architecture allows work to be coordinated across all available resources.
+The cluster shown demonstrates how memory can be scaled by distributing model parameters,
+gradients, and optimizer states across GPUs, while compute can be scaled by parallelizing
+workloads across nodes. Each node operates as an independent server with its own CPUs,
+memory, and storage, but the high-speed network connections (NVSwitch intra-node,
+• 
+• 
+• 
+59
+GPU Hardware, Networking, and Parallelism Strategies

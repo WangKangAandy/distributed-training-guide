@@ -1,0 +1,25 @@
+Figure 5.2: ZeRO-Infinity memory hierarchy
+Figure 5.2 shows the three-tier hierarchy: GPU HBM (fastest, smallest), CPU RAM (medium),
+and NVMe (slowest, largest). The Infinity Engine manages data movement across tiers,
+prefetching parameters from NVMe → CPU → GPU before they're needed and overlapping
+transfers with computation.
+Modern NVMe SSDs offer 5-7 GB/s sequential 
+idx_d4ea0aacread speeds (PCIe Gen4), which is slower than
+CPU memory bandwidth but provides terabytes of capacity at low cost. A typical setup might
+keep active layer parameters and activations on GPU, optimizer states and parameter buffers
+on CPU, and cold parameters on NVMe.
+The configuration adds NVMe-specific settings:
+ds_config = {
+"train_batch_size": 32,
+"optimizer": {"type": "Adam", "params": {"lr": 1e-4}},
+"fp16": {"enabled": True},
+"zero_optimization": {
+"stage": 3,
+"offload_optimizer": {"device": "cpu", "pin_memory": True},
+"offload_param": {
+"device": "nvme",
+"nvme_path": "/local_nvme",
+"buffer_count": 5,
+"buffer_size": 1e8
+Chapter 5
+224

@@ -1,0 +1,39 @@
+SGLang model gateway architecture
+The SGLang Model Gateway (formerly called SGLang Router) is the 
+idx_89b15393component that
+implements request-level routing. It sits in front of multiple SRT instances, directing traffic
+based on sophisticated policies while providing enterprise-grade reliability features.
+The gateway architecture has two main layers: a control plane and a data plane. The control
+plane manages worker lifecycle—discovering workers, tracking their load, monitoring health,
+and handling registration/removal. The data plane handles actual request routing across
+multiple protocols (HTTP, gRPC) with built-in reliability features like retries, circuit breakers,
+and rate limiting.
+The control plane includes several components working together. The Worker Manager
+discovers worker capabilities and tracks real-time load statistics. The Health Checker
+continuously probes workers to verify availability, updating circuit breaker state when workers
+fail. The Load Monitor feeds routing policies with live statistics about pending requests, active
+sessions, and resource utilization. For Kubernetes deployments, Service Discovery
+automatically keeps the worker registry aligned with the pod lifecycle.
+The data plane implements multiple router types. The HTTP Router handles standard OpenAI-
+compatible endpoints (/v1/chat/completions, /v1/completions, /v1/embeddings, etc.) with
+support for streaming and non-streaming modes. The Prefill/Decode Router coordinates
+disaggregated workloads, merging metadata from prefill and decode phases. The gRPC Router
+provides higher throughput for performance-critical deployments, with native tokenization
+and reasoning parser support built in.
+For reliability, the gateway implements exponential backoff with jitter for retries, worker-
+scoped circuit breakers that automatically fail over when workers become unhealthy, and
+token-bucket rate limiting with queuing. Observability comes through Prometheus metrics
+(latency, throughput, cache hit rates), OpenTelemetry tracing, and structured logging.
+When Router-based architecture excels
+Router-based scaling shines 
+idx_6abc3b0cin specific scenarios where its strengths align with workload
+characteristics. High-QPS interactive workloads—chatbot platforms, enterprise multi-tenant
+deployments, systems handling 100K+ concurrent sessions—benefit most from the router's
+cache-aware policies that maximize RadixAttention's prefix sharing.
+Multi-turn conversations are another sweet spot. Session affinity keeps all turns of a
+conversation on the same worker, where KV cache from previous messages is already warm.
+When a user sends "What about Python?" as a follow-up, the worker doesn't need to
+recompute the system prompt or the previous exchange—it's all cached. Combined with
+RadixAttention's prefix sharing across users, this can reduce latency by 2-3x for follow-up
+333
+Cross-Request Optimization with SGLang

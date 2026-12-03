@@ -1,0 +1,38 @@
+top operations (by CUDA time) and exports resnet50_ddp_trace.json in the current working
+directory. CIFAR-10 is downloaded to ./data on first run. From the chapter directory run:
+torchrun --nproc_per_node=2 code/profile_ddp_resnet50.py
+Open resnet50_ddp_trace.json at chrome://tracing or in Perfetto UI https://ui.perfetto.dev/
+and use the same checklist as 
+idx_640de69fbefore: look for AllReduce operations, whether they overlap with
+backward compute, and how communication time compares to total step time. With ResNet50
+you should see more backward compute and a clearer picture of overlap than with the minimal
+linear model in the earlier scripts.
+Optimizing DDP performance
+Once you've profiled and 
+idx_66596f9fidentified bottlenecks, optimize in this order: mixed precision and
+gradient accumulation when memory or effective batch size is the limit; data-loader tuning
+and overlap hygiene (no_sync(), avoiding blocking syncs in backward); bucket_cap_mb last,
+when profiling shows a communication-bound backward pass.
+Mixed precision training
+Mixed precision (FP16 or BF16) reduces
+idx_3cd0f21d memory use and can improve throughput. PyTorch's
+Automatic Mixed Precision (AMP) provides a straightforward way to use it:
+from torch.cuda.amp import autocast, GradScaler
+scaler = GradScaler()
+for epoch in range(10):
+for data, target in dataloader:
+        optimizer.zero_grad()
+# Forward pass in mixed precision
+with autocast():
+            output = model(data)
+            loss = criterion(output, target)
+# Backward pass with scaling
+        scaler.scale(loss).backward()
+# Optimizer step with unscaling
+        scaler.step(optimizer)
+        scaler.update()
+GradScaler scales the loss before backward so that small gradients do not underflow; it also
+detects overflow (inf or NaN), skips the optimizer step when overflow is detected, and adjusts
+the scale factor over time. FP16 uses a 5-bit exponent and 10-bit mantissa and can underflow
+Chapter 3
+148

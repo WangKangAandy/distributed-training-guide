@@ -1,0 +1,8 @@
+Subscribe to Deep Engineering
+Join thousands of developers and architects who want to understand how software is
+changing, deepen their expertise, and build systems that last.
+Deep Engineering is a weekly expert-led newsletter for experienced practitioners, featuring
+original analysis, technical interviews, and curated insights on architecture, system design,
+and modern programming practice.
+Scan the QR or visit the link to subscribe for free.
+https://packt.link/deep-engineering-newsletter

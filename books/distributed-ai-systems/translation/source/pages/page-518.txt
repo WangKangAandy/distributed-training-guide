@@ -1,0 +1,35 @@
+This requires careful coordination:
+Gradient averaging must account for the changing number of workers
+Data loading must redistribute shards dynamically
+Learning rate schedules may need adjustment for different worker counts
+Checkpointing must handle partial states during transitions
+The ElasticTrainer class in code/fault_tolerance.py handles these concerns, providing
+automatic checkpointing on failure and graceful degradation.
+Beyond text: multimodal distributed training
+The models capturing the most attention today aren't text-only—they're multimodal. Vision-
+Language Models (VLMs) that can see and read, models that process video, systems that
+understand audio alongside text. Distributing these models efficiently requires new patterns.
+The Cross-modal challenge
+A VLM typically 
+idx_e91fc827has a vision encoder (often ViT-based) that produces image features, and a
+language model that processes text while attending to those image features. The cross-modal
+attention—where text tokens attend to vision features—is where the modalities meet.
+This cross-modal attention can be parallelized using tensor parallelism, sharding attention
+heads across GPUs. But there's a subtlety: the vision encoder and language model may have
+different optimal parallelism strategies. The vision encoder processes fixed-size images and
+benefits from different batch sizes than the language model, which handles variable-length
+text.
+The code/multimodal.py file provides implementations of these components:
+VisionEncoder: ViT-style image encoder with patch embedding and transformer
+blocks
+CrossModalAttention: Text-to-vision attention with tensor parallelism support
+VisionLanguageModel: Complete VLM combining vision and language components 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+481
+The Evolving Landscape of Distributed AI

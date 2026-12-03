@@ -1,0 +1,35 @@
+Now let's test it. First, set 
+idx_5afc6ad0up port forwarding to access the gateway from your local machine:
+kubectl port-forward svc/vllm-api-gateway 8080:8000 &
+Then send the request and get the response to LLama:
+$ curl http://localhost:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "meta-llama/Llama-3.2-1B-Instruct", 
+       "messages": [{"role": "user", "content": "Hello!"}]}'
+{"id":"chatcmpl-8d9100935563642c","object":"chat.completion","created":...,
+"model":"meta-llama/Llama-3.2-1B-Instruct","choices":[{"index":0,"message":{
+"role":"assistant","content":"Hello! How can I assist you today?"...
+prompt_logprobs":null,"prompt_token_ids":null,"kv_transfer_params":null}
+Now send a request to the Phi model—same endpoint, different model field:
+$ curl http://localhost:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "microsoft/Phi-tiny-MoE-instruct", 
+       "messages": [{"role": "user", "content": "Hello!"}]}'
+{"id":"chatcmpl-a59b963764eb8f41","object":"chat.completion","created":...,
+"model":"microsoft/Phi-tiny-MoE-instruct","choices":[{"index":0,"message":
+{"role":"assistant","content":" Hello! How can I assist you today?"...
+"prompt_logprobs":null,"prompt_token_ids":null,"kv_transfer_params":null}
+Notice that both requests go to localhost:8080, but the gateway routes them to different
+backends based on the model field. This is the power of multi-model routing: clients interact
+with a single endpoint while the infrastructure idx_14f7f7a9handles model placement.
+Before moving to multi-engine routing, clean up this deployment to free GPU resources:
+./manage-cluster-multi-models.sh stop
+This command stops the port-forward process and removes all resources in the multi‑models
+namespace.
+Multi-Engine routing
+Taking this further, we can deploy the 
+idx_d256bc1esame model on different inference engines (vLLM and
+SGLang) and route based on an inference_server field. This is useful for benchmarking
+engines or gradually migrating between them.
+427
+Production LLM Serving Stack

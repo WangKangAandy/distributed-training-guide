@@ -1,0 +1,39 @@
+    buffer_dtype=torch.float32,
+)
+bf16_full_policy = MixedPrecision(
+    param_dtype=torch.bfloat16,
+    reduce_dtype=torch.bfloat16,
+    buffer_dtype=torch.bfloat16,
+)
+policies = {
+"FP32": fp32_policy,
+"BF16 Compute": bf16_compute_policy,
+"BF16 Full": bf16_full_policy,
+}
+for name, policy in policies.items():
+    model = FSDP(create_model(), mixed_precision=policy)
+    memory, loss, throughput = train_and_measure(model, num_steps=100)
+print(f"{name}: Memory={memory:.1f}GB, Loss={loss:.4f}, 
+Throughput={throughput:.1f}")
+Implement FSDP checkpointing
+Create a robust checkpointing system for FSDP models with support for resharding.
+Requirements:
+Save checkpoints that can be loaded with different world sizes
+Support both full state dict and sharded state dict formats
+Implement checkpoint validation (verify saved == loaded)
+Handle optimizer state saving/loading
+Support resuming training from checkpoint
+Test your implementation:
+from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
+from torch.distributed.fsdp import StateDictType, FullStateDictConfig
+class FSDPCheckpointer:
+def __init__(self, model: FSDP, optimizer, checkpoint_dir: str):
+self.model = model
+self.optimizer = optimizer
+• 
+• 
+• 
+• 
+• 
+Chapter 4
+214

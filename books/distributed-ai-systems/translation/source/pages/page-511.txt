@@ -1,0 +1,38 @@
+On-device AI has crossed a critical threshold. Models like Gemma 3n run comfortably in 2-3GB
+of RAM using techniques like Per-Layer Embeddings, making LLMs practical on smartphones.
+The 4-bit quantization methods that once seemed experimental are now standard practice.
+But perhaps the most significant shift is one of priorities. For years, the AI industry focused
+obsessively on training: building bigger clusters, training larger models, pushing the frontier.
+That era hasn't ended, but it's no longer the dominant story. Inference workloads now
+consume over 55% of AI infrastructure spending, and that share continues to grow. Forecasts
+for the global inference market range from hundreds of billions to well over a trillion dollars in
+the coming years—the spread reflects whether analysts count silicon, cloud services, or
+packaged applications.
+This shift makes sense when you think about it. Training happens once; inference happens
+millions of times. As models mature and deployment scales, the economics inevitably favor
+inference optimization. Infrastructure costs have dropped dramatically over the past few years,
+making it economically viable to deploy AI in contexts that were previously impractical.
+The new bottlenecks
+With this growth
+idx_d4330c19 come new constraints. Interestingly, the primary bottleneck is no longer
+silicon availability—it's power and cooling. Data centers are being designed around thermal
+limits rather than rack space. Organizations now factor cooling retrofits into total cost of
+ownership calculations and negotiate cloud capacity commitments months in advance.
+The remaining technical challenges are equally interesting. Scaling beyond 100K GPUs
+efficiently requires new communication patterns and fault tolerance mechanisms. Balancing
+latency and throughput in production inference remains an art as much as a science. And cost
+optimization across hybrid cloud-edge architectures is becoming a discipline unto itself.
+Emerging trends at a glance
+Before diving into each area, here's 
+idx_2d10440ba roadmap of what's reshaping distributed AI:
+Advanced MoE Architectures: LatentMoE brings hardware-software co-design for optimal
+accuracy per FLOP, adopted by Nvidia's Nemotron-3. MoSE (Mixture of Slimmable Experts)
+enables variable-width expert execution for continuous accuracy-compute trade-offs. Elastic
+MoE scales inference-time expert count to 2-3× training values. ReMoE introduces fully
+differentiable routing using ReLU instead of TopK+Softmax.
+On-Device and Edge AI: Sub-billion parameter models now handle practical tasks effectively.
+Gemma 3n's Per-Layer Embeddings reduce RAM requirements—5B/8B models run with 2B/4B
+footprint. Memory bandwidth, not FLOPs, limits edge inference; speculative decoding helps
+when draft models track the target well.
+Chapter 11
+474

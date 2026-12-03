@@ -1,0 +1,38 @@
+References
+https://docs.pytorch.org/docs/stable/distributed.elastic.html
+PyTorch Elastic errors documentation:https://pytorch.org/docs/stable/elastic/
+errors.html
+https://github.com/karpathy/nanoGPT
+Exercises
+Implement manual gradient synchronization
+Implement gradient synchronization manually using torch.distributed primitives to
+understand what DDP does internally.
+Requirements:
+Function signature: 
+def sync_gradients(model: nn.Module, world_size: int) -> None:
+"""Synchronize gradients across all ranks using AllReduce."""
+pass
+Iterate through all model parameters with requires_grad=True
+Use dist.all_reduce() with ReduceOp.SUM to sum gradients
+Divide by world_size to compute the average
+Handle parameters with None gradients (skip them)
+Test your implementation:
+import torch
+import torch.nn as nn
+import torch.distributed as dist
+# Simple model
+model = nn.Linear(100, 10).cuda()
+# Forward and backward
+x = torch.randn(32, 100).cuda()
+y = torch.randn(32, 10).cuda()
+loss = nn.MSELoss()(model(x), y)
+1. 
+2. 
+3. 
+• 
+• 
+• 
+• 
+• 
+Chapter 3
+164

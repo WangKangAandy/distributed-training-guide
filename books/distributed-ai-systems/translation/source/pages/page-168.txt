@@ -1,0 +1,40 @@
+Or using torchrun with SLURM:
+#!/bin/bash
+#SBATCH --job-name=ddp_train
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=2
+#SBATCH --gres=gpu:2
+#SBATCH --time=24:00:00
+export MASTER_ADDR=$(scontrol show hostnames $SLURM_JOB_NODELIST | head -n 1)
+export MASTER_PORT=29500
+srun torchrun --nnodes=$SLURM_NNODES --nproc_per_node=2 \
+  --node_rank=$SLURM_NODEID --master_addr=$MASTER_ADDR --master_port=$MASTER_PORT 
+code/train_ddp_multi_mini.py
+For larger jobs (e.g. 4 nodes × 8 GPUs), set ‑‑nodes=4, ‑‑ntasks‑per‑node=8, ‑‑gres=gpu:8,
+and ‑‑nproc_per_node=8 in the torchrun variant.
+Network configuration
+For multi-node idx_b7cc4594training, network bandwidth and latency matter. InfiniBand is preferred over
+Ethernet because:
+Higher bandwidth: 200-400 Gb/s per link vs. 10-100 Gb/s for Ethernet
+Lower latency: Sub-microsecond vs. microseconds
+RDMA support: Direct GPU-to-GPU memory access
+If you're using InfiniBand, make sure:
+All nodes are on the same InfiniBand subnet
+NCCL can detect InfiniBand interfaces (set NCCL_IB_DISABLE=0 if needed)
+Firewall allows the master port (or disables firewall for cluster network)
+You can test connectivity as follows. Raw InfiniBand bandwidth (ib_write_bw) is optional;
+nccl-tests https://github.com/NVIDIA/nccl-tests (e.g. all_reduce_perf) is closer to what DDP
+uses because it runs NCCL collectives on your fabric:
+# Optional: raw IB bandwidth
+ib_write_bw          # on node 0
+ib_write_bw <node0_ip>  # on node 1
+# Recommended: NCCL collective benchmark (after building nccl-tests)
+# ./build/all_reduce_perf -b 8 -e 128M -f 2 -g <gpus_per_node>
+• 
+• 
+• 
+• 
+• 
+• 
+131
+Distributed Training with PyTorch DDP

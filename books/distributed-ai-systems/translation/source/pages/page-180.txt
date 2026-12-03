@@ -1,0 +1,39 @@
+print("=" * 20)
+print(prof.key_averages().table(
+            sort_by="cuda_time_total",
+            row_limit=30
+        ))
+# Print events sorted by self CUDA time (excludes child operations)
+print("\n" + "=" * 80)
+print("Top Operations by Self CUDA Time")
+print("=" * 20)
+print(prof.key_averages().table(
+            sort_by="cuda_time_total",
+            row_limit=20
+        ))
+# Export to Chrome trace format for visualization
+        prof.export_chrome_trace("ddp_trace.json")
+print("\nChrome trace exported to ddp_trace.json")
+print("Open chrome://tracing or https://ui.perfetto.dev/ to visualize")
+return prof
+A runnable script is in code/profile_ddp.py. From the chapter directory run (use 2 or more
+GPUs, or omit CUDA_VISIBLE_DEVICES if you have multiple GPUs):
+CUDA_VISIBLE_DEVICES=0,1 torchrun --nproc_per_node=2 code/profile_ddp.py
+Rank 0 prints key
+idx_79381191 profile tables and writes ddp_trace.json to the current working directory.
+PyTorch's export_chrome_trace() produces a Chrome trace JSON file—a timeline of CPU and
+CUDA events. Figure 3.10 shows a representative DDP run. These viewers are enough for
+spotting AllReduce overlap and data-loader gaps; for kernel-level NCCL analysis or cross-rank
+visibility on multi-GPU and multi-node runs, use NVIDIA Nsight Systems (nsys) instead (see 
+Chapter 10).
+To inspect the timeline:
+Open Chrome at chrome://tracing, or open ui.perfetto.dev https://ui.perfetto.dev/ in
+any browser
+Load the exported .json file (in Perfetto, drag the file onto the page)
+Chrome andidx_05421cc7 Perfetto organize CUDA events by stream. DDPidx_2b84bd98 runs backward compute on the
+default stream and launches NCCL AllReduce on separate communication streams (see the
+overlap mechanism earlier in this chapter). Bars that overlap in time but sit on different stream
+1. 
+2. 
+143
+Distributed Training with PyTorch DDP

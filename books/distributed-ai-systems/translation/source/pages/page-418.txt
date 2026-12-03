@@ -1,0 +1,35 @@
+Unlike DDP and FSDP where you explicitly call dist.init_process_group() and use torchrun
+as the launcher, DeepSpeed takes a different approach. It handles distributed initialization
+internally via deepspeed.init_distributed(), reading SLURM environment variables directly
+without requiring a separate launcher. This design simplifies the user experience—you just
+run python train.py with the appropriate environment variables set, and DeepSpeed figures
+out the distributed topology automatically.
+The training script structure reflects this simplicity (full version in code/deepspeed/
+train.py):
+import torch
+import deepspeed
+from transformers import AutoModelForCausalLM, AutoTokenizer
+def main():
+    deepspeed.init_distributed()
+    model = AutoModelForCausalLM.from_pretrained("gpt2")
+    tokenizer = AutoTokenizer.from_pretrained("gpt2")
+    model_engine, optimizer, _, _ = deepspeed.initialize(
+        model=model,
+        model_parameters=model.parameters(),
+        config="ds_zero3_offload.json"
+    )
+for epoch in range(10):
+# ... training code ...
+        model_engine.backward(loss)
+        model_engine.step()
+if __name__ == "__main__":
+    main()
+Notice that the script doesn't import torch.distributed or call init_process_group()—
+DeepSpeed handles all of that internally. The deepspeed.initialize() call returns a 
+model_engine that wraps your model with ZeRO 
+idx_1ac8e7b6optimization, and you use 
+model_engine.backward() and model_engine.step() instead
+idx_ed4f01da of the standard PyTorch
+optimizer methods.
+381
+Running Distributed Training with SLURM

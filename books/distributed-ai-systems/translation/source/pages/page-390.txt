@@ -1,0 +1,37 @@
+communication during expert routing—this is optimized for MoE's sparse activation patterns.
+The ‑‑moe‑runner‑backend deep_gemm flag uses fused GEMM kernels for expert computation.
+Two additional optimizations are enabled: ‑‑enable‑dp‑attention activates Data Parallel
+Attention (described in the Data Parallel Attention section), which is beneficial for models with
+few KV heads, like those using MLA or GQA. The ‑‑enable‑two‑batch‑overlap flag enables
+Two-Batch Overlap (TBO), which hides all-to-all communication latency by overlapping it
+with computation from adjacent batches.
+Summary
+Throughout this chapter, we've explored SGLang's distinctive approach to LLM inference. The
+key insight is that SGLang doesn't reject model parallelism—it supports TP, PP, and EP just like
+vLLM. What sets SGLang apart is its elevation of cross-request optimization to a first-class
+concern. While vLLM focuses primarily on intra-request efficiency (how fast can we process
+one request?), SGLang additionally asks: how can multiple requests share work and benefit
+from each other?
+The answer to that question led to SGLang's core technical innovations. RadixAttention
+organizes KV cache as a radix tree, allowing requests with common prefixes to share cached
+computations. When many users send requests with the same system prompt, that prompt's
+KV cache is computed once and reused—potentially saving up to 90% of prefill computation
+for workloads with long shared prefixes. For workloads without prefix sharing, this benefit
+diminishes, which is why understanding your workload characteristics matters when choosing
+between systems.
+The zero-overhead scheduler addresses a different bottleneck: the traditional serial pattern
+where GPUs sit idle while CPUs schedule the next batch. By overlapping CPU scheduling with
+GPU computation—preparing batch N+1 while the GPU processes batch N—SGLang keeps the
+GPU continuously busy. This is a kernel-level optimization that works regardless of how you
+deploy the system.
+XGrammar tackles structured output generation, a common requirement for applications that
+need JSON, SQL, or other formatted outputs. Rather than validating each token at runtime—
+prohibitively expensive with 128K-token vocabularies—it precompiles valid token sets into
+finite state machines. The result is guaranteed-valid structured output with minimal overhead.
+Built on this execution engine, SGLang introduces router-based architecture as a scaling
+primitive. The router distributes requests across independent workers, each holding a
+complete model (or small TP group). This eliminates inter-request synchronization—workers
+don't coordinate with each other, only with the router. Combined with session affinity (routing
+conversation turns to the same worker) and cache-aware load balancing, this architecture
+353
+Cross-Request Optimization with SGLang

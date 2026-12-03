@@ -1,0 +1,32 @@
+#SBATCH --time=24:00:00
+#SBATCH --partition=gpu
+# Get node list
+export MASTER_ADDR=$(scontrol show hostnames $SLURM_JOB_NODELIST | head -n 1)
+export MASTER_PORT=29500
+srun torchrun --nnodes=$SLURM_NNODES --nproc_per_node=8 --node_rank=$SLURM_NODEID 
+--master_addr=$MASTER_ADDR --master_port=$MASTER_PORT train_fsdp2.py
+Or using torchrun directly 
+idx_a22a1751with SLURM:
+#!/bin/bash
+#SBATCH --job-name=fsdp_train
+#SBATCH --nodes=4
+#SBATCH --ntasks-per-node=8
+#SBATCH --gres=gpu:8
+export MASTER_ADDR=$(scontrol show hostnames $SLURM_JOB_NODELIST | head -n 1)
+export MASTER_PORT=29500
+srun torchrun --nnodes=$SLURM_NNODES --nproc_per_node=8 --node_rank=$SLURM_NODEID 
+--master_addr=$MASTER_ADDR --master_port=$MASTER_PORT train_fsdp2.py
+We cover SLURM in detail in Chapter 8.
+Scaling considerations
+As you scale to more
+idx_ebf10228 nodes, communication overhead grows. Make sure your model is large
+enough that computation still dominates—otherwise you're paying for GPUs that spend most
+of their time waiting on the network.
+Checkpointing also gets trickier. With many nodes, you end up with many shard files. A
+distributed filesystem or object storage that handles small files well (like Lustre or S3) helps
+here. And with more hardware comes more failures—save checkpoints frequently, and
+consider elastic training if your cluster supports it.
+Network topology matters too. Nodes on the same network segment with InfiniBand will
+outperform nodes scattered across racks connected by slower links.
+Chapter 4
+200

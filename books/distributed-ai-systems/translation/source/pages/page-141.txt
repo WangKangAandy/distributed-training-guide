@@ -1,0 +1,42 @@
+torch.distributed.get_rank(): Get the rank of the current process
+torch.distributed.get_backend(): Get the backend name (e.g., 'nccl', 'gloo')
+nvidia‑ml‑py: Python library for querying NVIDIA GPU information
+ibstat: Command to check InfiniBand adapter status
+Notes and references
+GPU memory capacity data from NVIDIA specifications: A100 (2020, 80GB), H100
+(2022, 80GB HBM3), H200 (2023, 141GB HBM3e), B200 (2024, 192GB); each new
+generation typically adds HBM capacity and NVLink bandwidth, so later flagship GPUs
+follow the same trend even though the figure shows representative deployed SKUs.
+Model memory requirements calculated from published parameter counts (see
+@tbl:model-comparison) using BF16 precision (2 bytes per parameter): GPT-3 175B
+(2020, ~350GB), LLaMA-2 70B (2023, ~140GB), DeepSeek-V2 236B (2024, ~472GB),
+DeepSeek-V3 671B (2025, ~1342GB), DeepSeek-V4-Pro 1.6T (2026, ~3200GB). The
+figure uses these disclosed milestones; larger approximate counts (marked ~ in the
+table) are omitted. Values shown represent single-GPU memory requirements for
+model weights only; actual training requires additional memory for gradients,
+optimizer states, and activations, further necessitating distributed training.
+Chowdhery et al., "PaLM: Scaling Language Modeling with Pathways," Journal of
+Machine Learning Research 24 (2023): 1–113, Appendix B (6N matmul FLOPs per token
+and model FLOPs utilization). Kaplan et al., "Scaling Laws for Neural Language
+Models," arXiv:2001.08361, 2020.
+NVIDIA, "NVIDIA H100 Tensor Core GPU Architecture," whitepaper, 2022, https://
+resources.nvidia.com/en-us-hopper-architecture (Transformer Engine with FP8;
+up to 6× training throughput on transformer models vs A100). For independently
+audited results on large language-model training, see NVIDIA, "Breaking MLPerf
+Training Records with NVIDIA H100 GPUs," Technical Blog, 2023, https://
+developer.nvidia.com/blog/breaking-mlperf-training-records-with-nvidia-
+h100-gpus/ (MLPerf Training 3.0; GPT-3 175B and BERT with Transformer Engine and
+FP8).
+Exercises
+GPU hardware inspector
+Implement a comprehensive GPU hardware inspection function that gathers detailed
+information about available GPUs.
+• 
+• 
+• 
+• 
+1. 
+2. 
+3. 
+Chapter 2
+104

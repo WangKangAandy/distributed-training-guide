@@ -1,0 +1,42 @@
+NVSwitch is what 
+idx_0b88b40dyou see in high-end systems like DGX or HGX boxes. It's essentially a switch
+that connects all GPUs via NVLink, giving you all-to-all connectivity. Every GPU can talk to
+every other GPU at full NVLink speed simultaneously. This is what you want for large-scale
+distributed training intra-node.
+Across multiple servers:
+InfiniBand is the 
+idx_ad31d92fstandard for multi-node GPU clusters. When you're running distributed
+training across multiple servers, GPUs on different nodes need to communicate, and that's
+where InfiniBand comes in. It provides high-bandwidth, low-latency networking—typically
+200-400 Gb/s (25-50 GB/s) per port, with sub-microsecond latency. Modern systems use
+InfiniBand HDR (200 Gb/s) or NDR (400 Gb/s).
+The key feature that makes InfiniBand fast
+idx_c08059de is RDMA (Remote Direct Memory Access). RDMA
+allows network adapters to read and write memory directly without involving the CPU or
+kernel. InfiniBand was designed from the ground up to support RDMA natively—it's built into
+the protocol. When you use InfiniBand, you get RDMA by default.
+You'll see InfiniBand NICs in the nvidia‑smi topo ‑m output—those are the network interface
+cards that connect your server to the cluster network. When NCCL does multi-node
+communication, it uses GPUDirect RDMA, which is
+idx_b2b0205c NVIDIA's implementation that extends
+RDMA to GPU memory. This allows data to transfer directly from GPU memory on one node to
+GPU memory on another node, completely bypassing the CPU and system RAM. That's why it's
+so fast.
+Ethernet is the 
+idx_995fc8a1other option for multi-node networking. There are two flavors:
+Standard Ethernet (TCP/IP) works, but it's slower. You're looking at 10-100 Gb/s per port, and
+latency is higher because everything goes through the kernel network stack. For small clusters
+or when cost is a concern, it can work, but you'll see performance degradation as you scale up.
+RoCE (RDMA over Converged Ethernet) is the 
+idx_35774736interesting one. As the name suggests, it's
+RDMA over Ethernet instead of InfiniBand. So RDMA isn't exclusive to InfiniBand—it's a
+capability that can be implemented over different network technologies. RoCE v2 gives you the
+same RDMA benefits (GPU-to-GPU direct memory access, bypassing the CPU) but over
+standard Ethernet infrastructure. Bandwidth is comparable—100-400 Gb/s depending on the
+NIC—but latency is typically higher than InfiniBand, and you need proper switch
+configuration (DCB/PFC) to avoid packet loss under load.
+The practical difference: InfiniBand is purpose-built for HPC workloads and tends to be more
+reliable at scale. RoCE works when you're already on Ethernet infrastructure, but you need to
+tune it carefully (DCB/PFC, lossless fabrics).
+Chapter 2
+80

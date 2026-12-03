@@ -1,0 +1,32 @@
+Simulating a Multi-Node cluster
+For development and testing, you can simulate a multi-node cluster on a single physical
+machine by running multiple SLURM compute 
+idx_681a988edaemons (slurmd), each mapped to a different
+GPU. This lets you test multi-node distributed training code without access to an actual
+cluster.
+The key insight is that SLURM's architecture separates the concept of a "node" from a physical
+machine. Each slurmd daemon represents one node, and by running multiple daemons on
+different ports, you can create virtual nodes that SLURM treats as independent machines. The
+configuration in slurm.conf defines these virtual nodes:
+# Enable multiple slurmd support
+# Use $HOSTNAME or $(hostname) to get the actual hostname
+NodeName=node6 NodeHostname=$HOSTNAME Port=17016 \
+    CPUs=112 RealMemory=240000 Gres=gpu:1 State=UNKNOWN
+NodeName=node7 NodeHostname=$HOSTNAME Port=17017 \
+    CPUs=112 RealMemory=240000 Gres=gpu:1 State=UNKNOWN
+Each virtual node listens on a different port (17016, 17017) but shares the same hostname. The 
+Gres=gpu:1 declaration tells SLURM that each node has one GPU available. The corresponding 
+gres.conf file maps these virtual GPUs to physical devices. The paths below (/dev/nvidiaN)
+are NVIDIA-specific; other vendors use different device files—see the SLURM GRES
+documentation https://slurm.schedmd.com/gres.html for your hardware. In this example,
+we're using an 8-GPU machine and dedicating the last two GPUs (indices 6 and 7) to our
+virtual cluster:
+NodeName=node6 Name=gpu File=/dev/nvidia6
+NodeName=node7 Name=gpu File=/dev/nvidia7
+This mapping ensures that when a job requests ‑‑gres=gpu:1 on node6, SLURM sets 
+CUDA_VISIBLE_DEVICES to expose only /dev/nvidia6 to that job. You can adjust the GPU
+indices to use any available GPUs on your machine—for instance, /dev/nvidia0 and /dev/
+nvidia1 if you want to use the first two GPUs instead. On a real cluster, each physical node
+would have its own gres.conf entry mapping to its local GPUs.
+369
+Running Distributed Training with SLURM

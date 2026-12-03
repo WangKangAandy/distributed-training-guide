@@ -1,0 +1,52 @@
+FP8 training: Next-Generation precision • 244
+When do you need Megatron? • 245
+Real-World training configurations • 245
+Complete training example with Megatron • 248
+Hybrid Parallelism in practice
+...........................................................................
+ 249
+The Two-Axis view • 249
+Building a hybrid configuration • 250
+Why this works • 250
+Choosing your configuration • 250
+Operational realities • 251
+Performance optimization best practices • 251
+Configuration patterns • 252
+Choosing the right strategy
+...............................................................................
+ 252
+A decision framework • 253
+Understanding the Trade-Offs • 254
+Concrete memory example • 254
+Summary
+.........................................................................................................
+ 254
+Code summary
+..................................................................................................
+ 255
+Useful links
+......................................................................................................
+ 256
+References
+.........................................................................................................
+ 257
+Exercises
+..........................................................................................................
+ 258
+Compare ZeRO stages • 258
+Implement CPU offloading • 259
+Implement Tensor Parallelism • 261
+Implement Pipeline Parallelism • 262
+Configure Hybrid Parallelism • 263
+Expected learning outcomes • 264
+Chapter 6: Distributed Inference and vLLM
+267
+From training to inference
+................................................................................
+ 267
+Introduction to vLLM
+.......................................................................................
+ 268
+Prerequisites • 268
+Table of Contents
+xx

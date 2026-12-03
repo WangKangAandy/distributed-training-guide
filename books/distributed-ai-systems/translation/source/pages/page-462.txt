@@ -1,0 +1,16 @@
+Figure 9.7: Multi-model routing architecture
+Let's deploy this 
+idx_d6e68e3a rchitecture. The management script handles all the complexity—creating
+the namespace, deploying both models, and setting up the gateway:
+cd code/k3d
+./manage-cluster-multi-models.sh start
+We can check deployment status by:
+./manage-cluster-multi-models.sh status
+The status command shows what's running. You should see two vLLM pods (one for each
+model) and their corresponding services:
+==========================================
+k3d Cluster Status: mycluster-gpu
+==========================================
+📊 Cluster list:
+425
+Production LLM Serving Stack

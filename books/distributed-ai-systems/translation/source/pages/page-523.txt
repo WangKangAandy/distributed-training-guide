@@ -1,0 +1,39 @@
+When to consider federated learning
+Federated learning isn't a 
+idx_6b3ab2f5replacement for traditional distributed training—it's a tool for
+specific situations:
+Consider federated learning when
+Stick with traditional training when
+Data can't leave its source (privacy,
+regulation)
+Data can be centralized
+Data is naturally distributed (mobile, edge)
+You control the infrastructure
+Participants don't trust each other
+Single-organization training
+Communication is expensive
+High-bandwidth interconnect available
+The overhead of federated learning—slower convergence, communication constraints,
+heterogeneity challenges—means it's not the right choice when you can simply centralize
+data. But when privacy or logistics make centralization impossible, federated learning enables
+collaboration that wouldn't otherwise happen.
+Agentic AI: the next frontier
+Perhaps the most
+idx_8159e396 exciting recent development is the rise of agentic AI—systems that don't just
+respond to prompts but plan, use tools, and take actions. These systems push distributed
+inference in new directions.
+Why agents need distribution
+Consider what happens when an
+idx_28f031f3 agent decides to call a tool. The tool might be a code
+interpreter, a web browser, a database query, or an API call. Each tool has different resource
+requirements and latency characteristics. Some tools are stateful and need to run on specific
+workers. Some are embarrassingly parallel; others are sequential bottlenecks.
+Multi-agent systems add another layer. Multiple agents might collaborate on a task, each with
+different capabilities. They need to communicate, coordinate, and sometimes disagree. This
+communication can happen within a single node or across a distributed system.
+Long reasoning chains—the kind that models like o1 and DeepSeek-R1[17] produce—require
+sustained inference over many steps. Each step might involve tool calls, memory lookups, or
+coordination with other agents. The inference isn't a single forward pass; it's an extended
+computation that might run for minutes.
+Chapter 11
+486

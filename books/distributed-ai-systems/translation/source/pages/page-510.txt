@@ -1,0 +1,22 @@
+11
+The Evolving Landscape of
+Distributed AI
+Exploring emerging technologies and future directions in distributed AI
+The best way to predict the future is to invent it.
+Alan Kay, Computer Scientist
+The evolution of distributed AI
+Throughout this book, we've 
+idx_df192ddbexplored the foundations of distributed AI: from DDP's gradient
+synchronization to FSDP's memory optimization, from vLLM's PagedAttention to SGLang's
+RadixAttention. These technologies have enabled training and serving models that were
+unimaginable just a few years ago. But the field doesn't stand still—the landscape continues to
+shift in ways that surprise even seasoned practitioners.
+Where we stand today
+The numbers tell a
+idx_598cee75 remarkable story. Training infrastructure has scaled to over 100,000 GPUs
+in a single cluster, enabled by new communication frameworks like NCCLX and Torchcomms.
+SGLang now powers more than 400,000 GPUs worldwide[1], running production workloads
+for xAI's Grok 3 and Microsoft Azure. Perhaps most striking is the economics: DeepSeek-V3, a
+671-billion parameter MoE model with 37 billion active parameters per token, was trained for
+just $5.5 million on 2,048 H800 GPUs—a cost that would have seemed impossibly low just a
+few years earlier.

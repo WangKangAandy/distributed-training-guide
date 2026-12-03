@@ -1,0 +1,26 @@
+portion of the input: GPU 0 computes Y'0 = Y0 W'0 and GPU 1 computes Y'1 = Y1 W'1. The final
+output is Y' = Y'0 + Y'1—an all-reduce operation that sums the partial results.
+Figure 5.4 illustrates this two-step pattern. The column-parallel linear (top) splits the weight
+matrix by columns, so each GPU computes a slice of the output with no communication. The
+row-parallel linear (bottom) splits by rows, and an all-reduce combines the partial results. By
+pairing these two operations—column-parallel followed by row-parallel—a complete MLP
+block requires only one all-reduce. This is the key to Megatron's efficiency: communication is
+minimized to a single synchronization point per layer, rather than at every operation.
+Figure 5.4: Tensor parallelism: column-parallel and row-parallel linear
+The same principle applies to self-attention. The Q, K, V projection matrices are split column-
+wise across GPUs, so each GPU computes attention for a subset of attention heads. Since
+attention heads are independent, no communication is needed during the attention
+computation itself. Only the output projection uses row-parallel linear, requiring one all-
+reduce to combine results.
+There's an important subtlety here: tensor parallelism fundamentally changes the
+communication pattern compared to state sharding. With
+idx_59809bee FSDP or ZeRO, communication
+happens between layers—you all-gather parameters before computing a layer, then move on.
+With tensor parallelism, communication happens within layers—every MLP 
+idx_08cc4608and attention
+block requires an all-reduce. This means tensor parallelism is much more sensitive to
+interconnect bandwidth. In practice, you want TP groups to be within the same node,
+connected by fast NVLink (~600 GB/s), rather than across nodes over slower InfiniBand (~400
+GB/s).
+Chapter 5
+230

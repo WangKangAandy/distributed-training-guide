@@ -1,0 +1,33 @@
+Test your implementation:
+import torch
+# Initialize cache manager
+cache_mgr = KVCacheManager(
+    num_layers=32,
+    num_heads=32,
+    head_dim=128,
+    block_size=16,
+    num_blocks=1000
+)
+# Allocate for multiple sequences
+seq1_blocks = cache_mgr.allocate(seq_id=1, num_tokens=100)
+seq2_blocks = cache_mgr.allocate(seq_id=2, num_tokens=50)
+print(f"Seq 1: {len(seq1_blocks)} blocks")
+print(f"Seq 2: {len(seq2_blocks)} blocks")
+print(f"Free blocks: {cache_mgr.num_free_blocks}")
+# Free sequence 1
+cache_mgr.free(seq_id=1)
+print(f"After free: {cache_mgr.num_free_blocks} free blocks")
+Implement continuous batching
+Create a simple continuous batching scheduler that processes requests as they arrive.
+Requirements:
+Class signature: 
+class ContinuousBatchingScheduler:
+def __init__(self, max_batch_size: int, max_seq_len: int):
+pass
+def add_request(self, request_id: int, prompt_tokens: list[int]):
+"""Add a new request to the queue."""
+pass
+def step(self) -> dict:
+• 
+Chapter 6
+312

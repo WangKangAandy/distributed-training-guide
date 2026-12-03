@@ -1,0 +1,35 @@
+Even with the tanh approximation, the derivative still explicitly contains z in multiple terms,
+including z itself and z2 and z3 inside the tanh arguments. Since tanh is not easily invertible
+and the expression involves z in multiple places, you cannot recover z from h alone. Therefore,
+you need to store the original z value to compute the derivative during backpropagation,
+regardless of whether you use the exact GELU form or the tanh approximation.
+Similarly, Swish (also known as SiLU, Sigmoid Linear Unit) has:
+with derivative:
+Again, the derivative contains z explicitly, and you cannot express it purely in terms of h. To
+compute , you need both z and σ(z), which means storing the original z value.
+In practice, frameworks like PyTorch store whatever intermediate values are needed to
+compute gradients during backpropagation. For activation functions whose derivatives can be
+expressed in terms of their outputs (like sigmoid), the framework may only store the post-
+activation values. For functions whose derivatives require the input (like GELU or Swish), the
+framework stores the pre-activation values. The autograd system automatically determines
+what needs to be saved based on the operations in the computation graph, ensuring gradients
+can be computed correctly while minimizing memory usage where possible.
+During the forward pass, you compute and store all layer activation outputs (we call these
+"activations" for short). During backpropagation, you compute gradients layer by layer from
+the last layer backward. For each layer, you need its activation outputs to compute gradients.
+Once you've computed a layer's gradient and updated its parameters, you can free that layer's
+activation outputs—they're no longer needed. However, during the backward pass, there's
+overlap: while computing gradients for one layer, you still have activation outputs from earlier
+layers in memory. The peak memory occurs when you have both activations (from forward
+pass) and gradients (from backward pass) simultaneously.
+The activation memory scales with
+idx_83b9291b batch size and sequence length—larger batches or longer 
+idx_bb02aa1esequences mean more activation outputs to store. Techniques like gradient checkpointing
+trade compute for memory by recomputing activations instead of storing them all.
+Training Stage
+During training, memory usage varies across 
+idx_58781629different stages of the training loop.
+Understanding when each component is needed helps you estimate peak memory
+requirements and identify optimization opportunities.
+13
+Introduction to Modern Distributed AI

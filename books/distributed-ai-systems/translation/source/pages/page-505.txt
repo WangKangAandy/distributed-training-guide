@@ -1,0 +1,48 @@
+Diagnose network bottlenecks using communication profiling
+Calculate and interpret scaling efficiency
+Effective benchmarking is the foundation of performance optimization. Without accurate
+measurements, optimization efforts are blind guesses. The techniques in this chapter provide
+the visibility needed to make data-driven decisions about your distributed AI systems.
+Throughout this book, we've covered the current state of distributed AI: DDP and FSDP for
+training, vLLM and SGLang for inference, Slurm for job scheduling, and production serving
+stacks. But the field is rapidly evolving. The final chapter explores emerging trends and future
+directions: MoE scaling, hybrid edge-cloud architectures, advanced parallelism strategies, and
+cost optimization techniques. Understanding where the field is heading will help you position
+yourself for the next wave of distributed AI innovations.
+Code summary
+torch.profiler: PyTorch profiler for performance analysis
+torch.utils.benchmark: PyTorch benchmarking utilities
+nvidia‑ml‑py: Python library for GPU monitoring
+psutil: System and process utilities for resource monitoring
+mlperf_logging: MLPerf logging utilities for standardized benchmarks
+tensorboard: TensorBoard for visualization of training metrics
+wandb: Weights & Biases for experiment tracking
+py‑spy: Sampling profiler for Python applications
+nsys: NVIDIA Nsight Systems for system-level profiling
+ncu: NVIDIA Nsight Compute for kernel-level profiling
+Useful links
+Performance Benchmarking Tools
+genai-bench: https://github.com/sgl-project/genai-bench
+PyTorch Profiler: https://pytorch.org/tutorials/recipes/recipes/
+profiler_recipe.html
+NVIDIA Nsight Systems: https://developer.nvidia.com/nsight-systems
+NVIDIA GenAI-Perf: https://docs.nvidia.com/deeplearning/triton-inference-
+server/user-guide/docs/perf_analyzer/genai-perf/README.html
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 10
+468

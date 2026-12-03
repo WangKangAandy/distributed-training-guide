@@ -1,0 +1,36 @@
+Training time drops from 8.78 seconds to 2.44 seconds with 8 GPUs, achieving a 3.6× speedup.
+Adding more GPUs significantly reduces training time and accelerates development cycles. The
+speedup becomes even more pronounced with larger workloads, as we'll see next.
+Extended training: CIFAR-10 with 20 epochs
+For a more
+idx_49f514fa realistic workload, we tested ResNet18 on CIFAR-10 with 20 epochs. CIFAR-10 is
+larger and more complex than FashionMNIST, with 50,000 training images using 3-channel
+RGB images of 32×32 pixels. This better showcases the benefits of distributed training.
+Run the single-GPU baseline:
+python code/single_gpu_extended.py --epochs 20
+Then test distributed training:
+torchrun --nproc_per_node=2 code/multi_gpu_ddp_extended.py --epochs 20
+torchrun --nproc_per_node=4 code/multi_gpu_ddp_extended.py --epochs 20
+torchrun --nproc_per_node=6 code/multi_gpu_ddp_extended.py --epochs 20
+torchrun --nproc_per_node=8 code/multi_gpu_ddp_extended.py --epochs 20
+The idx_70251ef8 results show even better scaling:
+GPUs
+Training Time
+Speedup
+1
+73.00s (1.22 min)
+1.00×
+2
+46.47s (0.77 min)
+1.57×
+4
+27.72s (0.46 min)
+2.63×
+6
+21.24s (0.35 min)
+3.44×
+8
+18.20s (0.30 min)
+4.01×
+Chapter 1
+28

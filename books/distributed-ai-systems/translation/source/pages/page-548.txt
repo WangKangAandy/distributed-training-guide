@@ -1,0 +1,133 @@
+Index
+Symbols
+1F1B (One Forward One
+Backward)
+232
+2D torus
+73
+3D torus
+73, 74
+A
+A/B testing
+413
+A/B traffic splits
+412
+AI Cores
+76
+AI clusters
+60
+inference requirements
+60
+metrics
+61 – 63
+training requirements
+60
+AMD GPUs
+85
+ASCEND
+336
+AWS Trainium
+76
+AllGather
+37, 38, 86
+AllReduce
+36, 37, 85, 115, 
+116, 460
+AlltoAll
+46, 47
+Ascend SuperPoD
+79
+accuracy benchmarking
+464
+activation checkpointing
+193
+using
+193, 194
+activation memory
+optimizing
+197
+activation output
+8 – 13
+activation table
+conventions
+11
+advanced DDP features
+communication hooks
+156, 157
+gradient hooks
+156
+uneven inputs, handling
+with join()
+157, 158
+advanced SLURM features
+checkpointing
+389
+job arrays, for
+hyperparameter tuning
+387, 388
+job dependencies
+388
+job resumption
+389
+salloc, for interactive jobs
+388
+agentic AI
+486
+distributed tool execution
+487
+reasoning agents
+488
+agents
+need for distribution
+486
+aggregate sequential
+read
+66
+algorithm bandwidth
+101
+all-gather
+172, 173, 294
+all-reduce
+294
+all-to-all communication
+236
+atomic checkpointing
+155
+autoscaling
+415
+availability
+63, 71
+B
+B200
+71
+BF16 throughout
+15
+Blackwell (2024)
+69
+Broadcast
+39
+backpressure
+415
+backward prefetching
+192
+bandwidth testing
+97
+bandwidth-optimal
+116
+benchmarking
+452 – 454
+consequences, of
+inadequate benchmarking
+452
+efficiency
+453
+inference benchmarking
+461
+percentile latencies
+453
+training benchmarking
+454
+block
+82
+buffers
+117

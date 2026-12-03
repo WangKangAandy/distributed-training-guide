@@ -1,0 +1,34 @@
+Setting find_unused_parameters=True adds overhead, since DDP must traverse the
+computation graph to determine which parameters receive gradients; it is best enabled only
+when the model actually has unused parameters. When possible, structuring the model so that
+every parameter receives a gradient avoids this cost; for conditional models, that may require
+some restructuring.
+Static graph optimization
+When the computation graph does not 
+idx_d99199fdchange between iterations, enabling static_graph as 
+True allows DDP to optimize communication:
+model = DDP(
+    model,
+    device_ids=[local_rank],
+    static_graph=True
+# Graph structure is static
+)
+With static_graph=True, DDP assumes that the set of used and unused parameters is fixed
+and that the graph structure is identical every iteration; it can then optimize communication
+patterns accordingly. This applies naturally to models without conditional logic, or to any
+model whose graph has been verified to be static. Whether a given model can use a static graph
+can be inspected after a few training iterations via DDP's internal logging:
+# After training for a few iterations
+ddp_logging_data = model._get_ddp_logging_data()
+can_set_static_graph = ddp_logging_data.get("can_set_static_graph", False)
+if can_set_static_graph:
+print("Can enable static_graph=True")
+Checkpointing and resuming distributed jobs
+After optimizing your DDP training, you'll want to save progress regularly. Long training jobs
+need checkpointing, and with DDP, you need to save and restore model state, optimizer state,
+and random number generator state correctly. The patterns below use rank-0-only 
+torch.save, which fits replicated DDP weights; at larger scale, gathering full state to one rank
+becomes a write bottleneck. For parallel sharded saves, PyTorch provides 
+torch.distributed.checkpoint (DCP)—each rank writes its shard—covered in Chapter 4.
+Chapter 3
+152

@@ -1,0 +1,35 @@
+    s += sgl.gen("json_output", max_tokens=200, regex=Person.model_json_schema())
+# Test constrained decoding
+runtime = sgl.Runtime(model_path="Qwen/Qwen2.5-0.5B-Instruct")
+text = "John Smith is a 35-year-old software engineer."
+state = extract_person.run(text=text)
+print(f"Output: {state['json_output']}")
+# Validate output
+try:
+    person = Person.model_validate_json(state['json_output'])
+print(f"Parsed: name={person.name}, age={person.age}, 
+occupation={person.occupation}")
+except Exception as e:
+print(f"Validation failed: {e}")
+Implement Multi-turn conversation with state
+Build a multi-turn conversation system using SGLang's state management.
+Requirements:
+Maintain conversation history efficiently
+Reuse KV cache across turns
+Support branching conversations (explore multiple responses)
+Measure memory efficiency vs. naive approach
+Test your implementation:
+import sglang as sgl
+@sgl.function
+def multi_turn_chat(s, system_prompt: str):
+    s += sgl.system(system_prompt)
+# First turn
+    s += sgl.user("What is machine learning?")
+    s += sgl.assistant(sgl.gen("response1", max_tokens=200))
+# Second turn (reuses KV cache from first turn)
+• 
+• 
+• 
+• 
+Chapter 7
+360

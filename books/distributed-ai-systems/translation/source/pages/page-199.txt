@@ -1,0 +1,31 @@
+When to use elastic training
+Elastic or
+idx_c864aa17 fault-tolerant training is appropriate for long-running jobs (days or weeks) that
+cannot afford to lose all progress on a single node failure, for unreliable or shared clusters
+where node failures or preemptions are frequent, or when the number of nodes must be scaled
+up or down during the run (elastic mode only). For short jobs or stable, dedicated clusters,
+standard DDP with plain torchrun is simpler and usually sufficient.
+Complete example: DDP with a transformer
+The script code/train_transformer_ddp.py ties together DDP setup, DistributedSampler
+with set_epoch(), mixed 
+idx_5519a8f6precision (autocast and GradScaler), and per-epoch checkpointing
+on rank 0, using a small GPT-style transformer (embedding, positional encoding, transformer
+blocks, next-token prediction). It uses a dummy dataset (random token IDs) so you can run it
+without downloading real data; the same wiring applies when you swap in a real dataset. To
+try real data, you can plug in a tokenized corpus (e.g. the data pipeline from NanoGPT[3], a
+small slice of a public dataset like C4 or OpenWebText, or any Dataset that returns integer
+token sequences).
+From the chapter directory, the script can be launched with:
+$ torchrun --nproc_per_node=8 code/train_transformer_ddp.py
+In the script, the dummy dataset or model can be replaced with real data or a larger
+architecture. The DDP, AMP, and checkpointing logic remains unchanged. That pattern—a
+single entrypoint, torchrun for launch, and a training loop that loads and saves checkpoints—
+is what scales to many GPUs and allows recovery from failures, and it carries over directly to
+production workloads.
+Summary
+DDP is the foundation of distributed training in PyTorch. Throughout this chapter, we've
+covered how DDP works internally, how to set it up for single-node and multi-node training,
+how to debug common issues, how to profile and optimize performance, and how to handle
+advanced scenarios like checkpointing, asynchronous training, and elastic scaling.
+Chapter 3
+162

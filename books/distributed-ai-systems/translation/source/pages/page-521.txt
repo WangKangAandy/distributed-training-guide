@@ -1,0 +1,37 @@
+Financial Services: Banks can collaborate on fraud detection models without sharing
+transaction data. Each institution contributes patterns from its customer base; the combined
+model catches fraud that no single bank's data would reveal.
+Edge IoT: Industrial sensors, autonomous vehicles, and smart devices generate data that's
+expensive or impractical to centralize. Federated learning enables model improvement without
+massive data transfers.
+The challenges of heterogeneity
+Federated learning facesidx_bff9a7f8 challenges that don't exist in traditional distributed training:
+Non-IID Data: In a data center, you can shuffle data to ensure each GPU sees a representative
+sample. In federated learning, each client's data reflects its local distribution. A keyboard
+model trained in Japan sees different text than one trained in Brazil. This statistical
+heterogeneity can cause model divergence and slow convergence.
+System Heterogeneity: Clients have vastly different compute capabilities. A flagship
+smartphone and a three-year-old budget phone can't train at the same speed. Some clients
+may drop out mid-round due to battery constraints or network issues. The system must be
+robust to stragglers and partial participation.
+Communication Constraints: Unlike NVLink-connected GPUs, federated clients
+communicate over mobile networks or the internet. Bandwidth is limited and expensive.
+Techniques like gradient compression, quantization, and infrequent synchronization become
+essential—not for performance, but for feasibility.
+Modern federated techniques
+Research has addressed these challenges with
+idx_d5066055 increasingly sophisticated methods:
+FedProx[12] adds aidx_84100207 proximal term to the local objective, preventing clients from drifting too far
+from the global model. This stabilizes training when data is highly non-IID.
+Scaffold[13] uses control
+idx_1aa72b1a variates to correct for client drift, achieving faster convergence than
+FedAvg on heterogeneous data.
+Differential Privacy can be layered 
+idx_1fb03981on top of federated learning to provide formal privacy
+guarantees. By adding calibrated noise to updates, even the aggregated model reveals limited
+information about any individual's data. This is particularly important in healthcare and
+finance.
+Secure Aggregation[14] ensures the server only sees the sum of client updates, not individual
+contributions. Even a compromised server can't extract any single client's model update.
+Chapter 11
+484

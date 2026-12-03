@@ -1,0 +1,17 @@
+About the reviewer
+Xuanyu Zhang is a machine learning engineer specializing in distributed AI infrastructure,
+large language model serving, and inference performance optimization. His work focuses on
+the systems layer behind modern generative AI, including model-serving runtimes, speculative
+decoding, quantization, continuous batching, GPU performance engineering, and multi-GPU
+and multi-node deployment of large-scale models.
+Xuanyu has worked on production machine learning and AI infrastructure at leading
+technology and AI companies, including Apple, Together AI, and Mistral AI. Across these roles,
+he has contributed to the design, optimization, and deployment of high-performance systems
+for large-scale model inference, bridging cutting-edge AI research with reliable production
+engineering. His experience spans both practical system implementation and deep technical
+evaluation of distributed training and inference architectures.
+As a reviewer of Distributed AI Systems, Xuanyu brought an industry practitioner's perspective
+to the book, with particular attention to the accuracy, clarity, and practical usefulness of its
+explanations and exercises on large language model training and inference systems. His review
+focused on ensuring that the material would be technically rigorous, accessible to engineers
+and researchers, and grounded in real-world AI infrastructure challenges.

@@ -1,0 +1,13 @@
+Why modern AI requires distribution
+Figure 1.1: Model Parameters vs. Year
+A idx_54e688f5few years ago, you could train most models on a single GPU. ResNet-50 on ImageNet took a
+couple of days. Today, training a 70B parameter language model on a single GPU would take
+months, if it even fits in memory. The models got bigger, the datasets got bigger, and single-
+GPU training became impractical.
+As shown in Figure 1.1, the exponential growth in model parameters over recent years is
+evident. Looking at recent models detailed in Table 1.1, the scale is clear[1]. GPT-4 has over 1
+trillion parameters, and frontier models continue to push well beyond that scale[2]. Training
+them requires thousands of GPUs working together[3]. Even smaller models like Llama 2 (70B
+parameters) need multiple GPUs just to fit in memory, let alone train efficiently.
+Chapter 1
+2

@@ -1,0 +1,44 @@
+11. Which percentile metric is most important for SLA compliance in production
+inference?
+A) P50 (median) latency B) P95 or P99 latency C) Average latency D) Minimum latency
+12. What is the correct formula for scaling efficiency?
+A) efficiency = throughput_N / throughput_1 B) efficiency = (throughput_N × N) /
+throughput_1 C) efficiency = throughput_N / (throughput_1 × N) D) efficiency = N /
+throughput_N
+13. When profiling network communication, what does nvidia‑smi topo ‑m show?
+A) GPU memory usage B) GPU interconnect topology (NVLink, PCIe connections) C) Network
+bandwidth usage D) CUDA kernel execution times
+14. Why should benchmarks be run multiple times with statistical analysis?
+A) To increase total runtime B) To account for variance and ensure reproducible, statistically
+significant results C) To warm up the GPU D) To test different model configurations
+Short answer questions
+Explain why communication overhead typically increases as you scale to more GPUs in
+distributed training.
+A benchmark shows P50 latency of 50ms and P99 latency of 500ms. What does this
+distribution suggest about the system's behavior?
+Describe two ways to reduce communication overhead in distributed training without
+changing the model architecture.
+Why might a quantized model (INT8) show different accuracy on different inference
+engines (vLLM vs SGLang) even with the same weights?
+What is the difference between "samples per second" in training benchmarks and
+"tokens per second" in inference benchmarks?
+Answer Key
+B - Warmup eliminates cold-start effects
+B - TTFT includes tokenization through first token generation
+B - 85% of ideal linear speedup
+C - TTFT captures initial responsiveness
+B - NCCL operations indicate communication
+B - Sequential code limits maximum speedup
+1. 
+2. 
+3. 
+4. 
+5. 
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+471
+Distributed Benchmarking and Performance Optimization

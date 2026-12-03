@@ -1,0 +1,38 @@
+    model = FSDP(
+        model,
+        auto_wrap_policy=size_based_auto_wrap_policy,
+        cpu_offload=CPUOffload(offload_params=True),
+    )
+# Training loop...
+if __name__ == '__main__':
+    main()
+SLURM 
+idx_8be3c673batch 
+idx_9ce62423script (full version in code/train_fsdp.sh):
+#!/bin/bash
+#SBATCH --job-name=fsdp-training
+#SBATCH --nodes=2
+#SBATCH --gres=gpu:1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=28
+#SBATCH --mem=200G
+export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n 1)
+export MASTER_PORT=$((29500 + RANDOM % 1000))
+srun torchrun \
+    --nproc_per_node=1 \
+    --nnodes=$SLURM_JOB_NUM_NODES \
+    --node_rank=$SLURM_NODEID \
+    --master_addr=$MASTER_ADDR \
+    --master_port=$MASTER_PORT \
+    code/train_fsdp.py
+DeepSpeed with SLURM
+As covered in Chapter 5, DeepSpeed's ZeRO idx_87244c7foptimizer provides three stages of memory
+idx_5944ca08
+optimization: ZeRO-1 partitions optimizer states, ZeRO-2 adds gradient partitioning, and
+ZeRO-3 further partitions model parameters themselves. ZeRO-3 is conceptually similar to
+FSDP—both shard parameters across GPUs—but DeepSpeed offers additional features like
+CPU and NVMe offloading that can push the memory boundary even further. The example here
+uses ZeRO-3 with CPU offloading, but you can easily switch to ZeRO-1 or ZeRO-2 by changing 
+"stage": 3 to 1 or 2 in the configuration file if you don't need full parameter sharding.
+Chapter 8
+380

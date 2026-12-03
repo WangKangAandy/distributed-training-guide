@@ -1,0 +1,25 @@
+time. This approach is 
+idx_f7b2952bcalled 1F1B (One Forward One Backward): each GPU alternates
+between forward passes and backward passes, maintaining a steady state where all stages are
+active.
+Figure 5.5: Pipeline parallelism: naive vs 1F1B schedule
+Figure 5.5 contrasts the naive approach with the 1F1B schedule. In the naive pipeline (top), a
+single batch flows through all 4 GPUs sequentially—GPU 0 runs forward (F), passes to GPU 1,
+and so on until GPU 3 completes forward, then backward (B) propagates back. The white space
+represents idle time (bubbles). In the 1F1B schedule (bottom), we split the batch into 4 micro-
+batches (F1–F4, B1–B4). Each GPU processes multiple micro-batches in an interleaved fashion,
+dramatically reducing idle time.
+Megatron supports several pipeline schedules. The 1F1B schedule shown above is the most
+common. The original GPipe schedule[6] runs idx_f81f388fall forward passes first, then all backward
+passes—simpler but with larger bubbles. Interleaved pipelines[5] (also 
+idx_891941b3called Virtual Pipeline
+Parallelism) goes further by assigning multiple non-contiguous chunks of layers to each GPU,
+reducing bubble size at the cost of more communication.
+Virtual Pipelineidx_e84ccc22 Parallelism deserves special mention. Instead of assigning layers 0–15 to GPU 0
+and 16–31 to GPU 1, we might assign layers 0–7 and 16–23 to GPU 0, and layers 8–15 and 24–31
+to GPU 1. Each
+idx_b4b0a403 GPU now runs two "virtual stages." This interleaving reduces the pipeline
+bubble because micro-batches cycle through stages faster. The trade-off is additional point-to-
+point communication between stages.
+Chapter 5
+232

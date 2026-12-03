@@ -1,0 +1,38 @@
+with tracer.start_as_current_span("tokenizer.decode"):
+            response = detokenize(output)
+            span.set_attribute("response.tokens", len(output))
+return response
+# Test with sample request
+request = {
+"model": "llama-3.2-1b",
+"messages": [{"role": "user", "content": "What is machine learning?"}]
+}
+response = asyncio.run(process_request(request))
+Deploy multi-model serving on k3d
+Deploy a multi-model LLM serving system on a local k3d cluster with GPU support.
+Requirements:
+Create a k3d cluster with GPU passthrough: 
+k3d cluster create llm-serving \
+  --gpus=all \
+  --volume /path/to/models:/models \
+  --port "8080:80@loadbalancer"
+Deploy two vLLM instances serving different models: 
+Model 1: Qwen/Qwen2.5‑0.5B‑Instruct on port 8001
+Model 2: meta‑llama/Llama‑3.2‑1B‑Instruct on port 8002
+Create an API gateway deployment that routes based on model name
+Verify the deployment: 
+# List available models
+curl http://localhost:8080/v1/models
+# Test Model 1
+curl http://localhost:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "Qwen/Qwen2.5-0.5B-Instruct", "messages": [{"role": "user", 
+"content": "Hello!"}]}'
+1. 
+2. 
+◦ 
+◦ 
+3. 
+4. 
+449
+Production LLM Serving Stack

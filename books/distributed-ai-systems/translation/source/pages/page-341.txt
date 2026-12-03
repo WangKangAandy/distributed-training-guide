@@ -1,0 +1,36 @@
+distribution changes: each GPU holds complete experts, but only a subset of them. The formula
+is straightforward: EP_SIZE = TP_SIZE × DP_SIZE, and each GPU holds Total_Experts /
+EP_SIZE complete experts.
+Consider DeepSeek-R1 with its 256 routed experts. With TP=8, DP=1 and EP enabled, each of
+the 8 GPUs holds 32 complete experts. With TP=1, DP=8 and EP enabled, the same distribution
+occurs—32 experts per GPU—but the communication pattern changes. TP+EP uses all-reduce
+(same as TP without EP), while DP+EP uses all-to-all communication to route tokens to the
+GPUs holding their selected experts.
+The choice between TP+EP and DP+EP also affects KV cache layout. Under standard multi-
+head or grouped-query attention, tensor parallelism shards KV cache by head—each TP rank
+stores only its slice. DP+EP partitions cache by request instead. MLA and MQA models are
+different: tensor parallelism can replicate the compressed latent cache on every rank, which is
+why DP+EP is often the better fit for memory-heavy MoE deployments like DeepSeek.
+When should you use EP? The flag provides benefits when expert activation density is high
+enough (>3%) that the all-to-all communication overhead is offset by memory bandwidth
+gains from distributing experts. For ultra-sparse models (<1% activation), EP may actually hurt
+performance. The EP flag also requires additional dependencies (DeepEP, pplx-kernels,
+DeepGEMM) and may not be stable for all model/quantization/hardware combinations—
+consult the vLLM documentation for your specific setup.
+Combining parallelism strategies
+Real-world deployments 
+idx_1bd8a4c8rarely use a single parallelism strategy in isolation. A 405B model
+might use TP=8 within each node (leveraging NVLink's 600+ GB/s bandwidth) and PP=4
+across nodes (where network bandwidth drops to 100-400 Gb/s). An MoE model might
+combine DP=4 for throughput scaling with EP enabled for efficient expert distribution.
+Understanding how these strategies interact—and which combinations make sense—is
+crucial for optimal deployment.
+TP + PP: the standard Multi-Node configuration
+Tensor parallelism and pipeline parallelism operate along orthogonal axes: TP splits each layer
+horizontally, while PP splits the model vertically along layers. This orthogonality makes them
+naturally complementary. The standard pattern is to use TP within nodes and PP across nodes,
+matching each strategy to the interconnect it works best with.
+This combination also reduces inter-node communication. With TP=4 within each node, the
+data transferred between pipeline stages is only batch_size × sequence_length ×
+Chapter 6
+304

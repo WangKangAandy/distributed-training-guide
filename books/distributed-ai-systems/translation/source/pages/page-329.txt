@@ -1,0 +1,28 @@
+—still five H100s worth of memory. INT4 gets us to ~200GB, but introduces accuracy trade-
+offs that may not be acceptable for all applications. And we haven't even accounted for KV
+cache, which for long-context inference can exceed the model weights themselves.
+The more scalable solution is to distribute the model across multiple GPUs. Rather than
+compressing the model to fit on one device, we spread it across many devices, each holding a
+portion of the weights and contributing to the computation. This is the domain of distributed
+inference, and vLLM provides three fundamental strategies: tensor parallelism, data
+parallelism, and pipeline parallelism.
+Overview of the vLLM architecture
+vLLM's architecture centers around 
+idx_ee3ba9b0a scheduler-executor-worker pattern, as shown in Figure
+6.10. This layered design cleanly separates concerns: request management, distributed 
+idx_9abdb712coordination, and actual computation.
+Figure 6.10: vLLM scheduler-executor-worker architecture
+The Scheduler sits 
+idx_7c5a752fat the top of the hierarchy. It receives incoming requests, groups them into
+batches based on available memory and scheduling policy, and decides which requests to
+process in each iteration. The scheduleridx_b054d6fa implements continuous batching—the Orca-style
+pattern of admitting new requests and retiring finished ones within the same batch, rather
+than waiting for every sequence to complete. This dynamic scheduling maximizes GPU
+utilization.
+The Executor acts as 
+idx_72ac96a8the coordination layer between the scheduler and the actual compute
+resources. It manages the pool of workers and translates high-level scheduling decisions into
+distributed commands. vLLM supports multiple executor backends depending on the
+deployment scenario: a simple single-GPU executor for small models, a multi-processing
+Chapter 6
+292

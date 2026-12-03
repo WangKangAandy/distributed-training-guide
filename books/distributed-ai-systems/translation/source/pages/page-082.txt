@@ -1,0 +1,27 @@
+ReduceScatter
+Figure 1.19: ReduceScatter Operation: Reduce Then Scatter
+As shown in Figure 1.19, ReduceScatter 
+idx_59fb0574combines Reduce and Scatter. It performs a reduction
+across all ranks, then 
+idx_5e9e6b50scatters the result in equal-sized chunks. Each rank receives a different
+chunk based on its rank index. This is a key operation in sharded parallelism strategies,
+enabling efficient gradient synchronization and parameter update distribution.
+ReduceScatter is fundamental to Fully Sharded Data Parallel (FSDP) training. In FSDP, model
+parameters are sharded across ranks, with each rank holding a fraction of the total parameters.
+During the backward pass, each rank computes gradients for its local parameter shard.
+However, since parameters are sharded, gradients from all ranks must be reduced and then
+redistributed so each rank updates its shard with the corresponding gradient chunk.
+ReduceScatter performs this operation efficiently in a single step, avoiding the overhead of
+separate Reduce and Scatter operations.
+The input to ReduceScatter is structured as a list of tensors on each rank, where each tensor
+corresponds to a shard that will be reduced with corresponding shards from other ranks. After
+reduction, each rank receives the reduced chunk corresponding to its rank index. This pattern
+ensures that rank 0 gets the first chunk of the reduced result, rank 1 gets the second chunk, and
+so on, maintaining shard alignment with the parameter distribution.
+Use ReduceScatter in FSDP and other sharded parallelism strategies where each rank needs a
+shard of the reduced result. This includes gradient synchronization in FSDP (reducing
+gradients and distributing shards), parameter update distribution after optimization, gradient
+accumulation across micro-batches in large model training, and custom sharding strategies
+that require per-shard reductions.
+45
+Introduction to Modern Distributed AI

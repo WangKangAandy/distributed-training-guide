@@ -1,0 +1,15 @@
+Figure 5.7: DeepSpeed-Ulysses: 2D transpose via all-to-all
+Figure 5.7 illustrates this 2D transpose. On the left (sequence-parallel), each GPU holds a local
+sequence chunk Si with all heads Hall—the tensor shape is (local_seq, all_heads). The all-to-all
+collectively transposes the data: on the right (head-parallel), each GPU holds the full sequence
+Sall but only its local heads Hi—the shape becomes (full_seq, local_heads). Now each GPU can
+compute standard self-attention independently on its subset of heads. After attention, another
+all-to-all reverses the transformation.
+The trade-off is communication volume versus communication pattern. Ring attention sends
+KV chunks P times around a ring of P GPUs, with each transfer overlapped with computation.
+Ulysses performs two all-to-all collectives (before and after attention), which involve all GPUs
+simultaneously. For small parallelism degrees (P ≤ 8), Ulysses often wins because all-to-all on
+modern interconnects like NVLink is highly optimized. For larger P or when interconnect
+bandwidth is limited, ring attention's overlapped communication can be more efficient.
+237
+Beyond State Sharding with DeepSpeed and Megatron

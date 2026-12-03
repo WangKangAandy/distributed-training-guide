@@ -1,0 +1,37 @@
+NAME            SERVERS   AGENTS   LOADBALANCER
+mycluster-gpu   1/1       1/1      true
+Switched to context "k3d-mycluster-gpu".
+📊 Kubernetes nodes:
+NAME                         STATUS   ROLES           AGE     VERSION
+k3d-mycluster-gpu-agent-0    Ready    <none>          5h32m   v1.35.1+k3s1
+k3d-mycluster-gpu-server-0   Ready    control-plane   5h32m   v1.35.1+k3s1
+📊 Namespaces:
+NAME              STATUS   AGE
+multi-models      Active   20m
+📊 Pods in namespace multi-models:
+NAME                                     READY   STATUS    RESTARTS   AGE
+vllm-llama-32-1b-pod-76895c5cfb-vkz7w    1/1     Running   0          20m
+vllm-phi-tiny-moe-pod-55b8c8c959-nvxjh   1/1     Running   0          2m33s
+📊 Services in namespace multi-models:
+NAME                        TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    
+AGE
+vllm-llama-32-1b-service    ClusterIP   10.43.178.154   <none>        8000/TCP   
+20m
+vllm-phi-tiny-moe-service   ClusterIP   10.43.55.228    <none>        8000/TCP   
+20m
+This script creates a multi‑models namespace, deploys both vLLM models (Llama-3.2-1B and
+Phi-tiny-MoE), and sets up the API gateway.
+The routing configuration (gateway/routing‑config.yaml) maps model names to Kubernetes
+services:
+routing:
+- model: "meta-llama/Llama-3.2-1B-Instruct"
+service_name: "vllm-llama-32-1b-service.multi-models.svc.cluster.local"
+- model: "microsoft/Phi-tiny-MoE-instruct"
+service_name: "vllm-phi-tiny-moe-service.multi-models.svc.cluster.local"
+When the gateway receives a request with "model": "meta‑llama/Llama‑3.2‑1B‑Instruct",
+it looks up the service name in this table—here 
+vllm‑llama‑32‑1b‑service.multi‑models.svc.cluster.local, i.e.
+<service>.<namespace>.svc.cluster.local—and forwards the request without exposing
+backend layout to the client.
+Chapter 9
+426

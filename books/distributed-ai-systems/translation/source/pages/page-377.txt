@@ -1,0 +1,37 @@
+Aspect
+Data Parallelism
+Tensor Parallelism
+Memory
+Full model per worker
+1/TP model per worker
+Communication
+None (inference)
+All-reduce per layer
+Latency
+Lower (no sync)
+Higher (sync overhead)
+Throughput
+Higher for small batches
+Higher for large batches
+Scalability
+Limited by model size
+Scales to very large models
+For models that fit on a single GPU, DP with router-based distribution is almost always better
+than TP. You get lower latency (no synchronization), better fault tolerance (workers are
+independent), and features like session affinity that TP can't provide.
+Here's idx_e4397adc the simplest
+idx_84f7170a DP setup with a router:
+# Worker 1
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --port 30000
+# Worker 2
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --port 30001
+# Router
+python -m sglang_router.launch_router \
+    --worker-urls http://worker1:30000 http://worker2:30001 \
+    --policy cache_aware
+Chapter 7
+340

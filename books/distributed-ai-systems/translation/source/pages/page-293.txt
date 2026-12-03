@@ -1,0 +1,45 @@
+megatron.model.parallel.layers.ColumnParallelLinear: Column-parallel linear
+layer for tensor parallelism
+megatron.model.parallel.layers.RowParallelLinear: Row-parallel linear layer for
+tensor parallelism
+Useful links
+DeepSpeed and ZeRO
+ZeRO: Memory Optimizations Toward Training Trillion Parameter Models (2020): 
+https://arxiv.org/abs/1910.02054
+ZeRO-Offload: Democratizing Billion-Scale Model Training (2021): https://
+arxiv.org/abs/2101.06840
+ZeRO-Infinity: Breaking the GPU Memory Wall for Extreme Scale Deep Learning (2021): 
+https://arxiv.org/abs/2104.07857
+ZeRO++: Extremely Efficient Collective Communication for Giant Model Training
+(2023): https://arxiv.org/abs/2306.10209
+DeepSpeed Documentation: https://www.deepspeed.ai/
+DeepSpeed GitHub: https://github.com/microsoft/DeepSpeed
+Megatron-LM
+Megatron-LM: Training Multi-Billion Parameter Language Models Using Model
+Parallelism (2019): https://arxiv.org/abs/1909.08053
+Efficient Large-Scale Language Model Training on GPU Clusters Using Megatron-LM
+(2021): https://arxiv.org/abs/2104.04473
+Reducing Activation Recomputation in Large Transformer Models (2023): https://
+arxiv.org/abs/2205.05198
+Megatron-LM GitHub: https://github.com/NVIDIA/Megatron-LM
+Megatron Core Documentation: https://docs.nvidia.com/megatron-core/
+Integrated Frameworks
+Colossal-AI: https://colossalai.org/
+NVIDIA NeMo: https://docs.nvidia.com/nemo-framework/
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 5
+256

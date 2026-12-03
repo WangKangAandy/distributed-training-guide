@@ -1,0 +1,37 @@
+# Multiple GPUs (to see actual sharding benefits)
+deepspeed --num_gpus=2 code/zero_minimal.py --zero_stage 1
+You should 
+idx_3f3c37cdsee output like:
+ZeRO Stage 1 Demo
+Model: 5,248,000 parameters
+...
+Step 1/10, Loss: 1.0342, Peak Memory: 1.06 GB
+...
+ZeRO Stage 1 training complete!
+Final peak memory: 1.10 GB
+With a single GPU, sharding has limited effect (there's only one partition). With 2 GPUs, each
+GPU stores only half of the optimizer states, and you'll observe lower per-GPU memory usage.
+ZeRO stage 2: optimizer state and gradient
+partitioning
+ZeRO-1 shards optimizer states, but gradients remain fully replicated. For a 7B model, that's
+still 14GB of gradients (FP16) sitting on every GPU. ZeRO-2
+idx_ef96b152 takes the next step: shard gradients
+too.
+The key insight is that gradients, like optimizer states, are only needed for the parameters each
+GPU is responsible for updating. During the backward pass, instead of using all_reduce
+(which gives every GPU the full averaged gradient), ZeRO-2 uses reduce_scatter—each GPU
+receives only its assigned slice of the averaged gradient. The rest is discarded immediately,
+freeing memory as computation proceeds.
+With 2 GPUs, each now holds: full parameters + half the gradients + half the optimizer states.
+For our 7B model, gradient memory drops from 14GB to 7GB per GPU.
+The configuration adds bucket size parameters to control how gradients are batched before
+communication:
+ds_config = {
+"train_batch_size": 32,
+"optimizer": {"type": "Adam", "params": {"lr": 1e-4}},
+"fp16": {"enabled": True},
+"zero_optimization": {
+"stage": 2,
+"allgather_bucket_size": 5e8,
+Chapter 5
+220

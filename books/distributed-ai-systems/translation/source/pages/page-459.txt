@@ -1,0 +1,27 @@
+well for testing on smaller GPUs, while Llama-3.2-1B offers better quality but requires
+approximately 8GB of GPU memory:
+cd code/k3d/vllm
+kubectl apply -f llama-3.2-1b.yaml
+# or ./deploy-phi-tiny-moe.sh for smaller GPUs
+The deployment manifests handle the details you'd otherwise need to configure manually:
+GPU resource requests so Kubernetes schedules the pod on a node with available GPUs, health
+probes with appropriate timeouts for model loading, volume mounts for caching downloaded
+weights, and Kubernetes services for network access. Watch the deployment progress with:
+kubectl get pods -l app=vllm -w
+# NAME                       READY   STATUS              RESTARTS   AGE
+# vllm-llama-32-1b-pod-xxx   0/1     ContainerCreating   0          2m40s
+The pod will initially show ContainerCreating while Kubernetes pulls the vLLM container
+image. This can take several minutes depending on your network speed. Once the status
+changes to Running, you can view the logs:
+kubectl logs -l app=vllm --follow
+Figure 9.5: vLLM pod logs
+Figure 9.5 shows typical log output during model startup. The logs display download progress
+if the model needs to be fetched from Hugging Face, followed by the model being loaded into
+GPU memory. Model loading typically takes 2-5 minutes depending on model size and
+whether the weights are already cached locally. Once the logs indicate "Application startup
+complete.", the server is ready to accept requests.
+To test the API, forward the service port to your local machine and send a request:
+kubectl port-forward svc/vllm-llama-32-1b-service 8000:8000 &
+curl http://localhost:8000/v1/chat/completions \
+Chapter 9
+422

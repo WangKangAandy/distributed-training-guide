@@ -1,0 +1,28 @@
+Broadcast (distribute result back to all ranks). However, NCCL optimizes AllReduce as a single
+operation, making it more efficient than the two-step decomposition.
+root = 0
+if rank == root:
+    tensor = torch.tensor([10.0, 20.0, 30.0], device=device)
+else:
+    tensor = torch.zeros(3, device=device)
+# After broadcast, all ranks have [10.0, 20.0, 30.0]
+dist.broadcast(tensor, src=root)
+Run the demo:
+OMP_NUM_THREADS=1 torchrun --nproc_per_node=2 code/collective-operation/
+demo_broadcast.py
+The communication cost of Broadcast scales with the data size but is independent of the
+number of ranks—the root sends the same amount of data regardless of world size. This makes
+Broadcast efficient for distributing large tensors (like model weights) across many GPUs, as the
+bandwidth is amortized across all receiving ranks.
+Reduce
+As illustrated in Figure 1.16, Reduceidx_3e00518a performs the same reduction as AllReduce, but only the
+root rank receives the result. Other ranks' buffers are unchanged. This is an all-to-one
+communication pattern, where data flows from 
+idx_979b42e3all ranks toward a single destination.
+Reduce is more efficient than AllReduce when only one rank needs the aggregated result. Since
+AllReduce distributes the result to all ranks, it requires an additional Broadcast step that
+Reduce avoids. This saves bandwidth and reduces communication overhead when the
+aggregated data is only needed for centralized operations like logging, checkpointing, or
+decision-making.
+Chapter 1
+40

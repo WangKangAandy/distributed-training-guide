@@ -1,0 +1,28 @@
+ZeRO++: Communication-Optimized ZeRO
+ZeRO-3 eliminates memory redundancy, but it introduces significant communication
+overhead[3].
+ZeRO++ addresses idx_efbca1ed this with three complementary techniques (the names follow the paper's
+notation: "q" for quantized, "hp" for hierarchical partitioning, and "Z" for ZeRO). The first, 
+quantized weights (qwZ), reduces all-gather traffic by transmitting parameters in INT8
+instead of FP16, then 
+idx_1a35dd6adequantizing after receipt—a 2× reduction in communication volume.
+INT8 applies only to parameters in transit during all-gather; master weights used for the
+optimizer step remain in full precision, so rounding error does not carry over between
+iterations.
+The second technique, hierarchical partitioning (hpZ), exploits the fact that intra-node
+communication (NVLink, ~600 GB/s) is much faster than 
+idx_7e79313finter-node (InfiniBand, ~400 GB/s).
+Instead of sharding uniformly across all GPUs, hpZ replicates parameters within each node and
+shards only across nodes. This means intra-node all-gathers use fast NVLink, while inter-node
+traffic is reduced to one representative per node.
+Figure 5.3: hpZ hierarchical partitioning: ZeRO-3 vs hpZ
+Figure 5.3 contrasts ZeRO-3 and hpZ for a setup with 2 nodes, 2 GPUs per node (4 GPUs total).
+In ZeRO-3 (left), each GPU holds a unique shard (S0–S3), so reconstructing full parameters
+requires all-gather across all 4 GPUs. The red arrows show that every GPU must communicate
+with every other GPU across the node boundary—S0 and S1 in Node 0 each need to fetch S2
+and S3 from Node 1, and vice versa. This cross-node traffic uses the slower InfiniBand
+interconnect.
+In hpZ (right), both GPUs within Node 0 hold the same shard (S0), and both GPUs within Node
+1 hold shard S1. The single green arrow represents the simplified communication pattern: only
+Chapter 5
+226

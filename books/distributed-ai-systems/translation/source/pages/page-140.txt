@@ -1,0 +1,49 @@
+Metric
+Your System
+Expected Range
+Notes
+Inter-GPU AllReduce
+(PCIe)
+? GB/s
+~10–50 GB/s (bus)
+Much slower than
+NVLink
+What these numbers mean:
+High HBM bandwidth but low inter-GPU bandwidth: Your system is good for
+single-GPU workloads but will struggle with communication-heavy parallelism
+(tensor parallelism, frequent AllReduce). Prefer FSDP/ZeRO or pipeline parallelism.
+High inter-GPU bandwidth (NVLink): Your system can efficiently use tensor
+parallelism and other communication-heavy strategies. All GPUs connected via
+NVSwitch is ideal.
+Low inter-GPU bandwidth (PCIe-only): Avoid tensor parallelism—communication
+overhead will dominate. Stick with FSDP/ZeRO or pipeline parallelism where
+communication is less frequent.
+These measurements help you choose the right parallelism strategy for your hardware. In later
+chapters, we'll see how DDP, FSDP, and other frameworks use these communication
+primitives, but understanding the underlying bandwidth characteristics helps when
+debugging performance issues.
+For real workloads, you'll use the higher-level APIs in PyTorch or DeepSpeed, but
+understanding what's happening underneath helps when things don't work as expected.
+With this hardware foundation in place, we're ready to start building distributed training
+systems. In Chapter 3, we'll dive into PyTorch DDP (DistributedDataParallel), which is the most
+common way to do replicated data parallelism. DDP is the workhorse of distributed training—
+it's what most production training pipelines use, and understanding how it works is essential
+for building scalable AI systems. We'll cover the setup, common pitfalls, debugging techniques,
+and how to optimize it for your workloads.
+Code summary
+nvidia‑smi: Command-line utility to monitor GPU status and utilization
+torch.cuda.device_count(): Get the number of available CUDA devices
+torch.cuda.get_device_name(): Get the name of a CUDA device
+torch.cuda.is_available(): Check if CUDA is available
+torch.distributed.get_world_size(): Get the total number of processes in the
+distributed group
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+103
+GPU Hardware, Networking, and Parallelism Strategies

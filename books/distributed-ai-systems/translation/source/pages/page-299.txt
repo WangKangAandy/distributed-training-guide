@@ -1,0 +1,36 @@
+Test your implementation:
+import torch
+import torch.distributed as dist
+# Create parallel layers
+world_size = dist.get_world_size()
+rank = dist.get_rank()
+col_linear = ColumnParallelLinear(1024, 4096, world_size, rank).cuda()
+row_linear = RowParallelLinear(4096, 1024, world_size, rank).cuda()
+# Test forward pass
+x = torch.randn(32, 1024).cuda()
+y = col_linear(x)  # Shape: (32, 4096 // world_size)
+z = row_linear(y)  # Shape: (32, 1024) after AllReduce
+print(f"Rank {rank}: input={x.shape}, after col={y.shape}, after row={z.shape}")
+# Verify correctness (gather outputs and compare with standard linear)
+Implement Pipeline Parallelism
+Create a simple pipeline parallel training loop with micro-batching.
+Requirements:
+Split a model into N pipeline stages
+Implement 1F1B (one forward, one backward) schedule
+Handle micro-batch accumulation
+Measure pipeline bubble overhead
+Compare with data parallel baseline
+Test your implementation:
+class PipelineStage(nn.Module):
+"""A single pipeline stage."""
+def __init__(self, layers: nn.ModuleList, stage_id: int):
+super().__init__()
+self.layers = layers
+self.stage_id = stage_id
+• 
+• 
+• 
+• 
+• 
+Chapter 5
+262

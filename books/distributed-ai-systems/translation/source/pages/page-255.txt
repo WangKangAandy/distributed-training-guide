@@ -1,0 +1,33 @@
+We'll cover DeepSpeed ZeRO first—it's worth understanding the full ZeRO family (stages 1-3,
+offloading, ZeRO++) since many
+idx_6f139f90 codebases still use it. But the real focus of this chapter is
+Megatron-style parallelism: tensor parallelism, pipeline parallelism, and how they combine
+with state sharding for multi-dimensional parallelism.
+Figure 5.1: ZeRO stages comparison: DDP vs. ZeRO-1/2/3
+Figure 5.1 illustrates the memory layout across two ranks (R0–R1) for DDP and each ZeRO stage.
+Each row represents one GPU, and the three colored blocks show what that GPU stores: P
+(parameters, blue), G (gradients, red), and O (optimizer states, green). In DDP, all blocks are
+full-width because every GPU holds complete copies of everything—this is the memory
+redundancy we want to eliminate. ZeRO-1 keeps parameters and gradients replicated but
+shards optimizer states (notice the smaller O blocks). ZeRO-2 additionally shards gradients, so
+both G and O blocks shrink. ZeRO-3 shards all three components—every block becomes half
+the original size with 2 GPUs. The visual progression from left to right shows how memory per
+GPU decreases at each stage, with the trade-off being increased communication to reconstruct
+full tensors when needed.
+ZeRO stage 1: optimizer state partitioning
+Recall the memory breakdown from the previous chapter: for models using Adam, optimizer
+states dominate memory usage—each parameter requires storing momentum and variance as
+two FP32 copies, totaling 8 bytes per parameter. A 7B parameter model needs 56GB just for
+optimizer states. Mixed-precision training also keeps an FP32 master copy of the weights
+(another 4 bytes per parameter), so the full optimizer-side footprint is closer to 12 bytes—we
+use that accounting in the 70B example later in the chapter. In DDP, every GPU holds a
+complete copy of these states, which is a massive waste.
+ZeRO-1's insight is straightforward: since
+idx_24a0c8bc each GPU ultimately updates only its assigned
+portion of parameters, why store the full optimizer states? With 2 GPUs, each stores only half
+of the optimizer states. Forward and backward passes proceed normally, and after gradient
+synchronization, each GPU uses only its local optimizer states to update the corresponding
+parameter shard. The 56GB of optimizer states get distributed across 2 GPUs, reducing each
+GPU's burden to 28GB.
+Chapter 5
+218

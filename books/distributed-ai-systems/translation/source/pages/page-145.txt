@@ -1,0 +1,35 @@
+Consider: 
+Model size vs. single GPU memory
+Topology (NVLink all-to-all vs. PCIe-only)
+Training vs. inference requirements
+Return a dictionary with: 
+primary_strategy: Main parallelism approach (DDP, FSDP, TP, PP, or hybrid)
+reasoning: Explanation of why this strategy was chosen
+alternative_strategies: List of other viable options
+estimated_gpu_count: Minimum GPUs needed
+memory_per_gpu_gb: Estimated memory per GPU
+Test your function:
+# 70B model (140 GB in BF16) on 8 GPUs with NVLink all-to-all
+strategy = recommend_parallelism_strategy(
+    model_size_gb=140,
+    num_gpus=8,
+    topology_info={'has_all_to_all_nvlink': True},
+    has_nvlink_all_to_all=True,
+    training_type='training'
+)
+print(f"Recommended: {strategy['primary_strategy']}")
+print(f"Reasoning: {strategy['reasoning']}")
+print(f"Estimated GPUs needed: {strategy['estimated_gpu_count']}")
+print(f"Memory per GPU: {strategy['memory_per_gpu_gb']:.1f} GB")
+• 
+◦ 
+◦ 
+◦ 
+• 
+◦ 
+◦ 
+◦ 
+◦ 
+◦ 
+Chapter 2
+108

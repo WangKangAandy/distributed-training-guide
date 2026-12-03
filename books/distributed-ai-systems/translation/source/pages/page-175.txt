@@ -1,0 +1,43 @@
+Gradients accumulating: If you're doing gradient accumulation, make sure to zero
+gradients 
+# WRONG: Gradients accumulate across accumulation steps
+for i, (data, target) in enumerate(dataloader):
+    loss = model(data, target)
+    loss.backward()  # Gradients accumulate!
+if (i + 1) % accumulation_steps == 0:
+        optimizer.step()
+# RIGHT: Zero gradients at the start of accumulation
+optimizer.zero_grad()
+for i, (data, target) in enumerate(dataloader):
+    loss = model(data, target)
+    loss = loss / accumulation_steps  # Scale loss
+    loss.backward()
+if (i + 1) % accumulation_steps == 0:
+        optimizer.step()
+        optimizer.zero_grad()
+Large activations: Some models (e.g., transformers with long sequences) have large
+activation memory 
+Solutions:
+Reduce batch size: Lower per-GPU batch size
+Gradient checkpointing: Trade compute for memory by recomputing
+activations 
+from torch.utils.checkpoint import checkpoint
+# Replace
+output = model(x)
+# With
+output = checkpoint(model, x)
+Mixed precision: Use
+idx_00ffe7ae FP16/BF16 to halve memory usage 
+from torch.cuda.amp import autocast, GradScaler
+scaler = GradScaler()
+for data, target in dataloader:
+    optimizer.zero_grad()
+with autocast():
+        output = model(data)
+2. 
+3. 
+◦ 
+◦ 
+◦ 
+Chapter 3
+138

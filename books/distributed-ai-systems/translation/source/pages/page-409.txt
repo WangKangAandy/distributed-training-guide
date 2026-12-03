@@ -1,0 +1,36 @@
+Interactive execution is
+idx_b840c20a convenient for development, but it ties up your terminal and requires
+you to stay connected. For production training runs that may take hours or days, batch
+submission is the standard approach.
+Batch submission with sbatch
+Batch jobs are
+idx_2d9fa5c9 defined in shell scripts with special #SBATCH directives that specify resource
+requirements. You submit the script to SLURM's queue, and it runs whenever resources
+become available—even if you've logged off. Here's a typical batch script for distributed
+training (a runnable version is in code/train_ddp.sh):
+#!/bin/bash
+#SBATCH --job-name=ddp-training
+#SBATCH --nodes=2
+#SBATCH --gres=gpu:1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=28
+#SBATCH --mem=200G
+#SBATCH --time=24:00:00
+#SBATCH --output=train_%j.out
+#SBATCH --error=train_%j.err
+# Get node list and master address
+export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n 1)
+export MASTER_PORT=$((29500 + RANDOM % 1000))
+export WORLD_SIZE=$SLURM_NTASKS
+export RANK=$SLURM_PROCID
+export LOCAL_RANK=$SLURM_LOCALID
+echo "Master: $MASTER_ADDR:$MASTER_PORT"
+echo "World size: $WORLD_SIZE, Rank: $RANK, Local rank: $LOCAL_RANK"
+# Run training
+srun python code/train_ddp.py
+The #SBATCH directives at the top define the job's resource envelope: 2 nodes, 1 GPU each, 28
+CPU cores per task, 200GB memory, and a 24-hour time limit. The %j in output filenames
+expands to the job ID, so each run gets unique log files. These directives are comments to the
+shell but are parsed by sbatch before execution.
+Chapter 8
+372

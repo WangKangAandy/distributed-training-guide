@@ -1,0 +1,38 @@
+concatenates data from all ranks, AlltoAll allows each rank to send different data to each
+destination rank, creating a personalized communication pattern. This flexibility makes
+AlltoAll essential for tensor parallelism, where different parts of tensors need to be exchanged
+between ranks in specific patterns.
+The primary use case for AlltoAll is tensor parallelism, where model layers are split across
+ranks and different tensor slices need to be exchanged. For example, in column-parallel linear
+layers, each rank holds a different column slice of the weight matrix. During the forward pass,
+input activations must be distributed across ranks (one slice per rank), and during the
+backward pass, output gradients must be collected and redistributed. AlltoAll handles these
+complex exchange patterns efficiently. Other common use cases include sequence parallelism
+in transformer models (exchanging sequence chunks), expert parallelism in Mixture-of-
+Experts models (routing tokens to different experts), and custom parallelism strategies
+requiring arbitrary data exchanges.
+Each rank prepares an input_list containing world_size chunks, where chunk[i] is sent to rank
+i. After AlltoAll, each rank receives an output_list where output_list[i] contains data received
+from rank i. This creates a complete permutation of data across all ranks, enabling complex
+communication topologies that cannot be achieved with simpler collectives.
+# Each rank prepares data to send to each other rank
+input_list = []
+for dst_rank in range(world_size):
+    chunk = torch.tensor([rank * 100 + dst_rank * 10 + 1,
+                         rank * 100 + dst_rank * 10 + 2], device=device)
+    input_list.append(chunk)
+# Each rank receives data from all ranks
+output_list = [torch.zeros(2, device=device) for _ in range(world_size)]
+dist.all_to_all(output_list, input_list)
+Run the demo:
+OMP_NUM_THREADS=1 torchrun --nproc_per_node=2 code/collective-operation/
+demo_alltoall.py
+The communication cost of AlltoAll is the highest among all collectives, as it requires every
+rank to send data to every other rank. The total data movement is world_size² × chunk_size,
+creating quadratic scaling with world size. This makes 
+idx_c6914700AlltoAll expensive for large world sizes,
+which is why it's used
+idx_7f2c1b75 selectively in tensor parallelism and other advanced parallelism
+strategies where the communication pattern cannot be expressed with simpler collectives.
+47
+Introduction to Modern Distributed AI

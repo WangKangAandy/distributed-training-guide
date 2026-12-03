@@ -1,0 +1,25 @@
+benchmarking requires measuring each phase separately to identify where optimization efforts
+should focus.
+Key training metrics
+Samples per Second is your
+idx_cad0bfbb primary training throughput metric—the number of training
+samples processed per second across all GPUs. This directly determines how long training
+takes: if you process 1,000 samples/second and have 1 million samples per epoch, each epoch
+takes ~17 minutes.
+GPU Utilization measures what percentage of time GPUs are actively computing versus
+waiting. Low utilization (below 80%) often indicates bottlenecks elsewhere—data loading too
+slow, communication blocking computation, or CPU preprocessing creating stalls.
+Communication Overhead quantifies the hidden tax of distributed training. Every gradient
+synchronization consumes time that could otherwise be spent on computation. In well-
+optimized systems, communication overlaps with backward pass computation, hiding much of
+this cost. In poorly configured systems, GPUs sit idle waiting for AllReduce operations to
+complete.
+Figure 10.1: Training iteration time breakdown by phase and GPU count
+The figure above illustrates a common pattern in distributed training. On the left, absolute
+iteration time drops as we add GPUs---from 155ms on a single GPU to 33ms on 16 GPUs. But the
+right panel reveals the hidden cost: communication overhead grows from 0% (a single GPU has
+nothing to synchronize) to 55% on 16 GPUs. At that point, more than half of each iteration is
+spent on gradient synchronization rather than actual computation. This is why scaling
+efficiency decreases---you're paying for 16 GPUs but the communication overhead means
+455
+Distributed Benchmarking and Performance Optimization

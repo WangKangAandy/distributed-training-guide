@@ -1,0 +1,38 @@
+def should_checkpoint(self) -> bool:
+"""Check if we should save and exit."""
+return self.should_stop
+# Usage in training loop
+checkpointer = SLURMCheckpointer("./checkpoints", model, optimizer)
+checkpointer.load()  # Resume if checkpoint exists
+for step in range(checkpointer.step, max_steps):
+# Training step
+    loss = train_step(model, batch)
+if checkpointer.should_checkpoint():
+        checkpointer.save()
+# Resubmit job
+if int(os.environ.get("SLURM_PROCID", 0)) == 0:
+            os.system("sbatch train.slurm")
+break
+Configure Multi-Node NCCL communication
+Write a diagnostic script that verifies NCCL communication across SLURM nodes.
+Requirements:
+Verify all nodes can communicate
+Measure inter-node bandwidth
+Test different NCCL algorithms (Ring, Tree)
+Identify communication bottlenecks
+Generate diagnostic report
+Test your implementation:
+import torch
+import torch.distributed as dist
+import os
+import time
+def diagnose_nccl():
+"""Diagnose NCCL communication in SLURM environment."""
+# Initialize distributed
+• 
+• 
+• 
+• 
+• 
+Chapter 8
+400

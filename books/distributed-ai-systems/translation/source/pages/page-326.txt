@@ -1,0 +1,17 @@
+Figure 6.8: PagedAttention block-based memory
+Figure 6.8 illustrates this 
+idx_e0e09325block-based approach. The block pool at the top contains all available
+blocks. Request 1 has finished and its blocks (Block 0, Block 1) are returned to the pool, shown
+as free (yellow). Request 2 uses Block 2, and Request 3 uses Blocks 3 and 4. Unlike contiguous
+allocation, when Request 1 finishes, its blocks immediately become available for any new
+request—regardless of size. A new request needing 3 blocks can grab Block 0, Block 1, and Block
+5 without requiring them to be adjacent.
+Eliminating padding FLOPs
+Once blocks exist, the iteration semantics of attention computation fundamentally change.
+This is a crucial consequence of the block-based design, not an additional optimization. With
+block-based storage, attention computation 
+idx_b19cc34fno longer assumes the KV cache is a continuous
+sequence from position 1 to (L2 + t)max. Instead, attention iterates over the block table, and
+tokens that do not exist simply do not have corresponding blocks.
+289
+Distributed Inference and vLLM

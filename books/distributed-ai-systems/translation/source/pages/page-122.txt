@@ -1,0 +1,46 @@
+Writing custom operations (maybe you need a fused kernel)
+Understanding idx_5c1d35ab framework limitations (why can't PyTorch do X?)
+SPMD in distributed training
+SPMD extends naturally to distributed 
+idx_95f1d4eatraining. Each GPU runs the same program (your
+training script), but processes different data:
+Data parallelism: Each 
+idx_d68ac1d7GPU gets a different batch. Same model, different data.
+Model parallelism: Each 
+idx_e9dc1120GPU gets different model layers. Same data, different model
+parts.
+The communication primitives (AllReduce, AllGather, etc.) coordinate between GPUs, but each
+GPU still executes the same program structure.
+This is why distributed training frameworks (DDP, see Chapter 3; FSDP, see Chapter 4) feel
+similar to single-GPU training—you're still writing SPMD code, just with communication
+added.
+AMD and other alternatives
+AMD GPUs
+idx_140902cf use a different execution model. AMD's CDNA
+idx_cfa5ee28 architecture (MI300X) uses SIMD
+execution units rather than SIMT. Each Compute Unit (CU) has 4 SIMD units, and the
+scheduler picks which SIMD unit to use.
+ROCm (AMD's CUDA alternative) provides
+idx_1753d6af a CUDA-like programming interface, but the
+hardware execution is different. This can lead to performance differences—code optimized for
+NVIDIA GPUs might not run as well on AMD GPUs.
+For distributed training, stick with NVIDIA if possible. The ecosystem (CUDA, cuDNN, NCCL) is
+mature and well-optimized. AMD is catching up, but NVIDIA still has the advantage in
+software support.
+Now that we understand how individual chips work and how they're programmed, we need to
+understand how multiple chips communicate during distributed training. The communication
+patterns and primitives determine how efficiently gradients and data flow between GPUs.
+Distributed communication: patterns and primitives
+Chapter 1 defines idx_a0093e63Broadcast, AllReduce, AllGather, ReduceScatter, and the rest, with diagrams
+and runnable demos. Those calls describe what must happen between ranks; in production, 
+NCCL (PyTorch's default
+idx_ba2ce3d7 GPU backend, backend="nccl") implements them over the
+interconnects above. CPU-only or debugging jobs may use Gloo instead. The trainingidx_5ca814de
+mappings you will see again in later chapters: AllReduce for 
+idx_dbdeb5ddDDP gradient sync (Chapter 3); 
+• 
+• 
+• 
+• 
+85
+GPU Hardware, Networking, and Parallelism Strategies

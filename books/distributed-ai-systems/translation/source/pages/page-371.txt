@@ -1,0 +1,27 @@
+requests. But this benefit is conditional: it requires conversational workloads with actual prefix
+reuse. Single-shot prompts won't see these gains.
+PD disaggregation lets you scale prefill workers (compute-bound) independently from decode
+workers (memory-bound). SGLang's router coordinates the two pools and transfers KV cache
+between them. When a worker fails, the router routes around it—no need to re-shard model
+weights or restart a distributed group.
+That said, router-based architecture isn't universally superior. For batch inference, the router
+hop adds latency without providing cache locality benefits—you're better off with direct
+model parallelism. For very large models (70B+) that require extensive TP/PP across many
+GPUs, the router adds little value since you're constrained by model parallelism anyway. And
+for throughput-only workloads where latency doesn't matter, vLLM's continuous batching
+may achieve higher efficiency without the routing overhead.
+Prefill/Decode disaggregation
+One of SGLang's 
+idx_09ba8a7cmost powerful distributed patterns is prefill/decode (PD) disaggregation.
+The idx_f3f6c24bsame split appears across modern serving stacks—DistServe and Mooncake documented
+the design early; vLLM and NVIDIA Dynamo ship similar modes—but the motivation is
+universal. Recall from Chapter 6 that prefill processes the entire prompt in parallel (compute-
+bound), while decode generates tokens one at a time (memory-bound). These phases have
+fundamentally different resource requirements.
+Figure 7.8: Prefill vs. decode resource utilization
+Figure 7.8 illustrates why disaggregation makes sense. Prefill processes many tokens in parallel,
+achieving high compute utilization (85%) but moderate memory bandwidth usage (40%).
+Decode generates one token at a time, resulting in low compute utilization (25%) but high
+memory bandwidth usage (90%) as it repeatedly loads KV cache. These opposite resource
+Chapter 7
+334

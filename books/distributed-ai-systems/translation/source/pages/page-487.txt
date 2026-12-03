@@ -1,0 +1,34 @@
+# Test Model 2
+curl http://localhost:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "meta-llama/Llama-3.2-1B-Instruct", "messages": [{"role": 
+"user", "content": "Hello!"}]}'
+Deliverables:
+Kubernetes YAML files for vLLM deployments
+API gateway deployment and service YAML
+ConfigMap for model-to-service routing
+Shell script to deploy and test the system
+Expected learning outcomes
+After completing these exercises, you should be able to:
+Build API gateways that route requests to multiple model backends
+Implement rate limiting to protect services from overload
+Deploy canary releases with automated rollback capabilities
+Instrument distributed systems with OpenTelemetry for observability
+Deploy and manage LLM serving infrastructure on Kubernetes
+Design production-ready serving systems with proper monitoring and fault tolerance
+Get this book's PDF version and more
+Scan the QR code (or go to packtpub.com/unlock). Search for this book by name, confirm the
+edition, and then follow the steps on the page.
+Note: Keep your invoice handy. Purchases made directly from Packt don't require an invoice.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 9
+450

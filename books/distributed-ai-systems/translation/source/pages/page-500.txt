@@ -1,0 +1,15 @@
+Figure 10.7: TTFT pipeline from input to first output token
+Inter-token Latency (ITL), also called 
+idx_02b3fe58Time per Output Token (TPOT), is the average time
+between consecutive tokens. This
+idx_ae33e2ec determines the perceived "typing speed" of streaming
+responses:
+Figure 10.8: ITL pipeline showing output token generation
+The relationship between these metrics determines what you should optimize:
+e2e_latency = TTFT + (output_tokens - 1) × ITL
+For short outputs (10-20 tokens), TTFT dominates—optimizing prefill and KV cache
+initialization matters most. For long outputs (hundreds of tokens), ITL dominates—memory
+bandwidth and decode efficiency become critical. For streaming applications, users perceive
+TTFT as "response time" and ITL as "typing speed," so both require attention.
+463
+Distributed Benchmarking and Performance Optimization

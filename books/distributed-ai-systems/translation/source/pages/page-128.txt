@@ -1,0 +1,40 @@
+Composition
+Pattern
+Constituent
+Primitives
+Typical Use Case
+Representative
+Systems
+ZeRO-3 + PP
+State +
+Computation
+Extreme-scale models
+DeepSpeed (Chapter 5)
+TP + Context
+Parallelism
+Computation +
+Computation
+Long-context inference
+vLLM (Chapter 6) /
+SGLang (Chapter 7)
+Most people don't idx_597579c9implement these from scratch—you'll use PyTorch's DDP (Chapter 3)/FSDP
+(Chapter 4), DeepSpeed's ZeRO (Chapter 5), or libraries like Megatron-LM (Chapter 5) that
+handle the tensor parallelism details. But understanding what's happening under the hood
+helps when things go wrong.
+Strategy selection: choosing the right approach
+Below is a systematic way to think about it.
+Training strategy decision tree
+Figure 2.5 provides a
+idx_16cb472c systematic decision tree to guide your training strategy selection.
+Step 1: Does a full model replica fit on one device?
+If yes, use replicated data parallelism (DDP) (see Chapter 3). It's simple, and you'll get good
+speedup as long as 
+idx_61e47804communication doesn't dominate. This is the starting point for most
+models.
+If not, move to sharded data parallelism.
+Step 2: Use sharded data parallelism (FSDP/ZeRO)
+FSDP (see Chapter 4) or ZeRO-3 (see Chapter 5) shard parameters, gradients, and optimizer
+states. This alone might be 
+idx_e6d202c7enough—try it first before adding model parallelism.
+91
+GPU Hardware, Networking, and Parallelism Strategies

@@ -1,0 +1,41 @@
+Tensor Parallelism (TP)
+Tensor Parallelism (TP) shards 
+idx_3d582eb0model weights horizontally across multiple GPUs within a
+single node, allowing all GPUs to compute concurrently. Unlike pipeline parallelism (which
+we'll cover later), where GPUs process different layers sequentially, tensor parallelism has
+every GPU working on the same layer simultaneously—each
+idx_6906c8c4 handling a different slice of the
+computation. This follows the SPMD (Single Program, Multiple Data) paradigm: all GPUs
+run the same code, but on different portions of the data.
+The linear algebra foundations
+To understand tensor parallelism, we need to understand how matrix multiplications can be
+split across devices. There are two fundamental patterns: column parallelism and row
+parallelism.
+Column parallelism splits the
+idx_41c534f7 weight matrix along its columns. Consider a matrix
+multiplication Y = X × A. If we partition A into two column blocks [A1 | A2], then the output
+naturally partitions as Y = [X × A1 | X × A2]. Each GPU computes one piece of the result
+independently. To reassemble the full output, we use an all-gather operation that 
+idx_ac2ab432concatenates the pieces from all GPUs.
+Row parallelism takes a 
+idx_eb94e7bcdifferent approach. We split both the input X and the weight matrix A
+along their rows: X = [X1; X2] and A = [A1; A2]. The output becomes Y = X1 × A1 + X2 × A2—each
+GPU computes a partial sum, and we use all-reduce to
+idx_9a2b6c0e sum these partial results across all
+GPUs.
+The key insight is that these two patterns can be chained cleverly to minimize communication.
+In a typical transformer MLP (the feed-forward network), we have an "up projection" followed
+by an activation function and a "down projection". If we apply column parallelism to the up
+projection, the output is naturally sharded across GPUs. We can then apply the activation
+function (element-wise, so no communication needed) and feed the sharded result directly
+into a row-parallel down projection. The only communication required is a single all-reduce at
+the end—no all-gather in between.
+This pattern extends to attention as well. The Q, K, V projections can be column-parallel (each
+GPU handles a subset of attention heads), and the output projection can be row-parallel.
+Again, we need only one all-reduce per attention layer.
+Benefits of Tensor Parallelism
+The most obvious benefit of tensor
+idx_d60b871a parallelism is memory reduction: each GPU stores only a
+fraction of the weights. A 140B parameter model that wouldn't fit on a single GPU can be split
+Chapter 6
+294

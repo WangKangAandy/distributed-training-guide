@@ -1,0 +1,28 @@
+Measuring scaling efficiency
+Scaling efficiency quantifies how well your
+idx_99c42a46 system utilizes additional resources. Perfect linear
+scaling (100% efficiency) means doubling GPUs doubles throughput, but communication
+overhead makes this impossible in practice. Measuring scaling efficiency helps you decide
+when adding more GPUs is cost-effective versus when you've hit diminishing returns.
+Figure 10.2: Scaling efficiency: ideal vs. actual throughput and efficiency percentages
+Interpreting Scaling Efficiency:
+>90%: Excellent scaling—your system is well-optimized
+70-90%: Good scaling—typical for well-tuned distributed training
+50-70%: Moderate scaling—communication overhead is significant, investigate
+network
+<50%: Poor scaling—major bottleneck present, likely communication or data loading
+Understanding your scaling efficiency helps with capacity planning. If you have 81% efficiency
+at 8 GPUs, you can predict that 16 GPUs will provide roughly 13x throughput (not 16x), helping
+you make informed hardware decisions.
+See code/scaling_efficiency.py for functions to calculate and benchmark scaling efficiency.
+Validating distributed training accuracy
+Performance benchmarking
+idx_05759d2c measures speed, but accuracy benchmarking measures
+correctness—and both matter. A critical question for distributed training: does your
+distributed setup produce the same model quality as single-GPU training?
+• 
+• 
+• 
+• 
+Chapter 10
+458

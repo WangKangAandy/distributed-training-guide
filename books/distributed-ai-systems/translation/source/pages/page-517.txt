@@ -1,0 +1,44 @@
+3.7×10-44—effectively zero. At this scale, failures are the normal operating condition, not the
+exception.
+The checkpointing challenge
+Traditional checkpointing is synchronous: stop training, save state to disk, resume. This was
+acceptable when checkpoints took seconds and 
+idx_287eee39training runs lasted hours. At scale,
+checkpoints can take minutes, and training runs last weeks. The overhead becomes significant.
+PyTorch's Distributed Checkpointing (DCP) introduced several optimizations that achieve
+roughly 6× faster checkpoint processing:
+Cached save plans: Reuse tensor metadata across checkpoints—the shapes and dtypes
+don't change, so why recompute them?
+Background saving: Reduce GIL contention by moving the actual I/O to separate
+threads
+Incremental saves: Only write tensors that have changed since the last checkpoint
+The AsyncCheckpointer in code/fault_tolerance.py implements these ideas. It maintains a
+background thread that processes save requests from a queue, allowing training to continue
+while checkpoints are written. It also manages checkpoint retention, automatically cleaning
+up old checkpoints to save disk space.
+Detecting and handling failures
+Failure detection sounds simple—just check if workers are responding—but the details matter.
+How long do you wait before
+idx_1903b142 declaring a worker dead? Too short, and you'll have false positives
+from network hiccups. Too long, and you waste time waiting for a genuinely dead worker.
+The FailureDetector class uses a heartbeat mechanism. Workers send periodic heartbeats;
+missing heartbeats trigger failure callbacks. The system can then decide how to respond:
+continue with remaining workers, restart the failed worker, or checkpoint and abort.
+Key design decisions include:
+Heartbeat interval: Typically 1-5 seconds, balancing responsiveness with overhead
+Timeout threshold: Usually 3-5 missed heartbeats before declaring failure
+Failure callback: What action to take—log, alert, checkpoint, or abort
+Elastic training
+The most sophisticated approach is 
+idx_4034edffelastic training, where the system adapts to worker
+changes without stopping. Workers can join or leave during training. When a worker fails, the
+system checkpoints, redistributes work among remaining workers, and continues. When a new
+worker joins, it receives a share of the work.
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 11
+480

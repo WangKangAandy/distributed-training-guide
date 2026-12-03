@@ -1,0 +1,30 @@
+"stage": 2,
+"offload_optimizer": {
+"device": "cpu",
+"pin_memory": True
+        }
+    }
+}
+The pin_memory: True setting uses pinned (page-locked) memory for faster CPU-GPU
+transfers. To try CPU offloading:
+deepspeed --num_gpus=1 code/zero_offload_example.py --offload_device cpu
+You should see output like:
+Model: 354.3M parameters (0.71 GB in FP16)
+Offload device: cpu
+...
+Step 0, Loss: 11.0607, GPU Memory: 3.41 GB
+Step 10, Loss: 11.0829, GPU Memory: 3.52 GB
+...
+Training complete with CPU offloading!
+Peak GPU memory: 3.52 GB
+Notice how GPU memory stays low (3.5GB) despite the model size—optimizer states live on
+CPU. ZeRO-Offload is ideal for training on consumer GPUs with limited VRAM but plenty of
+system RAM.
+ZeRO-Infinity: NVMe offload for massive models
+ZeRO-Offload moves optimizer states to CPU, but CPU RAM has limits too—typically
+256-512GB on a workstation. For truly massive models (hundreds of billions of parameters),
+even CPU memory isn't enough. ZeRO-Infinity takes offloading 
+idx_f5a0f726one step further by using
+NVMe SSDs as an additional memory tier.
+223
+Beyond State Sharding with DeepSpeed and Megatron

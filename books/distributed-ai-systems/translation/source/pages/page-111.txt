@@ -1,0 +1,47 @@
+3D torus (from v4 onward): Six 
+idx_2602f508neighbors per chip (a 3D mesh with wraparound).
+Shorter diameter than 2D for the same chip count—important at pod scale.
+Optical circuit switching (OCS): Introduced 
+idx_39655b4cat v4 scale—MEMS optical switches
+route light between chips with less conversion loss. Routes can be reconfigured for
+fault tolerance.
+The torus topology is different from GPU clusters' Clos/fat-tree networks. Torus is cheaper
+(fewer switches, simpler wiring) and has lower latency for local communication, but it's less
+flexible for scaling and load balancing. Clos networks are non-blocking (any input can talk to
+any output at full bandwidth simultaneously), while torus networks can have congestion.
+TPU vs GPU: when to use which
+Use TPUs if:
+You're at 
+idx_4ccb9c0eGoogle or using Google idx_109f889fCloud Platform
+Your workload is mostly dense matrix multiplication (transformers, CNNs)
+You want maximum performance for specific models (Google optimizes the TPU
+software stack for their models)
+You're training at Google scale (thousands of chips)
+Use GPUs if:
+You need flexibility (different model architectures, research)
+You're using PyTorch (TPU support exists but GPU is first-class)
+You need to run on-premises or multi-cloud
+Your workload has sparse operations or irregular patterns
+You need practical debugging—opaque XLA errors, weaker profilers than NVIDIA
+Nsight, and little public community support unless you are a large Google/GCP
+customer
+Performance characteristics:
+TPUs excel at dense matrix ops. Per-chip peak FLOPS varies by generation (v4 was
+about 275 TFLOPS BF16; Trillium, Ironwood, and 8th-gen SKUs are higher—see GCP
+specs)—roughly Ampere-class per chip at the v4 era, not H100-class (~990 TFLOPS
+BF16/FP16 dense). End-to-end transformer training can still be competitive at pod scale
+when XLA and the workload match the stack.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 2
+74

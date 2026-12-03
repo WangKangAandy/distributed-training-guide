@@ -1,0 +1,37 @@
+that bypasses the router. The decode worker (memory-bound) then generates tokens and
+streams them back through the router to the client. Note that raw prompts never go to decode
+workers; they only receive KV cache blocks from prefill workers.
+The benefits are substantial. You can scale prefill and decode workers independently—add
+more prefill workers when prompt processing becomes a bottleneck, add more decode workers
+when generation latency matters. Different hardware can be used for different workloads:
+high-compute GPUs for prefill, memory-optimized GPUs for decode. Fault isolation improves
+because failure in prefill workers doesn't affect ongoing decode operations.
+Transfer engines
+The critical challenge in
+idx_841a7478 PD disaggregation is transferring KV cache from prefill workers to
+decode workers. For long contexts, this cache can be gigabytes of data, so efficient transfer is
+essential for maintaining low latency.
+SGLang supports multiple transfer engines optimized for different 
+idx_090f6ee1network fabrics. Mooncake
+uses RDMA (Remote Direct Memory Access) for direct memory-to-memory transfers without
+CPU involvement, achieving the lowest latency on InfiniBand networks. NIXL providesidx_7f113c09 a UCX-
+based interface that works across different network fabrics (InfiniBand, Ethernet), offering
+flexibility at the cost of some performance. ASCEND is specialized 
+idx_02bafd8bfor Huawei Ascend NPU
+deployments.
+PD disaggregation setup
+Setting up PD idx_a989521d disaggregation requires starting prefill workers, decode workers, and a router
+configured to coordinate them. Here's a complete example using the Mooncake transfer
+engine.
+First, install the transfer engine:
+uv pip install mooncake-transfer-engine
+Start a prefill worker. The ‑‑disaggregation‑mode prefill flag configures the worker for
+prefill-only operation, and ‑‑disaggregation‑ib‑device specifies the InfiniBand device for
+RDMA transfers:
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --disaggregation-mode prefill \
+    --port 30000 \
+    --disaggregation-ib-device mlx5_roce0
+Chapter 7
+336

@@ -1,0 +1,33 @@
+                    anomalies.append(f"{node} GPU {i}: Low utilization 
+({gpu['utilization']:.0f}%)")
+if gpu["memory_used_gb"] / gpu["memory_total_gb"] > 0.95:
+                    anomalies.append(f"{node} GPU {i}: High memory usage")
+return anomalies
+# Usage
+monitor = SLURMJobMonitor(job_id=12345)
+while True:
+    metrics = monitor.collect_metrics()
+    anomalies = monitor.detect_anomalies()
+print(f"\n[{metrics['timestamp']}]")
+for node, gpus in metrics["nodes"].items():
+        avg_util = sum(g["utilization"] for g in gpus) / len(gpus)
+print(f"  {node}: {avg_util:.0f}% GPU util")
+if anomalies:
+print("  Anomalies:", anomalies)
+    time.sleep(30)
+Expected learning outcomes
+After completing these exercises, you should be able to:
+Write effective SLURM job scripts for distributed training
+Handle job preemption and implement automatic checkpointing
+Diagnose and optimize NCCL communication
+Run hyperparameter searches with SLURM job arrays
+Monitor and profile distributed training jobs
+Troubleshoot common issues in SLURM environments
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 8
+406

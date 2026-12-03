@@ -1,0 +1,70 @@
+The key distinction is simple: are you sharding computation or state? If a single sample's
+forward pass requires multiple GPUs to complete, that's model parallelism. If each GPU
+processes samples independently and you just synchronize gradients or shard optimizer states,
+that's data parallelism.
+Parallelism taxonomy table
+The following table provides a canonical 
+idx_af46a137taxonomy of all parallelization and scaling techniques
+used in large-model training and inference. The classification is based on what is being
+sharded: computation, model state, or data.
+Parallelism
+Category
+Sub-
+Category
+Phase
+Implementation
+Data Parallel
+(DP)
+Data
+Replicated
+model, data
+sharded
+Training
+PyTorch DDP (Chapter
+3) / Horovod
+Fully Sharded
+Data Parallel
+(FSDP)
+State
+Full state
+sharding
+Training
+PyTorch FSDP
+(Chapter 4)
+ZeRO-1
+State
+Optimizer
+state
+sharding
+Training
+DeepSpeed (Chapter
+5)
+ZeRO-2
+State
+Optimizer +
+gradient
+sharding
+Training
+DeepSpeed (Chapter
+5)
+ZeRO-3
+State
+Parameter +
+grad + opt
+sharding
+Training
+DeepSpeed (Chapter
+5)
+Tensor
+Parallelism
+(TP)
+Computation
+Intra-layer
+(hidden/
+head) split
+Training/
+Inference
+Megatron-LM
+(Chapter 5)
+87
+GPU Hardware, Networking, and Parallelism Strategies

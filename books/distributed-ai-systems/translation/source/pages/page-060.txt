@@ -1,0 +1,6 @@
+Figure 1.6: Decision Framework: When Do You Need Distributed Systems?
+Hands-On: running distributed training
+We'll begin with a simple baseline to establish a performance reference point, then move to
+distributed training to see the speedup in action.
+23
+Introduction to Modern Distributed AI

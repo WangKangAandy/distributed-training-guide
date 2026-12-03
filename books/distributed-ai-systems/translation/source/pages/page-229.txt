@@ -1,0 +1,37 @@
+break
+        layers_to_prefetch = [
+            model.layers[i + j] for j in range(1, num_to_forward_prefetch + 1)
+        ]
+        layer.set_modules_to_forward_prefetch(layers_to_prefetch)
+This tells each layer to prefetch parameters for the next num_to_forward_prefetch layers.
+While layer i is computing, it's already all-gathering parameters for layers i+1, i+2, etc.
+Backward prefetching
+Backward prefetching is similar 
+idx_8d8b4233but for the backward pass. It prefetches parameters needed for 
+idx_538504c1gradient computation:
+def set_modules_to_backward_prefetch(model, num_to_backward_prefetch):
+"""Set backward prefetching for transformer layers."""
+for i, layer in enumerate(model.layers):
+if i < num_to_backward_prefetch:
+continue
+        layers_to_prefetch = [
+            model.layers[i - j] for j in range(1, num_to_backward_prefetch + 1)
+        ]
+        layer.set_modules_to_backward_prefetch(layers_to_prefetch)
+This prefetches parameters for previous layers while computing gradients for the current layer.
+When to use prefetching
+Prefetching works
+idx_cd1b4321 best when your model has many layers (10+) and each layer does enough
+computation to hide the communication latency. If layers are small or your interconnect is
+already fast (NVLink, high-bandwidth InfiniBand), the benefit shrinks—you might even add
+overhead from the extra scheduling logic.
+The practical advice: start without prefetching. Profile your training loop, and if
+communication shows up as a bottleneck, try adding prefetching with 
+num_to_forward_prefetch=2 and num_to_backward_prefetch=2. Adjust from there based on
+what the profiler tells you.
+Activation checkpointing and offloading
+Activation checkpointing is almost always used with FSDP. Instead of storing all activations
+during forward, you recompute them during backward. This can cut activation memory by
+50-80%, which is crucial when you're already memory-constrained.
+Chapter 4
+192

@@ -1,0 +1,32 @@
+Collective operations
+Collective operations are the building
+idx_a9c339d2 blocks of distributed communication. They define how
+data moves between processes. Each operation has a specific use case. Understanding them
+helps you choose the right one for your task and debug communication issues.
+PyTorch provides eight main collective operations. Let's walk through each one with code
+examples.
+AllReduce
+Figure 1.13: AllReduce Operation: Reduction Across All Ranks
+As shown in Figure 1.13, AllReduce 
+idx_43d9f7d2is the most common operation in distributed training. It
+performs a reduction (sum, max, min) across all ranks and stores the result in every rank's
+buffer. This is an all-to-all communication
+idx_6f613b34 pattern where every rank contributes data and
+every rank receives the aggregated result.
+AllReduce is the fundamental building block of data-parallel training. In
+DistributedDataParallel (DDP), each rank computes gradients on its local data shard during
+the backward pass. These local gradients must be synchronized across all ranks to ensure
+model consistency. DDP uses AllReduce to sum gradients from all ranks and distributes the
+averaged result back to every rank[7]. After AllReduce, all ranks have identical gradient values,
+allowing them to update their model parameters in lockstep. Without AllReduce, each rank
+would update parameters using only its local gradients, causing model divergence and training
+instability.
+The reduction operation can be SUM (most common for gradients), MAX (for finding
+maximum values), MIN (for finding minimum values), or PRODUCT (rarely used). For gradient
+synchronization, SUM is used, and the result is typically divided by world_size to compute the
+average. This averaging ensures that the effective batch size scales with the number of ranks—
+training with 8 GPUs processes 8× more data per step than single-GPU training.
+AllReduce is more efficient than the equivalent sequence of Reduce followed by Broadcast.
+While both achieve the same result, NCCL optimizes AllReduce as a single operation using
+Chapter 1
+36

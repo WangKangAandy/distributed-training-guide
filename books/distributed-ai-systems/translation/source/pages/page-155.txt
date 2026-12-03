@@ -1,0 +1,36 @@
+This synchronization ensures that all processes start with identical model states, which is
+crucial for maintaining consistency during training.
+DDP Computation–Communication overlap implementation
+The overlap mechanism in DDP is 
+idx_dec7fb3aimplemented using autograd hooks, parameter bucketing,
+and a reducer component. Here's how it works:
+Autograd Hooks: DDP registers hooks on model parameters. These hooks are triggered when
+gradients are computed during backward pass. The hook function marks the parameter
+gradient as "ready" for reduction.
+Parameter Bucketing: The reducer organizes parameter gradients into buckets based on the 
+bucket_cap_mb setting. Parameters are assigned to buckets in roughly reverse order of 
+model.parameters() (reverse order because gradients are computed in reverse during
+backward pass). This ensures gradients in the same bucket become ready around the same
+time.
+Reducer: When all gradients in a bucket are ready, the reducer launches an asynchronous
+AllReduce operation for that bucket. While AllReduce is in progress, backward pass continues
+computing gradients for the next bucket, achieving overlap.
+Unused Parameters: If a parameter isn't used in forward pass (e.g., in conditional models), its
+gradient never becomes ready, causing the bucket to wait forever. Setting 
+find_unused_parameters=True tells DDP to analyze the computation graph to identify unused
+parameters and mark them as ready without waiting for their gradients. This adds overhead
+but prevents hangs.
+The key insight: DDP doesn't wait for all gradients before starting communication. Instead, it
+communicates gradients as soon as buckets are ready, overlapping communication with
+ongoing computation.
+Setting up Single-Node DDP
+The simplest
+idx_bd8327ca DDP setup is single-node multi-GPU: one machine with multiple GPUs. This is
+where most people start, and it's what you'll use for development and smaller-scale training.
+Using torchrun (recommended)
+The modern way to 
+idx_f96245d3launch DDP training is with torchrun (or torch.distributed.run in older
+PyTorch versions). torchrun handles process creation, environment variable setup, and error
+handling. It's the recommended launcher for most cases.
+Chapter 3
+118

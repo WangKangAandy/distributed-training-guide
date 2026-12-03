@@ -1,0 +1,35 @@
+The script creates the cluster, installs the NVIDIA device plugin, sets up llm-d, and deploys
+both models. Check deployment status:
+$ kubectl get pods
+NAME                                    READY   STATUS    AGE
+vllm-llama-32-1b                        1/1     Running   5m
+vllm-qwen2-5-0-5b                       1/1     Running   3m
+Each model is configured 
+idx_7681a7a5through a Helm values file (llama‑3.2‑1b‑values.yaml, 
+qwen2.5‑0.5b‑values.yaml) that specifies the model artifact location, GPU requirements, and
+replica count. The key configuration is the modelArtifacts section that tells llm-d where to
+fetch the model:
+modelArtifacts:
+uri: "hf://meta-llama/Llama-3.2-1B-Instruct"
+name: "meta-llama/Llama-3.2-1B-Instruct"
+Test the deployments by port-forwarding to each service:
+kubectl port-forward svc/vllm-llama-32-1b 8001:8000 &
+kubectl port-forward svc/vllm-qwen2-5-0-5b 8002:8000 &
+# Request Llama model
+$ curl http://localhost:8001/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "meta-llama/Llama-3.2-1B-Instruct",
+       "messages": [{"role": "user", "content": "Hello!"}]}'
+{"id":"chatcmpl-...","object":"chat.completion","created":...,
+"model":"meta-llama/Llama-3.2-1B-Instruct","choices":[{"index":0,
+"message":{"role":"assistant","content":"Hello! How can I help you today?"}...
+# Request Qwen model
+$ curl http://localhost:8002/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "Qwen/Qwen2.5-0.5B-Instruct",
+       "messages": [{"role": "user", "content": "Hello!"}]}'
+{"id":"chatcmpl-...","object":"chat.completion","created":...,
+"model":"Qwen/Qwen2.5-0.5B-Instruct","choices":[{"index":0,
+"message":{"role":"assistant","content":"Hello! How can I assist you?"}...
+Chapter 9
+438

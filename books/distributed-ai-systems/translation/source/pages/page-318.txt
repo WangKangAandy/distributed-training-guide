@@ -1,0 +1,8 @@
+Figure 6.3: Prefill stage
+The decode phase and its inefficiencies
+After prefill completes, the model 
+idx_2d2d1400enters the decode phase. Here, tokens are generated one at a
+time in an autoregressive loop: generate token Y0, feed it back as input, generate Y1, and so on
+until an end-of-sequence token or maximum length is reached.
+281
+Distributed Inference and vLLM

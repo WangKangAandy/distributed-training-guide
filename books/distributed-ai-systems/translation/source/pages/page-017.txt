@@ -1,0 +1,50 @@
+Wrong results or inconsistent gradients • 136
+CUDA out of memory • 137
+Performance issues • 139
+Network debugging • 141
+Profiling DDP performance
+................................................................................
+ 141
+Using torch.profiler.profile for DDP analysis • 141
+Analyzing Computation–Communication overlap • 145
+Profiling Multi-Node DDP • 146
+Optimizing DDP performance
+...........................................................................
+ 148
+Mixed precision training • 148
+Gradient accumulation • 149
+Communication overlap optimization • 150
+Tuning bucket sizes • 151
+Finding unused parameters • 151
+Static graph optimization • 152
+Checkpointing and resuming distributed jobs
+....................................................
+ 152
+Saving checkpoints • 153
+Loading checkpoints • 153
+Saving RNG state for reproducibility • 154
+Atomic checkpointing • 155
+Checkpointing best practices • 155
+Advanced DDP features
+.....................................................................................
+ 156
+Gradient hooks • 156
+Communication hooks • 156
+Handling uneven inputs with join() • 157
+Best practices and common patterns
+..................................................................
+ 158
+Elastic data parallelism
+....................................................................................
+ 160
+How elastic training works • 160
+Launching elastic training • 161
+When to use elastic training • 162
+Complete example: DDP with a transformer
+.......................................................
+ 162
+Summary
+..........................................................................................................
+ 162
+Table of Contents
+xvi

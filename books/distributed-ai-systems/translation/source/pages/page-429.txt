@@ -1,0 +1,36 @@
+Profiling distributed training
+When your training is slower than 
+idx_859669fcexpected, profiling helps identify where time is being spent.
+PyTorch's built-in profiler integrates seamlessly with SLURM jobs—you just need to be
+mindful that multiple ranks are running simultaneously.
+The basic approach is to wrap a few training steps with the profiler context manager:
+from torch.profiler import profile, record_function, ProfilerActivity
+with profile(
+    activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
+    record_shapes=True,
+    profile_memory=True,
+    with_stack=True,
+) as prof:
+# Profile a few training steps
+for step in range(5):
+with record_function("forward"):
+            output = model(input)
+with record_function("backward"):
+            loss.backward()
+with record_function("optimizer"):
+            optimizer.step()
+# Save trace (only on rank 0 to avoid file conflicts)
+if dist.get_rank() == 0:
+    prof.export_chrome_trace("trace.json")
+print(prof.key_averages().table(sort_by="cuda_time_total", row_limit=10))
+The record_function context managers add named regions to your trace, making it easier to
+identify which phase of training is the bottleneck. The with_stack=True option captures
+Python call stacks, which helps trace performance issues back to specific lines of code.
+The exported trace file can be viewed in Chrome's chrome://tracing or in TensorBoard. For
+distributed training, pay particular attention to communication operations in the trace. If you
+see ncclAllReduce or similar collective operations dominating your profile, you likely have a
+communication bottleneck. Common remedies include increasing batch size to improve the
+computation-to-communication ratio, using gradient accumulation to reduce synchronization
+frequency, or enabling communication-computation overlap if your framework supports it.
+Chapter 8
+392

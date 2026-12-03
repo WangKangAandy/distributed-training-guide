@@ -1,0 +1,48 @@
+Why edge AI matters now
+The case for edge AI
+idx_cbe6913b is compelling. Latency drops from hundreds of milliseconds to single
+digits when you eliminate network round-trips. Privacy improves dramatically when data
+never leaves the device. Costs decrease when you're not paying per-token for cloud inference.
+And offline capability opens entirely new use cases.
+What changed to make this practical? Three things converged. First, model architectures got
+more efficient. Sub-billion parameter models now handle practical tasks that previously
+required 7B+ models. Second, quantization techniques matured. Going from 16-bit to 4-bit
+reduces both storage and memory traffic by 4x, with minimal quality loss using methods like
+GPTQ[6] and AWQ[7]. Third, hardware improved. Mobile NPUs are now capable enough to run
+these quantized models at acceptable speeds.
+But there's a subtlety here that's often missed. The bottleneck on mobile devices isn't compute
+—it's memory bandwidth. Phones move on the order of 50-90 GB/s; H100-class datacenter
+GPUs move terabytes per second—a gap of 30-50× in the usual comparison, wider against
+H200, narrower against older cards like the V100. Quantization matters because it cuts the
+bytes crossing that bus every forward pass, not just the weights stored on disk.
+Practical On-device models
+The landscape of edge-capable models idx_5d292cca has matured rapidly:
+Model
+Parameters
+Memory
+Use Cases
+Gemma 3n
+5B/8B
+2–3GB
+General assistant
+Llama 3.2
+1B/3B
+1–2GB
+Text tasks
+Phi-4 mini
+3.8B
+2GB
+Reasoning
+Qwen2.5
+0.5B-1.5B
+<1GB
+Lightweight tasks
+Google's Gemma 3n uses Per-Layer Embeddings to run 5B and 8B parameter models with the
+memory footprint of 2B and 4B models respectively—about 2-3GB total. Meta's Llama 3.2
+offers 1B and 3B variants specifically designed for edge deployment. Microsoft's Phi-4 mini
+packs strong reasoning capability into 3.8B parameters. Alibaba's Qwen2.5 ranges from 0.5B to
+1.5B for the lightest-weight tasks.
+The key insight is that architecture and training quality matter more than raw size at small
+scales. A well-trained 1B model can outperform a poorly trained 3B model on many tasks.
+Chapter 11
+476

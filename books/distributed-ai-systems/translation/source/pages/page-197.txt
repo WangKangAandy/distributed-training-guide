@@ -1,0 +1,42 @@
+Elastic data parallelism
+Elastic data parallelism extends 
+idx_20495f5fdata-parallel training with fault tolerance and optional
+elasticity. In standard DDP, a single node or process failure brings down the entire job. Long-
+running or multi-day training on shared or preemptible clusters often cannot afford that: you
+want the run to recover from failures and, in some environments, to scale the number of
+workers up or down as nodes join or leave. Elastic data parallelism addresses that by adding a 
+process and fault-tolerance layer around the same gradient-synchronization logic that DDP
+already provides.
+In PyTorch this process layer is built into torchrun. It starts and monitors worker processes,
+detects crashes, and re-runs a coordination step 
+idx_7b07ba72called rendezvous so that a new worker group
+can form—with the same or a different number of nodes. Gradient synchronization is still
+performed by DDP inside each worker; the elastic layer does not implement AllReduce or any
+training logic. It only manages process lifecycle and recovery. So in practice, elastic data
+parallelism is DDP (gradient sync) plus the fault-tolerant process management that torchrun
+provides when you enable it.
+You launch with the same tool you have been using: torchrun. Without any elastic or
+rendezvous options, it behaves as a static launcher and your job is ordinary DDP. When you
+add ‑‑max‑restarts, ‑‑rdzv‑id, ‑‑rdzv‑backend, and ‑‑rdzv‑endpoint—and optionally a
+node range such as ‑‑nnodes=MIN:MAX—you enable fault tolerance or elasticity. If a rank
+crashes, the launcher stops all workers, runs rendezvous again, respawns the worker group,
+and invokes your training script once more. If your script loads and saves checkpoints, training
+can resumeidx_27290b37 from the last saved state; DDP itself is unaware of the restart. Two modes are 
+idx_51e91e58available: fault-tolerant (fixed number of nodes; workers are restarted up to ‑‑max‑restarts,
+world size unchanged) and elastic (‑‑nnodes=MIN:MAX, so nodes can leave or join and world
+size can change between runs). For the full API, launch options, and implementation details,
+see the
+idx_9849db08 official Torch Distributed Elastic (TDE) documentation.[1]
+How elastic training works
+Workers
+idx_4192231d are formed through rendezvous. Nodes contact a rendezvous endpoint (for example,
+a host, and port where the c10d backend is running) and wait until the required number of
+participants is reached—for elastic jobs, any number between MIN and MAX. The rendezvous
+then completes and each process receives a global RANK and WORLD_SIZE. These values can
+change after a restart or a membership change, so the training script must not hard-code
+assumptions about them; when world size changes, effective global batch size changes too
+(per-rank batch × world size), which shifts gradient noise and step-based learning-rate
+schedules—loss spikes right after a resize are often this dynamics, not a 
+idx_7b7b5cbfDDP bug. Each node 
+Chapter 3
+160

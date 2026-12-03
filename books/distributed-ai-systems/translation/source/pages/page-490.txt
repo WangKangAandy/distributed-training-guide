@@ -1,0 +1,39 @@
+hardware they need "to be safe," doubling infrastructure costs without improving
+performance.
+Unidentified bottlenecks: A training job runs for two weeks on 64 GPUs. Post-hoc
+analysis reveals that GPU utilization averaged only 45%—data loading was the
+bottleneck, not compute. A $50 SSD upgrade would have saved 10,000 in wasted GPU
+time.
+Production SLA violations: An inference service passes load testing with synthetic
+prompts averaging 100 tokens. In production, real user queries include long documents
+that trigger different code paths. P99 latency spikes to 500ms—2.5x the promised SLA.
+This chapter establishes systematic, reproducible measurement practices that address these
+challenges. We begin with the metrics that matter for distributed systems, then progress
+through profiling tools, accuracy evaluation, network diagnostics, and scaling analysis.
+Benchmarking fundamentals
+Before diving into specific tools, let's establish the foundational concepts that apply to all
+distributed AI benchmarking—whether for
+idx_060167d6 training or inference.
+Understanding percentile latencies
+For any performance measurement, percentile
+idx_b459a9ab latencies matter more than averages. The P50
+(median) represents typical 
+idx_e59243f5behavior, P95 is often the SLA target, and P99 captures worst-case
+performance that affects user experience. A system with 80ms average latency but 500ms P99
+creates frustrated users—those slow requests matter.
+Efficiency metrics
+Raw performance numbers tell only
+idx_b85235c7 part of the story. A system that processes 10,000 samples
+per second sounds impressive—until you learn it requires 64 GPUs to achieve that throughput.
+Efficiency metricsidx_18868335 bridge this gap.
+• 
+• 
+Why P99 Matters More Than Average
+Average latency can be misleading. Consider two systems: System A has 100ms average
+latency with all requests between 90-110ms. System B has 80ms average latency, but
+5% of requests take 500ms. System B has better average latency but worse user
+experience—those 5% of slow requests create frustrated users and potential timeouts.
+Always report P95 and P99 alongside averages.
+Note
+453
+Distributed Benchmarking and Performance Optimization

@@ -1,0 +1,38 @@
+# Forward and backward pass
+x = torch.randn(32, 10).cuda()
+y = torch.randn(32, 1).cuda()
+output = model(x)
+loss = loss_fn(output, y)
+loss.backward()
+# Average gradients across ranks
+average_gradients(model, world_size=2)
+# Verify gradients are averaged (should be same on all ranks after all_reduce)
+print(f"Gradient on rank {rank}: {model.weight.grad}")
+Broadcast with verification
+Implement a function that broadcasts a tensor from rank 0 to all other ranks and verifies the
+result.
+Requirements:
+Function signature: broadcast_and_verify(tensor, root=0)
+If current rank is root: create or use the provided tensor
+If current rank is not root: create a zero tensor of the same shape
+Use dist.broadcast() to send data from root to all ranks
+After broadcast, verify that all ranks have identical data
+Return the broadcasted tensor and a boolean indicating if verification passed
+Test your function:
+import torch
+import torch.distributed as dist
+rank = dist.get_rank()
+world_size = dist.get_world_size()
+if rank == 0:
+# Root rank creates data
+    data = torch.tensor([1.0, 2.0, 3.0, 4.0, 5.0], device='cuda')
+else:
+    data = None
+• 
+• 
+• 
+• 
+• 
+• 
+53
+Introduction to Modern Distributed AI

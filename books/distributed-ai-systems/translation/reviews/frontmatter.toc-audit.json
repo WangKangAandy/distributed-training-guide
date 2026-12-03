@@ -1,0 +1,5916 @@
+{
+  "source_sha256": "004bb6ccf8353c77c066bb90acfacb2766bed383c36a380ed804a2d0577d1ed0",
+  "manuscript_sha256": "57246fdbb67c0ad87fc1bafa38053b629fb058088bad063084188dd942e2cb06",
+  "entries": [
+    {
+      "pdf_page": 12,
+      "index": 1,
+      "source": "Preface xxxi",
+      "chinese": "## 前言（Preface） — xxxi",
+      "heading_level": 2,
+      "original_page": "xxxi",
+      "nameddest": "h1_1",
+      "target_pdf_page": 32
+    },
+    {
+      "pdf_page": 12,
+      "index": 2,
+      "source": "Free benefits with your book xxxv",
+      "chinese": "### 随书免费福利（Free benefits with your book） — xxxv",
+      "heading_level": 3,
+      "original_page": "xxxv",
+      "nameddest": "h1_9",
+      "target_pdf_page": 36
+    },
+    {
+      "pdf_page": 12,
+      "index": 3,
+      "source": "Chapter 1: Introduction to Modern Distributed AI 1",
+      "chinese": "## 第 1 章：现代分布式 AI 简介（Chapter 1: Introduction to Modern Distributed AI）— 1",
+      "heading_level": 2,
+      "original_page": "1",
+      "nameddest": "h1_12",
+      "target_pdf_page": 38
+    },
+    {
+      "pdf_page": 12,
+      "index": 4,
+      "source": "Overview 1",
+      "chinese": "### 概述（Overview）— 1",
+      "heading_level": 3,
+      "original_page": "1",
+      "nameddest": "h1_14",
+      "target_pdf_page": 38
+    },
+    {
+      "pdf_page": 12,
+      "index": 5,
+      "source": "Why modern AI requires distribution 2",
+      "chinese": "### 为什么现代 AI 需要分布式系统（Why modern AI requires distribution）— 2",
+      "heading_level": 3,
+      "original_page": "2",
+      "nameddest": "h1_15",
+      "target_pdf_page": 39
+    },
+    {
+      "pdf_page": 12,
+      "index": 6,
+      "source": "The scale challenge • 4",
+      "chinese": "#### 规模挑战（The scale challenge）— 4",
+      "heading_level": 4,
+      "original_page": "4",
+      "nameddest": "h2_16",
+      "target_pdf_page": 41
+    },
+    {
+      "pdf_page": 12,
+      "index": 7,
+      "source": "Estimating model resource requirements • 5",
+      "chinese": "#### 估算模型资源需求（Estimating model resource requirements）— 5",
+      "heading_level": 4,
+      "original_page": "5",
+      "nameddest": "h2_17",
+      "target_pdf_page": 42
+    },
+    {
+      "pdf_page": 12,
+      "index": 8,
+      "source": "Training memory requirements • 6",
+      "chinese": "##### 训练内存需求（Training memory requirements）— 6",
+      "heading_level": 5,
+      "original_page": "6",
+      "nameddest": "h3_18",
+      "target_pdf_page": 43
+    },
+    {
+      "pdf_page": 12,
+      "index": 9,
+      "source": "Inference memory requirements • 16",
+      "chinese": "##### 推理内存需求（Inference memory requirements）— 16",
+      "heading_level": 5,
+      "original_page": "16",
+      "nameddest": "h3_19",
+      "target_pdf_page": 53
+    },
+    {
+      "pdf_page": 12,
+      "index": 10,
+      "source": "GPU requirements estimation • 17",
+      "chinese": "##### GPU 需求估算（GPU requirements estimation）— 17",
+      "heading_level": 5,
+      "original_page": "17",
+      "nameddest": "h3_20",
+      "target_pdf_page": 54
+    },
+    {
+      "pdf_page": 12,
+      "index": 11,
+      "source": "Real-World considerations • 17",
+      "chinese": "##### 现实世界的考量（Real-World considerations）— 17",
+      "heading_level": 5,
+      "original_page": "17",
+      "nameddest": "h3_21",
+      "target_pdf_page": 54
+    },
+    {
+      "pdf_page": 12,
+      "index": 12,
+      "source": "The evolution from classic ML to foundation models • 18",
+      "chinese": "#### 从经典 ML 到基础模型的演进（The evolution from classic ML to foundation models）— 18",
+      "heading_level": 4,
+      "original_page": "18",
+      "nameddest": "h2_22",
+      "target_pdf_page": 55
+    },
+    {
+      "pdf_page": 12,
+      "index": 13,
+      "source": "The modern AI model lifecycle 19",
+      "chinese": "### 现代 AI 模型生命周期（The modern AI model lifecycle）— 19",
+      "heading_level": 3,
+      "original_page": "19",
+      "nameddest": "h1_23",
+      "target_pdf_page": 56
+    },
+    {
+      "pdf_page": 12,
+      "index": 14,
+      "source": "Training: the learning phase • 20",
+      "chinese": "#### 训练：学习阶段（Training: the learning phase）— 20",
+      "heading_level": 4,
+      "original_page": "20",
+      "nameddest": "h2_24",
+      "target_pdf_page": 57
+    },
+    {
+      "pdf_page": 12,
+      "index": 15,
+      "source": "Inference: the prediction/generation phase • 20",
+      "chinese": "#### 推理：预测/生成阶段（Inference: the prediction/generation phase）— 20",
+      "heading_level": 4,
+      "original_page": "20",
+      "nameddest": "h2_25",
+      "target_pdf_page": 57
+    },
+    {
+      "pdf_page": 12,
+      "index": 16,
+      "source": "Serving: the production system • 21",
+      "chinese": "#### 服务：生产系统（Serving: the production system）— 21",
+      "heading_level": 4,
+      "original_page": "21",
+      "nameddest": "h2_26",
+      "target_pdf_page": 58
+    },
+    {
+      "pdf_page": 12,
+      "index": 17,
+      "source": "Decision framework: when do you need distributed systems? 21",
+      "chinese": "### 决策框架：何时需要分布式系统？（Decision framework: when do you need distributed systems?）— 21",
+      "heading_level": 3,
+      "original_page": "21",
+      "nameddest": "h1_27",
+      "target_pdf_page": 58
+    },
+    {
+      "pdf_page": 12,
+      "index": 18,
+      "source": "Decision tree: quick reference • 22",
+      "chinese": "#### 决策树：快速参考（Decision tree: quick reference）— 22",
+      "heading_level": 4,
+      "original_page": "22",
+      "nameddest": "h2_28",
+      "target_pdf_page": 59
+    },
+    {
+      "pdf_page": 12,
+      "index": 19,
+      "source": "Understanding the decision tree • 22",
+      "chinese": "#### 理解决策树（Understanding the decision tree）— 22",
+      "heading_level": 4,
+      "original_page": "22",
+      "nameddest": "h2_29",
+      "target_pdf_page": 59
+    },
+    {
+      "pdf_page": 12,
+      "index": 20,
+      "source": "Hands-On: running distributed training 23",
+      "chinese": "### 动手实践：运行分布式训练（Hands-On: running distributed training）— 23",
+      "heading_level": 3,
+      "original_page": "23",
+      "nameddest": "h1_30",
+      "target_pdf_page": 60
+    },
+    {
+      "pdf_page": 12,
+      "index": 21,
+      "source": "Environment setup • 24",
+      "chinese": "#### 环境设置（Environment setup）— 24",
+      "heading_level": 4,
+      "original_page": "24",
+      "nameddest": "h2_31",
+      "target_pdf_page": 61
+    },
+    {
+      "pdf_page": 12,
+      "index": 22,
+      "source": "Single-GPU baseline • 25",
+      "chinese": "#### 单 GPU 基线（Single-GPU baseline）— 25",
+      "heading_level": 4,
+      "original_page": "25",
+      "nameddest": "h2_32",
+      "target_pdf_page": 62
+    },
+    {
+      "pdf_page": 12,
+      "index": 23,
+      "source": "Multi-GPU distributed training • 26",
+      "chinese": "#### 多 GPU 分布式训练（Multi-GPU distributed training）— 26",
+      "heading_level": 4,
+      "original_page": "26",
+      "nameddest": "h2_33",
+      "target_pdf_page": 63
+    },
+    {
+      "pdf_page": 12,
+      "index": 24,
+      "source": "Extended training: CIFAR-10 with 20 epochs • 28",
+      "chinese": "#### 扩展训练：CIFAR-10，20 个 epoch（Extended training: CIFAR-10 with 20 epochs）— 28",
+      "heading_level": 4,
+      "original_page": "28",
+      "nameddest": "h2_34",
+      "target_pdf_page": 65
+    },
+    {
+      "pdf_page": 12,
+      "index": 25,
+      "source": "Distributed inference: throughput scaling • 30",
+      "chinese": "#### 分布式推理：吞吐量扩展（Distributed inference: throughput scaling）— 30",
+      "heading_level": 4,
+      "original_page": "30",
+      "nameddest": "h2_35",
+      "target_pdf_page": 67
+    },
+    {
+      "pdf_page": 12,
+      "index": 26,
+      "source": "Distributed AI fundamentals with PyTorch 31",
+      "chinese": "### 使用 PyTorch 掌握分布式 AI 基础（Distributed AI fundamentals with PyTorch）— 31",
+      "heading_level": 3,
+      "original_page": "31",
+      "nameddest": "h1_36",
+      "target_pdf_page": 68
+    },
+    {
+      "pdf_page": 13,
+      "index": 1,
+      "source": "The distributed AI stack • 31",
+      "chinese": "#### 分布式 AI 技术栈（The distributed AI stack）— 31",
+      "heading_level": 4,
+      "original_page": "31",
+      "nameddest": "h2_37",
+      "target_pdf_page": 68
+    },
+    {
+      "pdf_page": 13,
+      "index": 2,
+      "source": "Process Groups and Ranks • 34",
+      "chinese": "#### 进程组与秩（Process Groups and Ranks）— 34",
+      "heading_level": 4,
+      "original_page": "34",
+      "nameddest": "h2_38",
+      "target_pdf_page": 71
+    },
+    {
+      "pdf_page": 13,
+      "index": 3,
+      "source": "Initializing the process group • 34",
+      "chinese": "#### 初始化进程组（Initializing the process group）— 34",
+      "heading_level": 4,
+      "original_page": "34",
+      "nameddest": "h2_39",
+      "target_pdf_page": 71
+    },
+    {
+      "pdf_page": 13,
+      "index": 4,
+      "source": "Collective operations • 36",
+      "chinese": "#### 集合通信操作（Collective operations）— 36",
+      "heading_level": 4,
+      "original_page": "36",
+      "nameddest": "h2_40",
+      "target_pdf_page": 73
+    },
+    {
+      "pdf_page": 13,
+      "index": 5,
+      "source": "AllReduce • 36",
+      "chinese": "##### AllReduce — 36",
+      "heading_level": 5,
+      "original_page": "36",
+      "nameddest": "h3_41",
+      "target_pdf_page": 73
+    },
+    {
+      "pdf_page": 13,
+      "index": 6,
+      "source": "AllGather • 37",
+      "chinese": "##### AllGather — 37",
+      "heading_level": 5,
+      "original_page": "37",
+      "nameddest": "h3_42",
+      "target_pdf_page": 74
+    },
+    {
+      "pdf_page": 13,
+      "index": 7,
+      "source": "Broadcast • 39",
+      "chinese": "##### Broadcast — 39",
+      "heading_level": 5,
+      "original_page": "39",
+      "nameddest": "h3_43",
+      "target_pdf_page": 76
+    },
+    {
+      "pdf_page": 13,
+      "index": 8,
+      "source": "Reduce • 40",
+      "chinese": "##### Reduce — 40",
+      "heading_level": 5,
+      "original_page": "40",
+      "nameddest": "h3_44",
+      "target_pdf_page": 77
+    },
+    {
+      "pdf_page": 13,
+      "index": 9,
+      "source": "Gather • 42",
+      "chinese": "##### Gather — 42",
+      "heading_level": 5,
+      "original_page": "42",
+      "nameddest": "h3_45",
+      "target_pdf_page": 79
+    },
+    {
+      "pdf_page": 13,
+      "index": 10,
+      "source": "Scatter • 43",
+      "chinese": "##### Scatter — 43",
+      "heading_level": 5,
+      "original_page": "43",
+      "nameddest": "h3_46",
+      "target_pdf_page": 80
+    },
+    {
+      "pdf_page": 13,
+      "index": 11,
+      "source": "ReduceScatter • 45",
+      "chinese": "##### ReduceScatter — 45",
+      "heading_level": 5,
+      "original_page": "45",
+      "nameddest": "h3_47",
+      "target_pdf_page": 82
+    },
+    {
+      "pdf_page": 13,
+      "index": 12,
+      "source": "AlltoAll • 46",
+      "chinese": "##### AlltoAll — 46",
+      "heading_level": 5,
+      "original_page": "46",
+      "nameddest": "h3_48",
+      "target_pdf_page": 83
+    },
+    {
+      "pdf_page": 13,
+      "index": 13,
+      "source": "Choosing the right operation • 48",
+      "chinese": "##### 选择正确的操作（Choosing the right operation）— 48",
+      "heading_level": 5,
+      "original_page": "48",
+      "nameddest": "h3_49",
+      "target_pdf_page": 85
+    },
+    {
+      "pdf_page": 13,
+      "index": 14,
+      "source": "DistributedDataParallel (DDP) • 48",
+      "chinese": "#### DistributedDataParallel（DDP）— 48",
+      "heading_level": 4,
+      "original_page": "48",
+      "nameddest": "h2_50",
+      "target_pdf_page": 85
+    },
+    {
+      "pdf_page": 13,
+      "index": 15,
+      "source": "DistributedSampler • 49",
+      "chinese": "#### DistributedSampler — 49",
+      "heading_level": 4,
+      "original_page": "49",
+      "nameddest": "h2_51",
+      "target_pdf_page": 86
+    },
+    {
+      "pdf_page": 13,
+      "index": 16,
+      "source": "Launching distributed jobs • 50",
+      "chinese": "#### 启动分布式作业（Launching distributed jobs）— 50",
+      "heading_level": 4,
+      "original_page": "50",
+      "nameddest": "h2_52",
+      "target_pdf_page": 87
+    },
+    {
+      "pdf_page": 13,
+      "index": 17,
+      "source": "Code summary 50",
+      "chinese": "### 代码总结（Code summary）— 50",
+      "heading_level": 3,
+      "original_page": "50",
+      "nameddest": "h1_53",
+      "target_pdf_page": 87
+    },
+    {
+      "pdf_page": 13,
+      "index": 18,
+      "source": "References 51",
+      "chinese": "### 参考文献（References）— 51",
+      "heading_level": 3,
+      "original_page": "51",
+      "nameddest": "h1_54",
+      "target_pdf_page": 88
+    },
+    {
+      "pdf_page": 13,
+      "index": 19,
+      "source": "Exercises 51",
+      "chinese": "### 练习（Exercises）— 51",
+      "heading_level": 3,
+      "original_page": "51",
+      "nameddest": "h1_55",
+      "target_pdf_page": 88
+    },
+    {
+      "pdf_page": 13,
+      "index": 20,
+      "source": "Process group initialization • 51",
+      "chinese": "#### 进程组初始化（Process group initialization）— 51",
+      "heading_level": 4,
+      "original_page": "51",
+      "nameddest": "h2_56",
+      "target_pdf_page": 88
+    },
+    {
+      "pdf_page": 13,
+      "index": 21,
+      "source": "Manual AllReduce implementation • 52",
+      "chinese": "#### 手动实现 AllReduce（Manual AllReduce implementation）— 52",
+      "heading_level": 4,
+      "original_page": "52",
+      "nameddest": "h2_57",
+      "target_pdf_page": 89
+    },
+    {
+      "pdf_page": 13,
+      "index": 22,
+      "source": "Broadcast with verification • 53",
+      "chinese": "#### 带验证的 Broadcast（Broadcast with verification）— 53",
+      "heading_level": 4,
+      "original_page": "53",
+      "nameddest": "h2_58",
+      "target_pdf_page": 90
+    },
+    {
+      "pdf_page": 13,
+      "index": 23,
+      "source": "DistributedSampler wrapper • 54",
+      "chinese": "#### DistributedSampler 封装器（DistributedSampler wrapper）— 54",
+      "heading_level": 4,
+      "original_page": "54",
+      "nameddest": "h2_59",
+      "target_pdf_page": 91
+    },
+    {
+      "pdf_page": 13,
+      "index": 24,
+      "source": "Gradient synchronization timing • 55",
+      "chinese": "#### 梯度同步计时（Gradient synchronization timing）— 55",
+      "heading_level": 4,
+      "original_page": "55",
+      "nameddest": "h2_60",
+      "target_pdf_page": 92
+    },
+    {
+      "pdf_page": 13,
+      "index": 25,
+      "source": "Expected learning outcomes • 56",
+      "chinese": "#### 预期学习成果（Expected learning outcomes）— 56",
+      "heading_level": 4,
+      "original_page": "56",
+      "nameddest": "h2_61",
+      "target_pdf_page": 93
+    },
+    {
+      "pdf_page": 13,
+      "index": 26,
+      "source": "Chapter 2: GPU Hardware, Networking, and Parallelism Strategies 57",
+      "chinese": "## 第 2 章：GPU 硬件、网络与并行策略（Chapter 2: GPU Hardware, Networking, and Parallelism Strategies）— 57",
+      "heading_level": 2,
+      "original_page": "57",
+      "nameddest": "h1_63",
+      "target_pdf_page": 94
+    },
+    {
+      "pdf_page": 13,
+      "index": 27,
+      "source": "Computational power: AI clusters and metrics 57",
+      "chinese": "### 计算能力：AI 集群与指标（Computational power: AI clusters and metrics）— 57",
+      "heading_level": 3,
+      "original_page": "57",
+      "nameddest": "h1_65",
+      "target_pdf_page": 94
+    },
+    {
+      "pdf_page": 13,
+      "index": 28,
+      "source": "What is computational power? • 57",
+      "chinese": "#### 什么是计算能力？（What is computational power?）— 57",
+      "heading_level": 4,
+      "original_page": "57",
+      "nameddest": "h2_66",
+      "target_pdf_page": 94
+    },
+    {
+      "pdf_page": 13,
+      "index": 29,
+      "source": "Why clusters? • 59",
+      "chinese": "#### 为什么需要集群？（Why clusters?）— 59",
+      "heading_level": 4,
+      "original_page": "59",
+      "nameddest": "h2_67",
+      "target_pdf_page": 96
+    },
+    {
+      "pdf_page": 13,
+      "index": 30,
+      "source": "AI clusters: built for training and inference • 60",
+      "chinese": "#### AI 集群：为训练和推理而构建（AI clusters: built for training and inference）— 60",
+      "heading_level": 4,
+      "original_page": "60",
+      "nameddest": "h2_68",
+      "target_pdf_page": 97
+    },
+    {
+      "pdf_page": 13,
+      "index": 31,
+      "source": "Key metrics for AI clusters • 61",
+      "chinese": "#### AI 集群的关键指标（Key metrics for AI clusters）— 61",
+      "heading_level": 4,
+      "original_page": "61",
+      "nameddest": "h2_69",
+      "target_pdf_page": 98
+    },
+    {
+      "pdf_page": 14,
+      "index": 1,
+      "source": "Central Processing Unit (CPU) 64",
+      "chinese": "### 中央处理器（CPU）（Central Processing Unit (CPU)）— 64",
+      "heading_level": 3,
+      "original_page": "64",
+      "nameddest": "h1_70",
+      "target_pdf_page": 101
+    },
+    {
+      "pdf_page": 14,
+      "index": 2,
+      "source": "CPU Architecture Basics • 64",
+      "chinese": "#### CPU 架构基础（CPU Architecture Basics）— 64",
+      "heading_level": 4,
+      "original_page": "64",
+      "nameddest": "h2_71",
+      "target_pdf_page": 101
+    },
+    {
+      "pdf_page": 14,
+      "index": 3,
+      "source": "CPU-GPU Interaction • 65",
+      "chinese": "#### CPU-GPU 交互（CPU-GPU Interaction）— 65",
+      "heading_level": 4,
+      "original_page": "65",
+      "nameddest": "h2_72",
+      "target_pdf_page": 102
+    },
+    {
+      "pdf_page": 14,
+      "index": 4,
+      "source": "NUMA and CPU affinity • 65",
+      "chinese": "#### NUMA 与 CPU 亲和性（NUMA and CPU affinity）— 65",
+      "heading_level": 4,
+      "original_page": "65",
+      "nameddest": "h2_73",
+      "target_pdf_page": 102
+    },
+    {
+      "pdf_page": 14,
+      "index": 5,
+      "source": "CPU requirements for distributed training • 66",
+      "chinese": "#### 分布式训练的 CPU 需求（CPU requirements for distributed training）— 66",
+      "heading_level": 4,
+      "original_page": "66",
+      "nameddest": "h2_74",
+      "target_pdf_page": 103
+    },
+    {
+      "pdf_page": 14,
+      "index": 6,
+      "source": "Graphics Processing Unit (GPU) 66",
+      "chinese": "### 图形处理器（GPU）（Graphics Processing Unit (GPU)）— 66",
+      "heading_level": 3,
+      "original_page": "66",
+      "nameddest": "h1_75",
+      "target_pdf_page": 103
+    },
+    {
+      "pdf_page": 14,
+      "index": 7,
+      "source": "Understanding GPU memory and compute architecture • 66",
+      "chinese": "#### 理解 GPU 内存与计算架构（Understanding GPU memory and compute architecture）— 66",
+      "heading_level": 4,
+      "original_page": "66",
+      "nameddest": "h2_76",
+      "target_pdf_page": 103
+    },
+    {
+      "pdf_page": 14,
+      "index": 8,
+      "source": "Key architecture milestones • 69",
+      "chinese": "#### 关键架构里程碑（Key architecture milestones）— 69",
+      "heading_level": 4,
+      "original_page": "69",
+      "nameddest": "h2_77",
+      "target_pdf_page": 106
+    },
+    {
+      "pdf_page": 14,
+      "index": 9,
+      "source": "What these numbers mean for training • 69",
+      "chinese": "#### 这些数字对训练意味着什么（What these numbers mean for training）— 69",
+      "heading_level": 4,
+      "original_page": "69",
+      "nameddest": "h2_78",
+      "target_pdf_page": 106
+    },
+    {
+      "pdf_page": 14,
+      "index": 10,
+      "source": "Graphics Processing Unit (GPU) product families • 70",
+      "chinese": "#### 图形处理器（GPU）产品系列（Graphics Processing Unit (GPU) product families）— 70",
+      "heading_level": 4,
+      "original_page": "70",
+      "nameddest": "h2_79",
+      "target_pdf_page": 107
+    },
+    {
+      "pdf_page": 14,
+      "index": 11,
+      "source": "Choosing the right GPU • 71",
+      "chinese": "#### 选择合适的 GPU（Choosing the right GPU）— 71",
+      "heading_level": 4,
+      "original_page": "71",
+      "nameddest": "h2_80",
+      "target_pdf_page": 108
+    },
+    {
+      "pdf_page": 14,
+      "index": 12,
+      "source": "Architecture features that matter • 71",
+      "chinese": "#### 重要的架构特性（Architecture features that matter）— 71",
+      "heading_level": 4,
+      "original_page": "71",
+      "nameddest": "h2_81",
+      "target_pdf_page": 108
+    },
+    {
+      "pdf_page": 14,
+      "index": 13,
+      "source": "Tensor Processing Unit (TPU) 72",
+      "chinese": "### 张量处理器（TPU）（Tensor Processing Unit (TPU)）— 72",
+      "heading_level": 3,
+      "original_page": "72",
+      "nameddest": "h1_82",
+      "target_pdf_page": 109
+    },
+    {
+      "pdf_page": 14,
+      "index": 14,
+      "source": "Why TPUs exist • 72",
+      "chinese": "#### TPU 为何存在（Why TPUs exist）— 72",
+      "heading_level": 4,
+      "original_page": "72",
+      "nameddest": "h2_83",
+      "target_pdf_page": 109
+    },
+    {
+      "pdf_page": 14,
+      "index": 15,
+      "source": "TPU architecture: systolic arrays • 73",
+      "chinese": "#### TPU 架构：脉动阵列（TPU architecture: systolic arrays）— 73",
+      "heading_level": 4,
+      "original_page": "73",
+      "nameddest": "h2_84",
+      "target_pdf_page": 110
+    },
+    {
+      "pdf_page": 14,
+      "index": 16,
+      "source": "TPU generations • 73",
+      "chinese": "#### TPU 代际（TPU generations）— 73",
+      "heading_level": 4,
+      "original_page": "73",
+      "nameddest": "h2_85",
+      "target_pdf_page": 110
+    },
+    {
+      "pdf_page": 14,
+      "index": 17,
+      "source": "TPU pod architecture • 73",
+      "chinese": "#### TPU pod 架构（TPU pod architecture）— 73",
+      "heading_level": 4,
+      "original_page": "73",
+      "nameddest": "h2_86",
+      "target_pdf_page": 110
+    },
+    {
+      "pdf_page": 14,
+      "index": 18,
+      "source": "TPU vs GPU: when to use which • 74",
+      "chinese": "#### TPU 与 GPU：何时使用哪一种（TPU vs GPU: when to use which）— 74",
+      "heading_level": 4,
+      "original_page": "74",
+      "nameddest": "h2_87",
+      "target_pdf_page": 111
+    },
+    {
+      "pdf_page": 14,
+      "index": 19,
+      "source": "TPU programming model • 75",
+      "chinese": "#### TPU 编程模型（TPU programming model）— 75",
+      "heading_level": 4,
+      "original_page": "75",
+      "nameddest": "h2_88",
+      "target_pdf_page": 112
+    },
+    {
+      "pdf_page": 14,
+      "index": 20,
+      "source": "Sparse core (since v4) • 75",
+      "chinese": "#### 稀疏核心（自 v4 起）（Sparse core (since v4)）— 75",
+      "heading_level": 4,
+      "original_page": "75",
+      "nameddest": "h2_89",
+      "target_pdf_page": 112
+    },
+    {
+      "pdf_page": 14,
+      "index": 21,
+      "source": "Neural Processing Unit (NPU) 76",
+      "chinese": "### 神经处理器（NPU）（Neural Processing Unit (NPU)）— 76",
+      "heading_level": 3,
+      "original_page": "76",
+      "nameddest": "h1_90",
+      "target_pdf_page": 113
+    },
+    {
+      "pdf_page": 14,
+      "index": 22,
+      "source": "What makes NPUs different • 76",
+      "chinese": "#### NPU 有何不同（What makes NPUs different）— 76",
+      "heading_level": 4,
+      "original_page": "76",
+      "nameddest": "h2_91",
+      "target_pdf_page": 113
+    },
+    {
+      "pdf_page": 14,
+      "index": 23,
+      "source": "NPU architecture: AI cores and memory • 77",
+      "chinese": "#### NPU 架构：AI 核心与内存（NPU architecture: AI cores and memory）— 77",
+      "heading_level": 4,
+      "original_page": "77",
+      "nameddest": "h2_92",
+      "target_pdf_page": 114
+    },
+    {
+      "pdf_page": 14,
+      "index": 24,
+      "source": "Training vs inference NPUs • 77",
+      "chinese": "#### 训练型与推理型 NPU（Training vs inference NPUs）— 77",
+      "heading_level": 4,
+      "original_page": "77",
+      "nameddest": "h2_93",
+      "target_pdf_page": 114
+    },
+    {
+      "pdf_page": 14,
+      "index": 25,
+      "source": "NPU software stack • 78",
+      "chinese": "#### NPU 软件栈（NPU software stack）— 78",
+      "heading_level": 4,
+      "original_page": "78",
+      "nameddest": "h2_94",
+      "target_pdf_page": 115
+    },
+    {
+      "pdf_page": 14,
+      "index": 26,
+      "source": "NPU vs. GPU: when to choose which • 78",
+      "chinese": "#### NPU 与 GPU：何时选择哪一种（NPU vs. GPU: when to choose which）— 78",
+      "heading_level": 4,
+      "original_page": "78",
+      "nameddest": "h2_95",
+      "target_pdf_page": 115
+    },
+    {
+      "pdf_page": 14,
+      "index": 27,
+      "source": "NPU interconnects and scaling • 78",
+      "chinese": "#### NPU 互连与扩展（NPU interconnects and scaling）— 78",
+      "heading_level": 4,
+      "original_page": "78",
+      "nameddest": "h2_96",
+      "target_pdf_page": 115
+    },
+    {
+      "pdf_page": 14,
+      "index": 28,
+      "source": "The NPU landscape • 79",
+      "chinese": "#### NPU 格局（The NPU landscape）— 79",
+      "heading_level": 4,
+      "original_page": "79",
+      "nameddest": "h2_97",
+      "target_pdf_page": 116
+    },
+    {
+      "pdf_page": 14,
+      "index": 29,
+      "source": "High-Speed interconnects: the network backbone 79",
+      "chinese": "### 高速互连：网络骨干（High-Speed interconnects: the network backbone）— 79",
+      "heading_level": 3,
+      "original_page": "79",
+      "nameddest": "h1_98",
+      "target_pdf_page": 116
+    },
+    {
+      "pdf_page": 14,
+      "index": 30,
+      "source": "Chip programming systems: SPMD and CUDA 81",
+      "chinese": "### 芯片编程系统：SPMD 与 CUDA（Chip programming systems: SPMD and CUDA）— 81",
+      "heading_level": 3,
+      "original_page": "81",
+      "nameddest": "h1_99",
+      "target_pdf_page": 118
+    },
+    {
+      "pdf_page": 14,
+      "index": 31,
+      "source": "Programming models vs. execution models • 81",
+      "chinese": "#### 编程模型与执行模型（Programming models vs. execution models）— 81",
+      "heading_level": 4,
+      "original_page": "81",
+      "nameddest": "h2_100",
+      "target_pdf_page": 118
+    },
+    {
+      "pdf_page": 14,
+      "index": 32,
+      "source": "SPMD: single program, multiple data • 81",
+      "chinese": "#### SPMD：单程序多数据（SPMD: single program, multiple data）— 81",
+      "heading_level": 4,
+      "original_page": "81",
+      "nameddest": "h2_101",
+      "target_pdf_page": 118
+    },
+    {
+      "pdf_page": 15,
+      "index": 1,
+      "source": "CUDA's execution model: SIMT • 82",
+      "chinese": "#### CUDA 的执行模型：SIMT（CUDA's execution model: SIMT）— 82",
+      "heading_level": 4,
+      "original_page": "82",
+      "nameddest": "h2_102",
+      "target_pdf_page": 119
+    },
+    {
+      "pdf_page": 15,
+      "index": 2,
+      "source": "Why SIMT over SIMD? • 83",
+      "chinese": "#### 为什么采用 SIMT 而非 SIMD？（Why SIMT over SIMD?）— 83",
+      "heading_level": 4,
+      "original_page": "83",
+      "nameddest": "h2_103",
+      "target_pdf_page": 120
+    },
+    {
+      "pdf_page": 15,
+      "index": 3,
+      "source": "CUDA thread indexing • 83",
+      "chinese": "#### CUDA 线程索引（CUDA thread indexing）— 83",
+      "heading_level": 4,
+      "original_page": "83",
+      "nameddest": "h2_104",
+      "target_pdf_page": 120
+    },
+    {
+      "pdf_page": 15,
+      "index": 4,
+      "source": "Memory hierarchy in CUDA • 84",
+      "chinese": "#### CUDA 中的内存层次结构（Memory hierarchy in CUDA）— 84",
+      "heading_level": 4,
+      "original_page": "84",
+      "nameddest": "h2_105",
+      "target_pdf_page": 121
+    },
+    {
+      "pdf_page": 15,
+      "index": 5,
+      "source": "How frameworks use CUDA • 84",
+      "chinese": "#### 框架如何使用 CUDA（How frameworks use CUDA）— 84",
+      "heading_level": 4,
+      "original_page": "84",
+      "nameddest": "h2_106",
+      "target_pdf_page": 121
+    },
+    {
+      "pdf_page": 15,
+      "index": 6,
+      "source": "SPMD in distributed training • 85",
+      "chinese": "#### 分布式训练中的 SPMD（SPMD in distributed training）— 85",
+      "heading_level": 4,
+      "original_page": "85",
+      "nameddest": "h2_107",
+      "target_pdf_page": 122
+    },
+    {
+      "pdf_page": 15,
+      "index": 7,
+      "source": "AMD and other alternatives • 85",
+      "chinese": "#### AMD 与其他替代方案（AMD and other alternatives）— 85",
+      "heading_level": 4,
+      "original_page": "85",
+      "nameddest": "h2_108",
+      "target_pdf_page": 122
+    },
+    {
+      "pdf_page": 15,
+      "index": 8,
+      "source": "Distributed communication: patterns and primitives 85",
+      "chinese": "### 分布式通信：模式与原语（Distributed communication: patterns and primitives）— 85",
+      "heading_level": 3,
+      "original_page": "85",
+      "nameddest": "h1_109",
+      "target_pdf_page": 122
+    },
+    {
+      "pdf_page": 15,
+      "index": 9,
+      "source": "Parallelism: core strategies 86",
+      "chinese": "### 并行：核心策略（Parallelism: core strategies）— 86",
+      "heading_level": 3,
+      "original_page": "86",
+      "nameddest": "h1_110",
+      "target_pdf_page": 123
+    },
+    {
+      "pdf_page": 15,
+      "index": 10,
+      "source": "Parallelism taxonomy table • 87",
+      "chinese": "#### 并行分类表（Parallelism taxonomy table）— 87",
+      "heading_level": 4,
+      "original_page": "87",
+      "nameddest": "h2_111",
+      "target_pdf_page": 124
+    },
+    {
+      "pdf_page": 15,
+      "index": 11,
+      "source": "The three questions for parallelism determination • 88",
+      "chinese": "#### 确定并行方式的三个问题（The three questions for parallelism determination）— 88",
+      "heading_level": 4,
+      "original_page": "88",
+      "nameddest": "h2_112",
+      "target_pdf_page": 125
+    },
+    {
+      "pdf_page": 15,
+      "index": 12,
+      "source": "Data parallelism: replicated and sharded • 89",
+      "chinese": "#### 数据并行：复制式与分片式（Data parallelism: replicated and sharded）— 89",
+      "heading_level": 4,
+      "original_page": "89",
+      "nameddest": "h2_113",
+      "target_pdf_page": 126
+    },
+    {
+      "pdf_page": 15,
+      "index": 13,
+      "source": "Model parallelism: compute sharding • 89",
+      "chinese": "#### 模型并行：计算分片（Model parallelism: compute sharding）— 89",
+      "heading_level": 4,
+      "original_page": "89",
+      "nameddest": "h2_114",
+      "target_pdf_page": 126
+    },
+    {
+      "pdf_page": 15,
+      "index": 14,
+      "source": "Combining Strategies • 90",
+      "chinese": "#### 组合策略（Combining Strategies）— 90",
+      "heading_level": 4,
+      "original_page": "90",
+      "nameddest": "h2_115",
+      "target_pdf_page": 127
+    },
+    {
+      "pdf_page": 15,
+      "index": 15,
+      "source": "Composition patterns (hybrid parallelism) • 90",
+      "chinese": "#### 组合模式（混合并行）（Composition patterns (hybrid parallelism)）— 90",
+      "heading_level": 4,
+      "original_page": "90",
+      "nameddest": "h2_116",
+      "target_pdf_page": 127
+    },
+    {
+      "pdf_page": 15,
+      "index": 16,
+      "source": "Strategy selection: choosing the right approach 91",
+      "chinese": "### 策略选择：选择正确的方法（Strategy selection: choosing the right approach）— 91",
+      "heading_level": 3,
+      "original_page": "91",
+      "nameddest": "h1_117",
+      "target_pdf_page": 128
+    },
+    {
+      "pdf_page": 15,
+      "index": 17,
+      "source": "Training strategy decision tree • 91",
+      "chinese": "#### 训练策略决策树（Training strategy decision tree）— 91",
+      "heading_level": 4,
+      "original_page": "91",
+      "nameddest": "h2_118",
+      "target_pdf_page": 128
+    },
+    {
+      "pdf_page": 15,
+      "index": 18,
+      "source": "Key considerations for training • 94",
+      "chinese": "#### 训练的关键考量（Key considerations for training）— 94",
+      "heading_level": 4,
+      "original_page": "94",
+      "nameddest": "h2_119",
+      "target_pdf_page": 131
+    },
+    {
+      "pdf_page": 15,
+      "index": 19,
+      "source": "Inference strategy decision tree • 94",
+      "chinese": "#### 推理策略决策树（Inference strategy decision tree）— 94",
+      "heading_level": 4,
+      "original_page": "94",
+      "nameddest": "h2_120",
+      "target_pdf_page": 131
+    },
+    {
+      "pdf_page": 15,
+      "index": 20,
+      "source": "Key considerations for inference • 96",
+      "chinese": "#### 推理的关键考量（Key considerations for inference）— 96",
+      "heading_level": 4,
+      "original_page": "96",
+      "nameddest": "h2_121",
+      "target_pdf_page": 133
+    },
+    {
+      "pdf_page": 15,
+      "index": 21,
+      "source": "Practical tips • 97",
+      "chinese": "#### 实用技巧（Practical tips）— 97",
+      "heading_level": 4,
+      "original_page": "97",
+      "nameddest": "h2_122",
+      "target_pdf_page": 134
+    },
+    {
+      "pdf_page": 15,
+      "index": 22,
+      "source": "Hands-On: hardware inspection and bandwidth testing 97",
+      "chinese": "### 动手实践：硬件检查与带宽测试（Hands-On: hardware inspection and bandwidth testing）— 97",
+      "heading_level": 3,
+      "original_page": "97",
+      "nameddest": "h1_123",
+      "target_pdf_page": 134
+    },
+    {
+      "pdf_page": 15,
+      "index": 23,
+      "source": "Environment Setup • 97",
+      "chinese": "#### 环境设置（Environment Setup）— 97",
+      "heading_level": 4,
+      "original_page": "97",
+      "nameddest": "h2_124",
+      "target_pdf_page": 134
+    },
+    {
+      "pdf_page": 15,
+      "index": 24,
+      "source": "Step 1: inspect GPU hardware • 97",
+      "chinese": "#### 步骤 1：检查 GPU 硬件（Step 1: inspect GPU hardware）— 97",
+      "heading_level": 4,
+      "original_page": "97",
+      "nameddest": "h2_125",
+      "target_pdf_page": 134
+    },
+    {
+      "pdf_page": 15,
+      "index": 25,
+      "source": "Step 2: inspect hardware topology • 98",
+      "chinese": "#### 步骤 2：检查硬件拓扑（Step 2: inspect hardware topology）— 98",
+      "heading_level": 4,
+      "original_page": "98",
+      "nameddest": "h2_126",
+      "target_pdf_page": 135
+    },
+    {
+      "pdf_page": 15,
+      "index": 26,
+      "source": "Step 3: measure Single-GPU memory bandwidth • 99",
+      "chinese": "#### 步骤 3：测量单 GPU 内存带宽（Step 3: measure Single-GPU memory bandwidth）— 99",
+      "heading_level": 4,
+      "original_page": "99",
+      "nameddest": "h2_127",
+      "target_pdf_page": 136
+    },
+    {
+      "pdf_page": 15,
+      "index": 27,
+      "source": "Step 4: benchmark Inter-GPU communication • 100",
+      "chinese": "#### 步骤 4：基准测试 GPU 间通信（Step 4: benchmark Inter-GPU communication）— 100",
+      "heading_level": 4,
+      "original_page": "100",
+      "nameddest": "h2_128",
+      "target_pdf_page": 137
+    },
+    {
+      "pdf_page": 15,
+      "index": 28,
+      "source": "Step 5: analyze results • 102",
+      "chinese": "#### 步骤 5：分析结果（Step 5: analyze results）— 102",
+      "heading_level": 4,
+      "original_page": "102",
+      "nameddest": "h2_129",
+      "target_pdf_page": 139
+    },
+    {
+      "pdf_page": 15,
+      "index": 29,
+      "source": "Code summary 103",
+      "chinese": "### 代码总结（Code summary）— 103",
+      "heading_level": 3,
+      "original_page": "103",
+      "nameddest": "h1_130",
+      "target_pdf_page": 140
+    },
+    {
+      "pdf_page": 15,
+      "index": 30,
+      "source": "Notes and references 104",
+      "chinese": "### 注释与参考文献（Notes and references）— 104",
+      "heading_level": 3,
+      "original_page": "104",
+      "nameddest": "h1_131",
+      "target_pdf_page": 141
+    },
+    {
+      "pdf_page": 15,
+      "index": 31,
+      "source": "Exercises 104",
+      "chinese": "### 练习（Exercises）— 104",
+      "heading_level": 3,
+      "original_page": "104",
+      "nameddest": "h1_132",
+      "target_pdf_page": 141
+    },
+    {
+      "pdf_page": 15,
+      "index": 32,
+      "source": "GPU hardware inspector • 104",
+      "chinese": "#### GPU 硬件检查器（GPU hardware inspector）— 104",
+      "heading_level": 4,
+      "original_page": "104",
+      "nameddest": "h2_133",
+      "target_pdf_page": 141
+    },
+    {
+      "pdf_page": 16,
+      "index": 1,
+      "source": "Memory requirement calculator • 105",
+      "chinese": "#### 内存需求计算器（Memory requirement calculator）— 105",
+      "heading_level": 4,
+      "original_page": "105",
+      "nameddest": "h2_134",
+      "target_pdf_page": 142
+    },
+    {
+      "pdf_page": 16,
+      "index": 2,
+      "source": "Topology detection and analysis • 106",
+      "chinese": "#### 拓扑检测与分析（Topology detection and analysis）— 106",
+      "heading_level": 4,
+      "original_page": "106",
+      "nameddest": "h2_135",
+      "target_pdf_page": 143
+    },
+    {
+      "pdf_page": 16,
+      "index": 3,
+      "source": "Parallelism strategy selector • 107",
+      "chinese": "#### 并行策略选择器（Parallelism strategy selector）— 107",
+      "heading_level": 4,
+      "original_page": "107",
+      "nameddest": "h2_136",
+      "target_pdf_page": 144
+    },
+    {
+      "pdf_page": 16,
+      "index": 4,
+      "source": "Expected learning outcomes • 109",
+      "chinese": "#### 预期学习成果（Expected learning outcomes）— 109",
+      "heading_level": 4,
+      "original_page": "109",
+      "nameddest": "h2_137",
+      "target_pdf_page": 146
+    },
+    {
+      "pdf_page": 16,
+      "index": 5,
+      "source": "Chapter 3: Distributed Training with PyTorch DDP 111",
+      "chinese": "## 第 3 章：使用 PyTorch DDP 进行分布式训练（Chapter 3: Distributed Training with PyTorch DDP）— 111",
+      "heading_level": 2,
+      "original_page": "111",
+      "nameddest": "h1_138",
+      "target_pdf_page": 148
+    },
+    {
+      "pdf_page": 16,
+      "index": 6,
+      "source": "How DDP works internally 111",
+      "chinese": "### DDP 的内部工作原理（How DDP works internally）— 111",
+      "heading_level": 3,
+      "original_page": "111",
+      "nameddest": "h1_140",
+      "target_pdf_page": 148
+    },
+    {
+      "pdf_page": 16,
+      "index": 7,
+      "source": "The basic flow • 112",
+      "chinese": "#### 基本流程（The basic flow）— 112",
+      "heading_level": 4,
+      "original_page": "112",
+      "nameddest": "h2_141",
+      "target_pdf_page": 149
+    },
+    {
+      "pdf_page": 16,
+      "index": 8,
+      "source": "Data Parallel (DP) vs. Distributed Data Parallel (DDP) • 113",
+      "chinese": "#### 数据并行（DP）与分布式数据并行（DDP）（Data Parallel (DP) vs. Distributed Data Parallel (DDP)）— 113",
+      "heading_level": 4,
+      "original_page": "113",
+      "nameddest": "h2_142",
+      "target_pdf_page": 150
+    },
+    {
+      "pdf_page": 16,
+      "index": 9,
+      "source": "Gradient bucketing: why it matters • 114",
+      "chinese": "#### 梯度分桶：为何重要（Gradient bucketing: why it matters）— 114",
+      "heading_level": 4,
+      "original_page": "114",
+      "nameddest": "h2_143",
+      "target_pdf_page": 151
+    },
+    {
+      "pdf_page": 16,
+      "index": 10,
+      "source": "Communication–Computation overlap • 114",
+      "chinese": "#### 通信–计算重叠（Communication–Computation overlap）— 114",
+      "heading_level": 4,
+      "original_page": "114",
+      "nameddest": "h2_144",
+      "target_pdf_page": 151
+    },
+    {
+      "pdf_page": 16,
+      "index": 11,
+      "source": "The AllReduce operation • 115",
+      "chinese": "#### AllReduce 操作（The AllReduce operation）— 115",
+      "heading_level": 4,
+      "original_page": "115",
+      "nameddest": "h2_145",
+      "target_pdf_page": 152
+    },
+    {
+      "pdf_page": 16,
+      "index": 12,
+      "source": "Mixed precision and gradient scaling • 116",
+      "chinese": "#### 混合精度与梯度缩放（Mixed precision and gradient scaling）— 116",
+      "heading_level": 4,
+      "original_page": "116",
+      "nameddest": "h2_146",
+      "target_pdf_page": 153
+    },
+    {
+      "pdf_page": 16,
+      "index": 13,
+      "source": "Buffer Synchronization • 117",
+      "chinese": "#### 缓冲区同步（Buffer Synchronization）— 117",
+      "heading_level": 4,
+      "original_page": "117",
+      "nameddest": "h2_147",
+      "target_pdf_page": 154
+    },
+    {
+      "pdf_page": 16,
+      "index": 14,
+      "source": "DDP forward pass implementation details • 117",
+      "chinese": "#### DDP 前向传播实现细节（DDP forward pass implementation details）— 117",
+      "heading_level": 4,
+      "original_page": "117",
+      "nameddest": "h2_148",
+      "target_pdf_page": 154
+    },
+    {
+      "pdf_page": 16,
+      "index": 15,
+      "source": "DDP Computation–Communication overlap implementation • 118",
+      "chinese": "#### DDP 计算–通信重叠实现（DDP Computation–Communication overlap implementation）— 118",
+      "heading_level": 4,
+      "original_page": "118",
+      "nameddest": "h2_149",
+      "target_pdf_page": 155
+    },
+    {
+      "pdf_page": 16,
+      "index": 16,
+      "source": "Setting up Single-Node DDP 118",
+      "chinese": "### 设置单节点 DDP（Setting up Single-Node DDP）— 118",
+      "heading_level": 3,
+      "original_page": "118",
+      "nameddest": "h1_150",
+      "target_pdf_page": 155
+    },
+    {
+      "pdf_page": 16,
+      "index": 17,
+      "source": "Using torchrun (recommended) • 118",
+      "chinese": "#### 使用 torchrun（推荐）（Using torchrun (recommended)）— 118",
+      "heading_level": 4,
+      "original_page": "118",
+      "nameddest": "h2_151",
+      "target_pdf_page": 155
+    },
+    {
+      "pdf_page": 16,
+      "index": 18,
+      "source": "Understanding the environment variables • 121",
+      "chinese": "#### 理解环境变量（Understanding the environment variables）— 121",
+      "heading_level": 4,
+      "original_page": "121",
+      "nameddest": "h2_152",
+      "target_pdf_page": 158
+    },
+    {
+      "pdf_page": 16,
+      "index": 19,
+      "source": "Using DistributedSampler • 121",
+      "chinese": "#### 使用 DistributedSampler（Using DistributedSampler）— 121",
+      "heading_level": 4,
+      "original_page": "121",
+      "nameddest": "h2_153",
+      "target_pdf_page": 158
+    },
+    {
+      "pdf_page": 16,
+      "index": 20,
+      "source": "DataLoader internals for distributed training • 124",
+      "chinese": "#### 分布式训练的 DataLoader 内部机制（DataLoader internals for distributed training）— 124",
+      "heading_level": 4,
+      "original_page": "124",
+      "nameddest": "h2_154",
+      "target_pdf_page": 161
+    },
+    {
+      "pdf_page": 16,
+      "index": 21,
+      "source": "Device selection best practices • 125",
+      "chinese": "#### 设备选择最佳实践（Device selection best practices）— 125",
+      "heading_level": 4,
+      "original_page": "125",
+      "nameddest": "h2_155",
+      "target_pdf_page": 162
+    },
+    {
+      "pdf_page": 16,
+      "index": 22,
+      "source": "A complete single node example • 126",
+      "chinese": "#### 完整的单节点示例（A complete single node example）— 126",
+      "heading_level": 4,
+      "original_page": "126",
+      "nameddest": "h2_156",
+      "target_pdf_page": 163
+    },
+    {
+      "pdf_page": 16,
+      "index": 23,
+      "source": "Setting up Multi-Node DDP 128",
+      "chinese": "### 设置多节点 DDP（Setting up Multi-Node DDP）— 128",
+      "heading_level": 3,
+      "original_page": "128",
+      "nameddest": "h1_157",
+      "target_pdf_page": 165
+    },
+    {
+      "pdf_page": 16,
+      "index": 24,
+      "source": "Multi-Node rchitecture • 129",
+      "chinese": "#### 多节点架构（Multi-Node rchitecture）— 129",
+      "heading_level": 4,
+      "original_page": "129",
+      "nameddest": "h2_158",
+      "target_pdf_page": 166
+    },
+    {
+      "pdf_page": 16,
+      "index": 25,
+      "source": "Launching Multi-Node training • 129",
+      "chinese": "#### 启动多节点训练（Launching Multi-Node training）— 129",
+      "heading_level": 4,
+      "original_page": "129",
+      "nameddest": "h2_159",
+      "target_pdf_page": 166
+    },
+    {
+      "pdf_page": 16,
+      "index": 26,
+      "source": "Using SLURM for Multi-Node launch • 130",
+      "chinese": "##### 使用 SLURM 启动多节点任务（Using SLURM for Multi-Node launch）— 130",
+      "heading_level": 5,
+      "original_page": "130",
+      "nameddest": "h3_160",
+      "target_pdf_page": 167
+    },
+    {
+      "pdf_page": 16,
+      "index": 27,
+      "source": "Network configuration • 131",
+      "chinese": "#### 网络配置（Network configuration）— 131",
+      "heading_level": 4,
+      "original_page": "131",
+      "nameddest": "h2_161",
+      "target_pdf_page": 168
+    },
+    {
+      "pdf_page": 16,
+      "index": 28,
+      "source": "Environment variables for Multi-Node • 132",
+      "chinese": "#### 多节点环境变量（Environment variables for Multi-Node）— 132",
+      "heading_level": 4,
+      "original_page": "132",
+      "nameddest": "h2_162",
+      "target_pdf_page": 169
+    },
+    {
+      "pdf_page": 16,
+      "index": 29,
+      "source": "A complete Multi-Node example • 132",
+      "chinese": "#### 完整的多节点示例（A complete Multi-Node example）— 132",
+      "heading_level": 4,
+      "original_page": "132",
+      "nameddest": "h2_163",
+      "target_pdf_page": 169
+    },
+    {
+      "pdf_page": 16,
+      "index": 30,
+      "source": "Debugging and troubleshooting 133",
+      "chinese": "### 调试与故障排除（Debugging and troubleshooting）— 133",
+      "heading_level": 3,
+      "original_page": "133",
+      "nameddest": "h1_164",
+      "target_pdf_page": 170
+    },
+    {
+      "pdf_page": 16,
+      "index": 31,
+      "source": "Hangs: the most common problem • 134",
+      "chinese": "#### 挂起：最常见的问题（Hangs: the most common problem）— 134",
+      "heading_level": 4,
+      "original_page": "134",
+      "nameddest": "h2_165",
+      "target_pdf_page": 171
+    },
+    {
+      "pdf_page": 17,
+      "index": 1,
+      "source": "Wrong results or inconsistent gradients • 136",
+      "chinese": "#### 结果错误或梯度不一致（Wrong results or inconsistent gradients）— 136",
+      "heading_level": 4,
+      "original_page": "136",
+      "nameddest": "h2_166",
+      "target_pdf_page": 173
+    },
+    {
+      "pdf_page": 17,
+      "index": 2,
+      "source": "CUDA out of memory • 137",
+      "chinese": "#### CUDA 内存不足（CUDA out of memory）— 137",
+      "heading_level": 4,
+      "original_page": "137",
+      "nameddest": "h2_167",
+      "target_pdf_page": 174
+    },
+    {
+      "pdf_page": 17,
+      "index": 3,
+      "source": "Performance issues • 139",
+      "chinese": "#### 性能问题（Performance issues）— 139",
+      "heading_level": 4,
+      "original_page": "139",
+      "nameddest": "h2_168",
+      "target_pdf_page": 176
+    },
+    {
+      "pdf_page": 17,
+      "index": 4,
+      "source": "Network debugging • 141",
+      "chinese": "#### 网络调试（Network debugging）— 141",
+      "heading_level": 4,
+      "original_page": "141",
+      "nameddest": "h2_169",
+      "target_pdf_page": 178
+    },
+    {
+      "pdf_page": 17,
+      "index": 5,
+      "source": "Profiling DDP performance 141",
+      "chinese": "### 分析 DDP 性能（Profiling DDP performance）— 141",
+      "heading_level": 3,
+      "original_page": "141",
+      "nameddest": "h1_170",
+      "target_pdf_page": 178
+    },
+    {
+      "pdf_page": 17,
+      "index": 6,
+      "source": "Using torch.profiler.profile for DDP analysis • 141",
+      "chinese": "#### 使用 torch.profiler.profile 分析 DDP（Using torch.profiler.profile for DDP analysis）— 141",
+      "heading_level": 4,
+      "original_page": "141",
+      "nameddest": "h2_171",
+      "target_pdf_page": 178
+    },
+    {
+      "pdf_page": 17,
+      "index": 7,
+      "source": "Analyzing Computation–Communication overlap • 145",
+      "chinese": "#### 分析计算–通信重叠（Analyzing Computation–Communication overlap）— 145",
+      "heading_level": 4,
+      "original_page": "145",
+      "nameddest": "h2_172",
+      "target_pdf_page": 182
+    },
+    {
+      "pdf_page": 17,
+      "index": 8,
+      "source": "Profiling Multi-Node DDP • 146",
+      "chinese": "#### 分析多节点 DDP（Profiling Multi-Node DDP）— 146",
+      "heading_level": 4,
+      "original_page": "146",
+      "nameddest": "h2_173",
+      "target_pdf_page": 183
+    },
+    {
+      "pdf_page": 17,
+      "index": 9,
+      "source": "Optimizing DDP performance 148",
+      "chinese": "### 优化 DDP 性能（Optimizing DDP performance）— 148",
+      "heading_level": 3,
+      "original_page": "148",
+      "nameddest": "h1_174",
+      "target_pdf_page": 185
+    },
+    {
+      "pdf_page": 17,
+      "index": 10,
+      "source": "Mixed precision training • 148",
+      "chinese": "#### 混合精度训练（Mixed precision training）— 148",
+      "heading_level": 4,
+      "original_page": "148",
+      "nameddest": "h2_175",
+      "target_pdf_page": 185
+    },
+    {
+      "pdf_page": 17,
+      "index": 11,
+      "source": "Gradient accumulation • 149",
+      "chinese": "#### 梯度累积（Gradient accumulation）— 149",
+      "heading_level": 4,
+      "original_page": "149",
+      "nameddest": "h2_176",
+      "target_pdf_page": 186
+    },
+    {
+      "pdf_page": 17,
+      "index": 12,
+      "source": "Communication overlap optimization • 150",
+      "chinese": "#### 通信重叠优化（Communication overlap optimization）— 150",
+      "heading_level": 4,
+      "original_page": "150",
+      "nameddest": "h2_177",
+      "target_pdf_page": 187
+    },
+    {
+      "pdf_page": 17,
+      "index": 13,
+      "source": "Tuning bucket sizes • 151",
+      "chinese": "#### 调整分桶大小（Tuning bucket sizes）— 151",
+      "heading_level": 4,
+      "original_page": "151",
+      "nameddest": "h2_178",
+      "target_pdf_page": 188
+    },
+    {
+      "pdf_page": 17,
+      "index": 14,
+      "source": "Finding unused parameters • 151",
+      "chinese": "#### 查找未使用的参数（Finding unused parameters）— 151",
+      "heading_level": 4,
+      "original_page": "151",
+      "nameddest": "h2_179",
+      "target_pdf_page": 188
+    },
+    {
+      "pdf_page": 17,
+      "index": 15,
+      "source": "Static graph optimization • 152",
+      "chinese": "#### 静态图优化（Static graph optimization）— 152",
+      "heading_level": 4,
+      "original_page": "152",
+      "nameddest": "h2_180",
+      "target_pdf_page": 189
+    },
+    {
+      "pdf_page": 17,
+      "index": 16,
+      "source": "Checkpointing and resuming distributed jobs 152",
+      "chinese": "### 分布式作业的检查点与恢复（Checkpointing and resuming distributed jobs）— 152",
+      "heading_level": 3,
+      "original_page": "152",
+      "nameddest": "h1_181",
+      "target_pdf_page": 189
+    },
+    {
+      "pdf_page": 17,
+      "index": 17,
+      "source": "Saving checkpoints • 153",
+      "chinese": "#### 保存检查点（Saving checkpoints）— 153",
+      "heading_level": 4,
+      "original_page": "153",
+      "nameddest": "h2_182",
+      "target_pdf_page": 190
+    },
+    {
+      "pdf_page": 17,
+      "index": 18,
+      "source": "Loading checkpoints • 153",
+      "chinese": "#### 加载检查点（Loading checkpoints）— 153",
+      "heading_level": 4,
+      "original_page": "153",
+      "nameddest": "h2_183",
+      "target_pdf_page": 190
+    },
+    {
+      "pdf_page": 17,
+      "index": 19,
+      "source": "Saving RNG state for reproducibility • 154",
+      "chinese": "#### 保存 RNG 状态以保证可复现性（Saving RNG state for reproducibility）— 154",
+      "heading_level": 4,
+      "original_page": "154",
+      "nameddest": "h2_184",
+      "target_pdf_page": 191
+    },
+    {
+      "pdf_page": 17,
+      "index": 20,
+      "source": "Atomic checkpointing • 155",
+      "chinese": "#### 原子检查点（Atomic checkpointing）— 155",
+      "heading_level": 4,
+      "original_page": "155",
+      "nameddest": "h2_185",
+      "target_pdf_page": 192
+    },
+    {
+      "pdf_page": 17,
+      "index": 21,
+      "source": "Checkpointing best practices • 155",
+      "chinese": "#### 检查点最佳实践（Checkpointing best practices）— 155",
+      "heading_level": 4,
+      "original_page": "155",
+      "nameddest": "h2_186",
+      "target_pdf_page": 192
+    },
+    {
+      "pdf_page": 17,
+      "index": 22,
+      "source": "Advanced DDP features 156",
+      "chinese": "### DDP 高级特性（Advanced DDP features）— 156",
+      "heading_level": 3,
+      "original_page": "156",
+      "nameddest": "h1_187",
+      "target_pdf_page": 193
+    },
+    {
+      "pdf_page": 17,
+      "index": 23,
+      "source": "Gradient hooks • 156",
+      "chinese": "#### 梯度钩子（Gradient hooks）— 156",
+      "heading_level": 4,
+      "original_page": "156",
+      "nameddest": "h2_188",
+      "target_pdf_page": 193
+    },
+    {
+      "pdf_page": 17,
+      "index": 24,
+      "source": "Communication hooks • 156",
+      "chinese": "#### 通信钩子（Communication hooks）— 156",
+      "heading_level": 4,
+      "original_page": "156",
+      "nameddest": "h2_189",
+      "target_pdf_page": 193
+    },
+    {
+      "pdf_page": 17,
+      "index": 25,
+      "source": "Handling uneven inputs with join() • 157",
+      "chinese": "#### 使用 join() 处理不均衡输入（Handling uneven inputs with join()）— 157",
+      "heading_level": 4,
+      "original_page": "157",
+      "nameddest": "h2_190",
+      "target_pdf_page": 194
+    },
+    {
+      "pdf_page": 17,
+      "index": 26,
+      "source": "Best practices and common patterns 158",
+      "chinese": "### 最佳实践与常见模式（Best practices and common patterns）— 158",
+      "heading_level": 3,
+      "original_page": "158",
+      "nameddest": "h1_191",
+      "target_pdf_page": 195
+    },
+    {
+      "pdf_page": 17,
+      "index": 27,
+      "source": "Elastic data parallelism 160",
+      "chinese": "### 弹性数据并行（Elastic data parallelism）— 160",
+      "heading_level": 3,
+      "original_page": "160",
+      "nameddest": "h1_192",
+      "target_pdf_page": 197
+    },
+    {
+      "pdf_page": 17,
+      "index": 28,
+      "source": "How elastic training works • 160",
+      "chinese": "#### 弹性训练的工作原理（How elastic training works）— 160",
+      "heading_level": 4,
+      "original_page": "160",
+      "nameddest": "h2_193",
+      "target_pdf_page": 197
+    },
+    {
+      "pdf_page": 17,
+      "index": 29,
+      "source": "Launching elastic training • 161",
+      "chinese": "#### 启动弹性训练（Launching elastic training）— 161",
+      "heading_level": 4,
+      "original_page": "161",
+      "nameddest": "h2_194",
+      "target_pdf_page": 198
+    },
+    {
+      "pdf_page": 17,
+      "index": 30,
+      "source": "When to use elastic training • 162",
+      "chinese": "#### 何时使用弹性训练（When to use elastic training）— 162",
+      "heading_level": 4,
+      "original_page": "162",
+      "nameddest": "h2_195",
+      "target_pdf_page": 199
+    },
+    {
+      "pdf_page": 17,
+      "index": 31,
+      "source": "Complete example: DDP with a transformer 162",
+      "chinese": "### 完整示例：使用 Transformer 的 DDP（Complete example: DDP with a transformer）— 162",
+      "heading_level": 3,
+      "original_page": "162",
+      "nameddest": "h1_196",
+      "target_pdf_page": 199
+    },
+    {
+      "pdf_page": 17,
+      "index": 32,
+      "source": "Summary 162",
+      "chinese": "### 总结（Summary）— 162",
+      "heading_level": 3,
+      "original_page": "162",
+      "nameddest": "h1_197",
+      "target_pdf_page": 199
+    },
+    {
+      "pdf_page": 18,
+      "index": 1,
+      "source": "Code summary 163",
+      "chinese": "### 代码总结（Code summary）— 163",
+      "heading_level": 3,
+      "original_page": "163",
+      "nameddest": "h1_198",
+      "target_pdf_page": 200
+    },
+    {
+      "pdf_page": 18,
+      "index": 2,
+      "source": "References 164",
+      "chinese": "### 参考文献（References）— 164",
+      "heading_level": 3,
+      "original_page": "164",
+      "nameddest": "h1_199",
+      "target_pdf_page": 201
+    },
+    {
+      "pdf_page": 18,
+      "index": 3,
+      "source": "Exercises 164",
+      "chinese": "### 练习（Exercises）— 164",
+      "heading_level": 3,
+      "original_page": "164",
+      "nameddest": "h1_200",
+      "target_pdf_page": 201
+    },
+    {
+      "pdf_page": 18,
+      "index": 4,
+      "source": "Implement manual gradient synchronization • 164",
+      "chinese": "#### 实现手动梯度同步（Implement manual gradient synchronization）— 164",
+      "heading_level": 4,
+      "original_page": "164",
+      "nameddest": "h2_201",
+      "target_pdf_page": 201
+    },
+    {
+      "pdf_page": 18,
+      "index": 5,
+      "source": "Compare DP vs DDP performance • 165",
+      "chinese": "#### 比较 DP 与 DDP 的性能（Compare DP vs DDP performance）— 165",
+      "heading_level": 4,
+      "original_page": "165",
+      "nameddest": "h2_202",
+      "target_pdf_page": 202
+    },
+    {
+      "pdf_page": 18,
+      "index": 6,
+      "source": "Implement gradient bucketing • 166",
+      "chinese": "#### 实现梯度分桶（Implement gradient bucketing）— 166",
+      "heading_level": 4,
+      "original_page": "166",
+      "nameddest": "h2_203",
+      "target_pdf_page": 203
+    },
+    {
+      "pdf_page": 18,
+      "index": 7,
+      "source": "Implement Fault-Tolerant DDP training • 167",
+      "chinese": "#### 实现容错 DDP 训练（Implement Fault-Tolerant DDP training）— 167",
+      "heading_level": 4,
+      "original_page": "167",
+      "nameddest": "h2_204",
+      "target_pdf_page": 204
+    },
+    {
+      "pdf_page": 18,
+      "index": 8,
+      "source": "Analyze communication patterns with NCCL • 168",
+      "chinese": "#### 使用 NCCL 分析通信模式（Analyze communication patterns with NCCL）— 168",
+      "heading_level": 4,
+      "original_page": "168",
+      "nameddest": "h2_205",
+      "target_pdf_page": 205
+    },
+    {
+      "pdf_page": 18,
+      "index": 9,
+      "source": "Expected learning outcomes • 170",
+      "chinese": "#### 预期学习成果（Expected learning outcomes）— 170",
+      "heading_level": 4,
+      "original_page": "170",
+      "nameddest": "h2_206",
+      "target_pdf_page": 207
+    },
+    {
+      "pdf_page": 18,
+      "index": 10,
+      "source": "Chapter 4: Scaling with Fully Sharded Data Parallel (FSDP) 171",
+      "chinese": "## 第 4 章：使用全分片数据并行（FSDP）进行扩展（Chapter 4: Scaling with Fully Sharded Data Parallel (FSDP)）— 171",
+      "heading_level": 2,
+      "original_page": "171",
+      "nameddest": "h1_208",
+      "target_pdf_page": 208
+    },
+    {
+      "pdf_page": 18,
+      "index": 11,
+      "source": "From DDP to FSDP 171",
+      "chinese": "### 从 DDP 到 FSDP（From DDP to FSDP）— 171",
+      "heading_level": 3,
+      "original_page": "171",
+      "nameddest": "h1_210",
+      "target_pdf_page": 208
+    },
+    {
+      "pdf_page": 18,
+      "index": 12,
+      "source": "Why FSDP enables Larger-Than-Memory models 172",
+      "chinese": "### FSDP 为何能支持超出内存容量的模型（Why FSDP enables Larger-Than-Memory models）— 172",
+      "heading_level": 3,
+      "original_page": "172",
+      "nameddest": "h1_211",
+      "target_pdf_page": 209
+    },
+    {
+      "pdf_page": 18,
+      "index": 13,
+      "source": "How FSDP works • 173",
+      "chinese": "#### FSDP 的工作原理（How FSDP works）— 173",
+      "heading_level": 4,
+      "original_page": "173",
+      "nameddest": "h2_212",
+      "target_pdf_page": 210
+    },
+    {
+      "pdf_page": 18,
+      "index": 14,
+      "source": "FSDP1 vs FSDP2: the evolution • 174",
+      "chinese": "#### FSDP1 与 FSDP2：演进过程（FSDP1 vs FSDP2: the evolution）— 174",
+      "heading_level": 4,
+      "original_page": "174",
+      "nameddest": "h2_213",
+      "target_pdf_page": 211
+    },
+    {
+      "pdf_page": 18,
+      "index": 15,
+      "source": "Original FSDP (FSDP1) • 175",
+      "chinese": "#### 原始 FSDP（FSDP1）（Original FSDP (FSDP1)）— 175",
+      "heading_level": 4,
+      "original_page": "175",
+      "nameddest": "h2_214",
+      "target_pdf_page": 212
+    },
+    {
+      "pdf_page": 18,
+      "index": 16,
+      "source": "FSDP2: the per-parameter sharding API 177",
+      "chinese": "### FSDP2：逐参数分片 API（FSDP2: the per-parameter sharding API）— 177",
+      "heading_level": 3,
+      "original_page": "177",
+      "nameddest": "h1_215",
+      "target_pdf_page": 214
+    },
+    {
+      "pdf_page": 18,
+      "index": 17,
+      "source": "Device mesh: the foundation • 178",
+      "chinese": "#### 设备网格：基础（Device mesh: the foundation）— 178",
+      "heading_level": 4,
+      "original_page": "178",
+      "nameddest": "h2_216",
+      "target_pdf_page": 215
+    },
+    {
+      "pdf_page": 18,
+      "index": 18,
+      "source": "Key parameters • 179",
+      "chinese": "#### 关键参数（Key parameters）— 179",
+      "heading_level": 4,
+      "original_page": "179",
+      "nameddest": "h2_217",
+      "target_pdf_page": 216
+    },
+    {
+      "pdf_page": 18,
+      "index": 19,
+      "source": "Hierarchical sharding • 181",
+      "chinese": "#### 分层分片（Hierarchical sharding）— 181",
+      "heading_level": 4,
+      "original_page": "181",
+      "nameddest": "h2_218",
+      "target_pdf_page": 218
+    },
+    {
+      "pdf_page": 18,
+      "index": 20,
+      "source": "A complete working example: T5 summarization with FSDP 182",
+      "chinese": "### 完整工作示例：使用 FSDP 进行 T5 摘要生成（A complete working example: T5 summarization with FSDP）— 182",
+      "heading_level": 3,
+      "original_page": "182",
+      "nameddest": "h1_219",
+      "target_pdf_page": 219
+    },
+    {
+      "pdf_page": 18,
+      "index": 21,
+      "source": "Checkpointing with FSDP2 187",
+      "chinese": "### 使用 FSDP2 进行检查点处理（Checkpointing with FSDP2）— 187",
+      "heading_level": 3,
+      "original_page": "187",
+      "nameddest": "h1_220",
+      "target_pdf_page": 224
+    },
+    {
+      "pdf_page": 18,
+      "index": 22,
+      "source": "Using the DCP API (recommended) • 187",
+      "chinese": "#### 使用 DCP API（推荐）（Using the DCP API (recommended)）— 187",
+      "heading_level": 4,
+      "original_page": "187",
+      "nameddest": "h2_221",
+      "target_pdf_page": 224
+    },
+    {
+      "pdf_page": 18,
+      "index": 23,
+      "source": "Manual sharded checkpointing • 188",
+      "chinese": "#### 手动分片检查点（Manual sharded checkpointing）— 188",
+      "heading_level": 4,
+      "original_page": "188",
+      "nameddest": "h2_222",
+      "target_pdf_page": 225
+    },
+    {
+      "pdf_page": 18,
+      "index": 24,
+      "source": "Full state dict for evaluation • 190",
+      "chinese": "#### 用于评估的完整 state dict（Full state dict for evaluation）— 190",
+      "heading_level": 4,
+      "original_page": "190",
+      "nameddest": "h2_223",
+      "target_pdf_page": 227
+    },
+    {
+      "pdf_page": 18,
+      "index": 25,
+      "source": "Prefetching: optimizing communication 191",
+      "chinese": "### 预取：优化通信（Prefetching: optimizing communication）— 191",
+      "heading_level": 3,
+      "original_page": "191",
+      "nameddest": "h1_224",
+      "target_pdf_page": 228
+    },
+    {
+      "pdf_page": 18,
+      "index": 26,
+      "source": "Forward prefetching • 191",
+      "chinese": "#### 前向预取（Forward prefetching）— 191",
+      "heading_level": 4,
+      "original_page": "191",
+      "nameddest": "h2_225",
+      "target_pdf_page": 228
+    },
+    {
+      "pdf_page": 18,
+      "index": 27,
+      "source": "Backward prefetching • 192",
+      "chinese": "#### 反向预取（Backward prefetching）— 192",
+      "heading_level": 4,
+      "original_page": "192",
+      "nameddest": "h2_226",
+      "target_pdf_page": 229
+    },
+    {
+      "pdf_page": 18,
+      "index": 28,
+      "source": "When to use prefetching • 192",
+      "chinese": "#### 何时使用预取（When to use prefetching）— 192",
+      "heading_level": 4,
+      "original_page": "192",
+      "nameddest": "h2_227",
+      "target_pdf_page": 229
+    },
+    {
+      "pdf_page": 18,
+      "index": 29,
+      "source": "Activation checkpointing and offloading 192",
+      "chinese": "### 激活检查点与卸载（Activation checkpointing and offloading）— 192",
+      "heading_level": 3,
+      "original_page": "192",
+      "nameddest": "h1_228",
+      "target_pdf_page": 229
+    },
+    {
+      "pdf_page": 18,
+      "index": 30,
+      "source": "Why activation checkpointing matters with FSDP • 193",
+      "chinese": "#### 激活检查点对 FSDP 为何重要（Why activation checkpointing matters with FSDP）— 193",
+      "heading_level": 4,
+      "original_page": "193",
+      "nameddest": "h2_229",
+      "target_pdf_page": 230
+    },
+    {
+      "pdf_page": 18,
+      "index": 31,
+      "source": "Using activation checkpointing • 193",
+      "chinese": "#### 使用激活检查点（Using activation checkpointing）— 193",
+      "heading_level": 4,
+      "original_page": "193",
+      "nameddest": "h2_230",
+      "target_pdf_page": 230
+    },
+    {
+      "pdf_page": 19,
+      "index": 1,
+      "source": "CPU offloading • 194",
+      "chinese": "#### CPU 卸载（CPU offloading）— 194",
+      "heading_level": 4,
+      "original_page": "194",
+      "nameddest": "h2_231",
+      "target_pdf_page": 231
+    },
+    {
+      "pdf_page": 19,
+      "index": 2,
+      "source": "When to use offloading • 195",
+      "chinese": "#### 何时使用卸载（When to use offloading）— 195",
+      "heading_level": 4,
+      "original_page": "195",
+      "nameddest": "h2_232",
+      "target_pdf_page": 232
+    },
+    {
+      "pdf_page": 19,
+      "index": 3,
+      "source": "Performance optimization 195",
+      "chinese": "### 性能优化（Performance optimization）— 195",
+      "heading_level": 3,
+      "original_page": "195",
+      "nameddest": "h1_233",
+      "target_pdf_page": 232
+    },
+    {
+      "pdf_page": 19,
+      "index": 4,
+      "source": "Profiling FSDP training • 195",
+      "chinese": "#### 分析 FSDP 训练（Profiling FSDP training）— 195",
+      "heading_level": 4,
+      "original_page": "195",
+      "nameddest": "h2_234",
+      "target_pdf_page": 232
+    },
+    {
+      "pdf_page": 19,
+      "index": 5,
+      "source": "Optimizing communication • 196",
+      "chinese": "#### 优化通信（Optimizing communication）— 196",
+      "heading_level": 4,
+      "original_page": "196",
+      "nameddest": "h2_235",
+      "target_pdf_page": 233
+    },
+    {
+      "pdf_page": 19,
+      "index": 6,
+      "source": "Optimizing activation memory • 197",
+      "chinese": "#### 优化激活内存（Optimizing activation memory）— 197",
+      "heading_level": 4,
+      "original_page": "197",
+      "nameddest": "h2_236",
+      "target_pdf_page": 234
+    },
+    {
+      "pdf_page": 19,
+      "index": 7,
+      "source": "Memory profiling • 197",
+      "chinese": "#### 内存分析（Memory profiling）— 197",
+      "heading_level": 4,
+      "original_page": "197",
+      "nameddest": "h2_237",
+      "target_pdf_page": 234
+    },
+    {
+      "pdf_page": 19,
+      "index": 8,
+      "source": "Multi-node FSDP training 197",
+      "chinese": "### 多节点 FSDP 训练（Multi-node FSDP training）— 197",
+      "heading_level": 3,
+      "original_page": "197",
+      "nameddest": "h1_238",
+      "target_pdf_page": 234
+    },
+    {
+      "pdf_page": 19,
+      "index": 9,
+      "source": "Setting up multi-node FSDP • 198",
+      "chinese": "#### 设置多节点 FSDP（Setting up multi-node FSDP）— 198",
+      "heading_level": 4,
+      "original_page": "198",
+      "nameddest": "h2_239",
+      "target_pdf_page": 235
+    },
+    {
+      "pdf_page": 19,
+      "index": 10,
+      "source": "Network configuration for multi-node • 198",
+      "chinese": "#### 多节点网络配置（Network configuration for multi-node）— 198",
+      "heading_level": 4,
+      "original_page": "198",
+      "nameddest": "h2_240",
+      "target_pdf_page": 235
+    },
+    {
+      "pdf_page": 19,
+      "index": 11,
+      "source": "Checkpointing on multi-node • 199",
+      "chinese": "#### 多节点检查点（Checkpointing on multi-node）— 199",
+      "heading_level": 4,
+      "original_page": "199",
+      "nameddest": "h2_241",
+      "target_pdf_page": 236
+    },
+    {
+      "pdf_page": 19,
+      "index": 12,
+      "source": "SLURM integration • 199",
+      "chinese": "#### SLURM 集成（SLURM integration）— 199",
+      "heading_level": 4,
+      "original_page": "199",
+      "nameddest": "h2_242",
+      "target_pdf_page": 236
+    },
+    {
+      "pdf_page": 19,
+      "index": 13,
+      "source": "Scaling considerations • 200",
+      "chinese": "#### 扩展性考量（Scaling considerations）— 200",
+      "heading_level": 4,
+      "original_page": "200",
+      "nameddest": "h2_243",
+      "target_pdf_page": 237
+    },
+    {
+      "pdf_page": 19,
+      "index": 14,
+      "source": "Debugging FSDP issues 201",
+      "chinese": "### 调试 FSDP 问题（Debugging FSDP issues）— 201",
+      "heading_level": 3,
+      "original_page": "201",
+      "nameddest": "h1_244",
+      "target_pdf_page": 238
+    },
+    {
+      "pdf_page": 19,
+      "index": 15,
+      "source": "Out of Memory (OOM) • 201",
+      "chinese": "#### 内存不足（OOM）（Out of Memory (OOM)）— 201",
+      "heading_level": 4,
+      "original_page": "201",
+      "nameddest": "h2_245",
+      "target_pdf_page": 238
+    },
+    {
+      "pdf_page": 19,
+      "index": 16,
+      "source": "Hanging or deadlocked • 201",
+      "chinese": "#### 挂起或死锁（Hanging or deadlocked）— 201",
+      "heading_level": 4,
+      "original_page": "201",
+      "nameddest": "h2_246",
+      "target_pdf_page": 238
+    },
+    {
+      "pdf_page": 19,
+      "index": 17,
+      "source": "Slow training • 201",
+      "chinese": "#### 训练缓慢（Slow training）— 201",
+      "heading_level": 4,
+      "original_page": "201",
+      "nameddest": "h2_247",
+      "target_pdf_page": 238
+    },
+    {
+      "pdf_page": 19,
+      "index": 18,
+      "source": "Incorrect results • 202",
+      "chinese": "#### 结果不正确（Incorrect results）— 202",
+      "heading_level": 4,
+      "original_page": "202",
+      "nameddest": "h2_248",
+      "target_pdf_page": 239
+    },
+    {
+      "pdf_page": 19,
+      "index": 19,
+      "source": "Debugging tools • 202",
+      "chinese": "#### 调试工具（Debugging tools）— 202",
+      "heading_level": 4,
+      "original_page": "202",
+      "nameddest": "h2_249",
+      "target_pdf_page": 239
+    },
+    {
+      "pdf_page": 19,
+      "index": 20,
+      "source": "Comparing FSDP2 with ZeRO and DDP 202",
+      "chinese": "### 将 FSDP2 与 ZeRO、DDP 比较（Comparing FSDP2 with ZeRO and DDP）— 202",
+      "heading_level": 3,
+      "original_page": "202",
+      "nameddest": "h1_250",
+      "target_pdf_page": 239
+    },
+    {
+      "pdf_page": 19,
+      "index": 21,
+      "source": "Memory and performance • 203",
+      "chinese": "#### 内存与性能（Memory and performance）— 203",
+      "heading_level": 4,
+      "original_page": "203",
+      "nameddest": "h2_251",
+      "target_pdf_page": 240
+    },
+    {
+      "pdf_page": 19,
+      "index": 22,
+      "source": "When to use what • 203",
+      "chinese": "#### 何时使用哪一种（When to use what）— 203",
+      "heading_level": 4,
+      "original_page": "203",
+      "nameddest": "h2_252",
+      "target_pdf_page": 240
+    },
+    {
+      "pdf_page": 19,
+      "index": 23,
+      "source": "Practical tips 203",
+      "chinese": "### 实用技巧（Practical tips）— 203",
+      "heading_level": 3,
+      "original_page": "203",
+      "nameddest": "h1_253",
+      "target_pdf_page": 240
+    },
+    {
+      "pdf_page": 19,
+      "index": 24,
+      "source": "Initialization best practices • 204",
+      "chinese": "#### 初始化最佳实践（Initialization best practices）— 204",
+      "heading_level": 4,
+      "original_page": "204",
+      "nameddest": "h2_254",
+      "target_pdf_page": 241
+    },
+    {
+      "pdf_page": 19,
+      "index": 25,
+      "source": "Data loading and gradient clipping • 204",
+      "chinese": "#### 数据加载与梯度裁剪（Data loading and gradient clipping）— 204",
+      "heading_level": 4,
+      "original_page": "204",
+      "nameddest": "h2_255",
+      "target_pdf_page": 241
+    },
+    {
+      "pdf_page": 19,
+      "index": 26,
+      "source": "Mixed precision • 204",
+      "chinese": "#### 混合精度（Mixed precision）— 204",
+      "heading_level": 4,
+      "original_page": "204",
+      "nameddest": "h2_256",
+      "target_pdf_page": 241
+    },
+    {
+      "pdf_page": 19,
+      "index": 27,
+      "source": "Progressive Optimization • 204",
+      "chinese": "#### 渐进式优化（Progressive Optimization）— 204",
+      "heading_level": 4,
+      "original_page": "204",
+      "nameddest": "h2_257",
+      "target_pdf_page": 241
+    },
+    {
+      "pdf_page": 19,
+      "index": 28,
+      "source": "Advanced topics 205",
+      "chinese": "### 高级主题（Advanced topics）— 205",
+      "heading_level": 3,
+      "original_page": "205",
+      "nameddest": "h1_258",
+      "target_pdf_page": 242
+    },
+    {
+      "pdf_page": 19,
+      "index": 29,
+      "source": "Hybrid sharding (HSDP) • 205",
+      "chinese": "#### 混合分片（HSDP）（Hybrid sharding (HSDP)）— 205",
+      "heading_level": 4,
+      "original_page": "205",
+      "nameddest": "h2_259",
+      "target_pdf_page": 242
+    },
+    {
+      "pdf_page": 19,
+      "index": 30,
+      "source": "Compiler integration • 205",
+      "chinese": "#### 编译器集成（Compiler integration）— 205",
+      "heading_level": 4,
+      "original_page": "205",
+      "nameddest": "h2_260",
+      "target_pdf_page": 242
+    },
+    {
+      "pdf_page": 19,
+      "index": 31,
+      "source": "Other integrations • 205",
+      "chinese": "#### 其他集成（Other integrations）— 205",
+      "heading_level": 4,
+      "original_page": "205",
+      "nameddest": "h2_261",
+      "target_pdf_page": 242
+    },
+    {
+      "pdf_page": 19,
+      "index": 32,
+      "source": "FSDP via SPMD for TPU/XLA • 205",
+      "chinese": "#### 使用 SPMD 进行 FSDP，以支持 TPU/XLA（FSDP via SPMD for TPU/XLA）— 205",
+      "heading_level": 4,
+      "original_page": "205",
+      "nameddest": "h2_262",
+      "target_pdf_page": 242
+    },
+    {
+      "pdf_page": 20,
+      "index": 1,
+      "source": "Summary 207",
+      "chinese": "### 总结（Summary）— 207",
+      "heading_level": 3,
+      "original_page": "207",
+      "nameddest": "h1_263",
+      "target_pdf_page": 244
+    },
+    {
+      "pdf_page": 20,
+      "index": 2,
+      "source": "Code Summary 208",
+      "chinese": "### 代码总结（Code Summary）— 208",
+      "heading_level": 3,
+      "original_page": "208",
+      "nameddest": "h1_264",
+      "target_pdf_page": 245
+    },
+    {
+      "pdf_page": 20,
+      "index": 3,
+      "source": "Useful links 208",
+      "chinese": "### 有用链接（Useful links）— 208",
+      "heading_level": 3,
+      "original_page": "208",
+      "nameddest": "h1_265",
+      "target_pdf_page": 245
+    },
+    {
+      "pdf_page": 20,
+      "index": 4,
+      "source": "Notes and references 209",
+      "chinese": "### 注释与参考文献（Notes and references）— 209",
+      "heading_level": 3,
+      "original_page": "209",
+      "nameddest": "h1_266",
+      "target_pdf_page": 246
+    },
+    {
+      "pdf_page": 20,
+      "index": 5,
+      "source": "Exercises 210",
+      "chinese": "### 练习（Exercises）— 210",
+      "heading_level": 3,
+      "original_page": "210",
+      "nameddest": "h1_267",
+      "target_pdf_page": 247
+    },
+    {
+      "pdf_page": 20,
+      "index": 6,
+      "source": "Implement manual parameter sharding • 210",
+      "chinese": "#### 实现手动参数分片（Implement manual parameter sharding）— 210",
+      "heading_level": 4,
+      "original_page": "210",
+      "nameddest": "h2_268",
+      "target_pdf_page": 247
+    },
+    {
+      "pdf_page": 20,
+      "index": 7,
+      "source": "Compare FSDP sharding strategies • 211",
+      "chinese": "#### 比较 FSDP 分片策略（Compare FSDP sharding strategies）— 211",
+      "heading_level": 4,
+      "original_page": "211",
+      "nameddest": "h2_269",
+      "target_pdf_page": 248
+    },
+    {
+      "pdf_page": 20,
+      "index": 8,
+      "source": "Implement custom FSDP wrapping policy • 212",
+      "chinese": "#### 实现自定义 FSDP 封装策略（Implement custom FSDP wrapping policy）— 212",
+      "heading_level": 4,
+      "original_page": "212",
+      "nameddest": "h2_270",
+      "target_pdf_page": 249
+    },
+    {
+      "pdf_page": 20,
+      "index": 9,
+      "source": "Implement mixed precision with FSDP • 213",
+      "chinese": "#### 使用 FSDP 实现混合精度（Implement mixed precision with FSDP）— 213",
+      "heading_level": 4,
+      "original_page": "213",
+      "nameddest": "h2_271",
+      "target_pdf_page": 250
+    },
+    {
+      "pdf_page": 20,
+      "index": 10,
+      "source": "Implement FSDP checkpointing • 214",
+      "chinese": "#### 实现 FSDP 检查点（Implement FSDP checkpointing）— 214",
+      "heading_level": 4,
+      "original_page": "214",
+      "nameddest": "h2_272",
+      "target_pdf_page": 251
+    },
+    {
+      "pdf_page": 20,
+      "index": 11,
+      "source": "Expected learning outcomes • 215",
+      "chinese": "#### 预期学习成果（Expected learning outcomes）— 215",
+      "heading_level": 4,
+      "original_page": "215",
+      "nameddest": "h2_273",
+      "target_pdf_page": 252
+    },
+    {
+      "pdf_page": 20,
+      "index": 12,
+      "source": "Chapter 5: Beyond State Sharding with DeepSpeed and Megatron 217",
+      "chinese": "## 第 5 章：使用 DeepSpeed 与 Megatron 超越状态分片（Chapter 5: Beyond State Sharding with DeepSpeed and Megatron）— 217",
+      "heading_level": 2,
+      "original_page": "217",
+      "nameddest": "h1_274",
+      "target_pdf_page": 254
+    },
+    {
+      "pdf_page": 20,
+      "index": 13,
+      "source": "Beyond state sharding 217",
+      "chinese": "### 超越状态分片（Beyond state sharding）— 217",
+      "heading_level": 3,
+      "original_page": "217",
+      "nameddest": "h1_276",
+      "target_pdf_page": 254
+    },
+    {
+      "pdf_page": 20,
+      "index": 14,
+      "source": "ZeRO stage 1: optimizer state partitioning 218",
+      "chinese": "### ZeRO 阶段 1：优化器状态分区（ZeRO stage 1: optimizer state partitioning）— 218",
+      "heading_level": 3,
+      "original_page": "218",
+      "nameddest": "h1_277",
+      "target_pdf_page": 255
+    },
+    {
+      "pdf_page": 20,
+      "index": 15,
+      "source": "ZeRO stage 2: optimizer state and gradient partitioning 220",
+      "chinese": "### ZeRO 阶段 2：优化器状态与梯度分区（ZeRO stage 2: optimizer state and gradient partitioning）— 220",
+      "heading_level": 3,
+      "original_page": "220",
+      "nameddest": "h1_278",
+      "target_pdf_page": 257
+    },
+    {
+      "pdf_page": 20,
+      "index": 16,
+      "source": "ZeRO stage 3: full sharding (like FSDP) 221",
+      "chinese": "### ZeRO 阶段 3：完整分片（类似 FSDP）（ZeRO stage 3: full sharding (like FSDP)）— 221",
+      "heading_level": 3,
+      "original_page": "221",
+      "nameddest": "h1_279",
+      "target_pdf_page": 258
+    },
+    {
+      "pdf_page": 20,
+      "index": 17,
+      "source": "ZeRO-Offload: CPU memory extension 222",
+      "chinese": "### ZeRO-Offload：扩展 CPU 内存（ZeRO-Offload: CPU memory extension）— 222",
+      "heading_level": 3,
+      "original_page": "222",
+      "nameddest": "h1_280",
+      "target_pdf_page": 259
+    },
+    {
+      "pdf_page": 20,
+      "index": 18,
+      "source": "ZeRO-Infinity: NVMe offload for massive models 223",
+      "chinese": "### ZeRO-Infinity：为超大模型卸载到 NVMe（ZeRO-Infinity: NVMe offload for massive models）— 223",
+      "heading_level": 3,
+      "original_page": "223",
+      "nameddest": "h1_281",
+      "target_pdf_page": 260
+    },
+    {
+      "pdf_page": 20,
+      "index": 19,
+      "source": "ZeRO++: Communication-Optimized ZeRO 226",
+      "chinese": "### ZeRO++：通信优化的 ZeRO（ZeRO++: Communication-Optimized ZeRO）— 226",
+      "heading_level": 3,
+      "original_page": "226",
+      "nameddest": "h1_282",
+      "target_pdf_page": 263
+    },
+    {
+      "pdf_page": 20,
+      "index": 20,
+      "source": "Megatron: computation parallelism as a second axis 228",
+      "chinese": "### Megatron：作为第二轴的计算并行（Megatron: computation parallelism as a second axis）— 228",
+      "heading_level": 3,
+      "original_page": "228",
+      "nameddest": "h1_283",
+      "target_pdf_page": 265
+    },
+    {
+      "pdf_page": 20,
+      "index": 21,
+      "source": "State sharding vs. computation sharding • 228",
+      "chinese": "#### 状态分片与计算分片（State sharding vs. computation sharding）— 228",
+      "heading_level": 4,
+      "original_page": "228",
+      "nameddest": "h2_284",
+      "target_pdf_page": 265
+    },
+    {
+      "pdf_page": 20,
+      "index": 22,
+      "source": "Tensor Parallelism: sharding the layer • 229",
+      "chinese": "#### 张量并行：分片层（Tensor Parallelism: sharding the layer）— 229",
+      "heading_level": 4,
+      "original_page": "229",
+      "nameddest": "h2_285",
+      "target_pdf_page": 266
+    },
+    {
+      "pdf_page": 20,
+      "index": 23,
+      "source": "Pipeline Parallelism: sharding the depth • 231",
+      "chinese": "#### 流水线并行：分片深度（Pipeline Parallelism: sharding the depth）— 231",
+      "heading_level": 4,
+      "original_page": "231",
+      "nameddest": "h2_286",
+      "target_pdf_page": 268
+    },
+    {
+      "pdf_page": 20,
+      "index": 24,
+      "source": "Sequence parallelism and context parallelism: long contexts • 233",
+      "chinese": "#### 序列并行与上下文并行：长上下文（Sequence parallelism and context parallelism: long contexts）— 233",
+      "heading_level": 4,
+      "original_page": "233",
+      "nameddest": "h2_287",
+      "target_pdf_page": 270
+    },
+    {
+      "pdf_page": 20,
+      "index": 25,
+      "source": "DeepSpeed-Ulysses: an alternative to ring attention • 236",
+      "chinese": "#### DeepSpeed-Ulysses：ring attention 的替代方案（DeepSpeed-Ulysses: an alternative to ring attention）— 236",
+      "heading_level": 4,
+      "original_page": "236",
+      "nameddest": "h2_288",
+      "target_pdf_page": 273
+    },
+    {
+      "pdf_page": 20,
+      "index": 26,
+      "source": "Expert Parallelism: scaling MoE models • 238",
+      "chinese": "#### 专家并行：扩展 MoE 模型（Expert Parallelism: scaling MoE models）— 238",
+      "heading_level": 4,
+      "original_page": "238",
+      "nameddest": "h2_289",
+      "target_pdf_page": 275
+    },
+    {
+      "pdf_page": 20,
+      "index": 27,
+      "source": "Why FSDP2 cannot replace Megatron • 240",
+      "chinese": "#### FSDP2 为何不能取代 Megatron（Why FSDP2 cannot replace Megatron）— 240",
+      "heading_level": 4,
+      "original_page": "240",
+      "nameddest": "h2_290",
+      "target_pdf_page": 277
+    },
+    {
+      "pdf_page": 20,
+      "index": 28,
+      "source": "Hybrid Parallelism: combining state and computation sharding • 241",
+      "chinese": "#### 混合并行：结合状态与计算分片（Hybrid Parallelism: combining state and computation sharding）— 241",
+      "heading_level": 4,
+      "original_page": "241",
+      "nameddest": "h2_291",
+      "target_pdf_page": 278
+    },
+    {
+      "pdf_page": 20,
+      "index": 29,
+      "source": "Megatron core: Production-Ready library • 242",
+      "chinese": "#### Megatron core：面向生产的库（Megatron core: Production-Ready library）— 242",
+      "heading_level": 4,
+      "original_page": "242",
+      "nameddest": "h2_292",
+      "target_pdf_page": 279
+    },
+    {
+      "pdf_page": 20,
+      "index": 30,
+      "source": "Megatron-FSDP: optimized state sharding • 242",
+      "chinese": "#### Megatron-FSDP：优化的状态分片（Megatron-FSDP: optimized state sharding）— 242",
+      "heading_level": 4,
+      "original_page": "242",
+      "nameddest": "h2_293",
+      "target_pdf_page": 279
+    },
+    {
+      "pdf_page": 20,
+      "index": 31,
+      "source": "Distributed optimizer: Memory-Efficient optimization • 243",
+      "chinese": "#### 分布式优化器：内存高效的优化（Distributed optimizer: Memory-Efficient optimization）— 243",
+      "heading_level": 4,
+      "original_page": "243",
+      "nameddest": "h2_294",
+      "target_pdf_page": 280
+    },
+    {
+      "pdf_page": 21,
+      "index": 1,
+      "source": "FP8 training: Next-Generation precision • 244",
+      "chinese": "#### FP8 训练：下一代精度（FP8 training: Next-Generation precision）— 244",
+      "heading_level": 4,
+      "original_page": "244",
+      "nameddest": "h2_295",
+      "target_pdf_page": 281
+    },
+    {
+      "pdf_page": 21,
+      "index": 2,
+      "source": "When do you need Megatron? • 245",
+      "chinese": "#### 何时需要 Megatron？（When do you need Megatron?）— 245",
+      "heading_level": 4,
+      "original_page": "245",
+      "nameddest": "h2_296",
+      "target_pdf_page": 282
+    },
+    {
+      "pdf_page": 21,
+      "index": 3,
+      "source": "Real-World training configurations • 245",
+      "chinese": "#### 现实世界的训练配置（Real-World training configurations）— 245",
+      "heading_level": 4,
+      "original_page": "245",
+      "nameddest": "h2_297",
+      "target_pdf_page": 282
+    },
+    {
+      "pdf_page": 21,
+      "index": 4,
+      "source": "Complete training example with Megatron • 248",
+      "chinese": "#### 使用 Megatron 的完整训练示例（Complete training example with Megatron）— 248",
+      "heading_level": 4,
+      "original_page": "248",
+      "nameddest": "h2_298",
+      "target_pdf_page": 285
+    },
+    {
+      "pdf_page": 21,
+      "index": 5,
+      "source": "Hybrid Parallelism in practice 249",
+      "chinese": "### 实践中的混合并行（Hybrid Parallelism in practice）— 249",
+      "heading_level": 3,
+      "original_page": "249",
+      "nameddest": "h1_299",
+      "target_pdf_page": 286
+    },
+    {
+      "pdf_page": 21,
+      "index": 6,
+      "source": "The Two-Axis view • 249",
+      "chinese": "#### 双轴视角（The Two-Axis view）— 249",
+      "heading_level": 4,
+      "original_page": "249",
+      "nameddest": "h2_300",
+      "target_pdf_page": 286
+    },
+    {
+      "pdf_page": 21,
+      "index": 7,
+      "source": "Building a hybrid configuration • 250",
+      "chinese": "#### 构建混合配置（Building a hybrid configuration）— 250",
+      "heading_level": 4,
+      "original_page": "250",
+      "nameddest": "h2_301",
+      "target_pdf_page": 287
+    },
+    {
+      "pdf_page": 21,
+      "index": 8,
+      "source": "Why this works • 250",
+      "chinese": "#### 为什么这样可行（Why this works）— 250",
+      "heading_level": 4,
+      "original_page": "250",
+      "nameddest": "h2_302",
+      "target_pdf_page": 287
+    },
+    {
+      "pdf_page": 21,
+      "index": 9,
+      "source": "Choosing your configuration • 250",
+      "chinese": "#### 选择配置（Choosing your configuration）— 250",
+      "heading_level": 4,
+      "original_page": "250",
+      "nameddest": "h2_303",
+      "target_pdf_page": 287
+    },
+    {
+      "pdf_page": 21,
+      "index": 10,
+      "source": "Operational realities • 251",
+      "chinese": "#### 运维现实（Operational realities）— 251",
+      "heading_level": 4,
+      "original_page": "251",
+      "nameddest": "h2_304",
+      "target_pdf_page": 288
+    },
+    {
+      "pdf_page": 21,
+      "index": 11,
+      "source": "Performance optimization best practices • 251",
+      "chinese": "#### 性能优化最佳实践（Performance optimization best practices）— 251",
+      "heading_level": 4,
+      "original_page": "251",
+      "nameddest": "h2_305",
+      "target_pdf_page": 288
+    },
+    {
+      "pdf_page": 21,
+      "index": 12,
+      "source": "Configuration patterns • 252",
+      "chinese": "#### 配置模式（Configuration patterns）— 252",
+      "heading_level": 4,
+      "original_page": "252",
+      "nameddest": "h2_306",
+      "target_pdf_page": 289
+    },
+    {
+      "pdf_page": 21,
+      "index": 13,
+      "source": "Choosing the right strategy 252",
+      "chinese": "### 选择正确的策略（Choosing the right strategy）— 252",
+      "heading_level": 3,
+      "original_page": "252",
+      "nameddest": "h1_307",
+      "target_pdf_page": 289
+    },
+    {
+      "pdf_page": 21,
+      "index": 14,
+      "source": "A decision framework • 253",
+      "chinese": "#### 决策框架（A decision framework）— 253",
+      "heading_level": 4,
+      "original_page": "253",
+      "nameddest": "h2_308",
+      "target_pdf_page": 290
+    },
+    {
+      "pdf_page": 21,
+      "index": 15,
+      "source": "Understanding the Trade-Offs • 254",
+      "chinese": "#### 理解权衡（Understanding the Trade-Offs）— 254",
+      "heading_level": 4,
+      "original_page": "254",
+      "nameddest": "h2_309",
+      "target_pdf_page": 291
+    },
+    {
+      "pdf_page": 21,
+      "index": 16,
+      "source": "Concrete memory example • 254",
+      "chinese": "#### 具体内存示例（Concrete memory example）— 254",
+      "heading_level": 4,
+      "original_page": "254",
+      "nameddest": "h2_310",
+      "target_pdf_page": 291
+    },
+    {
+      "pdf_page": 21,
+      "index": 17,
+      "source": "Summary 254",
+      "chinese": "### 总结（Summary）— 254",
+      "heading_level": 3,
+      "original_page": "254",
+      "nameddest": "h1_311",
+      "target_pdf_page": 291
+    },
+    {
+      "pdf_page": 21,
+      "index": 18,
+      "source": "Code summary 255",
+      "chinese": "### 代码总结（Code summary）— 255",
+      "heading_level": 3,
+      "original_page": "255",
+      "nameddest": "h1_312",
+      "target_pdf_page": 292
+    },
+    {
+      "pdf_page": 21,
+      "index": 19,
+      "source": "Useful links 256",
+      "chinese": "### 有用链接（Useful links）— 256",
+      "heading_level": 3,
+      "original_page": "256",
+      "nameddest": "h1_313",
+      "target_pdf_page": 293
+    },
+    {
+      "pdf_page": 21,
+      "index": 20,
+      "source": "References 257",
+      "chinese": "### 参考文献（References）— 257",
+      "heading_level": 3,
+      "original_page": "257",
+      "nameddest": "h1_314",
+      "target_pdf_page": 294
+    },
+    {
+      "pdf_page": 21,
+      "index": 21,
+      "source": "Exercises 258",
+      "chinese": "### 练习（Exercises）— 258",
+      "heading_level": 3,
+      "original_page": "258",
+      "nameddest": "h1_315",
+      "target_pdf_page": 295
+    },
+    {
+      "pdf_page": 21,
+      "index": 22,
+      "source": "Compare ZeRO stages • 258",
+      "chinese": "#### 比较 ZeRO 各阶段（Compare ZeRO stages）— 258",
+      "heading_level": 4,
+      "original_page": "258",
+      "nameddest": "h2_316",
+      "target_pdf_page": 295
+    },
+    {
+      "pdf_page": 21,
+      "index": 23,
+      "source": "Implement CPU offloading • 259",
+      "chinese": "#### 实现 CPU 卸载（Implement CPU offloading）— 259",
+      "heading_level": 4,
+      "original_page": "259",
+      "nameddest": "h2_317",
+      "target_pdf_page": 296
+    },
+    {
+      "pdf_page": 21,
+      "index": 24,
+      "source": "Implement Tensor Parallelism • 261",
+      "chinese": "#### 实现张量并行（Implement Tensor Parallelism）— 261",
+      "heading_level": 4,
+      "original_page": "261",
+      "nameddest": "h2_318",
+      "target_pdf_page": 298
+    },
+    {
+      "pdf_page": 21,
+      "index": 25,
+      "source": "Implement Pipeline Parallelism • 262",
+      "chinese": "#### 实现流水线并行（Implement Pipeline Parallelism）— 262",
+      "heading_level": 4,
+      "original_page": "262",
+      "nameddest": "h2_319",
+      "target_pdf_page": 299
+    },
+    {
+      "pdf_page": 21,
+      "index": 26,
+      "source": "Configure Hybrid Parallelism • 263",
+      "chinese": "#### 配置混合并行（Configure Hybrid Parallelism）— 263",
+      "heading_level": 4,
+      "original_page": "263",
+      "nameddest": "h2_320",
+      "target_pdf_page": 300
+    },
+    {
+      "pdf_page": 21,
+      "index": 27,
+      "source": "Expected learning outcomes • 264",
+      "chinese": "#### 预期学习成果（Expected learning outcomes）— 264",
+      "heading_level": 4,
+      "original_page": "264",
+      "nameddest": "h2_321",
+      "target_pdf_page": 301
+    },
+    {
+      "pdf_page": 21,
+      "index": 28,
+      "source": "Chapter 6: Distributed Inference and vLLM 267",
+      "chinese": "## 第 6 章：分布式推理与 vLLM（Chapter 6: Distributed Inference and vLLM）— 267",
+      "heading_level": 2,
+      "original_page": "267",
+      "nameddest": "h1_323",
+      "target_pdf_page": 304
+    },
+    {
+      "pdf_page": 21,
+      "index": 29,
+      "source": "From training to inference 267",
+      "chinese": "### 从训练到推理（From training to inference）— 267",
+      "heading_level": 3,
+      "original_page": "267",
+      "nameddest": "h1_325",
+      "target_pdf_page": 304
+    },
+    {
+      "pdf_page": 21,
+      "index": 30,
+      "source": "Introduction to vLLM 268",
+      "chinese": "### vLLM 简介（Introduction to vLLM）— 268",
+      "heading_level": 3,
+      "original_page": "268",
+      "nameddest": "h1_326",
+      "target_pdf_page": 305
+    },
+    {
+      "pdf_page": 21,
+      "index": 31,
+      "source": "Prerequisites • 268",
+      "chinese": "#### 前置要求（Prerequisites）— 268",
+      "heading_level": 4,
+      "original_page": "268",
+      "nameddest": "h2_327",
+      "target_pdf_page": 305
+    },
+    {
+      "pdf_page": 22,
+      "index": 1,
+      "source": "Installation • 268",
+      "chinese": "#### 安装 • 268",
+      "heading_level": 4,
+      "original_page": "268",
+      "nameddest": "h2_328",
+      "target_pdf_page": 305
+    },
+    {
+      "pdf_page": 22,
+      "index": 2,
+      "source": "Docker Setup • 268",
+      "chinese": "##### Docker 环境配置 • 268",
+      "heading_level": 5,
+      "original_page": "268",
+      "nameddest": "h3_329",
+      "target_pdf_page": 305
+    },
+    {
+      "pdf_page": 22,
+      "index": 3,
+      "source": "Install and run from package manager (uv, conda, pip) • 272",
+      "chinese": "##### 通过包管理器（uv、conda、pip）安装并运行 • 272",
+      "heading_level": 5,
+      "original_page": "272",
+      "nameddest": "h3_330",
+      "target_pdf_page": 309
+    },
+    {
+      "pdf_page": 22,
+      "index": 4,
+      "source": "Compile, install, and run from local source • 274",
+      "chinese": "##### 从本地源码编译、安装并运行 • 274",
+      "heading_level": 5,
+      "original_page": "274",
+      "nameddest": "h3_331",
+      "target_pdf_page": 311
+    },
+    {
+      "pdf_page": 22,
+      "index": 5,
+      "source": "Offline inference • 274",
+      "chinese": "##### 离线推理 • 274",
+      "heading_level": 5,
+      "original_page": "274",
+      "nameddest": "h3_332",
+      "target_pdf_page": 311
+    },
+    {
+      "pdf_page": 22,
+      "index": 6,
+      "source": "Online inference • 275",
+      "chinese": "##### 在线推理 • 275",
+      "heading_level": 5,
+      "original_page": "275",
+      "nameddest": "h3_333",
+      "target_pdf_page": 312
+    },
+    {
+      "pdf_page": 22,
+      "index": 7,
+      "source": "KV cache 276",
+      "chinese": "### KV 缓存 • 276",
+      "heading_level": 3,
+      "original_page": "276",
+      "nameddest": "h1_334",
+      "target_pdf_page": 313
+    },
+    {
+      "pdf_page": 22,
+      "index": 8,
+      "source": "Decoder-Only transformer architecture • 277",
+      "chinese": "#### 仅解码器（Decoder-Only）Transformer 架构 • 277",
+      "heading_level": 4,
+      "original_page": "277",
+      "nameddest": "h2_335",
+      "target_pdf_page": 314
+    },
+    {
+      "pdf_page": 22,
+      "index": 9,
+      "source": "Text generation process: prefill and decode • 279",
+      "chinese": "#### 文本生成过程：预填充（prefill）与解码（decode） • 279",
+      "heading_level": 4,
+      "original_page": "279",
+      "nameddest": "h2_336",
+      "target_pdf_page": 316
+    },
+    {
+      "pdf_page": 22,
+      "index": 10,
+      "source": "The decode phase and its inefficiencies • 281",
+      "chinese": "#### 解码阶段及其低效之处 • 281",
+      "heading_level": 4,
+      "original_page": "281",
+      "nameddest": "h2_337",
+      "target_pdf_page": 318
+    },
+    {
+      "pdf_page": 22,
+      "index": 11,
+      "source": "KV cache solution • 283",
+      "chinese": "#### KV 缓存解决方案 • 283",
+      "heading_level": 4,
+      "original_page": "283",
+      "nameddest": "h2_338",
+      "target_pdf_page": 320
+    },
+    {
+      "pdf_page": 22,
+      "index": 12,
+      "source": "PagedAttention: solving KV cache fragmentation 286",
+      "chinese": "### PagedAttention：解决 KV 缓存碎片化 • 286",
+      "heading_level": 3,
+      "original_page": "286",
+      "nameddest": "h1_339",
+      "target_pdf_page": 323
+    },
+    {
+      "pdf_page": 22,
+      "index": 13,
+      "source": "The KV cache fragmentation problem • 287",
+      "chinese": "#### KV 缓存碎片化问题 • 287",
+      "heading_level": 4,
+      "original_page": "287",
+      "nameddest": "h2_340",
+      "target_pdf_page": 324
+    },
+    {
+      "pdf_page": 22,
+      "index": 14,
+      "source": "How PagedAttention works • 288",
+      "chinese": "#### PagedAttention 的工作原理 • 288",
+      "heading_level": 4,
+      "original_page": "288",
+      "nameddest": "h2_341",
+      "target_pdf_page": 325
+    },
+    {
+      "pdf_page": 22,
+      "index": 15,
+      "source": "Eliminating padding FLOPs • 289",
+      "chinese": "#### 消除填充带来的 FLOPs • 289",
+      "heading_level": 4,
+      "original_page": "289",
+      "nameddest": "h2_342",
+      "target_pdf_page": 326
+    },
+    {
+      "pdf_page": 22,
+      "index": 16,
+      "source": "Connection to distributed inference • 291",
+      "chinese": "#### 与分布式推理的联系 • 291",
+      "heading_level": 4,
+      "original_page": "291",
+      "nameddest": "h2_343",
+      "target_pdf_page": 328
+    },
+    {
+      "pdf_page": 22,
+      "index": 17,
+      "source": "Motivation: the \"out of memory\" problem 291",
+      "chinese": "### 动机：“内存不足”问题 • 291",
+      "heading_level": 3,
+      "original_page": "291",
+      "nameddest": "h1_344",
+      "target_pdf_page": 328
+    },
+    {
+      "pdf_page": 22,
+      "index": 18,
+      "source": "Overview of the vLLM architecture 292",
+      "chinese": "### vLLM 架构概述 • 292",
+      "heading_level": 3,
+      "original_page": "292",
+      "nameddest": "h1_345",
+      "target_pdf_page": 329
+    },
+    {
+      "pdf_page": 22,
+      "index": 19,
+      "source": "Overview of parallelism strategies in vLLM 293",
+      "chinese": "### vLLM 并行策略概述 • 293",
+      "heading_level": 3,
+      "original_page": "293",
+      "nameddest": "h1_346",
+      "target_pdf_page": 330
+    },
+    {
+      "pdf_page": 22,
+      "index": 20,
+      "source": "Tensor Parallelism (TP) 294",
+      "chinese": "### 张量并行（TP） • 294",
+      "heading_level": 3,
+      "original_page": "294",
+      "nameddest": "h1_347",
+      "target_pdf_page": 331
+    },
+    {
+      "pdf_page": 22,
+      "index": 21,
+      "source": "The linear algebra foundations • 294",
+      "chinese": "#### 线性代数基础 • 294",
+      "heading_level": 4,
+      "original_page": "294",
+      "nameddest": "h2_348",
+      "target_pdf_page": 331
+    },
+    {
+      "pdf_page": 22,
+      "index": 22,
+      "source": "Benefits of Tensor Parallelism • 294",
+      "chinese": "#### 张量并行的优势 • 294",
+      "heading_level": 4,
+      "original_page": "294",
+      "nameddest": "h2_349",
+      "target_pdf_page": 331
+    },
+    {
+      "pdf_page": 22,
+      "index": 23,
+      "source": "When to use Tensor Parallelism • 295",
+      "chinese": "#### 何时使用张量并行 • 295",
+      "heading_level": 4,
+      "original_page": "295",
+      "nameddest": "h2_350",
+      "target_pdf_page": 332
+    },
+    {
+      "pdf_page": 22,
+      "index": 24,
+      "source": "Data Parallelism (DP) for throughput scaling 295",
+      "chinese": "### 用于扩展吞吐量的数据并行（DP） • 295",
+      "heading_level": 3,
+      "original_page": "295",
+      "nameddest": "h1_351",
+      "target_pdf_page": 332
+    },
+    {
+      "pdf_page": 22,
+      "index": 25,
+      "source": "Combining Data Parallelism with other strategies • 296",
+      "chinese": "#### 将数据并行与其他策略结合 • 296",
+      "heading_level": 4,
+      "original_page": "296",
+      "nameddest": "h2_352",
+      "target_pdf_page": 333
+    },
+    {
+      "pdf_page": 22,
+      "index": 26,
+      "source": "Deployment modes • 296",
+      "chinese": "#### 部署模式 • 296",
+      "heading_level": 4,
+      "original_page": "296",
+      "nameddest": "h2_353",
+      "target_pdf_page": 333
+    },
+    {
+      "pdf_page": 22,
+      "index": 27,
+      "source": "Benefits and Trade-Offs • 297",
+      "chinese": "#### 优势与权衡 • 297",
+      "heading_level": 4,
+      "original_page": "297",
+      "nameddest": "h2_354",
+      "target_pdf_page": 334
+    },
+    {
+      "pdf_page": 22,
+      "index": 28,
+      "source": "Pipeline Parallelism (PP) 298",
+      "chinese": "### 流水线并行（PP） • 298",
+      "heading_level": 3,
+      "original_page": "298",
+      "nameddest": "h1_355",
+      "target_pdf_page": 335
+    },
+    {
+      "pdf_page": 22,
+      "index": 29,
+      "source": "The pipeline bubble problem • 298",
+      "chinese": "#### 流水线气泡问题 • 298",
+      "heading_level": 4,
+      "original_page": "298",
+      "nameddest": "h2_356",
+      "target_pdf_page": 335
+    },
+    {
+      "pdf_page": 22,
+      "index": 30,
+      "source": "Chunked prefill for smoother pipelines • 299",
+      "chinese": "#### 用分块预填充让流水线运行更顺畅 • 299",
+      "heading_level": 4,
+      "original_page": "299",
+      "nameddest": "h2_357",
+      "target_pdf_page": 336
+    },
+    {
+      "pdf_page": 22,
+      "index": 31,
+      "source": "Expert Parallelism (EP): A modifier flag for MoE models 299",
+      "chinese": "### 专家并行（EP）：用于 MoE 模型的行为修饰标志 • 299",
+      "heading_level": 3,
+      "original_page": "299",
+      "nameddest": "h1_358",
+      "target_pdf_page": 336
+    },
+    {
+      "pdf_page": 22,
+      "index": 32,
+      "source": "Understanding MoE architecture • 300",
+      "chinese": "#### 理解 MoE 架构 • 300",
+      "heading_level": 4,
+      "original_page": "300",
+      "nameddest": "h2_359",
+      "target_pdf_page": 337
+    },
+    {
+      "pdf_page": 23,
+      "index": 1,
+      "source": "Decoder layer structure • 301",
+      "chinese": "##### 解码器层结构 • 301",
+      "heading_level": 5,
+      "original_page": "301",
+      "nameddest": "h3_360",
+      "target_pdf_page": 338
+    },
+    {
+      "pdf_page": 23,
+      "index": 2,
+      "source": "Expert structure • 302",
+      "chinese": "##### 专家结构 • 302",
+      "heading_level": 5,
+      "original_page": "302",
+      "nameddest": "h3_361",
+      "target_pdf_page": 339
+    },
+    {
+      "pdf_page": 23,
+      "index": 3,
+      "source": "Routing mechanism • 302",
+      "chinese": "##### 路由机制 • 302",
+      "heading_level": 5,
+      "original_page": "302",
+      "nameddest": "h3_362",
+      "target_pdf_page": 339
+    },
+    {
+      "pdf_page": 23,
+      "index": 4,
+      "source": "How Expert Parallelism modifies behavior • 303",
+      "chinese": "#### 专家并行如何改变行为 • 303",
+      "heading_level": 4,
+      "original_page": "303",
+      "nameddest": "h2_363",
+      "target_pdf_page": 340
+    },
+    {
+      "pdf_page": 23,
+      "index": 5,
+      "source": "Combining parallelism strategies 304",
+      "chinese": "### 组合并行策略 • 304",
+      "heading_level": 3,
+      "original_page": "304",
+      "nameddest": "h1_364",
+      "target_pdf_page": 341
+    },
+    {
+      "pdf_page": 23,
+      "index": 6,
+      "source": "TP + PP: the standard Multi-Node configuration • 304",
+      "chinese": "#### TP + PP：标准多节点配置 • 304",
+      "heading_level": 4,
+      "original_page": "304",
+      "nameddest": "h2_365",
+      "target_pdf_page": 341
+    },
+    {
+      "pdf_page": 23,
+      "index": 7,
+      "source": "Expert Parallelism combinations • 305",
+      "chinese": "#### 专家并行的组合方式 • 305",
+      "heading_level": 4,
+      "original_page": "305",
+      "nameddest": "h2_366",
+      "target_pdf_page": 342
+    },
+    {
+      "pdf_page": 23,
+      "index": 8,
+      "source": "TP + DP: scaling both ways • 305",
+      "chinese": "#### TP + DP：从两个方向扩展 • 305",
+      "heading_level": 4,
+      "original_page": "305",
+      "nameddest": "h2_367",
+      "target_pdf_page": 342
+    },
+    {
+      "pdf_page": 23,
+      "index": 9,
+      "source": "The EP activation constraint • 306",
+      "chinese": "#### EP 的启用约束 • 306",
+      "heading_level": 4,
+      "original_page": "306",
+      "nameddest": "h2_368",
+      "target_pdf_page": 343
+    },
+    {
+      "pdf_page": 23,
+      "index": 10,
+      "source": "Hands-On examples 306",
+      "chinese": "### 动手实践示例 • 306",
+      "heading_level": 3,
+      "original_page": "306",
+      "nameddest": "h1_369",
+      "target_pdf_page": 343
+    },
+    {
+      "pdf_page": 23,
+      "index": 11,
+      "source": "Basic vLLM setup with Tensor Parallelism • 306",
+      "chinese": "#### 使用张量并行的基本 vLLM 配置 • 306",
+      "heading_level": 4,
+      "original_page": "306",
+      "nameddest": "h2_370",
+      "target_pdf_page": 343
+    },
+    {
+      "pdf_page": 23,
+      "index": 12,
+      "source": "Multi-Node with TP and PP • 306",
+      "chinese": "#### 使用 TP 和 PP 的多节点配置 • 306",
+      "heading_level": 4,
+      "original_page": "306",
+      "nameddest": "h2_371",
+      "target_pdf_page": 343
+    },
+    {
+      "pdf_page": 23,
+      "index": 13,
+      "source": "Custom chunked prefill configuration • 307",
+      "chinese": "#### 自定义分块预填充配置 • 307",
+      "heading_level": 4,
+      "original_page": "307",
+      "nameddest": "h2_372",
+      "target_pdf_page": 344
+    },
+    {
+      "pdf_page": 23,
+      "index": 14,
+      "source": "Profiling with Nsight Systems • 308",
+      "chinese": "#### 使用 Nsight Systems 进行性能分析 • 308",
+      "heading_level": 4,
+      "original_page": "308",
+      "nameddest": "h2_373",
+      "target_pdf_page": 345
+    },
+    {
+      "pdf_page": 23,
+      "index": 15,
+      "source": "Best practices • 308",
+      "chinese": "#### 最佳实践 • 308",
+      "heading_level": 4,
+      "original_page": "308",
+      "nameddest": "h2_374",
+      "target_pdf_page": 345
+    },
+    {
+      "pdf_page": 23,
+      "index": 16,
+      "source": "Summary 308",
+      "chinese": "### 小结 • 308",
+      "heading_level": 3,
+      "original_page": "308",
+      "nameddest": "h1_375",
+      "target_pdf_page": 345
+    },
+    {
+      "pdf_page": 23,
+      "index": 17,
+      "source": "Code summary 309",
+      "chinese": "### 代码汇总 • 309",
+      "heading_level": 3,
+      "original_page": "309",
+      "nameddest": "h1_376",
+      "target_pdf_page": 346
+    },
+    {
+      "pdf_page": 23,
+      "index": 18,
+      "source": "Useful links 310",
+      "chinese": "### 实用链接 • 310",
+      "heading_level": 3,
+      "original_page": "310",
+      "nameddest": "h1_377",
+      "target_pdf_page": 347
+    },
+    {
+      "pdf_page": 23,
+      "index": 19,
+      "source": "References 311",
+      "chinese": "### 参考文献 • 311",
+      "heading_level": 3,
+      "original_page": "311",
+      "nameddest": "h1_378",
+      "target_pdf_page": 348
+    },
+    {
+      "pdf_page": 23,
+      "index": 20,
+      "source": "Exercises 311",
+      "chinese": "### 练习 • 311",
+      "heading_level": 3,
+      "original_page": "311",
+      "nameddest": "h1_379",
+      "target_pdf_page": 348
+    },
+    {
+      "pdf_page": 23,
+      "index": 21,
+      "source": "Implement KV cache management • 311",
+      "chinese": "#### 实现 KV 缓存管理 • 311",
+      "heading_level": 4,
+      "original_page": "311",
+      "nameddest": "h2_380",
+      "target_pdf_page": 348
+    },
+    {
+      "pdf_page": 23,
+      "index": 22,
+      "source": "Implement continuous batching • 312",
+      "chinese": "#### 实现连续批处理 • 312",
+      "heading_level": 4,
+      "original_page": "312",
+      "nameddest": "h2_381",
+      "target_pdf_page": 349
+    },
+    {
+      "pdf_page": 23,
+      "index": 23,
+      "source": "Benchmark vLLM throughput • 313",
+      "chinese": "#### 对 vLLM 吞吐量进行基准测试 • 313",
+      "heading_level": 4,
+      "original_page": "313",
+      "nameddest": "h2_382",
+      "target_pdf_page": 350
+    },
+    {
+      "pdf_page": 23,
+      "index": 24,
+      "source": "Implement speculative decoding • 315",
+      "chinese": "#### 实现推测解码 • 315",
+      "heading_level": 4,
+      "original_page": "315",
+      "nameddest": "h2_383",
+      "target_pdf_page": 352
+    },
+    {
+      "pdf_page": 23,
+      "index": 25,
+      "source": "Deploy vLLM with OpenAI-Compatible API • 316",
+      "chinese": "#### 部署提供 OpenAI 兼容 API 的 vLLM • 316",
+      "heading_level": 4,
+      "original_page": "316",
+      "nameddest": "h2_384",
+      "target_pdf_page": 353
+    },
+    {
+      "pdf_page": 23,
+      "index": 26,
+      "source": "Expected learning outcomes • 318",
+      "chinese": "#### 预期学习成果 • 318",
+      "heading_level": 4,
+      "original_page": "318",
+      "nameddest": "h2_385",
+      "target_pdf_page": 355
+    },
+    {
+      "pdf_page": 23,
+      "index": 27,
+      "source": "Subscribe to Deep Engineering 318",
+      "chinese": "### 订阅 Deep Engineering • 318",
+      "heading_level": 3,
+      "original_page": "318",
+      "nameddest": "h1_386",
+      "target_pdf_page": 355
+    },
+    {
+      "pdf_page": 23,
+      "index": 28,
+      "source": "Chapter 7: Cross-Request Optimization with SGLang 319",
+      "chinese": "## 第7章：使用 SGLang 进行跨请求优化 • 319",
+      "heading_level": 2,
+      "original_page": "319",
+      "nameddest": "h1_387",
+      "target_pdf_page": 356
+    },
+    {
+      "pdf_page": 23,
+      "index": 29,
+      "source": "A different philosophy for distributed inference 319",
+      "chinese": "### 分布式推理的另一种理念 • 319",
+      "heading_level": 3,
+      "original_page": "319",
+      "nameddest": "h1_389",
+      "target_pdf_page": 356
+    },
+    {
+      "pdf_page": 23,
+      "index": 30,
+      "source": "Prerequisites • 320",
+      "chinese": "#### 先决条件 • 320",
+      "heading_level": 4,
+      "original_page": "320",
+      "nameddest": "h2_390",
+      "target_pdf_page": 357
+    },
+    {
+      "pdf_page": 23,
+      "index": 31,
+      "source": "Installation • 320",
+      "chinese": "#### 安装 • 320",
+      "heading_level": 4,
+      "original_page": "320",
+      "nameddest": "h2_391",
+      "target_pdf_page": 357
+    },
+    {
+      "pdf_page": 24,
+      "index": 1,
+      "source": "Docker Setup • 320",
+      "chinese": "##### Docker 环境配置 • 320",
+      "heading_level": 5,
+      "original_page": "320",
+      "nameddest": "h3_392",
+      "target_pdf_page": 357
+    },
+    {
+      "pdf_page": 24,
+      "index": 2,
+      "source": "Overview of the SGLang architecture 324",
+      "chinese": "### SGLang 架构概述 • 324",
+      "heading_level": 3,
+      "original_page": "324",
+      "nameddest": "h1_393",
+      "target_pdf_page": 361
+    },
+    {
+      "pdf_page": 24,
+      "index": 3,
+      "source": "SGLang core theory 326",
+      "chinese": "### SGLang 核心原理 • 326",
+      "heading_level": 3,
+      "original_page": "326",
+      "nameddest": "h1_394",
+      "target_pdf_page": 363
+    },
+    {
+      "pdf_page": 24,
+      "index": 4,
+      "source": "RadixAttention: prefix cache reuse • 326",
+      "chinese": "#### RadixAttention：前缀缓存复用 • 326",
+      "heading_level": 4,
+      "original_page": "326",
+      "nameddest": "h2_395",
+      "target_pdf_page": 363
+    },
+    {
+      "pdf_page": 24,
+      "index": 5,
+      "source": "Structured output decoding with XGrammar • 329",
+      "chinese": "#### 使用 XGrammar 进行结构化输出解码 • 329",
+      "heading_level": 4,
+      "original_page": "329",
+      "nameddest": "h2_396",
+      "target_pdf_page": 366
+    },
+    {
+      "pdf_page": 24,
+      "index": 6,
+      "source": "Operator fusion • 331",
+      "chinese": "#### 算子融合 • 331",
+      "heading_level": 4,
+      "original_page": "331",
+      "nameddest": "h2_397",
+      "target_pdf_page": 368
+    },
+    {
+      "pdf_page": 24,
+      "index": 7,
+      "source": "Zero-overhead scheduler • 331",
+      "chinese": "#### 零开销调度器 • 331",
+      "heading_level": 4,
+      "original_page": "331",
+      "nameddest": "h2_398",
+      "target_pdf_page": 368
+    },
+    {
+      "pdf_page": 24,
+      "index": 8,
+      "source": "Router-based distributed architecture 332",
+      "chinese": "### 基于路由器的分布式架构 • 332",
+      "heading_level": 3,
+      "original_page": "332",
+      "nameddest": "h1_399",
+      "target_pdf_page": 369
+    },
+    {
+      "pdf_page": 24,
+      "index": 9,
+      "source": "SGLang model gateway architecture • 333",
+      "chinese": "#### SGLang 模型网关架构 • 333",
+      "heading_level": 4,
+      "original_page": "333",
+      "nameddest": "h2_400",
+      "target_pdf_page": 370
+    },
+    {
+      "pdf_page": 24,
+      "index": 10,
+      "source": "When Router-based architecture excels • 333",
+      "chinese": "#### 基于路由器的架构适用于哪些场景 • 333",
+      "heading_level": 4,
+      "original_page": "333",
+      "nameddest": "h2_401",
+      "target_pdf_page": 370
+    },
+    {
+      "pdf_page": 24,
+      "index": 11,
+      "source": "Prefill/Decode disaggregation 334",
+      "chinese": "### 预填充与解码分离（Prefill/Decode disaggregation） • 334",
+      "heading_level": 3,
+      "original_page": "334",
+      "nameddest": "h1_402",
+      "target_pdf_page": 371
+    },
+    {
+      "pdf_page": 24,
+      "index": 12,
+      "source": "PD disaggregation architecture • 335",
+      "chinese": "#### PD 分离架构 • 335",
+      "heading_level": 4,
+      "original_page": "335",
+      "nameddest": "h2_403",
+      "target_pdf_page": 372
+    },
+    {
+      "pdf_page": 24,
+      "index": 13,
+      "source": "Transfer engines • 336",
+      "chinese": "#### 传输引擎 • 336",
+      "heading_level": 4,
+      "original_page": "336",
+      "nameddest": "h2_404",
+      "target_pdf_page": 373
+    },
+    {
+      "pdf_page": 24,
+      "index": 14,
+      "source": "PD disaggregation setup • 336",
+      "chinese": "#### PD 分离配置 • 336",
+      "heading_level": 4,
+      "original_page": "336",
+      "nameddest": "h2_405",
+      "target_pdf_page": 373
+    },
+    {
+      "pdf_page": 24,
+      "index": 15,
+      "source": "Distributed inference architecture and parallelism strategies 337",
+      "chinese": "### 分布式推理架构与并行策略 • 337",
+      "heading_level": 3,
+      "original_page": "337",
+      "nameddest": "h1_406",
+      "target_pdf_page": 374
+    },
+    {
+      "pdf_page": 24,
+      "index": 16,
+      "source": "Tensor Parallelism: weight sharding • 338",
+      "chinese": "#### 张量并行：权重分片 • 338",
+      "heading_level": 4,
+      "original_page": "338",
+      "nameddest": "h2_407",
+      "target_pdf_page": 375
+    },
+    {
+      "pdf_page": 24,
+      "index": 17,
+      "source": "Pipeline Parallelism: layer sharding • 339",
+      "chinese": "#### 流水线并行：按层分片 • 339",
+      "heading_level": 4,
+      "original_page": "339",
+      "nameddest": "h2_408",
+      "target_pdf_page": 376
+    },
+    {
+      "pdf_page": 24,
+      "index": 18,
+      "source": "Data Parallelism: Request-level replication • 339",
+      "chinese": "#### 数据并行：请求级复制 • 339",
+      "heading_level": 4,
+      "original_page": "339",
+      "nameddest": "h2_409",
+      "target_pdf_page": 376
+    },
+    {
+      "pdf_page": 24,
+      "index": 19,
+      "source": "Hybrid Parallelism: combining strategies • 341",
+      "chinese": "#### 混合并行：组合多种策略 • 341",
+      "heading_level": 4,
+      "original_page": "341",
+      "nameddest": "h2_410",
+      "target_pdf_page": 378
+    },
+    {
+      "pdf_page": 24,
+      "index": 20,
+      "source": "Communication patterns • 341",
+      "chinese": "#### 通信模式 • 341",
+      "heading_level": 4,
+      "original_page": "341",
+      "nameddest": "h2_411",
+      "target_pdf_page": 378
+    },
+    {
+      "pdf_page": 24,
+      "index": 21,
+      "source": "Multi-node SGLang deployment 342",
+      "chinese": "### SGLang 多节点部署 • 342",
+      "heading_level": 3,
+      "original_page": "342",
+      "nameddest": "h1_412",
+      "target_pdf_page": 379
+    },
+    {
+      "pdf_page": 24,
+      "index": 22,
+      "source": "Multi-node with Tensor Parallelism • 342",
+      "chinese": "#### 使用张量并行的多节点部署 • 342",
+      "heading_level": 4,
+      "original_page": "342",
+      "nameddest": "h2_413",
+      "target_pdf_page": 379
+    },
+    {
+      "pdf_page": 24,
+      "index": 23,
+      "source": "Router-based multi-node deployment • 343",
+      "chinese": "#### 基于路由器的多节点部署 • 343",
+      "heading_level": 4,
+      "original_page": "343",
+      "nameddest": "h2_414",
+      "target_pdf_page": 380
+    },
+    {
+      "pdf_page": 24,
+      "index": 24,
+      "source": "Router policies and load balancing • 344",
+      "chinese": "#### 路由策略与负载均衡 • 344",
+      "heading_level": 4,
+      "original_page": "344",
+      "nameddest": "h2_415",
+      "target_pdf_page": 381
+    },
+    {
+      "pdf_page": 24,
+      "index": 25,
+      "source": "Session affinity and cache locality • 345",
+      "chinese": "#### 会话亲和性与缓存局部性 • 345",
+      "heading_level": 4,
+      "original_page": "345",
+      "nameddest": "h2_416",
+      "target_pdf_page": 382
+    },
+    {
+      "pdf_page": 24,
+      "index": 26,
+      "source": "Fault tolerance • 345",
+      "chinese": "#### 容错 • 345",
+      "heading_level": 4,
+      "original_page": "345",
+      "nameddest": "h2_417",
+      "target_pdf_page": 382
+    },
+    {
+      "pdf_page": 24,
+      "index": 27,
+      "source": "Expert for MoE models 346",
+      "chinese": "### MoE 模型的专家 • 346",
+      "heading_level": 3,
+      "original_page": "346",
+      "nameddest": "h1_418",
+      "target_pdf_page": 383
+    },
+    {
+      "pdf_page": 24,
+      "index": 28,
+      "source": "Speculative Decoding 347",
+      "chinese": "### 推测解码 • 347",
+      "heading_level": 3,
+      "original_page": "347",
+      "nameddest": "h1_419",
+      "target_pdf_page": 384
+    },
+    {
+      "pdf_page": 24,
+      "index": 29,
+      "source": "Data-Parallel attention 348",
+      "chinese": "### 数据并行注意力 • 348",
+      "heading_level": 3,
+      "original_page": "348",
+      "nameddest": "h1_420",
+      "target_pdf_page": 385
+    },
+    {
+      "pdf_page": 24,
+      "index": 30,
+      "source": "Production deployment patterns 348",
+      "chinese": "### 生产部署模式 • 348",
+      "heading_level": 3,
+      "original_page": "348",
+      "nameddest": "h1_421",
+      "target_pdf_page": 385
+    },
+    {
+      "pdf_page": 24,
+      "index": 31,
+      "source": "Hands-on examples 349",
+      "chinese": "### 动手实践示例 • 349",
+      "heading_level": 3,
+      "original_page": "349",
+      "nameddest": "h1_422",
+      "target_pdf_page": 386
+    },
+    {
+      "pdf_page": 24,
+      "index": 32,
+      "source": "Basic multi-node deployment • 349",
+      "chinese": "#### 基本多节点部署 • 349",
+      "heading_level": 4,
+      "original_page": "349",
+      "nameddest": "h2_423",
+      "target_pdf_page": 386
+    },
+    {
+      "pdf_page": 25,
+      "index": 1,
+      "source": "PD disaggregation with Mooncake • 350",
+      "chinese": "#### 使用 Mooncake 进行 PD 分离 • 350",
+      "heading_level": 4,
+      "original_page": "350",
+      "nameddest": "h2_424",
+      "target_pdf_page": 387
+    },
+    {
+      "pdf_page": 25,
+      "index": 2,
+      "source": "Testing session affinity • 351",
+      "chinese": "#### 测试会话亲和性 • 351",
+      "heading_level": 4,
+      "original_page": "351",
+      "nameddest": "h2_425",
+      "target_pdf_page": 388
+    },
+    {
+      "pdf_page": 25,
+      "index": 3,
+      "source": "MoE model with EP+TP • 352",
+      "chinese": "#### 使用 EP+TP 的 MoE 模型 • 352",
+      "heading_level": 4,
+      "original_page": "352",
+      "nameddest": "h2_426",
+      "target_pdf_page": 389
+    },
+    {
+      "pdf_page": 25,
+      "index": 4,
+      "source": "Summary 353",
+      "chinese": "### 小结 • 353",
+      "heading_level": 3,
+      "original_page": "353",
+      "nameddest": "h1_427",
+      "target_pdf_page": 390
+    },
+    {
+      "pdf_page": 25,
+      "index": 5,
+      "source": "Code summary 354",
+      "chinese": "### 代码汇总 • 354",
+      "heading_level": 3,
+      "original_page": "354",
+      "nameddest": "h1_428",
+      "target_pdf_page": 391
+    },
+    {
+      "pdf_page": 25,
+      "index": 6,
+      "source": "Useful links 355",
+      "chinese": "### 实用链接 • 355",
+      "heading_level": 3,
+      "original_page": "355",
+      "nameddest": "h1_429",
+      "target_pdf_page": 392
+    },
+    {
+      "pdf_page": 25,
+      "index": 7,
+      "source": "Reference 356",
+      "chinese": "### 参考文献 • 356",
+      "heading_level": 3,
+      "original_page": "356",
+      "nameddest": "h1_430",
+      "target_pdf_page": 393
+    },
+    {
+      "pdf_page": 25,
+      "index": 8,
+      "source": "Exercises 356",
+      "chinese": "### 练习 • 356",
+      "heading_level": 3,
+      "original_page": "356",
+      "nameddest": "h1_431",
+      "target_pdf_page": 393
+    },
+    {
+      "pdf_page": 25,
+      "index": 9,
+      "source": "Implement RadixAttention cache • 356",
+      "chinese": "#### 实现 RadixAttention 缓存 • 356",
+      "heading_level": 4,
+      "original_page": "356",
+      "nameddest": "h2_432",
+      "target_pdf_page": 393
+    },
+    {
+      "pdf_page": 25,
+      "index": 10,
+      "source": "Benchmark prefix caching • 357",
+      "chinese": "#### 对前缀缓存进行基准测试 • 357",
+      "heading_level": 4,
+      "original_page": "357",
+      "nameddest": "h2_433",
+      "target_pdf_page": 394
+    },
+    {
+      "pdf_page": 25,
+      "index": 11,
+      "source": "Implementing constrained decoding • 359",
+      "chinese": "#### 实现受约束解码 • 359",
+      "heading_level": 4,
+      "original_page": "359",
+      "nameddest": "h2_434",
+      "target_pdf_page": 396
+    },
+    {
+      "pdf_page": 25,
+      "index": 12,
+      "source": "Implement Multi-turn conversation with state • 360",
+      "chinese": "#### 实现有状态的多轮对话 • 360",
+      "heading_level": 4,
+      "original_page": "360",
+      "nameddest": "h2_435",
+      "target_pdf_page": 397
+    },
+    {
+      "pdf_page": 25,
+      "index": 13,
+      "source": "Implement parallel generation with fork • 361",
+      "chinese": "#### 使用 fork 实现并行生成 • 361",
+      "heading_level": 4,
+      "original_page": "361",
+      "nameddest": "h2_436",
+      "target_pdf_page": 398
+    },
+    {
+      "pdf_page": 25,
+      "index": 14,
+      "source": "Expected learning outcomes • 363",
+      "chinese": "#### 预期学习成果 • 363",
+      "heading_level": 4,
+      "original_page": "363",
+      "nameddest": "h2_437",
+      "target_pdf_page": 400
+    },
+    {
+      "pdf_page": 25,
+      "index": 15,
+      "source": "Chapter 8: Running Distributed Training with SLURM 365",
+      "chinese": "## 第8章：使用 SLURM 运行分布式训练 • 365",
+      "heading_level": 2,
+      "original_page": "365",
+      "nameddest": "h1_439",
+      "target_pdf_page": 402
+    },
+    {
+      "pdf_page": 25,
+      "index": 16,
+      "source": "Introduction to clusters for HPC and AI training 365",
+      "chinese": "### 面向 HPC 和 AI 训练的集群简介 • 365",
+      "heading_level": 3,
+      "original_page": "365",
+      "nameddest": "h1_441",
+      "target_pdf_page": 402
+    },
+    {
+      "pdf_page": 25,
+      "index": 17,
+      "source": "Why SLURM for AI training? • 366",
+      "chinese": "#### 为什么使用 SLURM 进行 AI 训练？ • 366",
+      "heading_level": 4,
+      "original_page": "366",
+      "nameddest": "h2_442",
+      "target_pdf_page": 403
+    },
+    {
+      "pdf_page": 25,
+      "index": 18,
+      "source": "SLURM architecture: A brief overview • 367",
+      "chinese": "#### SLURM 架构简述 • 367",
+      "heading_level": 4,
+      "original_page": "367",
+      "nameddest": "h2_443",
+      "target_pdf_page": 404
+    },
+    {
+      "pdf_page": 25,
+      "index": 19,
+      "source": "Setting up SLURM for Multi-GPU training 368",
+      "chinese": "### 为多 GPU 训练配置 SLURM • 368",
+      "heading_level": 3,
+      "original_page": "368",
+      "nameddest": "h1_444",
+      "target_pdf_page": 405
+    },
+    {
+      "pdf_page": 25,
+      "index": 20,
+      "source": "Simulating a Multi-Node cluster • 369",
+      "chinese": "#### 模拟多节点集群 • 369",
+      "heading_level": 4,
+      "original_page": "369",
+      "nameddest": "h2_445",
+      "target_pdf_page": 406
+    },
+    {
+      "pdf_page": 25,
+      "index": 21,
+      "source": "Quick setup and verification • 370",
+      "chinese": "#### 快速配置与验证 • 370",
+      "heading_level": 4,
+      "original_page": "370",
+      "nameddest": "h2_446",
+      "target_pdf_page": 407
+    },
+    {
+      "pdf_page": 25,
+      "index": 22,
+      "source": "Submitting distributed training jobs 371",
+      "chinese": "### 提交分布式训练作业 • 371",
+      "heading_level": 3,
+      "original_page": "371",
+      "nameddest": "h1_447",
+      "target_pdf_page": 408
+    },
+    {
+      "pdf_page": 25,
+      "index": 23,
+      "source": "Interactive execution with srun 371",
+      "chinese": "### 使用 srun 交互式执行 • 371",
+      "heading_level": 3,
+      "original_page": "371",
+      "nameddest": "h1_448",
+      "target_pdf_page": 408
+    },
+    {
+      "pdf_page": 25,
+      "index": 24,
+      "source": "Batch submission with sbatch • 372",
+      "chinese": "#### 使用 sbatch 提交批处理作业 • 372",
+      "heading_level": 4,
+      "original_page": "372",
+      "nameddest": "h2_449",
+      "target_pdf_page": 409
+    },
+    {
+      "pdf_page": 25,
+      "index": 25,
+      "source": "Understanding SLURM environment variables • 373",
+      "chinese": "#### 理解 SLURM 环境变量 • 373",
+      "heading_level": 4,
+      "original_page": "373",
+      "nameddest": "h2_450",
+      "target_pdf_page": 410
+    },
+    {
+      "pdf_page": 25,
+      "index": 26,
+      "source": "Launching distributed training frameworks with SLURM 376",
+      "chinese": "### 使用 SLURM 启动分布式训练框架 • 376",
+      "heading_level": 3,
+      "original_page": "376",
+      "nameddest": "h1_451",
+      "target_pdf_page": 413
+    },
+    {
+      "pdf_page": 25,
+      "index": 27,
+      "source": "DDP with SLURM • 377",
+      "chinese": "#### 在 SLURM 中使用 DDP • 377",
+      "heading_level": 4,
+      "original_page": "377",
+      "nameddest": "h2_452",
+      "target_pdf_page": 414
+    },
+    {
+      "pdf_page": 25,
+      "index": 28,
+      "source": "FSDP with SLURM {#sec:slurm-fsdp-example} • 379",
+      "chinese": "#### 在 SLURM 中使用 FSDP {#sec:slurm-fsdp-example} • 379",
+      "heading_level": 4,
+      "original_page": "379",
+      "nameddest": "h2_453",
+      "target_pdf_page": 416
+    },
+    {
+      "pdf_page": 25,
+      "index": 29,
+      "source": "DeepSpeed with SLURM • 380",
+      "chinese": "#### 在 SLURM 中使用 DeepSpeed • 380",
+      "heading_level": 4,
+      "original_page": "380",
+      "nameddest": "h2_454",
+      "target_pdf_page": 417
+    },
+    {
+      "pdf_page": 25,
+      "index": 30,
+      "source": "Megatron-LM with SLURM • 383",
+      "chinese": "#### 在 SLURM 中使用 Megatron-LM • 383",
+      "heading_level": 4,
+      "original_page": "383",
+      "nameddest": "h2_455",
+      "target_pdf_page": 420
+    },
+    {
+      "pdf_page": 25,
+      "index": 31,
+      "source": "Advanced SLURM features for training 387",
+      "chinese": "### 用于训练的 SLURM 高级功能 • 387",
+      "heading_level": 3,
+      "original_page": "387",
+      "nameddest": "h1_456",
+      "target_pdf_page": 424
+    },
+    {
+      "pdf_page": 26,
+      "index": 1,
+      "source": "Job arrays for hyperparameter tuning • 387",
+      "chinese": "#### 用于超参数调优的作业数组 • 387",
+      "heading_level": 4,
+      "original_page": "387",
+      "nameddest": "h2_457",
+      "target_pdf_page": 424
+    },
+    {
+      "pdf_page": 26,
+      "index": 2,
+      "source": "Interactive jobs with salloc • 388",
+      "chinese": "#### 使用 salloc 运行交互式作业 • 388",
+      "heading_level": 4,
+      "original_page": "388",
+      "nameddest": "h2_458",
+      "target_pdf_page": 425
+    },
+    {
+      "pdf_page": 26,
+      "index": 3,
+      "source": "Job dependencies • 388",
+      "chinese": "#### 作业依赖关系 • 388",
+      "heading_level": 4,
+      "original_page": "388",
+      "nameddest": "h2_459",
+      "target_pdf_page": 425
+    },
+    {
+      "pdf_page": 26,
+      "index": 4,
+      "source": "Checkpointing and job resumption • 389",
+      "chinese": "#### 检查点保存与作业恢复 • 389",
+      "heading_level": 4,
+      "original_page": "389",
+      "nameddest": "h2_460",
+      "target_pdf_page": 426
+    },
+    {
+      "pdf_page": 26,
+      "index": 5,
+      "source": "Monitoring and debugging 389",
+      "chinese": "### 监控与调试 • 389",
+      "heading_level": 3,
+      "original_page": "389",
+      "nameddest": "h1_461",
+      "target_pdf_page": 426
+    },
+    {
+      "pdf_page": 26,
+      "index": 6,
+      "source": "Job monitoring • 390",
+      "chinese": "#### 作业监控 • 390",
+      "heading_level": 4,
+      "original_page": "390",
+      "nameddest": "h2_462",
+      "target_pdf_page": 427
+    },
+    {
+      "pdf_page": 26,
+      "index": 7,
+      "source": "Logging and output • 391",
+      "chinese": "#### 日志记录与输出 • 391",
+      "heading_level": 4,
+      "original_page": "391",
+      "nameddest": "h2_463",
+      "target_pdf_page": 428
+    },
+    {
+      "pdf_page": 26,
+      "index": 8,
+      "source": "Profiling distributed training • 392",
+      "chinese": "#### 分布式训练性能分析 • 392",
+      "heading_level": 4,
+      "original_page": "392",
+      "nameddest": "h2_464",
+      "target_pdf_page": 429
+    },
+    {
+      "pdf_page": 26,
+      "index": 9,
+      "source": "Best practices 393",
+      "chinese": "### 最佳实践 • 393",
+      "heading_level": 3,
+      "original_page": "393",
+      "nameddest": "h1_465",
+      "target_pdf_page": 430
+    },
+    {
+      "pdf_page": 26,
+      "index": 10,
+      "source": "Resource allocation • 393",
+      "chinese": "#### 资源分配 • 393",
+      "heading_level": 4,
+      "original_page": "393",
+      "nameddest": "h2_466",
+      "target_pdf_page": 430
+    },
+    {
+      "pdf_page": 26,
+      "index": 11,
+      "source": "Checkpointing strategy • 393",
+      "chinese": "#### 检查点策略 • 393",
+      "heading_level": 4,
+      "original_page": "393",
+      "nameddest": "h2_467",
+      "target_pdf_page": 430
+    },
+    {
+      "pdf_page": 26,
+      "index": 12,
+      "source": "Handling failures • 394",
+      "chinese": "#### 故障处理 • 394",
+      "heading_level": 4,
+      "original_page": "394",
+      "nameddest": "h2_468",
+      "target_pdf_page": 431
+    },
+    {
+      "pdf_page": 26,
+      "index": 13,
+      "source": "Troubleshooting common issues 394",
+      "chinese": "### 常见问题排查 • 394",
+      "heading_level": 3,
+      "original_page": "394",
+      "nameddest": "h1_469",
+      "target_pdf_page": 431
+    },
+    {
+      "pdf_page": 26,
+      "index": 14,
+      "source": "Nodes not available • 394",
+      "chinese": "#### 节点不可用 • 394",
+      "heading_level": 4,
+      "original_page": "394",
+      "nameddest": "h2_470",
+      "target_pdf_page": 431
+    },
+    {
+      "pdf_page": 26,
+      "index": 15,
+      "source": "GPU allocation issues • 395",
+      "chinese": "#### GPU 分配问题 • 395",
+      "heading_level": 4,
+      "original_page": "395",
+      "nameddest": "h2_471",
+      "target_pdf_page": 432
+    },
+    {
+      "pdf_page": 26,
+      "index": 16,
+      "source": "Communication Errors • 395",
+      "chinese": "#### 通信错误 • 395",
+      "heading_level": 4,
+      "original_page": "395",
+      "nameddest": "h2_472",
+      "target_pdf_page": 432
+    },
+    {
+      "pdf_page": 26,
+      "index": 17,
+      "source": "Job hanging • 395",
+      "chinese": "#### 作业挂起 • 395",
+      "heading_level": 4,
+      "original_page": "395",
+      "nameddest": "h2_473",
+      "target_pdf_page": 432
+    },
+    {
+      "pdf_page": 26,
+      "index": 18,
+      "source": "Code summary 396",
+      "chinese": "### 代码汇总 • 396",
+      "heading_level": 3,
+      "original_page": "396",
+      "nameddest": "h1_474",
+      "target_pdf_page": 433
+    },
+    {
+      "pdf_page": 26,
+      "index": 19,
+      "source": "Useful links 396",
+      "chinese": "### 实用链接 • 396",
+      "heading_level": 3,
+      "original_page": "396",
+      "nameddest": "h1_475",
+      "target_pdf_page": 433
+    },
+    {
+      "pdf_page": 26,
+      "index": 20,
+      "source": "References 397",
+      "chinese": "### 参考文献 • 397",
+      "heading_level": 3,
+      "original_page": "397",
+      "nameddest": "h1_476",
+      "target_pdf_page": 434
+    },
+    {
+      "pdf_page": 26,
+      "index": 21,
+      "source": "Exercises 398",
+      "chinese": "### 练习 • 398",
+      "heading_level": 3,
+      "original_page": "398",
+      "nameddest": "h1_477",
+      "target_pdf_page": 435
+    },
+    {
+      "pdf_page": 26,
+      "index": 22,
+      "source": "Write a basic SLURM job script • 398",
+      "chinese": "#### 编写基本 SLURM 作业脚本 • 398",
+      "heading_level": 4,
+      "original_page": "398",
+      "nameddest": "h2_478",
+      "target_pdf_page": 435
+    },
+    {
+      "pdf_page": 26,
+      "index": 23,
+      "source": "Implement automatic checkpointing with SLURM • 398",
+      "chinese": "#### 使用 SLURM 实现自动保存检查点 • 398",
+      "heading_level": 4,
+      "original_page": "398",
+      "nameddest": "h2_479",
+      "target_pdf_page": 435
+    },
+    {
+      "pdf_page": 26,
+      "index": 24,
+      "source": "Configure Multi-Node NCCL communication • 400",
+      "chinese": "#### 配置多节点 NCCL 通信 • 400",
+      "heading_level": 4,
+      "original_page": "400",
+      "nameddest": "h2_480",
+      "target_pdf_page": 437
+    },
+    {
+      "pdf_page": 26,
+      "index": 25,
+      "source": "Implement job array for hyperparameter search • 402",
+      "chinese": "#### 使用作业数组实现超参数搜索 • 402",
+      "heading_level": 4,
+      "original_page": "402",
+      "nameddest": "h2_481",
+      "target_pdf_page": 439
+    },
+    {
+      "pdf_page": 26,
+      "index": 26,
+      "source": "Monitor and profile SLURM jobs • 404",
+      "chinese": "#### 监控 SLURM 作业并进行性能分析 • 404",
+      "heading_level": 4,
+      "original_page": "404",
+      "nameddest": "h2_482",
+      "target_pdf_page": 441
+    },
+    {
+      "pdf_page": 26,
+      "index": 27,
+      "source": "Expected learning outcomes • 406",
+      "chinese": "#### 预期学习成果 • 406",
+      "heading_level": 4,
+      "original_page": "406",
+      "nameddest": "h2_483",
+      "target_pdf_page": 443
+    },
+    {
+      "pdf_page": 26,
+      "index": 28,
+      "source": "Chapter 9: Production LLM Serving Stack 407",
+      "chinese": "## 第9章：生产环境 LLM 服务栈 • 407",
+      "heading_level": 2,
+      "original_page": "407",
+      "nameddest": "h1_484",
+      "target_pdf_page": 444
+    },
+    {
+      "pdf_page": 26,
+      "index": 29,
+      "source": "Anatomy of a production LLM serving system 407",
+      "chinese": "### 生产环境 LLM 服务系统剖析 • 407",
+      "heading_level": 3,
+      "original_page": "407",
+      "nameddest": "h1_486",
+      "target_pdf_page": 444
+    },
+    {
+      "pdf_page": 26,
+      "index": 30,
+      "source": "Request routing and traffic management 411",
+      "chinese": "### 请求路由与流量管理 • 411",
+      "heading_level": 3,
+      "original_page": "411",
+      "nameddest": "h1_487",
+      "target_pdf_page": 448
+    },
+    {
+      "pdf_page": 26,
+      "index": 31,
+      "source": "Routing strategies • 412",
+      "chinese": "#### 路由策略 • 412",
+      "heading_level": 4,
+      "original_page": "412",
+      "nameddest": "h2_488",
+      "target_pdf_page": 449
+    },
+    {
+      "pdf_page": 27,
+      "index": 1,
+      "source": "Load balancing • 412",
+      "chinese": "#### 负载均衡 • 412",
+      "heading_level": 4,
+      "original_page": "412",
+      "nameddest": "h2_489",
+      "target_pdf_page": 449
+    },
+    {
+      "pdf_page": 27,
+      "index": 2,
+      "source": "Canary deployments and A/B testing • 413",
+      "chinese": "#### 金丝雀部署与 A/B 测试 • 413",
+      "heading_level": 4,
+      "original_page": "413",
+      "nameddest": "h2_490",
+      "target_pdf_page": 450
+    },
+    {
+      "pdf_page": 27,
+      "index": 3,
+      "source": "Operations: observability, reliability, and cost 414",
+      "chinese": "### 运维：可观测性、可靠性与成本 • 414",
+      "heading_level": 3,
+      "original_page": "414",
+      "nameddest": "h1_491",
+      "target_pdf_page": 451
+    },
+    {
+      "pdf_page": 27,
+      "index": 4,
+      "source": "Observability • 415",
+      "chinese": "#### 可观测性 • 415",
+      "heading_level": 4,
+      "original_page": "415",
+      "nameddest": "h2_492",
+      "target_pdf_page": 452
+    },
+    {
+      "pdf_page": 27,
+      "index": 5,
+      "source": "Reliability and fault tolerance • 415",
+      "chinese": "#### 可靠性与容错 • 415",
+      "heading_level": 4,
+      "original_page": "415",
+      "nameddest": "h2_493",
+      "target_pdf_page": 452
+    },
+    {
+      "pdf_page": 27,
+      "index": 6,
+      "source": "Cost optimization • 416",
+      "chinese": "#### 成本优化 • 416",
+      "heading_level": 4,
+      "original_page": "416",
+      "nameddest": "h2_494",
+      "target_pdf_page": 453
+    },
+    {
+      "pdf_page": 27,
+      "index": 7,
+      "source": "Deploying LLM serving on kubernetes 416",
+      "chinese": "### 在 Kubernetes 上部署 LLM 服务 • 416",
+      "heading_level": 3,
+      "original_page": "416",
+      "nameddest": "h1_495",
+      "target_pdf_page": 453
+    },
+    {
+      "pdf_page": 27,
+      "index": 8,
+      "source": "Local development with k3d • 419",
+      "chinese": "#### 使用 k3d 进行本地开发 • 419",
+      "heading_level": 4,
+      "original_page": "419",
+      "nameddest": "h2_496",
+      "target_pdf_page": 456
+    },
+    {
+      "pdf_page": 27,
+      "index": 9,
+      "source": "Deploying vLLM on k3d • 421",
+      "chinese": "#### 在 k3d 上部署 vLLM • 421",
+      "heading_level": 4,
+      "original_page": "421",
+      "nameddest": "h2_497",
+      "target_pdf_page": 458
+    },
+    {
+      "pdf_page": 27,
+      "index": 10,
+      "source": "Cleanup • 424",
+      "chinese": "#### 清理 • 424",
+      "heading_level": 4,
+      "original_page": "424",
+      "nameddest": "h2_498",
+      "target_pdf_page": 461
+    },
+    {
+      "pdf_page": 27,
+      "index": 11,
+      "source": "Multi-Model and Multi-Engine serving • 424",
+      "chinese": "#### 多模型与多引擎服务 • 424",
+      "heading_level": 4,
+      "original_page": "424",
+      "nameddest": "h2_499",
+      "target_pdf_page": 461
+    },
+    {
+      "pdf_page": 27,
+      "index": 12,
+      "source": "Multi-Model routing • 424",
+      "chinese": "##### 多模型路由 • 424",
+      "heading_level": 5,
+      "original_page": "424",
+      "nameddest": "h3_500",
+      "target_pdf_page": 461
+    },
+    {
+      "pdf_page": 27,
+      "index": 13,
+      "source": "Multi-Engine routing • 427",
+      "chinese": "##### 多引擎路由 • 427",
+      "heading_level": 5,
+      "original_page": "427",
+      "nameddest": "h3_501",
+      "target_pdf_page": 464
+    },
+    {
+      "pdf_page": 27,
+      "index": 14,
+      "source": "Kubernetes deployment with llm-d 430",
+      "chinese": "### 使用 llm-d 进行 Kubernetes 部署 • 430",
+      "heading_level": 3,
+      "original_page": "430",
+      "nameddest": "h1_502",
+      "target_pdf_page": 467
+    },
+    {
+      "pdf_page": 27,
+      "index": 15,
+      "source": "What is llm-d? • 431",
+      "chinese": "#### 什么是 llm-d？ • 431",
+      "heading_level": 4,
+      "original_page": "431",
+      "nameddest": "h2_503",
+      "target_pdf_page": 468
+    },
+    {
+      "pdf_page": 27,
+      "index": 16,
+      "source": "Key features • 431",
+      "chinese": "#### 主要特性 • 431",
+      "heading_level": 4,
+      "original_page": "431",
+      "nameddest": "h2_504",
+      "target_pdf_page": 468
+    },
+    {
+      "pdf_page": 27,
+      "index": 17,
+      "source": "Deployment architecture • 433",
+      "chinese": "#### 部署架构 • 433",
+      "heading_level": 4,
+      "original_page": "433",
+      "nameddest": "h2_505",
+      "target_pdf_page": 470
+    },
+    {
+      "pdf_page": 27,
+      "index": 18,
+      "source": "Getting started with llm-d • 434",
+      "chinese": "#### llm-d 入门 • 434",
+      "heading_level": 4,
+      "original_page": "434",
+      "nameddest": "h2_506",
+      "target_pdf_page": 471
+    },
+    {
+      "pdf_page": 27,
+      "index": 19,
+      "source": "Well-Lit paths • 435",
+      "chinese": "#### 成熟部署路径（Well-Lit paths） • 435",
+      "heading_level": 4,
+      "original_page": "435",
+      "nameddest": "h2_507",
+      "target_pdf_page": 472
+    },
+    {
+      "pdf_page": 27,
+      "index": 20,
+      "source": "Monitoring and observability • 436",
+      "chinese": "#### 监控与可观测性 • 436",
+      "heading_level": 4,
+      "original_page": "436",
+      "nameddest": "h2_508",
+      "target_pdf_page": 473
+    },
+    {
+      "pdf_page": 27,
+      "index": 21,
+      "source": "Choosing Your Path • 436",
+      "chinese": "#### 选择适合的路径 • 436",
+      "heading_level": 4,
+      "original_page": "436",
+      "nameddest": "h2_509",
+      "target_pdf_page": 473
+    },
+    {
+      "pdf_page": 27,
+      "index": 22,
+      "source": "Multi-Model serving • 436",
+      "chinese": "#### 多模型服务 • 436",
+      "heading_level": 4,
+      "original_page": "436",
+      "nameddest": "h2_510",
+      "target_pdf_page": 473
+    },
+    {
+      "pdf_page": 27,
+      "index": 23,
+      "source": "Comparing k3d and llm-d approaches • 440",
+      "chinese": "#### 比较 k3d 与 llm-d 方案 • 440",
+      "heading_level": 4,
+      "original_page": "440",
+      "nameddest": "h2_511",
+      "target_pdf_page": 477
+    },
+    {
+      "pdf_page": 27,
+      "index": 24,
+      "source": "Summary 441",
+      "chinese": "### 小结 • 441",
+      "heading_level": 3,
+      "original_page": "441",
+      "nameddest": "h1_512",
+      "target_pdf_page": 478
+    },
+    {
+      "pdf_page": 27,
+      "index": 25,
+      "source": "Code summary 441",
+      "chinese": "### 代码汇总 • 441",
+      "heading_level": 3,
+      "original_page": "441",
+      "nameddest": "h1_513",
+      "target_pdf_page": 478
+    },
+    {
+      "pdf_page": 27,
+      "index": 26,
+      "source": "Useful links 442",
+      "chinese": "### 实用链接 • 442",
+      "heading_level": 3,
+      "original_page": "442",
+      "nameddest": "h1_514",
+      "target_pdf_page": 479
+    },
+    {
+      "pdf_page": 27,
+      "index": 27,
+      "source": "References 442",
+      "chinese": "### 参考文献 • 442",
+      "heading_level": 3,
+      "original_page": "442",
+      "nameddest": "h1_515",
+      "target_pdf_page": 479
+    },
+    {
+      "pdf_page": 27,
+      "index": 28,
+      "source": "Exercises 443",
+      "chinese": "### 练习 • 443",
+      "heading_level": 3,
+      "original_page": "443",
+      "nameddest": "h1_516",
+      "target_pdf_page": 480
+    },
+    {
+      "pdf_page": 27,
+      "index": 29,
+      "source": "Build an API gateway with model routing • 443",
+      "chinese": "#### 构建支持模型路由的 API 网关 • 443",
+      "heading_level": 4,
+      "original_page": "443",
+      "nameddest": "h2_517",
+      "target_pdf_page": 480
+    },
+    {
+      "pdf_page": 27,
+      "index": 30,
+      "source": "Implement rate limiting middleware • 444",
+      "chinese": "#### 实现限流中间件 • 444",
+      "heading_level": 4,
+      "original_page": "444",
+      "nameddest": "h2_518",
+      "target_pdf_page": 481
+    },
+    {
+      "pdf_page": 27,
+      "index": 31,
+      "source": "Implement canary deployment with automated rollback • 446",
+      "chinese": "#### 实现支持自动回滚的金丝雀部署 • 446",
+      "heading_level": 4,
+      "original_page": "446",
+      "nameddest": "h2_519",
+      "target_pdf_page": 483
+    },
+    {
+      "pdf_page": 27,
+      "index": 32,
+      "source": "Add distributed tracing with OpenTelemetry • 447",
+      "chinese": "#### 使用 OpenTelemetry 添加分布式追踪 • 447",
+      "heading_level": 4,
+      "original_page": "447",
+      "nameddest": "h2_520",
+      "target_pdf_page": 484
+    },
+    {
+      "pdf_page": 28,
+      "index": 1,
+      "source": "Deploy multi-model serving on k3d • 449",
+      "chinese": "#### 在 k3d 上部署多模型服务 • 449",
+      "heading_level": 4,
+      "original_page": "449",
+      "nameddest": "h2_521",
+      "target_pdf_page": 486
+    },
+    {
+      "pdf_page": 28,
+      "index": 2,
+      "source": "Expected learning outcomes • 450",
+      "chinese": "#### 预期学习成果 • 450",
+      "heading_level": 4,
+      "original_page": "450",
+      "nameddest": "h2_522",
+      "target_pdf_page": 487
+    },
+    {
+      "pdf_page": 28,
+      "index": 3,
+      "source": "Chapter 10: Distributed Benchmarking and Performance Optimization 451",
+      "chinese": "## 第10章：分布式基准测试与性能优化 • 451",
+      "heading_level": 2,
+      "original_page": "451",
+      "nameddest": "h1_524",
+      "target_pdf_page": 488
+    },
+    {
+      "pdf_page": 28,
+      "index": 4,
+      "source": "The performance gap in distributed systems 451",
+      "chinese": "### 分布式系统中的性能差距 • 451",
+      "heading_level": 3,
+      "original_page": "451",
+      "nameddest": "h1_526",
+      "target_pdf_page": 488
+    },
+    {
+      "pdf_page": 28,
+      "index": 5,
+      "source": "Why benchmarking matters 452",
+      "chinese": "### 为什么基准测试很重要 • 452",
+      "heading_level": 3,
+      "original_page": "452",
+      "nameddest": "h1_527",
+      "target_pdf_page": 489
+    },
+    {
+      "pdf_page": 28,
+      "index": 6,
+      "source": "Benchmarking fundamentals 453",
+      "chinese": "### 基准测试基础 • 453",
+      "heading_level": 3,
+      "original_page": "453",
+      "nameddest": "h1_528",
+      "target_pdf_page": 490
+    },
+    {
+      "pdf_page": 28,
+      "index": 7,
+      "source": "Understanding percentile latencies • 453",
+      "chinese": "#### 理解延迟百分位数 • 453",
+      "heading_level": 4,
+      "original_page": "453",
+      "nameddest": "h2_529",
+      "target_pdf_page": 490
+    },
+    {
+      "pdf_page": 28,
+      "index": 8,
+      "source": "Efficiency metrics • 453",
+      "chinese": "#### 效率指标 • 453",
+      "heading_level": 4,
+      "original_page": "453",
+      "nameddest": "h2_530",
+      "target_pdf_page": 490
+    },
+    {
+      "pdf_page": 28,
+      "index": 9,
+      "source": "Benchmarking methodology • 454",
+      "chinese": "#### 基准测试方法 • 454",
+      "heading_level": 4,
+      "original_page": "454",
+      "nameddest": "h2_531",
+      "target_pdf_page": 491
+    },
+    {
+      "pdf_page": 28,
+      "index": 10,
+      "source": "Training benchmarking 454",
+      "chinese": "### 训练基准测试 • 454",
+      "heading_level": 3,
+      "original_page": "454",
+      "nameddest": "h1_532",
+      "target_pdf_page": 491
+    },
+    {
+      "pdf_page": 28,
+      "index": 11,
+      "source": "Key training metrics • 455",
+      "chinese": "#### 关键训练指标 • 455",
+      "heading_level": 4,
+      "original_page": "455",
+      "nameddest": "h2_533",
+      "target_pdf_page": 492
+    },
+    {
+      "pdf_page": 28,
+      "index": 12,
+      "source": "PyTorch profiler • 456",
+      "chinese": "#### PyTorch profiler • 456",
+      "heading_level": 4,
+      "original_page": "456",
+      "nameddest": "h2_534",
+      "target_pdf_page": 493
+    },
+    {
+      "pdf_page": 28,
+      "index": 13,
+      "source": "NVIDIA Nsight Systems • 456",
+      "chinese": "#### NVIDIA Nsight Systems • 456",
+      "heading_level": 4,
+      "original_page": "456",
+      "nameddest": "h2_535",
+      "target_pdf_page": 493
+    },
+    {
+      "pdf_page": 28,
+      "index": 14,
+      "source": "Custom training benchmark • 457",
+      "chinese": "#### 自定义训练基准测试 • 457",
+      "heading_level": 4,
+      "original_page": "457",
+      "nameddest": "h2_536",
+      "target_pdf_page": 494
+    },
+    {
+      "pdf_page": 28,
+      "index": 15,
+      "source": "Measuring scaling efficiency • 458",
+      "chinese": "#### 测量扩展效率 • 458",
+      "heading_level": 4,
+      "original_page": "458",
+      "nameddest": "h2_537",
+      "target_pdf_page": 495
+    },
+    {
+      "pdf_page": 28,
+      "index": 16,
+      "source": "Validating distributed training accuracy • 458",
+      "chinese": "#### 验证分布式训练的准确性 • 458",
+      "heading_level": 4,
+      "original_page": "458",
+      "nameddest": "h2_538",
+      "target_pdf_page": 495
+    },
+    {
+      "pdf_page": 28,
+      "index": 17,
+      "source": "Network and communication profiling • 459",
+      "chinese": "#### 网络与通信性能分析 • 459",
+      "heading_level": 4,
+      "original_page": "459",
+      "nameddest": "h2_539",
+      "target_pdf_page": 496
+    },
+    {
+      "pdf_page": 28,
+      "index": 18,
+      "source": "Scaling bottleneck analysis • 460",
+      "chinese": "#### 扩展瓶颈分析 • 460",
+      "heading_level": 4,
+      "original_page": "460",
+      "nameddest": "h2_540",
+      "target_pdf_page": 497
+    },
+    {
+      "pdf_page": 28,
+      "index": 19,
+      "source": "Inference benchmarking 461",
+      "chinese": "### 推理基准测试 • 461",
+      "heading_level": 3,
+      "original_page": "461",
+      "nameddest": "h1_541",
+      "target_pdf_page": 498
+    },
+    {
+      "pdf_page": 28,
+      "index": 20,
+      "source": "Key inference metrics • 461",
+      "chinese": "#### 关键推理指标 • 461",
+      "heading_level": 4,
+      "original_page": "461",
+      "nameddest": "h2_542",
+      "target_pdf_page": 498
+    },
+    {
+      "pdf_page": 28,
+      "index": 21,
+      "source": "Benchmarking tools: genai-bench • 464",
+      "chinese": "#### 基准测试工具：genai-bench • 464",
+      "heading_level": 4,
+      "original_page": "464",
+      "nameddest": "h2_543",
+      "target_pdf_page": 501
+    },
+    {
+      "pdf_page": 28,
+      "index": 22,
+      "source": "Custom inference benchmarks • 465",
+      "chinese": "#### 自定义推理基准测试 • 465",
+      "heading_level": 4,
+      "original_page": "465",
+      "nameddest": "h2_544",
+      "target_pdf_page": 502
+    },
+    {
+      "pdf_page": 28,
+      "index": 23,
+      "source": "Cold start vs warm performance • 465",
+      "chinese": "#### 冷启动与预热后的性能 • 465",
+      "heading_level": 4,
+      "original_page": "465",
+      "nameddest": "h2_545",
+      "target_pdf_page": 502
+    },
+    {
+      "pdf_page": 28,
+      "index": 24,
+      "source": "Reasoning and multi-step models • 466",
+      "chinese": "#### 推理与多步骤模型 • 466",
+      "heading_level": 4,
+      "original_page": "466",
+      "nameddest": "h2_546",
+      "target_pdf_page": 503
+    },
+    {
+      "pdf_page": 28,
+      "index": 25,
+      "source": "Validating inference accuracy • 466",
+      "chinese": "#### 验证推理准确性 • 466",
+      "heading_level": 4,
+      "original_page": "466",
+      "nameddest": "h2_547",
+      "target_pdf_page": 503
+    },
+    {
+      "pdf_page": 28,
+      "index": 26,
+      "source": "Summary 467",
+      "chinese": "### 小结 • 467",
+      "heading_level": 3,
+      "original_page": "467",
+      "nameddest": "h1_548",
+      "target_pdf_page": 504
+    },
+    {
+      "pdf_page": 28,
+      "index": 27,
+      "source": "Code summary 468",
+      "chinese": "### 代码汇总 • 468",
+      "heading_level": 3,
+      "original_page": "468",
+      "nameddest": "h1_549",
+      "target_pdf_page": 505
+    },
+    {
+      "pdf_page": 28,
+      "index": 28,
+      "source": "Useful links 468",
+      "chinese": "### 实用链接 • 468",
+      "heading_level": 3,
+      "original_page": "468",
+      "nameddest": "h1_550",
+      "target_pdf_page": 505
+    },
+    {
+      "pdf_page": 28,
+      "index": 29,
+      "source": "Reference 469",
+      "chinese": "### 参考文献 • 469",
+      "heading_level": 3,
+      "original_page": "469",
+      "nameddest": "h1_551",
+      "target_pdf_page": 506
+    },
+    {
+      "pdf_page": 28,
+      "index": 30,
+      "source": "Exercises 469",
+      "chinese": "### 练习 • 469",
+      "heading_level": 3,
+      "original_page": "469",
+      "nameddest": "h1_552",
+      "target_pdf_page": 506
+    },
+    {
+      "pdf_page": 29,
+      "index": 1,
+      "source": "Multiple choice questions • 469",
+      "chinese": "#### 选择题 • 469",
+      "heading_level": 4,
+      "original_page": "469",
+      "nameddest": "h2_553",
+      "target_pdf_page": 506
+    },
+    {
+      "pdf_page": 29,
+      "index": 2,
+      "source": "Short answer questions • 471",
+      "chinese": "#### 简答题 • 471",
+      "heading_level": 4,
+      "original_page": "471",
+      "nameddest": "h2_554",
+      "target_pdf_page": 508
+    },
+    {
+      "pdf_page": 29,
+      "index": 3,
+      "source": "Answer Key • 471",
+      "chinese": "#### 参考答案 • 471",
+      "heading_level": 4,
+      "original_page": "471",
+      "nameddest": "h2_555",
+      "target_pdf_page": 508
+    },
+    {
+      "pdf_page": 29,
+      "index": 4,
+      "source": "Expected learning outcomes • 472",
+      "chinese": "#### 预期学习成果 • 472",
+      "heading_level": 4,
+      "original_page": "472",
+      "nameddest": "h2_556",
+      "target_pdf_page": 509
+    },
+    {
+      "pdf_page": 29,
+      "index": 5,
+      "source": "Chapter 11: The Evolving Landscape of Distributed AI 473",
+      "chinese": "## 第11章：不断演进的分布式 AI 格局 • 473",
+      "heading_level": 2,
+      "original_page": "473",
+      "nameddest": "h1_557",
+      "target_pdf_page": 510
+    },
+    {
+      "pdf_page": 29,
+      "index": 6,
+      "source": "The evolution of distributed AI 473",
+      "chinese": "### 分布式 AI 的演进 • 473",
+      "heading_level": 3,
+      "original_page": "473",
+      "nameddest": "h1_559",
+      "target_pdf_page": 510
+    },
+    {
+      "pdf_page": 29,
+      "index": 7,
+      "source": "Where we stand today • 473",
+      "chinese": "#### 当前所处的阶段 • 473",
+      "heading_level": 4,
+      "original_page": "473",
+      "nameddest": "h2_560",
+      "target_pdf_page": 510
+    },
+    {
+      "pdf_page": 29,
+      "index": 8,
+      "source": "The new bottlenecks • 474",
+      "chinese": "#### 新的瓶颈 • 474",
+      "heading_level": 4,
+      "original_page": "474",
+      "nameddest": "h2_561",
+      "target_pdf_page": 511
+    },
+    {
+      "pdf_page": 29,
+      "index": 9,
+      "source": "Emerging trends at a glance • 474",
+      "chinese": "#### 新兴趋势概览 • 474",
+      "heading_level": 4,
+      "original_page": "474",
+      "nameddest": "h2_562",
+      "target_pdf_page": 511
+    },
+    {
+      "pdf_page": 29,
+      "index": 10,
+      "source": "Mixture of experts: the dominant architecture 475",
+      "chinese": "### 混合专家：占主导地位的架构 • 475",
+      "heading_level": 3,
+      "original_page": "475",
+      "nameddest": "h1_563",
+      "target_pdf_page": 512
+    },
+    {
+      "pdf_page": 29,
+      "index": 11,
+      "source": "The Edge-cloud continuum 475",
+      "chinese": "### 边缘—云连续体 • 475",
+      "heading_level": 3,
+      "original_page": "475",
+      "nameddest": "h1_564",
+      "target_pdf_page": 512
+    },
+    {
+      "pdf_page": 29,
+      "index": 12,
+      "source": "Why edge AI matters now • 476",
+      "chinese": "#### 为什么边缘 AI 如今如此重要 • 476",
+      "heading_level": 4,
+      "original_page": "476",
+      "nameddest": "h2_565",
+      "target_pdf_page": 513
+    },
+    {
+      "pdf_page": 29,
+      "index": 13,
+      "source": "Practical On-device models • 476",
+      "chinese": "#### 实用的端侧模型 • 476",
+      "heading_level": 4,
+      "original_page": "476",
+      "nameddest": "h2_566",
+      "target_pdf_page": 513
+    },
+    {
+      "pdf_page": 29,
+      "index": 14,
+      "source": "Edge-cloud coordination • 477",
+      "chinese": "#### 边缘—云协同 • 477",
+      "heading_level": 4,
+      "original_page": "477",
+      "nameddest": "h2_567",
+      "target_pdf_page": 514
+    },
+    {
+      "pdf_page": 29,
+      "index": 15,
+      "source": "Parallelism at scale 478",
+      "chinese": "### 大规模并行 • 478",
+      "heading_level": 3,
+      "original_page": "478",
+      "nameddest": "h1_568",
+      "target_pdf_page": 515
+    },
+    {
+      "pdf_page": 29,
+      "index": 16,
+      "source": "The communication revolution • 478",
+      "chinese": "#### 通信革命 • 478",
+      "heading_level": 4,
+      "original_page": "478",
+      "nameddest": "h2_569",
+      "target_pdf_page": 515
+    },
+    {
+      "pdf_page": 29,
+      "index": 17,
+      "source": "Hierarchical parallelism • 478",
+      "chinese": "#### 分层并行 • 478",
+      "heading_level": 4,
+      "original_page": "478",
+      "nameddest": "h2_570",
+      "target_pdf_page": 515
+    },
+    {
+      "pdf_page": 29,
+      "index": 18,
+      "source": "Sequence parallelism for long contexts • 479",
+      "chinese": "#### 面向长上下文的序列并行 • 479",
+      "heading_level": 4,
+      "original_page": "479",
+      "nameddest": "h2_571",
+      "target_pdf_page": 516
+    },
+    {
+      "pdf_page": 29,
+      "index": 19,
+      "source": "Ring attention • 479",
+      "chinese": "#### 环形注意力（Ring attention） • 479",
+      "heading_level": 4,
+      "original_page": "479",
+      "nameddest": "h2_572",
+      "target_pdf_page": 516
+    },
+    {
+      "pdf_page": 29,
+      "index": 20,
+      "source": "When things go wrong: fault tolerance 479",
+      "chinese": "### 出现问题时：容错 • 479",
+      "heading_level": 3,
+      "original_page": "479",
+      "nameddest": "h1_573",
+      "target_pdf_page": 516
+    },
+    {
+      "pdf_page": 29,
+      "index": 21,
+      "source": "The checkpointing challenge • 480",
+      "chinese": "#### 检查点的挑战 • 480",
+      "heading_level": 4,
+      "original_page": "480",
+      "nameddest": "h2_574",
+      "target_pdf_page": 517
+    },
+    {
+      "pdf_page": 29,
+      "index": 22,
+      "source": "Detecting and handling failures • 480",
+      "chinese": "#### 检测与处理故障 • 480",
+      "heading_level": 4,
+      "original_page": "480",
+      "nameddest": "h2_575",
+      "target_pdf_page": 517
+    },
+    {
+      "pdf_page": 29,
+      "index": 23,
+      "source": "Elastic training • 480",
+      "chinese": "#### 弹性训练 • 480",
+      "heading_level": 4,
+      "original_page": "480",
+      "nameddest": "h2_576",
+      "target_pdf_page": 517
+    },
+    {
+      "pdf_page": 29,
+      "index": 24,
+      "source": "Beyond text: multimodal distributed training 481",
+      "chinese": "### 超越文本：多模态分布式训练 • 481",
+      "heading_level": 3,
+      "original_page": "481",
+      "nameddest": "h1_577",
+      "target_pdf_page": 518
+    },
+    {
+      "pdf_page": 29,
+      "index": 25,
+      "source": "The Cross-modal challenge • 481",
+      "chinese": "#### 跨模态挑战 • 481",
+      "heading_level": 4,
+      "original_page": "481",
+      "nameddest": "h2_578",
+      "target_pdf_page": 518
+    },
+    {
+      "pdf_page": 29,
+      "index": 26,
+      "source": "Handling multiple modalities • 482",
+      "chinese": "#### 处理多种模态 • 482",
+      "heading_level": 4,
+      "original_page": "482",
+      "nameddest": "h2_579",
+      "target_pdf_page": 519
+    },
+    {
+      "pdf_page": 29,
+      "index": 27,
+      "source": "Federated learning: an alternative paradigm 482",
+      "chinese": "### 联邦学习：另一种范式 • 482",
+      "heading_level": 3,
+      "original_page": "482",
+      "nameddest": "h1_580",
+      "target_pdf_page": 519
+    },
+    {
+      "pdf_page": 29,
+      "index": 28,
+      "source": "The federated paradigm • 482",
+      "chinese": "#### 联邦学习范式 • 482",
+      "heading_level": 4,
+      "original_page": "482",
+      "nameddest": "h2_581",
+      "target_pdf_page": 519
+    },
+    {
+      "pdf_page": 29,
+      "index": 29,
+      "source": "Where federated learning thrives • 483",
+      "chinese": "#### 联邦学习适用的领域 • 483",
+      "heading_level": 4,
+      "original_page": "483",
+      "nameddest": "h2_582",
+      "target_pdf_page": 520
+    },
+    {
+      "pdf_page": 29,
+      "index": 30,
+      "source": "The challenges of heterogeneity • 484",
+      "chinese": "#### 异构性带来的挑战 • 484",
+      "heading_level": 4,
+      "original_page": "484",
+      "nameddest": "h2_583",
+      "target_pdf_page": 521
+    },
+    {
+      "pdf_page": 29,
+      "index": 31,
+      "source": "Modern federated techniques • 484",
+      "chinese": "#### 现代联邦学习技术 • 484",
+      "heading_level": 4,
+      "original_page": "484",
+      "nameddest": "h2_584",
+      "target_pdf_page": 521
+    },
+    {
+      "pdf_page": 30,
+      "index": 1,
+      "source": "Federated learning for LLMs • 485",
+      "chinese": "#### 面向 LLM 的联邦学习 • 485",
+      "heading_level": 4,
+      "original_page": "485",
+      "nameddest": "h2_585",
+      "target_pdf_page": 522
+    },
+    {
+      "pdf_page": 30,
+      "index": 2,
+      "source": "The flower framework • 485",
+      "chinese": "#### Flower 框架 • 485",
+      "heading_level": 4,
+      "original_page": "485",
+      "nameddest": "h2_586",
+      "target_pdf_page": 522
+    },
+    {
+      "pdf_page": 30,
+      "index": 3,
+      "source": "When to consider federated learning • 486",
+      "chinese": "#### 何时考虑联邦学习 • 486",
+      "heading_level": 4,
+      "original_page": "486",
+      "nameddest": "h2_587",
+      "target_pdf_page": 523
+    },
+    {
+      "pdf_page": 30,
+      "index": 4,
+      "source": "Agentic AI: the next frontier 486",
+      "chinese": "### 智能体 AI（Agentic AI）：下一个前沿 • 486",
+      "heading_level": 3,
+      "original_page": "486",
+      "nameddest": "h1_588",
+      "target_pdf_page": 523
+    },
+    {
+      "pdf_page": 30,
+      "index": 5,
+      "source": "Why agents need distribution • 486",
+      "chinese": "#### 为什么智能体需要分布式系统 • 486",
+      "heading_level": 4,
+      "original_page": "486",
+      "nameddest": "h2_589",
+      "target_pdf_page": 523
+    },
+    {
+      "pdf_page": 30,
+      "index": 6,
+      "source": "Multi-agent patterns • 487",
+      "chinese": "#### 多智能体模式 • 487",
+      "heading_level": 4,
+      "original_page": "487",
+      "nameddest": "h2_590",
+      "target_pdf_page": 524
+    },
+    {
+      "pdf_page": 30,
+      "index": 7,
+      "source": "Distributed tool execution • 487",
+      "chinese": "#### 分布式工具执行 • 487",
+      "heading_level": 4,
+      "original_page": "487",
+      "nameddest": "h2_591",
+      "target_pdf_page": 524
+    },
+    {
+      "pdf_page": 30,
+      "index": 8,
+      "source": "Reasoning agents • 488",
+      "chinese": "#### 推理智能体 • 488",
+      "heading_level": 4,
+      "original_page": "488",
+      "nameddest": "h2_592",
+      "target_pdf_page": 525
+    },
+    {
+      "pdf_page": 30,
+      "index": 9,
+      "source": "The economics of scale 488",
+      "chinese": "### 规模经济 • 488",
+      "heading_level": 3,
+      "original_page": "488",
+      "nameddest": "h1_593",
+      "target_pdf_page": 525
+    },
+    {
+      "pdf_page": 30,
+      "index": 10,
+      "source": "Workload distribution • 489",
+      "chinese": "#### 工作负载分配 • 489",
+      "heading_level": 4,
+      "original_page": "489",
+      "nameddest": "h2_594",
+      "target_pdf_page": 526
+    },
+    {
+      "pdf_page": 30,
+      "index": 11,
+      "source": "Resource management • 489",
+      "chinese": "#### 资源管理 • 489",
+      "heading_level": 4,
+      "original_page": "489",
+      "nameddest": "h2_595",
+      "target_pdf_page": 526
+    },
+    {
+      "pdf_page": 30,
+      "index": 12,
+      "source": "Multi-tenant GPU sharing • 489",
+      "chinese": "#### 多租户 GPU 共享 • 489",
+      "heading_level": 4,
+      "original_page": "489",
+      "nameddest": "h2_596",
+      "target_pdf_page": 526
+    },
+    {
+      "pdf_page": 30,
+      "index": 13,
+      "source": "Gradient compression • 490",
+      "chinese": "#### 梯度压缩 • 490",
+      "heading_level": 4,
+      "original_page": "490",
+      "nameddest": "h2_597",
+      "target_pdf_page": 527
+    },
+    {
+      "pdf_page": 30,
+      "index": 14,
+      "source": "Preparing for the future 490",
+      "chinese": "### 为未来做好准备 • 490",
+      "heading_level": 3,
+      "original_page": "490",
+      "nameddest": "h1_598",
+      "target_pdf_page": 527
+    },
+    {
+      "pdf_page": 30,
+      "index": 15,
+      "source": "Skills to develop • 490",
+      "chinese": "#### 需要培养的技能 • 490",
+      "heading_level": 4,
+      "original_page": "490",
+      "nameddest": "h2_599",
+      "target_pdf_page": 527
+    },
+    {
+      "pdf_page": 30,
+      "index": 16,
+      "source": "Staying current • 491",
+      "chinese": "#### 跟进最新进展 • 491",
+      "heading_level": 4,
+      "original_page": "491",
+      "nameddest": "h2_600",
+      "target_pdf_page": 528
+    },
+    {
+      "pdf_page": 30,
+      "index": 17,
+      "source": "Summary 491",
+      "chinese": "### 小结 • 491",
+      "heading_level": 3,
+      "original_page": "491",
+      "nameddest": "h1_601",
+      "target_pdf_page": 528
+    },
+    {
+      "pdf_page": 30,
+      "index": 18,
+      "source": "Code summary 492",
+      "chinese": "### 代码汇总 • 492",
+      "heading_level": 3,
+      "original_page": "492",
+      "nameddest": "h1_602",
+      "target_pdf_page": 529
+    },
+    {
+      "pdf_page": 30,
+      "index": 19,
+      "source": "Useful links 493",
+      "chinese": "### 实用链接 • 493",
+      "heading_level": 3,
+      "original_page": "493",
+      "nameddest": "h1_603",
+      "target_pdf_page": 530
+    },
+    {
+      "pdf_page": 30,
+      "index": 20,
+      "source": "References 495",
+      "chinese": "### 参考文献 • 495",
+      "heading_level": 3,
+      "original_page": "495",
+      "nameddest": "h1_604",
+      "target_pdf_page": 532
+    },
+    {
+      "pdf_page": 30,
+      "index": 21,
+      "source": "Exercises 496",
+      "chinese": "### 练习 • 496",
+      "heading_level": 3,
+      "original_page": "496",
+      "nameddest": "h1_605",
+      "target_pdf_page": 533
+    },
+    {
+      "pdf_page": 30,
+      "index": 22,
+      "source": "Multiple choice questions • 496",
+      "chinese": "#### 选择题 • 496",
+      "heading_level": 4,
+      "original_page": "496",
+      "nameddest": "h2_606",
+      "target_pdf_page": 533
+    },
+    {
+      "pdf_page": 30,
+      "index": 23,
+      "source": "Short answer questions • 496",
+      "chinese": "#### 简答题 • 496",
+      "heading_level": 4,
+      "original_page": "496",
+      "nameddest": "h2_607",
+      "target_pdf_page": 533
+    },
+    {
+      "pdf_page": 30,
+      "index": 24,
+      "source": "Hands-on exercise • 497",
+      "chinese": "#### 动手练习 • 497",
+      "heading_level": 4,
+      "original_page": "497",
+      "nameddest": "h2_608",
+      "target_pdf_page": 534
+    },
+    {
+      "pdf_page": 30,
+      "index": 25,
+      "source": "Implement basic MoE routing • 497",
+      "chinese": "##### 实现基本 MoE 路由 • 497",
+      "heading_level": 5,
+      "original_page": "497",
+      "nameddest": "h3_609",
+      "target_pdf_page": 534
+    },
+    {
+      "pdf_page": 30,
+      "index": 26,
+      "source": "Chapter 12: Unlock Your Exclusive Benefits 499",
+      "chinese": "## 第12章：解锁你的专属权益 • 499",
+      "heading_level": 2,
+      "original_page": "499",
+      "nameddest": "h1_611",
+      "target_pdf_page": 536
+    },
+    {
+      "pdf_page": 30,
+      "index": 27,
+      "source": "Unlock this Book's Free Benefits in 3 Easy Steps 500",
+      "chinese": "### 三个简单步骤，解锁本书免费权益 • 500",
+      "heading_level": 3,
+      "original_page": "500",
+      "nameddest": "h1_613",
+      "target_pdf_page": 537
+    },
+    {
+      "pdf_page": 30,
+      "index": 28,
+      "source": "Appendix 502",
+      "chinese": "### 附录 • 502",
+      "heading_level": 3,
+      "original_page": "502",
+      "nameddest": "h1_618",
+      "target_pdf_page": 539
+    },
+    {
+      "pdf_page": 30,
+      "index": 29,
+      "source": "OpenAI-Compatible API Endpoints 502",
+      "chinese": "### OpenAI 兼容 API 端点 • 502",
+      "heading_level": 3,
+      "original_page": "502",
+      "nameddest": "h1_619",
+      "target_pdf_page": 539
+    },
+    {
+      "pdf_page": 31,
+      "index": 1,
+      "source": "Other Books You May Enjoy 506",
+      "chinese": "## 你可能感兴趣的其他图书 • 506",
+      "heading_level": 2,
+      "original_page": "506",
+      "nameddest": "h1_622",
+      "target_pdf_page": 543
+    },
+    {
+      "pdf_page": 31,
+      "index": 2,
+      "source": "Subscribe to Deep Engineering 510",
+      "chinese": "### 订阅 Deep Engineering • 510",
+      "heading_level": 3,
+      "original_page": "510",
+      "nameddest": "h1_625",
+      "target_pdf_page": 547
+    },
+    {
+      "pdf_page": 31,
+      "index": 3,
+      "source": "Index 511",
+      "chinese": "## 索引 • 511",
+      "heading_level": 2,
+      "original_page": "511",
+      "nameddest": "index",
+      "target_pdf_page": 548
+    }
+  ]
+}

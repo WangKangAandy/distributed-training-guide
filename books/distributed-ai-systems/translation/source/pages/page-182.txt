@@ -1,0 +1,41 @@
+Analyzing Computation–Communication overlap
+The key metric for DDP performance
+idx_26bca272 is whether communication overlaps with computation. In
+the trace, look for AllReduce on a communication stream running concurrently with backward
+kernels on the compute stream—not merely adjacent boxes on the same row.
+Here's a focused example that profiles just the backward pass to analyze overlap:
+def analyze_ddp_overlap(model, loss):
+"""Analyze computation-communication overlap in DDP backward pass."""
+    rank = dist.get_rank()
+with profile(
+        activities=[ProfilerActivity.CUDA],
+        record_shapes=True,
+        with_stack=True,
+    ) as prof:
+with record_function("backward_with_ddp"):
+            loss.backward()
+if rank == 0:
+# Look for AllReduce operations
+        events = prof.key_averages()
+# Filter for NCCL AllReduce operations
+        allreduce_ops = [e for e in events if 'nccl' in e.key.lower() and
+'allreduce' in e.key.lower()]
+        backward_ops = [e for e in events if 'backward' in e.key.lower() or
+'gradient' in e.key.lower()]
+print("=" * 20)
+print("DDP Overlap Analysis")
+print("=" * 20)
+print(f"AllReduce operations found: {len(allreduce_ops)}")
+print(f"Backward operations found: {len(backward_ops)}")
+# Check if AllReduce overlaps with backward compute
+        total_allreduce_time = sum(e.cuda_time_total for e in allreduce_ops)
+        total_backward_time = sum(e.cuda_time_total for e in backward_ops)
+print(f"\nTotal AllReduce time: {total_allreduce_time / 1000:.2f} ms")
+print(f"Total backward compute time: {total_backward_time / 1000:.2f} ms")
+# If backward time >> AllReduce time, overlap is working
+if total_backward_time > total_allreduce_time * 1.5:
+print("✓ Good overlap: Computation time exceeds communication time")
+print("  This indicates AllReduce is happening concurrently with 
+gradient computation")
+145
+Distributed Training with PyTorch DDP

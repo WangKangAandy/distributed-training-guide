@@ -1,0 +1,32 @@
+canary.record_metrics(model, latency=0.15, error=False)
+# Check if canary should be promoted or rolled back
+if canary.should_promote():
+print("Canary performing well, increase traffic")
+elif canary.should_rollback():
+print("Canary failing, rolling back")
+# Example 2: Gradual traffic shifting
+shifter = TrafficShifter("model-v1", "model-v2")
+shifter.increase_traffic()  # 0% -> 10%
+shifter.increase_traffic()  # 10% -> 25%
+# ... continue based on metrics
+# Example 3: A/B testing two models
+ab = ABTestFramework()
+ab.register_test(ABTestConfig(
+    test_name="model_comparison",
+    variants={"llama-7b": 0.5, "mistral-7b": 0.5},
+    metrics=["latency", "quality_score"]
+))
+# Assign user to variant (consistent across requests)
+variant = ab.assign_variant("model_comparison", user_id="user123")
+# Record metrics after serving
+ab.record_metric("model_comparison", variant, "latency", 0.12)
+# Get aggregated results
+results = ab.get_results("model_comparison")
+These patterns integrate with the API gateway—in production, you'd wire the routing logic
+into your request-handling pipeline.
+Operations: observability, reliability, and cost
+Beyond traffic management, production systems require operational capabilities: monitoring
+system health, handling failures gracefully, and optimizing costs. These cross-cutting concerns
+apply to every component in the serving stack.
+Chapter 9
+414

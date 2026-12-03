@@ -1,0 +1,24 @@
+With 2 GPUs, you'll see similar loss and accuracy values, but the training completes in 5.91
+seconds instead of 8.78 seconds—a 1.48× speedup.
+We tested scaling from 1 to 8 GPUs to see how performance improves:
+GPUs
+Training Time
+Speedup
+1
+8.78s
+1.00×
+2
+5.91s
+1.48×
+4
+3.69s
+2.38×
+6
+2.92s
+3.01×
+8
+2.44s
+3.60×
+Figure 1.10: FashionMNIST Scaling Performance
+27
+Introduction to Modern Distributed AI

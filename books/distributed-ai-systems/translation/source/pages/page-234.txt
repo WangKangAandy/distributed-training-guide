@@ -1,0 +1,36 @@
+Optimizing activation memory
+If activation memory is the bottleneck, the 
+idx_abd3607esimplest fix is reducing batch size or sequence
+length—smaller inputs mean fewer activations to store. But if you need a large effective batch
+size for convergence, gradient accumulation lets you get there without the memory cost:
+accumulation_steps = 4
+optimizer.zero_grad()
+for i, (data, target) in enumerate(dataloader):
+    loss = criterion(model(data), target) / accumulation_steps
+    loss.backward()
+if (i + 1) % accumulation_steps == 0:
+        optimizer.step()
+        optimizer.zero_grad()
+This gives you the effective batch size of batch_size * accumulation_steps but with the
+memory footprint of a single batch_size. You can also try selective checkpointing—
+checkpoint only some layers instead of all, and experiment to find the right balance between
+memory and recomputation overhead.
+Memory profiling
+To understand where idx_47de4282memory goes, sprinkle some print statements through your code:
+def print_memory_usage(step_name):
+    allocated = torch.cuda.memory_allocated() / 1e9
+    reserved = torch.cuda.memory_reserved() / 1e9
+print(f"{step_name}: allocated={allocated:.2f}GB, reserved={reserved:.2f}GB")
+print_memory_usage("Before model")
+print_memory_usage("After FSDP")
+print_memory_usage("After forward")
+print_memory_usage("After backward")
+This tells you how much memory is used at each stage. If "After forward" is much higher than
+"After FSDP", activations are the culprit. If "After backward" stays high, gradients or optimizer
+state might be the issue. For a more detailed breakdown, nvidia‑smi shows total GPU memory
+usage, and PyTorch's torch.cuda.memory_summary() gives a full allocation report.
+Multi-node FSDP training
+Multi-node FSDP works the same way as multi-node DDP—you need process group
+initialization and proper networking. The main difference is checkpointing: with FSDP2,
+197
+Scaling with Fully Sharded Data Parallel (FSDP)

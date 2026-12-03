@@ -1,0 +1,43 @@
+Test parameter offloading
+Measure: 
+Maximum trainable model size
+Training throughput vs GPU-only
+CPU memory usage
+PCIe bandwidth utilization
+Test your implementation:
+import deepspeed
+# ZeRO-3 with full CPU offload
+offload_config = {
+"train_batch_size": 8,
+"zero_optimization": {
+"stage": 3,
+"offload_optimizer": {
+"device": "cpu",
+"pin_memory": True,
+        },
+"offload_param": {
+"device": "cpu",
+"pin_memory": True,
+        },
+"overlap_comm": True,
+"contiguous_gradients": True,
+    },
+"bf16": {"enabled": True},
+}
+# Test with increasingly large models
+model_sizes = ["1B", "3B", "7B", "13B"]
+for size in model_sizes:
+try:
+        model = create_model(size)
+        engine, _, _, _ = deepspeed.initialize(model=model, config=offload_config)
+# Measure memory and throughput
+        gpu_mem = torch.cuda.max_memory_allocated() / 1e9
+        cpu_mem = get_cpu_memory_usage()
+• 
+• 
+◦ 
+◦ 
+◦ 
+◦ 
+Chapter 5
+260

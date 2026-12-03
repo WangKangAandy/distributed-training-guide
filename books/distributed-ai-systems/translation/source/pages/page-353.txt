@@ -1,0 +1,35 @@
+self.num_speculative = num_speculative
+def generate(self, prompt: str, max_tokens: int) -> str:
+"""Generate with speculative decoding."""
+pass
+def _draft_tokens(self, input_ids: torch.Tensor) -> torch.Tensor:
+"""Generate speculative tokens with draft model."""
+pass
+def _verify_tokens(self, input_ids: torch.Tensor, 
+draft_tokens: torch.Tensor) -> tuple[torch.Tensor, int]:
+"""Verify draft tokens with target model. Return accepted tokens."""
+pass
+# Test speculative decoding
+target = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-3.2-1B").cuda()
+draft = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B").cuda()
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-3.2-1B")
+decoder = SpeculativeDecoder(target, draft, tokenizer, num_speculative=4)
+# Compare with standard decoding
+prompt = "The capital of France is"
+speculative_output = decoder.generate(prompt, max_tokens=50)
+print(f"Speculative: {speculative_output}")
+Deploy vLLM with OpenAI-Compatible API
+Set up a vLLM server with the OpenAI-compatible API and write a client to interact with it.
+Requirements:
+Start vLLM server with OpenAI API
+Implement client for chat completions
+Support streaming responses
+Add request timeout and retry logic
+Measure latency distribution
+• 
+• 
+• 
+• 
+• 
+Chapter 6
+316

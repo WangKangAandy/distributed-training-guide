@@ -1,0 +1,9 @@
+A decision framework
+Figure 5.9: Parallelism strategy decision tree
+Figure 5.9 provides a
+idx_15a2e46f visual guide. The decision process starts with the simplest question: does
+your model fit on one GPU with standard data parallelism? If yes, use DDP—it's the simplest
+and most efficient. If not, the next question is whether a single layer fits on one GPU. If layers
+fit but the full model doesn't, state sharding (FSDP2 or ZeRO-3) is your answer. If individual
+253
+Beyond State Sharding with DeepSpeed and Megatron

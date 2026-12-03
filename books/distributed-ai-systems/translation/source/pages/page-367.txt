@@ -1,0 +1,39 @@
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "messages": [{"role": "user", "content": "Extract: John is 30 years old, lives 
+in NYC"}],
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "person",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "name": {"type": "string"},
+            "age": {"type": "number"},
+            "city": {"type": "string"}
+          },
+          "required": ["name", "age"]
+        }
+      }
+    }
+  }'
+For offline batch jobs, pass the same schema through sampling_params on the Python Engine:
+import json
+from sglang import Engine
+llm = Engine(model_path="Qwen/Qwen2.5-0.5B-Instruct")
+schema = {
+"type": "object",
+"properties": {"name": {"type": "string"}, "age": {"type": "number"}},
+"required": ["name", "age"],
+}
+outputs = llm.generate(
+    ["Extract: John is 30 years old, lives in NYC"],
+    {"max_new_tokens": 100, "json_schema": json.dumps(schema)},
+)
+print(outputs[0]["text"])
+XGrammar supports
+idx_c96ef435 context-free grammars broadly—JSON, SQL, domain-specific languages,
+and other
+idx_006a247f structured formats your application needs.
+Chapter 7
+330

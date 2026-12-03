@@ -1,0 +1,42 @@
+operations like reduce kernels and fused operators—higher HBM bandwidth means faster
+local reductions and memory-bound operations.
+Compute throughput: This is where Tensor Cores shine. The H100 delivers about 1 PFLOP for
+FP16, while the B200 hits 2.25 PFLOP. But raw FLOPS don't tell the whole story—you need to
+look at what precision you're actually using. FP8 training can be 2x faster than FP16, but not all
+models train well at FP8. Hopper's Transformer Engine (carried forward on Blackwell)
+automatically switches between FP8 and FP16 during training; NVIDIA's H100 architecture
+whitepaper reports up to 6× higher training throughput on transformer workloads vs
+A100 when FP8 and Transformer Engine are enabled[3]—not a guarantee for every model or
+stack.
+Interconnect bandwidth: NVLink bandwidth (per GPU, aggregate bidirectional) determines
+how fast GPUs can synchronize gradients. A100 has 600 GB/s, H100 has 900 GB/s, and B200
+has 1.8 TB/s (all per GPU, aggregate bidirectional). When you're doing data parallelism, you're
+doing AllReduce operations every step. Faster NVLink means less communication overhead.
+Graphics Processing Unit (GPU) product families
+NVIDIA ships GPUs in different 
+idx_2b148074form factors depending on your needs:
+HGX (Hyperscale GPU eXchange) is a 
+idx_d1d73aa6baseboard module that OEMs integrate into servers. An
+HGX H100 has 8 H100 GPUs connected via NVSwitch, giving you 640 GB total HBM, 900 GB/s
+NVLink per GPU, and about 3.6 TB/s NVSwitch bisection bandwidth across the baseboard. You
+buy this from server vendors like Dell, Supermicro, or Inspur, who add CPUs, storage, and
+networking.
+DGX (Deep GPU Xceleration) is NVIDIA's complete system. A DGX H100 is a pre-integrated
+server with 8 H100s, AMD EPYC CPUs, NVMe 
+idx_f404a260storage, and InfiniBand networking. It's more
+expensive but comes with optimized software stack and support. DGX systems are what most
+AI companies use for training—they're tested, documented, and just work.
+SuperPOD scales 
+idx_88e94ce4beyond a single server. A DGX SuperPOD connects multiple DGX systems
+(typically 32-64 nodes) via InfiniBand, creating a cluster with thousands of GPUs. The GB200
+SuperPOD connects 8 GB200 NVL72 units (each with 72 GPUs, on the order of 130 TB/s NVLink
+capacity per rack per NVIDIA specifications) for a total of 576 GPUs, with additional NVLink
+switching between racks.
+The GB200 NVL72 is interesting—it's a liquid-cooled rack unit with 36 GB200 superchips (72
+GPUs total) connected via NVLink. NVIDIA markets it as a "single massive GPU" because
+NVLink ties the rack together with very high bandwidth—but
+idx_3d3e1407 that is marketing, not a
+programming model. You still run 72 GPUs with explicit parallelism (TP/PP/DP, collectives, and
+deliberate tensor placement); frameworks shard the model for you. Do not expect transparent
+Chapter 2
+70

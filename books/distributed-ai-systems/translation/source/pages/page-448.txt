@@ -1,0 +1,32 @@
+The code/basic/ directory also includes a standalone tokenizer service
+(tokenizer_service.py) that demonstrates how to build a separate tokenization layer. While
+vLLM handles tokenization internally, a separate service is useful for diffusion models (which
+need CLIP tokenization), token counting for billing, or custom backends. The service loads two
+tokenizers on startup: the Qwen2.5-1.5B tokenizer for LLMs and the openai/
+clip‑vit‑large‑patch14 tokenizer for diffusion models like Stable Diffusion. To try it, start
+the service:
+uvicorn tokenizer_service:app --host 0.0.0.0 --port 8001
+Tokenizers load vocabulary files on CPU only—no GPU required—so this service can run on
+any machine. With the service running, you can tokenize text for LLMs:
+curl -X POST http://localhost:8001/tokenize \
+  -H "Content-Type: application/json" \
+  -d '{"model": "qwen2.5-1.5b", "text": "Hello world"}'
+For diffusion models like Stable Diffusion, the text prompt needs CLIP tokenization before the
+text encoder can process it. The same service handles this with a different model name:
+curl -X POST http://localhost:8001/tokenize \
+  -H "Content-Type: application/json" \
+  -d '{"model": "stable-diffusion", "text": "a photo of a cat"}'
+If you only need the token count—say, for billing or enforcing input length limits—the /count
+endpoint returns just the number without the full token list:
+curl -X POST http://localhost:8001/count \
+  -H "Content-Type: application/json" \
+  -d '{"model": "qwen2.5-1.5b", "text": "How many tokens is this?"}'
+The monitoring 
+idx_658f5d3elayer is not included in this basic example—we'll cover observability patterns
+in Section Deploying LLM serving on Kubernetes.
+Request routing and traffic management
+In production systems, you often need to serve multiple models simultaneously, route requests
+intelligently, and balance load across instances. Beyond basic routing, you also need strategies
+for safely rolling out new model versions and running experiments. This section covers the
+411
+Production LLM Serving Stack

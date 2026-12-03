@@ -1,0 +1,150 @@
+grid
+82
+H
+H100
+71
+H200
+71
+HGX (Hyperscale GPU
+eXchange)
+70
+Hopper (2022)
+69
+Huawei Ascend
+76
+Hybrid Parallelism
+241, 249, 341
+configuration patterns
+252
+configuration, selecting
+250, 251
+hybrid configuration,
+building
+250
+operational realities
+251
+performance optimization
+best practices
+251
+two-axis view
+249, 250
+hardware inspection
+97
+hardware topology
+inspecting
+98
+heterogeneity
+challenges
+484
+hierarchical parallelism
+478
+hierarchical partitioning
+(hpZ)
+226
+high-speed interconnects
+79 – 81
+hybrid sharding (HSDP)
+205
+hyperscaler stacks
+79
+I
+InfiniBand
+80, 198
+Intelligent Inference
+Scheduling
+431, 435
+Inter-node (InfiniBand)
+63
+Inter-token Latency
+(ITL)
+463
+Intra-node (NVLink)
+63
+inference
+20, 267
+inference NPUs
+versus training NPUs
+77
+inference benchmarking
+461
+cold start, versus warm
+performance
+465
+custom inference
+benchmarks
+465
+inference accuracy,
+validating
+466, 467
+key inference metrics
+461 – 464
+multi-step models
+466
+reasoning
+466
+tools
+464
+inference strategy
+decision tree
+94, 95
+considerations
+96
+inter-GPU communication
+benchmarking
+100 – 102
+interleaved pipelines
+232
+J
+JAX
+73
+K
+KServe
+431
+KV cache
+267, 276
+solution
+283 – 285
+KV cache fragmentation
+problem
+287, 288
+KubeAI
+431
+Kubernetes
+416
+LLM serving, deploying
+417, 418
+URL
+416
+k3d
+419
+for local development
+419 – 421
+URL
+419
+versus llm-d
+440, 441
+vLLM, deploying on
+421 – 423
+L
+LLM serving
+deploying, on Kubernetes
+417, 418
+LatentMoE
+475
+learning phase
+20
+least connections
+412
+linear scaling
+61
+llm-d
+431, 434
+deployment architecture
+433, 434
+Disaggregated Prefix
+Caching
+432
+Hardware Support
+432
+515
+Index

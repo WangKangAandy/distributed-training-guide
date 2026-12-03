@@ -1,0 +1,20 @@
+Figure 8.1: SLURM Architecture: slurmctld, slurmd, and slurmdbd daemons
+Figure 8.1 illustrates the overall architecture. Users interact with the head node through
+commands like sbatch (submit batch jobs), srun (run interactive commands), and squeue
+(query job status). Submitting a new job or starting an interactive allocation goes through
+slurmctld; once you hold an allocation, srun inside it talks directly to the local slurmd
+daemons on allocated nodes. The controller maintains the job queue, tracks node states, and
+makes scheduling decisions—when resources become available, it notifies the appropriate
+slurmd daemons to launch job processes. Each slurmd manages its local node: spawning tasks,
+enforcing resource limits via cgroups, monitoring process health, and reporting status back to
+the controller. The optional slurmdbd daemon persists accounting data (job history, resource
+consumption, user allocations) to a database, enabling fair-share scheduling policies that
+balance resource usage across users and projects over time.
+Setting up SLURM for Multi-GPU training
+Most users won't need to install 
+idx_d522945cSLURM themselves—cluster administrators handle that. But
+understanding the configuration helps debug issues when jobs don't behave as expected, and
+setting up a local test environment is invaluable for developing and debugging distributed
+training scripts before submitting them to a production cluster.
+Chapter 8
+368

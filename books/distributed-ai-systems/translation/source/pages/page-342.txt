@@ -1,0 +1,32 @@
+hidden_size / 4—each GPU sends only its shard, not the full tensor. For a model with
+hidden_size=8192, this means transferring 2048 elements per token instead of 8192.
+--tensor-parallel-size 4 --pipeline-parallel-size 8
+Expert Parallelism combinations
+For MoE models, the choice between TP+EP and DP+EP depends on whether you're optimizing
+for latency or throughput.
+TP+EP distributes experts across TP ranks using all-reduce communication. Every GPU
+contributes to every request, which suits latency-sensitive workloads at low to moderate
+concurrency. For MLA/MQA models, the KV-cache tradeoffs above usually favor DP+EP
+instead.
+DP+EP takes a different approach: it enables "DP Attention" where KV cache is partitioned
+across GPUs rather than duplicated. Each GPU holds cache only for its assigned requests, and
+experts are distributed across DP ranks using all-to-all communication. This is essential for
+MLA/MQA models and works well for high-concurrency, throughput-focused workloads.
+# TP+EP: latency-sensitive, low concurrency
+--tensor-parallel-size 8 --enable-expert-parallel
+# DP+EP: throughput-focused, high concurrency
+--data-parallel-size 8 --enable-expert-parallel
+One important detail: using ‑‑data‑parallel‑size alone (without 
+‑‑enable‑expert‑parallel) for MoE models uses traditional DP with sharded experts, not DP
+Attention. The EP flag is required to enable the partitioned KV cache behavior.
+TP + DP: scaling both ways
+When a model needs both sharding (to fit) and replication (for throughput), you can combine
+TP and DP. Each DP rank contains a complete TP group, so the total GPU count is DP_size ×
+TP_size. For example, ‑‑tensor‑parallel‑size 4 ‑‑data‑parallel‑size 2 uses 8 GPUs:
+two replicas, each sharded across 4 GPUs.
+For MoE models, you can add EP to this combination. The expert parallel size becomes EP_SIZE
+= TP_SIZE × DP_SIZE, and experts are distributed across all GPUs in the combined group.
+With ‑‑tensor‑parallel‑size 4 ‑‑data‑parallel‑size 2 ‑‑enable‑expert‑parallel,
+experts are distributed across all 8 GPUs.
+305
+Distributed Inference and vLLM

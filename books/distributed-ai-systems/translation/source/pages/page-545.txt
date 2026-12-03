@@ -1,0 +1,17 @@
+Python Illustrated
+Maaike van Putten, Imke van Putten
+ISBN: 9781836646334
+Set up Python and write your first program
+Understand variables, data types, and conditional statements
+Use loops, lists, dictionaries, and tuples to handle data efficiently
+Write and use functions to create reusable code
+Manage files and understand object-oriented programming and inheritance
+Debug your Python code to ensure it works flawlessly
+Discover how you can keep learning and building beyond this book 
+• 
+• 
+• 
+• 
+• 
+• 
+• 

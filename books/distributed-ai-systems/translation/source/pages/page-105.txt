@@ -1,0 +1,33 @@
+Here's what you might see on different systems. An H200 system with 8 GPUs:
+$ nvidia-smi --query-gpu=name,memory.total,pcie.link.gen.max,pcie.link.width.max 
+--format=csv
+name, memory.total [MiB], pcie.link.gen.max, pcie.link.width.max
+NVIDIA H200, 143771 MiB, 5, 16
+NVIDIA H200, 143771 MiB, 5, 16
+...
+That's PCIe Gen 5 with 16 lanes—roughly 64 GB/s per direction. Compare that to a consumer
+RTX 4090:
+NVIDIA GeForce RTX 4090, 24564 MiB, 4, 16
+PCIe Gen 4, same 16 lanes, but only about 31.5 GB/s per direction (~63 GB/s bidirectional). The
+PCIe connection is what your GPU uses to talk to the CPU, but for multi-GPU communication,
+you want something faster.
+But PCIe is just one part of the story. For multi-GPU communication, you want NVLink—direct
+GPU-to-GPU links that bypass the CPU entirely. To see what your system actually has, run:
+nvidia-smi topo -m
+This shows the topology matrix. The output can be dense, but here's what to look for:
+If you
+idx_6dd6257c see NV18, NV12, or NV4 between GPUs, you have NVLink. That's good—those links give
+you 300-900 GB/s per GPU on Ampere–Hopper (up to 1.8 TB/s on Blackwell B200), aggregate
+bidirectional, way faster than PCIe. In a well-configured system like a DGX or HGX box, you'll
+see all GPUs connected via NVLink through an NVSwitch, meaning every GPU can talk to every
+other GPU idx_0ca3b6d5at full speed.
+If you see PIX or PXB between GPUs, they're only connected via PCIe. That works, but you'll hit
+bandwidth limits faster. You might also see NODE or SYS, which means the connection crosses
+NUMA boundaries—another thing that can slow things down.
+Here's a real example from an H200 system with NVSwitch. All 8 GPUs show NV18 connections
+to each other:
+GPU0    GPU1    GPU2    GPU3    GPU4    GPU5    GPU6    GPU7
+GPU0     X      NV18    NV18    NV18    NV18    NV18    NV18    NV18
+GPU1    NV18     X      NV18    NV18    NV18    NV18    NV18    NV18
+Chapter 2
+68

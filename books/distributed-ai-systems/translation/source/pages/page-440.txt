@@ -1,0 +1,32 @@
+#SBATCH --output=logs/hp_%A_%a.out
+# Hyperparameter grid
+LEARNING_RATES=(1e-4 3e-4 1e-3 3e-3)
+BATCH_SIZES=(16 32 64)
+# Calculate indices
+NUM_LR=${#LEARNING_RATES[@]}
+LR_IDX=$((SLURM_ARRAY_TASK_ID % NUM_LR))
+BS_IDX=$((SLURM_ARRAY_TASK_ID / NUM_LR))
+LR=${LEARNING_RATES[$LR_IDX]}
+BS=${BATCH_SIZES[$BS_IDX]}
+echo "Task $SLURM_ARRAY_TASK_ID: LR=$LR, BS=$BS"
+python train.py --lr $LR --batch-size $BS --output-dir results/
+hp_$SLURM_ARRAY_TASK_ID
+# collect_results.py
+import os
+import json
+import glob
+def collect_hp_results(results_dir: str):
+"""Collect and compare hyperparameter search results."""
+    results = []
+for result_file in glob.glob(f"{results_dir}/hp_*/metrics.json"):
+with open(result_file) as f:
+            metrics = json.load(f)
+        results.append(metrics)
+# Sort by validation loss
+    results.sort(key=lambda x: x["val_loss"])
+print("Top 5 configurations:")
+for i, r in enumerate(results[:5]):
+print(f"{i+1}. LR={r['lr']}, BS={r['batch_size']}, "
+f"Val Loss={r['val_loss']:.4f}")
+403
+Running Distributed Training with SLURM

@@ -1,0 +1,35 @@
+python code/train.py --lr $LR --batch_size $BATCH_SIZE
+This example creates a grid search over 4 learning rates and 3 batch sizes (though only 10 of the
+12 combinations run). Submit with sbatch code/train_array.sh, and SLURM schedules all
+10 jobs—they may run in parallel if resources
+idx_2ea73bc4 are available or queue up if not.
+Interactive jobs with salloc
+While sbatch is perfect for production training runs, debugging distributed code often
+requires interactive access. The salloc command
+idx_94dadfad allocates
+idx_a9807d76 resources and gives you a shell
+where you can run commands directly:
+# Allocate 2 nodes, 1 GPU each, for 1 hour
+salloc -N 2 --gres=gpu:1 --time=1:00:00
+# Once allocated, run commands interactively
+srun hostname
+srun nvidia-smi
+srun python code/train.py
+# Release when done
+exit
+This workflow is invaluable for debugging—you can run your training script, see it fail, fix the
+code, and immediately retry without waiting in the queue again. Just remember that your
+allocation has a time limit, and idle time still counts against your quota.
+Job dependencies
+Real training pipelines often involve 
+idx_e0f257c6multiple stages: data preprocessing, training, evaluation,
+and checkpoint conversion. Rather than manually monitoring each job and submitting the
+next, you can chain jobs with dependencies:
+# Submit first job and capture its ID
+JOB1=$(sbatch --parsable train_stage1.sh)
+# Submit second job that starts only after first succeeds
+sbatch --dependency=afterok:$JOB1 train_stage2.sh
+The ‑‑dependency=afterok:$JOB1 flag tells SLURM to hold the second job until the first
+completes successfully. Other dependency types include afterany (run regardless of exit
+Chapter 8
+388

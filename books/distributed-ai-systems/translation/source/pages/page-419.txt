@@ -1,0 +1,37 @@
+The configuration file controls ZeRO behavior (code/deepspeed/ds_zero3_offload.json):
+{
+"train_batch_size": 2,
+"gradient_accumulation_steps": 1,
+"train_micro_batch_size_per_gpu": 1,
+"fp16": { "enabled": true },
+"zero_optimization": {
+"stage": 3,
+"offload_param": { "device": "cpu", "pin_memory": true },
+"offload_optimizer": { "device": "cpu", "pin_memory": true }
+  },
+"optimizer": {
+"type": "AdamW",
+"params": { "lr": 5e-5, "weight_decay": 0.01 }
+  }
+}
+The stage: 3 setting enables full parameter sharding, and the offload_param and 
+offload_optimizer sections configure CPU offloading when the model exceeds total GPU
+memory. The pin_memory: true option uses pinned (page-locked) CPU memory for faster
+CPU-GPU transfers. Treat this JSON as a production-scale template—validate NCCL and
+SLURM wiring with ZeRO stage 1 or 2 first, then enable stage 3 and CPU offload once the job
+runs cleanly.
+The SLURM batch script requires more setup than DDP because we need to manually export
+the environment variables that DeepSpeed expects (code/deepspeed/run.slurm):
+#!/bin/bash
+#SBATCH --job-name=deepspeed-zero3
+#SBATCH --nodes=2
+#SBATCH --gres=gpu:1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=200G
+# Replace with your conda path and environment name
+source ~/miniconda3/etc/profile.d/conda.sh
+conda activate research
+export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n 1)
+Chapter 8
+382

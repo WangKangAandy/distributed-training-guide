@@ -1,0 +1,14 @@
+Figure 5.8: Expert parallelism distributes experts across multiple GPUs
+The challenge is load balancing. If the router sends 80% of tokens to expert 0 and only 2% to
+expert 7, GPU 0 is overloaded while GPU 7 sits idle. MoE training typically includes an auxiliary
+loss that encourages the router to distribute tokens more evenly. Megatron supports several
+load balancing strategies: auxiliary loss (adds a penalty for imbalanced routing), Sinkhorn
+(iterative normalization to enforce balance), and aux-loss-free methods that achieve balance
+through architectural constraints.
+Expert parallelism combines naturally with other parallelism dimensions. A typical large-scale
+MoE training might use EP=8 for the experts, PP=4 for pipeline stages, and DP for data
+parallelism across nodes. The non-expert layers (attention, LayerNorm) can use tensor
+parallelism independently. This flexibility is essential for models like DeepSeek-V3 or Qwen-
+MoE that have hundreds of experts.
+239
+Beyond State Sharding with DeepSpeed and Megatron

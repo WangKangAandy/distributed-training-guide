@@ -1,0 +1,42 @@
+The distributed AI stack • 31
+Process Groups and Ranks • 34
+Initializing the process group • 34
+Collective operations • 36
+AllReduce • 36
+AllGather • 37
+Broadcast • 39
+Reduce • 40
+Gather • 42
+Scatter • 43
+ReduceScatter • 45
+AlltoAll • 46
+Choosing the right operation • 48
+DistributedDataParallel (DDP) • 48
+DistributedSampler • 49
+Launching distributed jobs • 50
+Code summary
+...................................................................................................
+ 50
+References
+...........................................................................................................
+ 51
+Exercises
+.............................................................................................................
+ 51
+Process group initialization • 51
+Manual AllReduce implementation • 52
+Broadcast with verification • 53
+DistributedSampler wrapper • 54
+Gradient synchronization timing • 55
+Expected learning outcomes • 56
+Chapter 2: GPU Hardware, Networking, and Parallelism Strategies
+57
+Computational power: AI clusters and metrics
+....................................................
+ 57
+What is computational power? • 57
+Why clusters? • 59
+AI clusters: built for training and inference • 60
+Key metrics for AI clusters • 61
+Table of Contents
+xii

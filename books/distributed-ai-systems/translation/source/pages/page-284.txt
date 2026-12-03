@@ -1,0 +1,39 @@
+This configuration 
+idx_34576b5escales to 175B parameters across 16 nodes (128 GPUs total), requiring both
+tensor and pipeline parallelism.
+CUDA_DEVICE_MAX_CONNECTIONS=1 torchrun --nproc_per_node=8 --nnodes=16 \
+    pretrain_gpt.py \
+    --use-mcore-models \
+    --num-layers 96 \
+    --hidden-size 12288 \
+    --num-attention-heads 96 \
+    --seq-length 2048 \
+    --tensor-model-parallel-size 8 \
+    --pipeline-model-parallel-size 16 \
+    --micro-batch-size 1 \
+    --global-batch-size 1536 \
+    --use-distributed-optimizer \
+    --mock-data \
+    --bf16
+At this scale, a single layer with hidden dimension 12288 benefits from tensor parallelism
+across all 8 GPUs within a node (‑‑tensor‑model‑parallel‑size 8). The 96 layers are
+distributed across 16 pipeline stages (‑‑pipeline‑model‑parallel‑size 16), with each stage
+handling 6 layers. The effective data parallelism is 128 / (8 × 16) = 1, meaning all GPUs are
+dedicated to model parallelism. The large ‑‑global‑batch‑size 1536 is achieved through
+gradient accumulation across many micro-batches.
+Mixtral 8x7B MoE (64 GPUs):
+This configuration trains a Mixture-of-Experts model with 8 experts distributed across GPUs.
+CUDA_DEVICE_MAX_CONNECTIONS=1 torchrun --nproc_per_node=8 --nnodes=8 \
+    pretrain_gpt.py \
+    --use-mcore-models \
+    --num-layers 32 \
+    --hidden-size 4096 \
+    --num-experts 8 \
+    --expert-model-parallel-size 8 \
+    --tensor-model-parallel-size 1 \
+    --pipeline-model-parallel-size 4 \
+    --moe-router-topk 2 \
+    --moe-grouped-gemm \
+    --moe-permute-fusion \
+247
+Beyond State Sharding with DeepSpeed and Megatron

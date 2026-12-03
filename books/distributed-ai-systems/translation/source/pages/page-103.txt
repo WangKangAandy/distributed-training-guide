@@ -1,0 +1,46 @@
+You can check NUMA topology:
+numactl --hardware
+For distributed training, try to keep processes on the same NUMA node as their GPUs. This
+reduces memory access latency. PyTorch doesn't do this automatically—you may need to set
+CPU affinity manually or use numactl when launching jobs.
+CPU requirements for distributed training
+For a typical 8-GPU server:
+CPU cores: You want
+idx_90442353 at least 2-4 CPU cores
+idx_20767b9c per GPU for data loading and
+orchestration. An 8-GPU system should have 16-32 CPU cores minimum.
+Memory: CPU RAM should be 1.5-2x GPU memory
+idx_41cb3786 for data staging. With 8×80GB
+GPUs, you want at least 1 TB CPU RAM.
+PCIe lanes: Each GPU needs PCIe x16. An 8-GPU system needs 128 PCIe lanes, which
+typically means dual-socket 
+idx_39e75264CPUs (AMD EPYC or Intel Xeon).
+NVMe storage: For an
+idx_b595e53d 8-GPU training node, target ~10–20 GB/s aggregate sequential
+read from 
+idx_0f89b6a2local NVMe (e.g., two to four PCIe Gen4/Gen5 drives, often RAID-0) so
+dataloaders and checkpoint I/O do not stall the GPUs. Terabyte-scale datasets usually
+live on a cluster parallel filesystem; local NVMe still matters for per-node cache and
+scratch space.
+The CPU doesn't need to be the latest generation—it's not doing the compute. But it needs
+enough cores and PCIe bandwidth to keep GPUs busy. Now let's turn to the component that
+does the heavy lifting: GPUs.
+Graphics Processing Unit (GPU)
+When you're 
+idx_355257ecbuilding distributed training systems, the GPU architecture matters. NVIDIA has
+been iterating on GPU designs since 2010, and each generation brings changes that affect how
+you design your training pipeline. Here's what you need to know about the GPUs you're likely
+to encounter.
+Understanding GPU memory and compute architecture
+GPUs are built for throughput, not
+idx_41dba8fc latency. Unlike CPUs that optimize for fast single-threaded
+idx_37777214
+execution, GPUs pack thousands of simple cores and prioritize high-bandwidth memory
+access. When you're training large models, this design pays off—but it also means you need to
+think differently about memory and compute.
+• 
+• 
+• 
+• 
+Chapter 2
+66

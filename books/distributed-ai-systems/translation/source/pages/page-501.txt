@@ -1,0 +1,27 @@
+Understanding the distribution of latencies is essential for setting realistic SLAs. Figure 10.9
+shows a typical latency distribution with both a histogram and CDF. The CDF makes it easy to
+read percentile values directly: P50 where it crosses 50%, P95
+idx_55408071 at 95%, P99 at 99%.
+Figure 10.9: Latency distribution histogram and CDF with percentile markers
+Benchmarking tools: genai-bench
+The simplest approach to
+idx_b5620aa3 inference benchmarking—sending identical requests in a loop—
+misses the complexity of real-world traffic. Production users send prompts ranging from 10
+tokens to 10,000 tokens. Load fluctuates from quiet periods with single requests to bursts of
+hundreds of concurrent users. A benchmark that only tests fixed-length prompts at constant
+concurrency reveals little about how your system will behave when it matters most.
+genai-bench[1] addresses idx_0e2b96efthis gap by supporting configurable traffic patterns that mirror
+production workloads. Rather than sending identical requests, it generates realistic
+distributions of prompt lengths.
+Performance vs Accuracy Benchmarking
+This section covers performance benchmarking using 
+idx_2972773dtools like genai-bench, which
+measures engineering metrics (throughput, latency, scaling). This is distinct 
+idx_ec7d6583from 
+accuracy benchmarking tools like GenAI-Bench
+idx_7e50fef7 for text-to-visual evaluation
+(https://linzhiqiu.github.io/papers/genai_bench/) that measure model
+output quality. We cover accuracy benchmarking in the next section.
+Note
+Chapter 10
+464

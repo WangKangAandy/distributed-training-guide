@@ -1,0 +1,52 @@
+Job arrays for hyperparameter tuning • 387
+Interactive jobs with salloc • 388
+Job dependencies • 388
+Checkpointing and job resumption • 389
+Monitoring and debugging
+...............................................................................
+ 389
+Job monitoring • 390
+Logging and output • 391
+Profiling distributed training • 392
+Best practices
+...................................................................................................
+ 393
+Resource allocation • 393
+Checkpointing strategy • 393
+Handling failures • 394
+Troubleshooting common issues
+......................................................................
+ 394
+Nodes not available • 394
+GPU allocation issues • 395
+Communication Errors • 395
+Job hanging • 395
+Code summary
+.................................................................................................
+ 396
+Useful links
+......................................................................................................
+ 396
+References
+........................................................................................................
+ 397
+Exercises
+..........................................................................................................
+ 398
+Write a basic SLURM job script • 398
+Implement automatic checkpointing with SLURM • 398
+Configure Multi-Node NCCL communication • 400
+Implement job array for hyperparameter search • 402
+Monitor and profile SLURM jobs • 404
+Expected learning outcomes • 406
+Chapter 9: Production LLM Serving Stack
+407
+Anatomy of a production LLM serving system
+...................................................
+ 407
+Request routing and traffic management
+...........................................................
+ 411
+Routing strategies • 412
+xxv
+Table of Contents

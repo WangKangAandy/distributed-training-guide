@@ -1,0 +1,36 @@
+    elapsed = time.time() - start
+return {
+"total_time": elapsed,
+"cache_hit_rate": runtime.get_cache_stats()["hit_rate"],
+    }
+# Compare with different prefix sharing levels
+for prefix_len in [0, 100, 500, 1000]:
+    prompts = create_shared_prefix_workload(100, prefix_len, unique_len=50)
+    sglang_results = benchmark_sglang(prompts)
+print(f"Prefix={prefix_len}: SGLang time={sglang_results['total_time']:.2f}s, 
+"
+f"hit_rate={sglang_results['cache_hit_rate']:.2%}")
+Implementing constrained decoding
+Create a constrained decoding implementation that enforces JSON schema output.
+Requirements:
+Support JSON schema constraints
+Implement grammar-based token filtering
+Handle nested structures (objects, arrays)
+Measure overhead vs. unconstrained decoding
+Test your implementation:
+import sglang as sgl
+from pydantic import BaseModel
+class Person(BaseModel):
+    name: str
+    age: int
+    occupation: str
+@sgl.function
+def extract_person(s, text: str):
+    s += "Extract person information from: " + text + "\n"
+    s += "Output JSON:\n"
+• 
+• 
+• 
+• 
+359
+Cross-Request Optimization with SGLang

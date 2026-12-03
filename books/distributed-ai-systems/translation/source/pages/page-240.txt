@@ -1,0 +1,36 @@
+FSDP2 is 
+idx_b2336305PyTorch-native and does full sharding like ZeRO-3. The per-parameter design is
+simpler (~3k lines vs ~14k for FSDP1), integrates well with torch.compile, and doesn't require
+external dependencies. It's newer than ZeRO, so there are fewer battle-tested examples, but it's
+the direction PyTorch is moving.
+Memory and performance
+To make this concrete: a 7B parameter model with Adam optimizer needs ~84 GB per GPU with
+DDP (parameters + gradients + optimizer states, all replicated). With FSDP2 or ZeRO-3 on 8
+GPUs, that drops to ~10.5 GB per GPU—everything is sharded 8 ways.
+Performance-wise, DDP is fastest when the model fits (less communication). For models that
+don't fit, FSDP2 and ZeRO-3 perform similarly—both do all-gather and reduce-scatter, and the
+difference comes down to implementation details and network topology rather than
+fundamental design. Choose based on ecosystem fit, not performance.
+When to use what
+If your model fits on a single GPU, use DDP—it's simpler and faster. If it doesn't fit, try
+optimization first (mixed precision, activation checkpointing, gradient accumulation). Still
+OOM? Switch to FSDP2; the migration is straightforward since the API is similar. If you need
+DeepSpeed-specific features like ZeRO-Offload or ZeRO-Infinity, or you're already in the
+DeepSpeed ecosystem, use ZeRO instead.
+Practical tips
+A few lessons from real-world FSDP
+idx_0955b4cc usage are worth highlighting.
+When saving checkpoints with FSDP2, the sharded state dict matches the training
+representation—each rank saves only its shard. The DCP API (covered earlier) handles this
+efficiently. Avoid gathering all shards to rank 0 for a full checkpoint unless you specifically
+need it for inference; the gather is slow and can OOM on large models.
+Shared parameters require some care. If the same tensor appears in multiple places in your
+model (e.g., tied embeddings), those uses must live in the same FSDP group. FSDP's parameter
+swapping doesn't preserve sharedness across groups, so structure your model to keep shared
+parameters in the same module hierarchy or avoid sharing altogether.
+Memory profiling often reveals surprises. The bottleneck isn't always where you expect. Use 
+torch.profiler or nvidia‑smi to investigate. Common culprits include activations (address
+with checkpointing), temporary tensors that accumulate across iterations (detach or explicitly
+delete them), and DataLoader with pin_memory=True on memory-constrained systems.
+203
+Scaling with Fully Sharded Data Parallel (FSDP)

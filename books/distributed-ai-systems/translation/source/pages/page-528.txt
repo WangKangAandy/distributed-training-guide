@@ -1,0 +1,37 @@
+Staying current
+The field moves fast—techniques that seem cutting-edge today may be standard practice in six
+months. Staying current requires building habits around a few key information sources.
+For day-to-day learning, arXiv is indispensable. New papers in cs.DC and cs.LG drop daily, and
+the best work often appears here months before conference publication. Set up alerts for
+keywords like "distributed training," "inference optimization," and "mixture of experts." Open-
+source projects are equally important: vLLM, SGLang, DeepSpeed, and Megatron-LM are where
+theory meets practice. Watch their release notes and GitHub discussions—that's where you'll
+learn what actually works at scale. Industry blogs from teams at xAI, Anthropic, Google, and
+Meta regularly publish technical deep-dives that reveal practical insights never found in
+papers. And don't overlook communities: Hugging Face forums, PyTorch Discuss, and the
+SGLang Discord are where practitioners share war stories and debug tricky issues together.
+For deeper dives, conferences remain essential. Research venues like NeurIPS, ICML, and ICLR
+are where new algorithms and architectures debut—pay special attention to workshops on
+efficient ML and large-scale systems. Systems conferences like MLSys, OSDI, and SOSP focus on
+infrastructure, communication optimization, and production deployment; if you care about
+making things fast, these are essential reading. Industry events like GTC and PyTorch
+Conference are where vendors announce new hardware and frameworks, giving you a preview
+of what's coming in the next 12–18 months.
+The References section at the end of this chapter provides URLs for the key papers and projects
+mentioned throughout.
+Summary
+This chapter has explored the current state of distributed AI and the trends shaping its future:
+The great shift to inference: Inference workloads now consume over 55% of AI
+infrastructure spending, with training becoming a smaller fraction of total compute.
+This reshapes infrastructure priorities and optimization targets.
+MoE dominance: Architectures like DeepSeek-V3 demonstrate that 671B parameter
+models can be trained for $5.5M with only 37B active parameters per token.
+Understanding expert routing, load balancing, and parallelism is essential.
+On-device AI is practical: Sub-billion parameter models, 4-bit quantization, and
+techniques like Per-Layer Embeddings enable LLMs on mobile devices. Memory
+bandwidth, not compute, is the bottleneck.
+1. 
+2. 
+3. 
+491
+The Evolving Landscape of Distributed AI

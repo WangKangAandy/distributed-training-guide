@@ -1,0 +1,46 @@
+Example results from benchmarking:
+GPUs
+Pattern
+Time
+Throughput
+Speedup
+1
+Baseline
+1.85s
+541.00 req/s
+1.00×
+2
+Data-split
+0.98s
+1025.45 req/s
+1.89×
+2
+Request-split
+1.22s
+819.09 req/s
+1.51×
+With 2 GPUs using the data-split pattern, we achieve 1.89× speedup, nearly doubling the
+throughput. The data-split pattern achieves near-linear scaling because each GPU processes
+independent requests with minimal coordination overhead. The request-split pattern shows
+slightly lower throughput (1.51×) due to the overhead of round-robin assignment and all GPUs
+needing to iterate through the dataset, but it's more flexible for dynamic request handling in
+production environments where requests arrive asynchronously.
+Both patterns demonstrate the power of distributed inference: throughput scales almost
+linearly with the number of GPUs, making it ideal for production serving workloads that
+require high request rates. The inference patterns shown here use data parallelism, suitable for
+models that fit on a single GPU. For large language models that exceed single-GPU memory,
+later chapters will explore advanced techniques such as expert parallelism, sequence
+parallelism, tensor parallelism, and serving frameworks like vLLM and SGLang.
+Distributed AI fundamentals with PyTorch
+Now that you've seen distributed training and inference in action, let's understand the
+fundamental concepts and APIs that make them work.
+The distributed AI stack
+Distributed AI systems 
+idx_84ed7197are built in layers, from high-level frameworks down to physical
+hardware. Understanding this stack helps you debug issues, optimize performance, and make
+informed decisions about which tools to use.
+While the stack applies to all distributed frameworks (PyTorch, JAX, TensorFlow), this book
+uses PyTorch as the primary example. The concepts translate to other frameworks, but the APIs
+and implementation details differ. We'll focus on PyTorch's distributed APIs throughout.
+31
+Introduction to Modern Distributed AI

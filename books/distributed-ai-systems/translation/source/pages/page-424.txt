@@ -1,0 +1,36 @@
+    --vocab-size 128256 --max-position-embeddings 2048 \
+    --use-mcore-models --bf16
+The exported checkpoint is completely standalone—no Megatron-LM is required to load it:
+import torch
+checkpoint = torch.load('exported_checkpoint/model.pt', map_location='cpu')
+print(checkpoint['model_config'])
+state_dict = checkpoint['model_state_dict']
+The converted 
+idx_bc83c50c heckpoint contains only model weights (no optimizer state), making it
+idx_ee740d21
+significantly smaller and compatible with any PyTorch-based inference framework. For
+production HuggingFace format conversion with proper layer name mapping and tensor
+reshaping, consider using Megatron-Bridge https://github.com/NVIDIA-NeMo/Megatron-
+Bridge.
+Advanced SLURM features for training
+Beyond basic job submission, SLURM offers several advanced features that become invaluable
+for serious training workflows. This section covers the most useful ones for AI practitioners.
+Job arrays for hyperparameter tuning
+When you need to run the 
+idx_aa98658csame training script with different hyperparameters—a common
+scenario for hyperparameter search—submitting jobs one by one quickly becomes tedious.
+SLURM's job arrays let you submit a single script that spawns multiple independent jobs, each
+with a unique task ID that you can use to select different configurations.
+The #SBATCH ‑‑array=0‑9 directive tells SLURM to create 10 jobs (indices 0 through 9). Each
+job receives its index in the SLURM_ARRAY_TASK_ID environment variable, which you can use to
+compute hyperparameters. A runnable version is in code/train_array.sh:
+#!/bin/bash
+#SBATCH --array=0-9
+#SBATCH --nodes=1
+#SBATCH --gres=gpu:1
+# Each array task gets different hyperparameters
+LRS=(0.001 0.0001 0.00001 0.000001)
+LR=${LRS[$((SLURM_ARRAY_TASK_ID % 4))]}
+BATCH_SIZE=$((32 * (SLURM_ARRAY_TASK_ID / 4 + 1)))
+387
+Running Distributed Training with SLURM

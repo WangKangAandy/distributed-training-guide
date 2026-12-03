@@ -1,0 +1,52 @@
+Installation • 268
+Docker Setup • 268
+Install and run from package manager (uv, conda, pip) • 272
+Compile, install, and run from local source • 274
+Offline inference • 274
+Online inference • 275
+KV cache
+..........................................................................................................
+ 276
+Decoder-Only transformer architecture • 277
+Text generation process: prefill and decode • 279
+The decode phase and its inefficiencies • 281
+KV cache solution • 283
+PagedAttention: solving KV cache fragmentation
+..............................................
+ 286
+The KV cache fragmentation problem • 287
+How PagedAttention works • 288
+Eliminating padding FLOPs • 289
+Connection to distributed inference • 291
+Motivation: the "out of memory" problem
+.........................................................
+ 291
+Overview of the vLLM architecture
+...................................................................
+ 292
+Overview of parallelism strategies in vLLM
+.......................................................
+ 293
+Tensor Parallelism (TP)
+....................................................................................
+ 294
+The linear algebra foundations • 294
+Benefits of Tensor Parallelism • 294
+When to use Tensor Parallelism • 295
+Data Parallelism (DP) for throughput scaling
+....................................................
+ 295
+Combining Data Parallelism with other strategies • 296
+Deployment modes • 296
+Benefits and Trade-Offs • 297
+Pipeline Parallelism (PP)
+..................................................................................
+ 298
+The pipeline bubble problem • 298
+Chunked prefill for smoother pipelines • 299
+Expert Parallelism (EP): A modifier flag for MoE models
+....................................
+ 299
+Understanding MoE architecture • 300
+xxi
+Table of Contents

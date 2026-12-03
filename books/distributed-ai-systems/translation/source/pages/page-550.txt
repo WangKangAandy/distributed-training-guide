@@ -1,0 +1,164 @@
+Replicated Data Parallelism
+(DDP)
+89
+Sharded Data Parallelism
+(FSDP/ZeRO)
+89
+trade-offs
+297
+DataLoader
+single-process, versus
+multi-process
+124
+Decoder-only
+transformer architecture
+277, 278
+DeepSpeed
+218
+with SLURM
+380 – 383
+DeepSpeed-Ulysses
+236 – 238
+Detokenizer
+325
+Differential Privacy
+484
+DistributedDataParallel
+(DDP)
+48, 49, 202
+AllReduce operation
+115, 116
+best practices
+158, 159
+buffer synchronization
+117
+common patterns
+158, 159
+communication-
+computation overlap
+114, 115
+computation-
+communication overlap
+implementation
+118
+device selection, best
+practices
+125
+forward pass
+implementation
+117
+gradient bucketing
+114
+gradient scaling
+116
+internal working
+111, 112
+mixed precision
+116
+single node example
+126 – 128
+with SLURM
+377 – 379
+with transformer
+162
+DistributedDataParallel (DDP) workflow
+backward pass
+112
+forward pass
+112
+gradient synchronization
+112
+parameter update
+113
+DistributedSampler
+49, 125
+using
+121 – 123
+decision tree
+22
+distributed AI
+bottlenecks
+474
+current situation
+473
+emerging trends
+474
+evolution
+473
+distributed AI stack
+31 – 33
+distributed
+communication
+85, 86
+distributed inference
+319
+distributed jobs
+launching
+50
+distributed optimizer
+243
+distributed systems
+1
+performance gap
+451
+distributed tracing
+415
+distributed training
+environment setup
+24, 25
+extended training
+28, 29
+multi-GPU distributed
+training
+26
+single-GPU baseline
+25
+throughput scaling
+30
+distributed training frameworks
+with SLURM
+376
+dynamic model selection
+412
+E
+Edge TPU
+77 – 79
+Elastic MoE
+475
+End-to-End Request
+Latency (e2e_latency)
+462
+Ethernet
+80
+Executor
+292
+Expert Parallelism (EP)
+90 – 92, 95, 238
+– 240, 293, 299,
+337, 341
+behavior, modifying
+303
+edge AI
+476
+edge-capable models
+476
+edge-cloud
+477
+efficiency
+453
+elastic
+160
+elastic agent
+161
+elastic data parallelism
+160
+elastic training
+480
+launching
+161
+using
+162
+working
+160
+513
+Index

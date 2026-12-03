@@ -1,0 +1,20 @@
+Figure 2.6: Inference Strategy Decision Tree
+Key considerations for inference
+Latency vs. throughput. Serving cares idx_8c410d82about TTFT and per-token latency; model
+parallelism adds communication every layer—use only when needed (Chapter 6, 
+Chapter 9).
+KV cache. Unlike training, memory is dominated by KV cache at long context and high
+concurrency; PagedAttention and related techniques are essential (Chapter 6).
+Batching and replicas. Replicate and batch requests before reaching for TP (Chapter 6, 
+Chapter 7, Chapter 9).
+Quantization. INT8/INT4 often fits a model on one GPU without retraining (Chapter
+6).
+Start simple. Single GPU with quantization and fused kernels before TP/PP (Chapter
+6).
+• 
+• 
+• 
+• 
+• 
+Chapter 2
+96

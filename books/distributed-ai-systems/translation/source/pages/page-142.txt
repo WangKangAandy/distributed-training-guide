@@ -1,0 +1,38 @@
+Requirements:
+Function signature: 
+inspect_gpu_hardware()
+Return a dictionary with the following keys for each GPU: 
+name: GPU name
+memory_total_gb: Total memory in GB
+memory_free_gb: Free memory in GB
+compute_capability: Compute capability as a string (e.g., "9.0")
+multiprocessor_count: Number of streaming multiprocessors
+cuda_version: CUDA version
+Handle the case where CUDA is not available (return empty list)
+Print a formatted summary table showing all GPU information
+Test your function:
+import torch
+gpu_info = inspect_gpu_hardware()
+print(f"Found {len(gpu_info)} GPU(s)")
+for i, info in enumerate(gpu_info):
+print(f"\nGPU {i}:")
+print(f"  Name: {info['name']}")
+print(f"  Memory: {info['memory_total_gb']:.1f} GB total, "
+f"{info['memory_free_gb']:.1f} GB free")
+print(f"  Compute Capability: {info['compute_capability']}")
+print(f"  Multiprocessors: {info['multiprocessor_count']}")
+Memory requirement calculator
+Implement a function to calculate memory requirements for training models with different
+precisions and optimizer configurations.
+• 
+• 
+◦ 
+◦ 
+◦ 
+◦ 
+◦ 
+◦ 
+• 
+• 
+105
+GPU Hardware, Networking, and Parallelism Strategies

@@ -1,0 +1,27 @@
+root = 0
+input_tensor = torch.tensor([rank * 10 + 1, rank * 10 + 2], device=device)
+if rank == root:
+    output_list = [torch.zeros_like(input_tensor) for _ in range(world_size)]
+    dist.gather(input_tensor, output_list, dst=root)
+# Root has all data concatenated
+else:
+    dist.gather(input_tensor, None, dst=root)
+Run the demo:
+OMP_NUM_THREADS=1 torchrun --nproc_per_node=2 code/collective-operation/
+demo_gather.py
+The communication cost of Gather scales with data size and world size. The root rank receives
+world_size × N values, so bandwidth requirements increase linearly with the number of ranks.
+For large datasets, this can create a bottleneck at rank 0, which is why AllGather is preferred
+when all ranks need the collected data, as it distributes the bandwidth load across all ranks.
+Scatter
+Figure 1.18: Scatter Operation: Distributing Data from Root to All Ranks
+As illustrated in Figure 1.18, Scatter
+idx_7e10e8ce is the inverse of Gather. The root rank distributes data to all
+ranks, with each rank receiving a different chunk. This is a one-to-all communication pattern
+where a single source distributes different 
+idx_21e46ea3data to multiple destinations.
+Scatter is essential for initializing distributed training when data needs to be partitioned
+across ranks. Unlike Broadcast, which sends identical data to all ranks, Scatter sends different
+chunks to each rank, enabling data parallelism where each rank processes a unique subset of
+43
+Introduction to Modern Distributed AI

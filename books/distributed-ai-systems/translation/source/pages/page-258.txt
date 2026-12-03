@@ -1,0 +1,36 @@
+"reduce_bucket_size": 5e8
+    }
+}
+Larger buckets improve communication efficiency by amortizing the overhead of each
+collective operation, but use more memory. The default of 500M elements works well for most
+cases.
+To compare ZeRO-1 and ZeRO-2:
+deepspeed --num_gpus=2 code/zero_minimal.py --zero_stage 1
+deepspeed --num_gpus=2 code/zero_minimal.py --zero_stage 2
+ZeRO-2 is
+idx_eb505c6f a good choice when gradient memory becomes a bottleneck but you still want
+parameters replicated for fast forward passes.
+ZeRO stage 3: full sharding (like FSDP)
+ZeRO-2 still keeps parameters replicated on every GPU. For a 7B model, that's 14GB (FP16) of
+parameters duplicated across all ranks. ZeRO-3 eliminates 
+idx_e98226bfthis last redundancy by sharding
+parameters too—now every component (parameters, gradients, optimizer states) is
+distributed.
+This is functionally equivalent to PyTorch FSDP. Each GPU holds only 1/N of everything. For a
+7B model on 2 GPUs: 7GB parameters + 7GB gradients + 28GB optimizer states = 42GB per GPU,
+compared to 14GB + 14GB + 56GB = 84GB with DDP.
+The trade-off is communication. Since parameters are now sharded, each layer needs an 
+all_gather before forward computation to reconstruct the full weights, then the gathered
+parameters are freed immediately after use. The backward pass does the same, plus a 
+reduce_scatter for gradients. This means 3× the model size in communication per iteration
+(1× forward all-gather, 1× backward all-gather, 1× gradient reduce-scatter).
+DeepSpeed mitigates this overhead by overlapping communication with computation—while
+one layer computes, the next layer's parameters are being gathered in the background. The 
+overlap_comm and stage3_prefetch_bucket_size parameters control this behavior:
+ds_config = {
+"train_batch_size": 32,
+"optimizer": {"type": "Adam", "params": {"lr": 1e-4}},
+"fp16": {"enabled": True},
+"zero_optimization": {
+221
+Beyond State Sharding with DeepSpeed and Megatron

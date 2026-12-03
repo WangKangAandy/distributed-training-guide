@@ -1,0 +1,19 @@
+Hands-On Software Engineering with Python
+Brian Allbee
+ISBN: 9781835888018
+Distinguish software engineering from general programming
+Break down and apply each phase of the SDLC to Python systems
+Create system models to plan architecture before writing code
+Apply Agile, Scrum, and other modern development methodologies
+Use dataclasses, pydantic, and schemas for robust data modeling
+Set up CI/CD pipelines with GitHub Actions and cloud build tools
+Write and structure unit, integration, and end-to-end tests
+Evaluate and integrate tools like Poetry, pytest, and Docker 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 

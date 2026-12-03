@@ -1,0 +1,24 @@
+Gradient bucketing: why it matters
+If DDP
+idx_2a7cf783 synchronized every gradient tensor individually, you'd have thousands of small
+AllReduce operations. Each AllReduce has 
+idx_c2244434overhead—network latency, kernel launch
+overhead, synchronization costs. The solution is gradient bucketing: DDP groups small
+gradient tensors into buckets and performs AllReduce on entire buckets.
+Here's how it works: DDP analyzes your model's parameter order (the order they appear in 
+model.parameters()). It groups consecutive parameters into buckets based on size. When the
+backward pass reaches a bucket boundary, DDP triggers an AllReduce for that bucket. The
+default bucket size is 25 MB, but you can tune it with bucket_cap_mb.
+Figure 3.2: Gradient bucketing: parameters in buckets by size
+Figure 3.2 shows parameter segments and bucket boundaries. Bucketing reduces
+communication overhead, but there's a tradeoff: larger buckets mean fewer AllReduce calls
+(less overhead) but later synchronization (gradients aren't available until the bucket is ready).
+Smaller buckets mean earlier synchronization but more overhead. For most models, the default
+25 MB works well, but you might tune it for very large or very small models.
+Communication–Computation overlap
+The real idx_90786bf2performance win comes from overlapping communication and computation. While
+DDP is doing AllReduce for one bucket, your backward pass can continue computing gradients
+for the next bucket. This hides communication latency behind computation.
+Figure 3.3: Overlap of backward compute and AllReduce
+Chapter 3
+114

@@ -1,0 +1,47 @@
+GPUs are more general-purpose. They handle sparse operations, custom kernels, and
+mixed workloads better.
+TPU software stack (XLA compiler) is highly optimized but less flexible. You compile
+your model to XLA, and the compiler generates optimized code. This can be faster than
+GPU for supported operations but harder to debug.
+Debugging and tooling: On GPUs you get mature tools (nvidia‑smi, Nsight, PyTorch profiler)
+and a large community. On TPUs, failures often show up 
+idx_653229beas opaque XLA compilation errors
+(long compiler logs, little line-level context), profiling is less mature, and help is mostly GCP/
+Google channels—not Stack Overflow 
+idx_1bb41c4cdepth. For teams learning distributed training, that
+friction is a real cost next to FLOPS and price per hour.
+Cost and availability:
+TPUs are only available on Google Cloud. You can't buy them.
+GPU pricing varies by cloud provider and availability. H100s are expensive but available
+from multiple vendors.
+TPU idx_6453cfabpricing is per-hour on 
+idx_6c32b910GCP. For large-scale training, TPUs can be cost-effective if
+your workload fits.
+TPU programming model
+TPUs run through XLA (Accelerated Linear Algebra). You writeidx_fc37e183 TensorFlow or JAX code; XLA
+lowers it to TPU instructions. That is a 
+idx_86531a94different workflow from GPUs, where you typically rely
+on CUDA kernels and libraries such as cuDNN rather than a whole-program compile step.
+The trade-off is startup time. The first run compiles the full graph and can take minutes; later
+runs reuse the compiled binary and are much faster. GPUs usually start quicker but may carry
+more per-step runtime overhead.
+For multi-chip training, TensorFlow distribution strategies remain common. In JAX, use 
+jax.jit with sharding annotations—PartitionSpec and NamedSharding on a device mesh
+—to describe how tensors map across the pod; use jax.shard_map when you need explicit per-
+chip logic. Placement still matters on a torus: shard tensors so most traffic stays between
+neighbors, and let XLA optimize the rest. Poor layouts still show up as slow steps or confusing
+errors at debug time.
+Sparse core (since v4)
+Sparse Core debuted
+idx_20e692c8 on TPU v4 and
+idx_11e71abd remains part of later training-oriented generations
+(including embedding-heavy TPU 8t workloads). Embedding layers map discrete IDs to dense
+vectors; access is irregular and does
+idx_001a915c not fit pure systolic matmuls. Sparse Core tiles fetch and
+• 
+• 
+• 
+• 
+• 
+75
+GPU Hardware, Networking, and Parallelism Strategies

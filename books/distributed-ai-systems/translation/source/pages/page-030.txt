@@ -1,0 +1,54 @@
+Federated learning for LLMs • 485
+The flower framework • 485
+When to consider federated learning • 486
+Agentic AI: the next frontier
+..............................................................................
+ 486
+Why agents need distribution • 486
+Multi-agent patterns • 487
+Distributed tool execution • 487
+Reasoning agents • 488
+The economics of scale
+.....................................................................................
+ 488
+Workload distribution • 489
+Resource management • 489
+Multi-tenant GPU sharing • 489
+Gradient compression • 490
+Preparing for the future
+....................................................................................
+ 490
+Skills to develop • 490
+Staying current • 491
+Summary
+..........................................................................................................
+ 491
+Code summary
+.................................................................................................
+ 492
+Useful links
+......................................................................................................
+ 493
+References
+........................................................................................................
+ 495
+Exercises
+..........................................................................................................
+ 496
+Multiple choice questions • 496
+Short answer questions • 496
+Hands-on exercise • 497
+Implement basic MoE routing • 497
+Chapter 12: Unlock Your Exclusive Benefits
+499
+Unlock this Book's Free Benefits in 3 Easy Steps
+.................................................
+ 500
+Appendix
+.........................................................................................................
+ 502
+OpenAI-Compatible API Endpoints
+...................................................................
+ 502
+xxix
+Table of Contents

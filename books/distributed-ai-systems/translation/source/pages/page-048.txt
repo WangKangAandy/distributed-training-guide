@@ -1,0 +1,15 @@
+Activation table conventions
+All activations above are 
+idx_825f3f0belement-wise (each output depends only on its corresponding
+input), except Softmax which is vector-valued (takes a vector input and produces a
+probability distribution that sums to 1). The derivative of Softmax is a Jacobian matrix,
+denoted by ∇z. The parameter α in Leaky ReLU and ELU is a constant hyperparameter
+(typically α = 0.01 for Leaky ReLU and α = 1.0 for ELU). The GLU (Gated Linear Unit)
+family (GEGLU, ReGLU, SwiGLU) are gated activations that use element-wise
+multiplication ⊙ ) to combine two branches: one branch passes through unchanged (z)
+and the other branch applies an activation function. In practice, GLU variants are often
+implemented with separate linear projections for the two branches, but the simplified
+form shown here uses the same input z for both branches.
+Note
+11
+Introduction to Modern Distributed AI

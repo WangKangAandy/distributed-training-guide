@@ -1,0 +1,35 @@
+    model = DDP(model, device_ids=[rank])
+# ... training loop
+return throughput
+# Compare results
+dp_throughput = benchmark_dp(resnet50().cuda(), batch_size=64, num_iterations=100)
+ddp_throughput = benchmark_ddp(resnet50().cuda(), batch_size=64, 
+num_iterations=100, rank, world_size)
+print(f"DP throughput: {dp_throughput:.1f} samples/sec")
+print(f"DDP throughput: {ddp_throughput:.1f} samples/sec")
+print(f"DDP speedup: {ddp_throughput/dp_throughput:.2f}x")
+Implement gradient bucketing
+Implement a simplified version of DDP's gradient bucketing to understand communication
+optimization.
+Requirements:
+Class signature: 
+class GradientBucketer:
+def __init__(self, model: nn.Module, bucket_size_mb: float = 25.0):
+"""Initialize bucketer with model and bucket size."""
+pass
+def create_buckets(self) -> list[list[nn.Parameter]]:
+"""Group parameters into buckets based on size."""
+pass
+def sync_bucket(self, bucket: list[nn.Parameter]) -> None:
+"""Synchronize gradients for a single bucket."""
+pass
+def sync_all(self) -> None:
+"""Synchronize all buckets in reverse order."""
+pass
+Group parameters into buckets of approximately bucket_size_mb megabytes
+Flatten gradients within each bucket for efficient AllReduce
+• 
+• 
+• 
+Chapter 3
+166

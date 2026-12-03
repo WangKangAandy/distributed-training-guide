@@ -1,0 +1,40 @@
+equivalents of wasted time—on the order of $50,000 at typical cloud rates of $4–5 per GPU-
+hour.
+This chapter teaches you to find and fix these hidden inefficiencies. We'll cover the complete
+benchmarking lifecycle: the metrics that actually matter for distributed systems, profiling tools
+that reveal where time goes, accuracy evaluation to ensure optimizations don't degrade model
+quality, network diagnostics for communication bottlenecks, and scaling analysis to
+understand your system's limits. By the end, you'll have the skills to systematically identify
+performance bottlenecks, make data-driven optimization decisions, and validate that your
+distributed systems are running at peak efficiency.
+Why benchmarking matters
+Benchmarking
+idx_23abb08d a single-GPU training loop is straightforward: time the forward pass, backward
+pass, and optimizer step. The numbers are reproducible, the methodology is simple, and the
+results are actionable. Distributed systems, however, introduce a fundamentally different
+challenge.
+When you scale from one GPU to eight, you're not simply running eight copies of the same
+workload. Those eight GPUs must synchronize gradients after every backward pass, coordinate
+memory allocations to avoid fragmentation, and communicate over networks with varying
+bandwidths and latencies. Each of these coordination points introduces overhead that doesn't
+exist in single-device training. A 10% inefficiency in gradient synchronization might seem
+negligible in a single training step, but over a two-week training run, it compounds to days of
+wasted GPU time.
+The challenge is compounded by the fact that distributed system performance depends on
+factors that are invisible to simple timing measurements. Network topology affects AllReduce
+performance. Memory fragmentation affects batch size. Data loading throughput affects GPU
+utilization. Without systematic benchmarking that accounts for these factors, optimization
+efforts become guesswork.
+The consequences of inadequate benchmarking manifest in several ways:
+Suboptimal technology selection: A team evaluates
+idx_47655972 vLLM and SGLang using
+benchmarks with fixed-length prompts. vLLM wins by a small margin. In production,
+however, request lengths vary dramatically—some prompts are 50 tokens, others are
+5,000. SGLang's radix attention provides 40% better throughput for this workload. The
+benchmark methodology failed to capture production reality.
+Resource over-provisioning: Without accurate scaling efficiency measurements,
+capacity planning relies on conservative estimates. Teams provision twice the
+• 
+• 
+Chapter 10
+452

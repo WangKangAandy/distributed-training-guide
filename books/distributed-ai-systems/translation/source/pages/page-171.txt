@@ -1,0 +1,36 @@
+Hangs: the most common problem
+DDP hangs are 
+idx_ff5fb392usually caused by mismatched collective operations. Every process must call
+the same collectives in the same order. If one process calls all_reduce while another is waiting
+for something else, everything hangs.
+Symptom: Training starts but hangs at a specific point, often during init_process_group or
+during the first backward pass.
+Common causes:
+Mismatched WORLD_SIZE: If processes have different WORLD_SIZE values,
+initialization hangs 
+# WRONG: Different processes see different world_size
+world_size = torch.cuda.device_count()  # Might differ per node
+# RIGHT: Use environment variable set by launcher
+world_size = int(os.environ['WORLD_SIZE'])
+Conditional collectives: If some processes skip a collective call, others hang waiting 
+# WRONG: Only rank 0 calls all_reduce
+if rank == 0:
+    dist.all_reduce(tensor)
+# RIGHT: All processes call all_reduce
+dist.all_reduce(tensor)
+Firewall blocking ports: If MASTER_PORT is blocked, processes can't communicate 
+# Test if port is accessible
+telnet <master_ip> <master_port>
+# Or use a different port
+export MASTER_PORT=29501
+Process group / NCCL timeout: PyTorch's process-group watchdog timeout is set in
+Python, not via an NCCL_TIMEOUT environment variable (that name is not read by
+PyTorch). The default is 30 minutes. For slow clusters or large jobs, pass a larger 
+timeout to init_process_group: 
+from datetime import timedelta
+1. 
+2. 
+3. 
+4. 
+Chapter 3
+134

@@ -1,0 +1,43 @@
+Input lengths: 128, 512, 1024, 2048
+Output lengths: 64, 128, 256, 512
+Tensor parallelism: 1, 2, 4 GPUs
+Measure: 
+Throughput (tokens/second)
+Time to first token (TTFT)
+Time per output token (TPOT)
+GPU memory utilization
+Generate plots and analysis
+Test your implementation:
+from vllm import LLM, SamplingParams
+def benchmark_vllm(
+model_name: str,
+batch_size: int,
+input_len: int,
+output_len: int,
+tp_size: int = 1
+) -> dict:
+"""Benchmark vLLM with specific configuration."""
+    llm = LLM(model=model_name, tensor_parallel_size=tp_size)
+# Generate test prompts
+    prompts = ["Hello " * (input_len // 2)] * batch_size
+    sampling_params = SamplingParams(max_tokens=output_len)
+# Warmup
+    _ = llm.generate(prompts[:1], sampling_params)
+# Benchmark
+import time
+    start = time.time()
+    outputs = llm.generate(prompts, sampling_params)
+    elapsed = time.time() - start
+    total_tokens = sum(len(o.outputs[0].token_ids) for o in outputs)
+    throughput = total_tokens / elapsed
+◦ 
+◦ 
+◦ 
+• 
+◦ 
+◦ 
+◦ 
+◦ 
+• 
+Chapter 6
+314

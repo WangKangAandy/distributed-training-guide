@@ -1,0 +1,38 @@
+distributed_basic_test.py in Chapter 1. With the defaults below (100 MB tensors, 50
+iterations), expect roughly a few seconds to tens of seconds on 2–4 GPUs—not minutes.
+torchrun --nproc_per_node=2 code/allreduce_microbench.py
+For 4 GPUs:
+torchrun --nproc_per_node=4 code/allreduce_microbench.py
+The script times dist.all_reduce and reports two bandwidth 
+idx_44bf012fnumbers. Algorithm
+bandwidth is what NCCL benchmarks use: each rank holds size_mb, and all n ranks
+participate, so useful throughput is n × size / time. Bus bandwidth adjusts for how 
+idx_1b362770much
+data actually crosses the 
+idx_2af0b459interconnect in a ring AllReduce—about 2×(n−1)/n of the per-rank
+tensor size on each of the n ranks, or 2×(n−1)×size total per iteration:
+1  |import torch.distributed as dist
+2  |size = size_mb * 1024 * 1024 // 4
+# float32 elements per GPU
+3  |tensor = torch.ones(size, device=f'cuda:{local_rank}') 
+4  |for _ in range(warmup):
+5  |    dist.all_reduce(tensor, op=dist.ReduceOp.SUM) 
+6  |torch.cuda.synchronize()
+7  |start = time.time()
+8  |for _ in range(iterations):
+9  |    dist.all_reduce(tensor, op=dist.ReduceOp.SUM)
+10 |torch.cuda.synchronize()
+11 |elapsed = time.time() - start
+12 |size_bytes = size_mb * 1024 * 1024
+13 |n = world_size
+14 |alg_bytes = size_bytes * n * iterations
+15 |bus_bytes = size_bytes * 2 * (n - 1) * iterations  # ring: 2*(n-1)/n per rank 
+× n
+16 |ranks
+17 |alg_bw_gb_s = alg_bytes / (1024**3) / elapsed
+18 |bus_bw_gb_s = bus_bytes / (1024**3) / elapsed  # equals alg_bw * 2*(n-1)/n
+Code explanation:
+3: Tensor size in float32 elements on each GPU
+• 
+101
+GPU Hardware, Networking, and Parallelism Strategies

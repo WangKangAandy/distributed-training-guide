@@ -1,0 +1,40 @@
+balancing and cache-aware routing. This independence enables horizontal scaling without
+communication overhead, but requires each worker to hold the full model (or a small TP
+group).
+SGLang core theory
+SGLang's performance advantages
+idx_54413bc4 come primarily from its execution engine innovations. The
+core technologies are RadixAttention for KV cache reuse across requests, a zero-overhead
+scheduler for
+idx_b933f267 eliminating CPU/GPU idle time, XGrammar for 
+idx_ca99960astructured output decoding, and 
+operator fusion to 
+idx_fbf312c1reduce kernel launch overhead. These kernel-level and scheduler-level
+optimizations form the foundation, working effectively regardless of deployment topology.
+While vLLM focuses on memory efficiency within individual requests (PagedAttention),
+SGLang emphasizes optimizations that span multiple requests. This makes SGLang
+particularly effective for workloads where many requests share common patterns—system
+prompts, few-shot examples, or multi-turn conversations.
+RadixAttention: prefix cache reuse
+RadixAttention is
+idx_31be9f0d perhaps SGLang's most distinctive innovation. While vLLM's
+PagedAttention optimizes
+idx_85fd195e memory management within a single request's KV cache,
+RadixAttention optimizes across multiple requests by sharing KV cache for common prefixes.
+vLLM's prefix caching (on by default in recent releases) achieves similar reuse by hashing
+shared token blocks; RadixAttention instead keeps an explicit radix tree and ties prefix lookup
+directly into batch scheduling. The payoff shows up when many requests share long, identical
+prefixes—system prompts, few-shot templates, or the early turns of multi-turn chats.
+Consider a typical AI assistant deployment. Every request starts with the same system prompt:
+"You are a helpful assistant. You provide accurate, helpful responses..." This system prompt
+might be 500 tokens. In a traditional system, if 100 users send requests simultaneously, the
+system computes KV cache for that 500-token prefix 100 times—a massive waste of
+computation and memory.
+RadixAttention solves this by organizing the KV cache as a radix tree (also called a prefix tree).
+In this data structure, common prefixes are stored once and shared across all requests that use
+them. When a new request arrives, the system finds the longest matching prefix in the tree,
+reuses the existing KV cache for that prefix, and only computes KV cache for the new tokens. As
+requests complete, shared prefixes remain in the tree for future reuse while unique suffixes are
+evicted.
+Chapter 7
+326

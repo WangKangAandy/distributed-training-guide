@@ -1,0 +1,37 @@
+The EP activation constraint
+One subtlety worth
+idx_654ac960 understanding: the EP flag only takes effect when TP_SIZE × DP_SIZE >
+1. If you specify ‑‑enable‑expert‑parallel with TP=1 and DP=1, the flag is silently ignored.
+Additionally, the communication pattern depends on DP size: with DP=1 (TP-only
+configurations), vLLM uses all-reduce even when EP is enabled; with DP>1, it switches to all-
+to-all communication to enable the partitioned KV cache behavior.
+Hands-On examples
+This section provides practical examples for common deployment scenarios. Each example
+includes the key configuration options and explains when you might use that particular setup.
+Basic vLLM setup with Tensor Parallelism
+The simplest distributed setup 
+idx_e6addd21uses tensor parallelism to spread a model across multiple GPUs
+within a single node. This is the go-to configuration when your model doesn't fit on a single
+GPU but fits within a single node's GPU memory.
+# Serve a model with tensor parallelism on 4 GPUs
+python -m vllm.entrypoints.api_server \
+    --model meta-llama/Llama-2-70b-hf \
+    --tensor-parallel-size 4 \
+    --port 8000
+With ‑‑tensor‑parallel‑size 4, vLLM shards the model weights across 4 GPUs. Each GPU
+holds approximately 17.5B parameters (70B / 4), plus its share of the KV cache. The GPUs
+communicate via all-reduce operations at each layer, so this configuration works best when
+you have fast interconnect like NVLink between the GPUs.
+Multi-Node with TP and PP
+For very large models that
+idx_62ec3b84 exceed single-node capacity, combine tensor parallelism within
+nodes with pipeline parallelism across nodes. This example shows how to serve DeepSeek R1
+(671B parameters) across multiple nodes.
+# Serve DeepSeek R1 with combined parallelism
+python -m vllm.entrypoints.api_server \
+    --model deepseek-ai/DeepSeek-R1 \
+    --tensor-parallel-size 4 \
+    --pipeline-parallel-size 8 \
+    --enable-chunked-prefill \
+Chapter 6
+306

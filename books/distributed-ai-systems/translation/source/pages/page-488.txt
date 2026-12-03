@@ -1,0 +1,22 @@
+10
+Distributed Benchmarking and
+Performance Optimization
+Measuring and optimizing performance of distributed AI systems
+If you can't measure it, you can't improve it.
+Peter Drucker, Management Consultant and Author
+The performance gap in distributed systems
+You've 
+idx_44abe6eebuilt the distributed AI system. DDP synchronizes gradients across your 8-GPU cluster.
+FSDP shards your 70B parameter model across nodes. vLLM serves inference requests with
+continuous batching. The production stack from Chapter 9 routes traffic to the right model
+instances. Everything works—but is it working well?
+This is the question that separates functional systems from optimized ones. A training run that
+completes is not the same as a training run that efficiently utilizes your $100,000 worth of
+GPUs. An inference endpoint that returns responses is not the same as one that meets your
+200ms P99 latency SLA. The difference between "working" and "working well" can mean days
+of wasted training time, violated service agreements, and unnecessary cloud costs.
+Consider this scenario: your team trains a model on 64 GPUs across 8 nodes. The training
+completes, the model performs well on benchmarks, and everyone celebrates. But hidden in
+the logs is a troubling pattern—GPU utilization hovers around 45%, and scaling efficiency from
+8 to 64 GPUs is only 52%. You're paying for 64 GPUs but getting the effective compute of 33.
+Over a two-week run (336 hours per GPU), the idle 48% of that fleet is roughly 31 GPU-

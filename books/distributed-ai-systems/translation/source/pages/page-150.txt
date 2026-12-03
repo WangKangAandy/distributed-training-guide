@@ -1,0 +1,38 @@
+critical synchronization step shown in the center of Figure 3.1, where gradients from all
+GPUs are aggregated.
+Parameter update: Each 
+idx_b748fd2cprocess applies the optimizer step using the synchronized
+gradients. Since all processes started with the same parameters and applied the same
+gradients, they end up with identical parameters. The final step updates each model
+replica with the synchronized gradients, maintaining consistency across all processes.
+This is data parallelism: the 
+idx_ebdeed13model is replicated, but data is sharded. Each GPU processes a
+different batch, and gradients are averaged. Compare this 
+idx_290eca38to model parallelism (covered in
+later chapters), where the model itself is split across GPUs.
+Data Parallel (DP) vs. Distributed Data Parallel (DDP)
+Before DDP, PyTorch had DataParallel (DP), which is still available but discouraged in favor
+of DDP—the official docs 
+idx_a539c521recommend DistributedDataParallel even for single-node multi-
+GPU training. DP uses a single-process, multi-threaded approach that runs on a single
+machine. It has several limitations: Python's GIL prevents true parallelism, all gradient
+synchronization happens on GPU 0, creating a bottleneck, and it can't scale across multiple
+machines.
+Distributed Data Parallel (DDP) addresses these limitations.
+DDP uses a multi-process architecture instead of multi-threading. Each GPU runs in its own
+process, which avoids Python's GIL limitations and enables true parallelism. Unlike DP, DDP
+can scale across multiple machines connected via network. You're not limited to GPUs in a
+single machine—you can train on hundreds or thousands of GPUs across a cluster.
+Communication is more efficient too. DDP uses optimized collective communication
+primitives like Ring AllReduce and tree algorithms. These distribute the work across all GPUs,
+not just GPU 0. Instead of one GPU doing all the work, every GPU participates in the gradient
+synchronization. This eliminates the single-GPU bottleneck that plagues DP.
+DDP also overlaps gradient synchronization with computation. While one bucket of gradients
+is being synchronized, the next bucket can start computing. This hides communication latency,
+making the overall training faster. All GPUs participate equally in gradient synchronization,
+creating a balanced workload across the entire system.
+For these reasons, DDP is the standard for distributed training—use it even on a single
+machine.
+4. 
+113
+Distributed Training with PyTorch DDP

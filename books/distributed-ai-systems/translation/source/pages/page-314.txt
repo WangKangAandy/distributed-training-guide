@@ -1,0 +1,11 @@
+Decoder-Only transformer architecture
+Figure 6.1: Decoder-only transformer
+Beforeidx_983a375d diving into KV cache, let's establish a clear picture of the architecture we're working
+with. Modern large language models—GPT, LLaMA, Qwen, and their variants—all share a
+common design: the decoder-only transformer. This architecture has proven remarkably
+effective for autoregressive language modeling, where the goal is to predict the next token
+given all previous tokens.
+A decoder-only transformer consists of a stack of identical layers, typically 32 for a 7B model or
+80+ for larger models. Each layer contains two main components: a self-attention sublayer
+277
+Distributed Inference and vLLM

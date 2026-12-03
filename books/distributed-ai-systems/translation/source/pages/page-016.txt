@@ -1,0 +1,42 @@
+Memory requirement calculator • 105
+Topology detection and analysis • 106
+Parallelism strategy selector • 107
+Expected learning outcomes • 109
+Chapter 3: Distributed Training with PyTorch DDP
+111
+How DDP works internally
+.................................................................................
+ 111
+The basic flow • 112
+Data Parallel (DP) vs. Distributed Data Parallel (DDP) • 113
+Gradient bucketing: why it matters • 114
+Communication–Computation overlap • 114
+The AllReduce operation • 115
+Mixed precision and gradient scaling • 116
+Buffer Synchronization • 117
+DDP forward pass implementation details • 117
+DDP Computation–Communication overlap implementation • 118
+Setting up Single-Node DDP
+..............................................................................
+ 118
+Using torchrun (recommended) • 118
+Understanding the environment variables • 121
+Using DistributedSampler • 121
+DataLoader internals for distributed training • 124
+Device selection best practices • 125
+A complete single node example • 126
+Setting up Multi-Node DDP
+...............................................................................
+ 128
+Multi-Node rchitecture • 129
+Launching Multi-Node training • 129
+Using SLURM for Multi-Node launch • 130
+Network configuration • 131
+Environment variables for Multi-Node • 132
+A complete Multi-Node example • 132
+Debugging and troubleshooting
+.........................................................................
+ 133
+Hangs: the most common problem • 134
+xv
+Table of Contents

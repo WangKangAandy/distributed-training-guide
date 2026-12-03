@@ -1,0 +1,67 @@
+Pipeline Parallelism (PP) splits the 
+idx_30b5397dmodel depth-wise. GPU 0 handles layers 0-10, GPU 1
+handles idx_e956888a layers 11-20, and so on. You pipeline microbatches through the stages to keep all GPUs
+busy. The challenge is pipeline bubbles—when one stage finishes before the next is ready,
+GPUs sit idle. Getting the scheduling right matters.
+Expert Parallelism (EP) is for 
+idx_6509a02eMoE (Mixture of Experts) models. You distribute different
+experts across 
+idx_aa48eb1cGPUs, and tokens get routed to the right expert. If you have 64 experts and 8
+GPUs, each GPU might hold 8 experts. The tricky part is load balancing—some experts get
+more traffic than others, so you need good routing. This is still model parallelism because a
+single sample's forward pass may require multiple GPUs (different experts for different
+tokens).
+Combining Strategies
+In practice, you'll combine these. A 
+idx_013153e3common setup for a 70B model might be: FSDP (Chapter 4)
+for memory efficiency, plus some tensor parallelism (Chapter 5) for the largest layers, plus
+pipeline parallelism if you have enough GPUs. For MoE models, you might do expert
+parallelism plus data parallelism across expert groups.
+Composition patterns (hybrid parallelism)
+The following table shows common 
+idx_11ec8fa4composition patterns. These are combinations of primitive
+strategies, not new primitives themselves:
+Composition
+Pattern
+Constituent
+Primitives
+Typical Use Case
+Representative
+Systems
+DP + TP
+Data +
+Computation
+Large dense LLM
+training
+Megatron-LM (Chapter
+5)
+DP + PP
+Data +
+Computation
+Deep models with
+limited memory
+GPipe + DDP (Chapter
+3)
+DP + TP + PP
+Data +
+Computation
+Multi-thousand-GPU
+training
+Megatron-DeepSpeed
+(Chapter 5)
+DP + EP
+Data +
+Computation
+Sparse MoE models
+DeepSpeed-MoE
+(Chapter 5)
+FSDP + TP
+State +
+Computation
+Memory-efficient large
+LLMs
+PyTorch FSDP (Chapter
+4) + Megatron (Chapter
+5)
+Chapter 2
+90

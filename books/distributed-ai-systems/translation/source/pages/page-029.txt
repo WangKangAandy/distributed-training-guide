@@ -1,0 +1,48 @@
+Multiple choice questions • 469
+Short answer questions • 471
+Answer Key • 471
+Expected learning outcomes • 472
+Chapter 11: The Evolving Landscape of Distributed AI
+473
+The evolution of distributed AI
+..........................................................................
+ 473
+Where we stand today • 473
+The new bottlenecks • 474
+Emerging trends at a glance • 474
+Mixture of experts: the dominant architecture
+...................................................
+ 475
+The Edge-cloud continuum
+...............................................................................
+ 475
+Why edge AI matters now • 476
+Practical On-device models • 476
+Edge-cloud coordination • 477
+Parallelism at scale
+...........................................................................................
+ 478
+The communication revolution • 478
+Hierarchical parallelism • 478
+Sequence parallelism for long contexts • 479
+Ring attention • 479
+When things go wrong: fault tolerance
+.............................................................
+ 479
+The checkpointing challenge • 480
+Detecting and handling failures • 480
+Elastic training • 480
+Beyond text: multimodal distributed training
+...................................................
+ 481
+The Cross-modal challenge • 481
+Handling multiple modalities • 482
+Federated learning: an alternative paradigm
+.....................................................
+ 482
+The federated paradigm • 482
+Where federated learning thrives • 483
+The challenges of heterogeneity • 484
+Modern federated techniques • 484
+Table of Contents
+xxviii

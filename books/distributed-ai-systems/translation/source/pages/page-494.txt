@@ -1,0 +1,34 @@
+    python train.py
+# Generate report
+nsys stats --report gputrace training_profile.nsys-rep
+Nsight captures GPU kernel execution time, memory transfer time (H2D, D2H), CUDA API calls,
+synchronization points, and NCCL communication operations. This level of detail is essential
+for diagnosing subtle performance issues like kernel launch overhead or suboptimal memory
+access patterns.
+Custom training benchmark
+For systematic benchmarking
+idx_d3d0cac3 across configurations, a custom benchmark class provides more
+control than ad-hoc profiling. This class measures each training phase separately—data
+loading, forward pass, backward pass, and optimizer step—enabling you to pinpoint exactly
+where time is spent.
+Why separate phase timing matters: If your backward pass takes 3x longer than your
+forward pass, you might have inefficient gradient computation or memory fragmentation. If
+data loading dominates, you need more DataLoader workers or faster storage. Without phase-
+level breakdown, you're optimizing blind.
+Interpreting the results: The returned stats dictionary contains mean, std, and percentiles
+for each phase. If data_loading exceeds 10% of total time, increase DataLoader workers. If 
+backward is more than 2x forward, check for gradient checkpointing opportunities or memory
+fragmentation. High variance (large gap between mean and P99) indicates system instability—
+investigate thermal throttling or competing processes.
+See code/training_benchmark.py for the
+idx_343b9960 complete TrainingBenchmark class
+implementation.
+When to Use Nsight vs PyTorch Profiler
+Start with PyTorch Profiler for high-level analysis—it's easier to use and integrates with
+TensorBoard. Move to Nsight Systems when you need to understand CUDA kernel
+behavior, NCCL communication patterns, or system-level interactions. Nsight is also
+essential when profiling custom CUDA kernels or debugging performance issues that
+don't appear in PyTorch's view.
+Note
+457
+Distributed Benchmarking and Performance Optimization

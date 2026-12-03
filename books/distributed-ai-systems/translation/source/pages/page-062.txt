@@ -1,0 +1,30 @@
+You should now have 2 T4 GPUs available. To verify your GPU setup, run the code in code/
+check_cuda.py:
+1 |import torch
+2 |print(f"CUDA available: {torch.cuda.is_available()}")
+3 |print(f"Number of GPUs: {torch.cuda.device_count()}")
+4 |for i in range(torch.cuda.device_count()):
+5 |    props = torch.cuda.get_device_properties(i)
+6 |    vram_gb = props.total_memory / (1024**3)
+7 |    print(f"GPU {i}: {props.name} ({vram_gb:.1f} GB)")
+Code explanation:
+2: Checks if CUDA is available on the system
+3: Gets the total number of GPUs
+5: Retrieves properties for the current GPU
+6: Converts memory from bytes to GB
+Figure 1.9: GPU setup - 2 Tesla T4 GPUs
+As shown in Figure 1.9, running this 
+idx_b40910f8should show your available GPUs.
+Single-GPU baseline
+We'll use ResNet18, a lightweight 
+idx_452f9d5a18-layer convolutional neural network designed for image
+classification. It's small enough to train quickly while still demonstrating distributed training
+concepts effectively. For the dataset, we'll use FashionMNIST—70,000 grayscale images
+(28×28 pixels) across 10 clothing categories. It's a drop-in replacement for MNIST that's
+slightly more challenging, making it ideal for quick experiments.
+• 
+• 
+• 
+• 
+25
+Introduction to Modern Distributed AI

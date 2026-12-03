@@ -1,0 +1,37 @@
+The draft and target models should share the same tokenizer and vocabulary. Using models
+from the same family (like Qwen2.5-0.5B as draft for Qwen2.5-7B) typically gives the best
+results.
+Speculative decoding compounds well with RadixAttention. RadixAttention reduces prefill
+time by reusing cached KV for shared prefixes, improving time-to-first-token (TTFT).
+Speculative decoding then accelerates the decode phase by generating multiple tokens per
+forward pass. Together, they can dramatically reduce end-to-end latency for conversational
+workloads: RadixAttention handles the prefix, speculative decoding handles the generation.
+Data-Parallel attention
+Data Parallel Attention (DP Attention) is SGLang's
+idx_ae7783ee optimization for models with few KV 
+idx_a67d4feaheads,
+like those using Multi-Head Latent Attention (MLA). The problem it solves is subtle but
+important.
+In traditional tensor parallelism, QKV projections are split across GPUs. But when the number
+of KV heads is less than the TP size, the KV heads must be replicated across GPUs. For a model
+with 1 KV head and TP=8, each of the 8 GPUs stores a complete copy of the KV cache—8x
+memory waste.
+DP Attention takes a different approach. Instead of splitting the attention computation with
+TP, it uses data parallelism: each GPU processes different requests independently, with no KV
+cache duplication. Before the MLP layer, an all-gather combines the attention outputs from all
+GPUs. The MLP then runs with tensor parallelism (since MLP doesn't have the KV cache
+problem), and the outputs are sliced back to each GPU.
+The result is up to 1.9x higher decoding throughput for models with few KV heads, because
+memory isn't wasted on duplicated KV cache. Enable it with:
+python -m sglang.launch_server \
+    --model-path microsoft/Phi-tiny-MoE-instruct \
+    --enable-dp-attention \
+    --dp-size 8 \
+    --tp-size 8
+DP Attention is most beneficial for large batch sizes where memory efficiency matters. For low-
+latency, small-batch scenarios, the all-gather overhead may outweigh the benefits.
+Production deployment patterns
+The right idx_b01d9b5adeployment pattern depends primarily on model size. For models under 10B
+parameters that fit on a single GPU, router-based data parallelism is almost always the best
+Chapter 7
+348

@@ -1,0 +1,27 @@
+Operator fusion
+Modern GPUs are fast at 
+idx_12ee995acomputation, but each kernel launch carries overhead. Layer
+normalization, linear 
+idx_cb079c21projection, and activation as separate kernels mean multiple launches
+and extra memory traffic. SGLang ships fused CUDA kernels for common transformer patterns
+—layer norm plus linear plus activation, attention output projections, and MoE routing fused
+with expert GEMM—so intermediate results stay in registers instead of round-tripping
+through global memory. For MoE models, specialized kernels combine expert routing with
+computation to reduce all-to-all overhead.
+Zero-overhead scheduler
+Traditional inference 
+idx_4ab58a52systems execute scheduling and computation serially: the CPU schedules
+the next batch, then the GPU computes it, then the CPU processes results and schedules again.
+The GPU sits idle while the CPU works, and scheduler overhead can consume 50% or more of
+total time.
+SGLang's zero-overhead scheduleridx_912ac29a eliminates this idle time by overlapping CPU scheduling
+with GPU computation. The key insight is that while the GPU processes batch N, the CPU can
+prepare batch N+1 and process results from batch N-1. The GPU never waits for the CPU.
+Figure 7.7: Serial vs. zero-overhead scheduler
+Figure 7.7 illustrates the difference. In the serial scheduler (top), CPU and GPU alternate: the
+GPU sits idle during scheduling, and the CPU sits idle during computation. In the zero-
+overhead scheduler (bottom), CPU work (pre-scheduling, launching, post-processing)
+overlaps with GPU computation. While the GPU processes one batch, the CPU prepares the
+next batch and processes results from the previous batch. The GPU never waits.
+331
+Cross-Request Optimization with SGLang

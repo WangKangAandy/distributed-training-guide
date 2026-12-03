@@ -1,0 +1,46 @@
+NPU software stack
+NPU software stacks are typically
+idx_f599d7dd more proprietary than GPU ecosystems. Each vendor
+provides their own framework and runtime (e.g., MindSpore, CANN). Unlike CUDA which
+works across NVIDIA GPUs, NPU software is often vendor-specific.
+This creates a lock-in risk: code written for one vendor's NPUs won't run on other NPUs
+without significant porting. The ecosystem is fragmented compared to CUDA's dominance in
+the GPU space.
+However, some frameworks are trying to abstract this. PyTorch has experimental support for
+some NPU backends, and ONNX Runtime can target multiple NPU vendors. But the experience
+isn't as seamless as GPU development.
+NPU vs. GPU: when to choose which
+Choose NPUs if:
+You have
+idx_b452086c specific workloads that NPUs
+idx_247e1815 optimize for (certain model types or operations)
+You're building edge devices where power efficiency matters more than flexibility
+You're working with vendors who provide NPU-optimized solutions
+You need alternatives to NVIDIA GPUs for specific use cases
+Choose GPUs if:
+You need flexibility (research, different model architectures)
+You want the largest ecosystem (PyTorch, TensorFlow, JAX all have first-class GPU
+support)
+You need to run on multiple clouds or on-premises
+You're doing general-purpose ML work, not just specific NPU-optimized workloads
+Performance comparison: NPUs can match or exceed GPUs for specific workloads they're
+optimized for. Training performance can be comparable to A100 for certain models. But GPUs
+have broader model support and better software ecosystem.
+Cost: NPU pricing varies by vendor and region. GPU ecosystem maturity often makes GPUs the
+better choice for most use cases, but NPUs can be cost-effective for specific workloads or
+regions.
+NPU interconnects and scaling
+Like GPUs, NPUs need 
+idx_05bcc394high-bandwidth interconnects for distributed training. NPU idx_f0feb4e4vendors use
+custom collective communication services and interconnects. NPU clusters can scale to
+thousands of chips, similar to GPU clusters.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 2
+78

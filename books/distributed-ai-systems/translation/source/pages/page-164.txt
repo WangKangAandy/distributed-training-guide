@@ -1,0 +1,40 @@
+self.fc3 = nn.Linear(84, 10)
+def forward(self, x):
+        x = self.pool(torch.relu(self.conv1(x)))
+        x = self.pool(torch.relu(self.conv2(x)))
+        x = x.view(-1, 16 * 5 * 5)
+        x = torch.relu(self.fc1(x))
+        x = torch.relu(self.fc2(x))
+        x = self.fc3(x)
+return x
+def get_dataloader(rank, world_size, batch_size=128):
+    transform = transforms.Compose([
+        transforms.ToTensor(),
+        transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
+    ])
+    trainset = torchvision.datasets.CIFAR10(
+        root='./data', train=True, download=True, transform=transform
+    )
+    sampler = DistributedSampler(
+        trainset, num_replicas=world_size, rank=rank, shuffle=True
+    )
+    trainloader = torch.utils.data.DataLoader(
+        trainset, batch_size=batch_size, sampler=sampler,
+        num_workers=4, pin_memory=True
+    )
+return trainloader, sampler
+def main():
+    rank, local_rank, world_size = setup()
+    device = torch.device(f'cuda:{local_rank}')
+    model = Net().to(device)
+    model = DDP(model, device_ids=[local_rank])
+    criterion = nn.CrossEntropyLoss()
+    optimizer = optim.SGD(model.parameters(), lr=0.001, momentum=0.9)
+    trainloader, sampler = get_dataloader(rank, world_size)
+for epoch in range(10):
+        sampler.set_epoch(epoch)
+        model.train()
+for batch_idx, (data, target) in enumerate(trainloader):
+            data, target = data.to(device), target.to(device)
+127
+Distributed Training with PyTorch DDP

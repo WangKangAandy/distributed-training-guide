@@ -1,0 +1,26 @@
+The drop_last argument matters for synchronization. When it is True, the sampler drops the
+last incomplete batch so that every rank performs the same number of steps; that avoids one
+rank running ahead and blocking in collective calls. If you set drop_last=False (for instance to
+use every sample in a small dataset), some ranks may have one extra batch. In that case the
+training loop should use DDP's join() context so that ranks that finish early wait for the
+others; otherwise the process can deadlock.
+DataLoader internals for distributed training
+Understanding how DataLoader works internally helps optimize data loading performance.
+When you create a DataLoader with num_workers > 0, PyTorch uses multi-process data
+loading.
+Single-process vs Multi-process:
+The DataLoader chooses
+idx_68bfd789 between _SingleProcessDataLoaderIter (for num_workers=0) and 
+_MultiProcessDataLoaderIter (for num_workers > 0) based on the num_workers parameter.
+Figure 3.8: DataLoader with workers, index and result queues
+Figure 3.8 illustrates the execution flow when num_workers > 0. The main process enqueues
+batch indices into the index queue. Each worker process maintains its own copy of the dataset,
+dequeues batch indices, loads, and preprocesses the corresponding data, and enqueues the
+resulting batch tensors into the result queue. The main process then consumes batches from
+the result queue for training. The annotation "while workers prefetch" highlights that training
+on the current batch overlaps with workers preparing subsequent batches, enabling 
+idx_b17e6d27pipeline
+parallelism between data loading and computation. This design decouples data loading from
+model computation through inter-process queues, reducing input pipeline bottlenecks.
+Chapter 3
+124

@@ -1,0 +1,36 @@
+Before diving into the SLURM script, there's an important installation consideration (also
+covered in Chapter 5). Unlike PyTorch's built-in DDP and FSDP, Megatron-LM requires
+installation from source to get the full training infrastructure. The PyPI package 
+megatron‑core only includes megatron.core (the model building blocks), but the training
+scripts like pretrain_gpt.py require megatron.training, which is only available when you
+install from the GitHub repository:
+conda activate research  # Replace with your environment name
+git clone https://github.com/NVIDIA/Megatron-LM.git
+cd Megatron-LM
+pip install --no-build-isolation '.[mlm,dev]'
+You'll also need
+idx_b1f55af0 to copy the training scripts (pretrain_gpt.py, gpt_builders.py, 
+model_provider.py) to your
+idx_120c9947 working directory, as these aren't installed as part of the package.
+With the prerequisites in place, let's look at the SLURM batch script (code/megatron/
+run.slurm):
+#!/bin/bash
+#SBATCH --job-name=megatron-gpt
+#SBATCH --nodes=2
+#SBATCH --gres=gpu:1
+#SBATCH --ntasks-per-node=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=200G
+#SBATCH --time=4:00:00
+#SBATCH --output=logs/train_%j_%N.out
+#SBATCH --error=logs/train_%j_%N.err
+# Replace with your conda path and environment name
+source ~/miniconda3/etc/profile.d/conda.sh
+conda activate research
+SCRIPT_DIR="${SLURM_SUBMIT_DIR:-$(dirname "$(readlink -f "$0")")}"
+cd "$SCRIPT_DIR"
+mkdir -p logs
+PRETRAIN_SCRIPT="${SCRIPT_DIR}/pretrain_gpt.py"
+export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n 1)
+Chapter 8
+384

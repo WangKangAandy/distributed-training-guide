@@ -1,0 +1,45 @@
+100K+ GPU scale: New communication APIs (Torchcomms, NCCLX/RCCLX) and async
+checkpointing enable training at unprecedented scale. Heterogeneous hardware
+support is increasingly important.
+Fault tolerance is essential: At scale, failures are expected—roughly 100 per day in a
+100K GPU cluster. Elastic training and async checkpointing are mandatory, not
+optional.
+Multimodal and agentic: VLMs and multi-agent systems require new distributed
+patterns for cross-modal attention and tool execution. These represent the next
+application frontier.
+Federated learning as alternative paradigm: When data can't be centralized due to
+privacy or regulatory constraints, federated learning offers a mature alternative.
+Techniques like FedProx and secure aggregation address the unique challenges of non-
+IID data and untrusted participants.
+Inference engine evolution: SGLang achieves 16,215 tok/s with RadixAttention;
+vLLM's PagedAttention reduces KV cache waste to under 4%. Both support diverse
+hardware platforms.
+The technologies covered in this book—DDP, FSDP, DeepSpeed, Megatron-LM, vLLM, SGLang
+—remain foundational, but the landscape continues to evolve rapidly. Power and cooling
+constraints, not silicon availability, are now the primary bottleneck.
+If you read straight through from Chapter 1, you began where most practitioners do: a model
+that outgrew one GPU, and a growing set of questions about hardware, parallelism, training
+frameworks, inference engines, and production deployment. This chapter situates those pieces
+in what comes next—MoE at scale, on-device inference, fault tolerance, and a world where
+inference, not training, drives most infrastructure spend. The tools will keep changing; the
+systems mindset you built along the way does not.
+The future of distributed AI is being written now, by researchers pushing boundaries and
+practitioners deploying at scale. Having worked through this book, you are better equipped to
+follow that work—and to help invent it.
+Code summary
+torch.distributed.checkpoint.save: Async distributed checkpointing with DCP
+torch.distributed.checkpoint.load: Load sharded checkpoints across ranks
+torch.distributed.elastic.multiprocessing: Elastic training with fault tolerance
+torch.ao.quantization.quantize_dynamic: Dynamic quantization for model
+compression
+4. 
+5. 
+6. 
+7. 
+8. 
+• 
+• 
+• 
+• 
+Chapter 11
+492

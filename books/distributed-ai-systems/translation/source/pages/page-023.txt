@@ -1,0 +1,52 @@
+Decoder layer structure • 301
+Expert structure • 302
+Routing mechanism • 302
+How Expert Parallelism modifies behavior • 303
+Combining parallelism strategies
+......................................................................
+ 304
+TP + PP: the standard Multi-Node configuration • 304
+Expert Parallelism combinations • 305
+TP + DP: scaling both ways • 305
+The EP activation constraint • 306
+Hands-On examples
+.........................................................................................
+ 306
+Basic vLLM setup with Tensor Parallelism • 306
+Multi-Node with TP and PP • 306
+Custom chunked prefill configuration • 307
+Profiling with Nsight Systems • 308
+Best practices • 308
+Summary
+.........................................................................................................
+ 308
+Code summary
+.................................................................................................
+ 309
+Useful links
+.......................................................................................................
+ 310
+References
+.........................................................................................................
+ 311
+Exercises
+...........................................................................................................
+ 311
+Implement KV cache management • 311
+Implement continuous batching • 312
+Benchmark vLLM throughput • 313
+Implement speculative decoding • 315
+Deploy vLLM with OpenAI-Compatible API • 316
+Expected learning outcomes • 318
+Subscribe to Deep Engineering
+..........................................................................
+ 318
+Chapter 7: Cross-Request Optimization with SGLang
+319
+A different philosophy for distributed inference
+.................................................
+ 319
+Prerequisites • 320
+Installation • 320
+Table of Contents
+xxii

@@ -1,0 +1,167 @@
+energy efficiency
+63
+environment variables
+121
+etcd backend
+161
+etcd-v2 backend
+161
+execution models
+81
+F
+FLOPS per Watt
+63
+FP8 training
+244
+FSDP issues
+deadlocked
+201
+debugging
+201
+incorrect results
+202
+Out of Memory (OOM)
+201
+slow training
+201
+FSDP training
+profiling
+195, 196
+FSDP via SPMD
+172
+FSDP1
+171, 176, 182
+policies
+184
+versus FSDP2
+174, 175
+wrapper
+184
+FSDP2
+172, 175 – 177, 
+182, 203, 240
+compiler integration
+205
+device mesh
+178
+hierarchical sharding
+181
+mixed precision policy
+185
+other integrations
+205
+parameters
+179, 180
+FashionMNIST
+26
+FedProx
+484
+Fully Sharded Data
+Parallel (FSDP)
+171
+data loading
+204
+debugging tools
+202
+gradient clipping
+204
+initialization best practices
+204
+mixed precision
+204
+practical tips
+203
+progressive optimization
+204
+via SPMD for TPU/XLA
+205
+with SLURM
+379, 380
+working
+173
+failure detection
+480
+fault tolerance
+415
+fault-tolerant
+160
+feature-based routing
+412
+federated learning
+482, 483, 486
+for LLMs
+485
+federated techniques
+484
+fine-grained
+multithreading (FGMT)
+83
+flat-parameter design
+174
+floating-point operations
+per second (FLOPS)
+57, 58
+flower framework
+485
+forward prefetching
+191
+foundation models
+18
+full state dict
+190
+G
+GCP/Google channels
+75
+GPU Workers
+325
+GPU hardware
+inspecting
+97, 98
+GPU utilization
+62
+GPUDirect RDMA
+80
+GPipe schedule
+232
+Gather
+42
+Gemini
+242
+GenAI-Bench
+464
+Graphics Processing Unit
+(GPU)
+66
+architecture features
+71, 72
+architecture milestones
+69
+compute architecture
+66 – 68
+distributed training,
+considerations
+69
+memory architecture
+66 – 68
+product families
+70
+selecting
+71
+versus Neural Processing
+Unit (NPU)
+78
+versus Tensor Processing
+Unit (TPU)
+74, 75
+gradient accumulation
+16
+gradient bucketing
+114
+gradient compression
+490
+gradient hooks
+156
+gradient scaling
+116
+Index
+514

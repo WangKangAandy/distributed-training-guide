@@ -1,0 +1,37 @@
+layers are too large, you need computation sharding (tensor parallelism). From there,
+additional dimensions like pipeline parallelism, context parallelism, and expert parallelism
+address specific bottlenecks.
+Understanding the Trade-Offs
+Each technique makes a different trade-off between memory savings and communication
+overhead. DDP replicates everything—maximum communication efficiency but no memory
+savings. ZeRO-1 shards only optimizer states, cutting memory roughly in half with minimal
+overhead. ZeRO-2 adds gradient sharding, and ZeRO-3 shards everything, achieving near-
+linear memory scaling with GPU count but requiring all-gather operations before each layer's
+computation.
+Tensor parallelism shards computation rather than just storage. It reduces per-GPU memory
+and compute proportionally to the TP degree, but requires high-bandwidth communication
+(all-reduce) within each layer. This is why TP works best within a node where NVLink provides
+the bandwidth.
+Pipeline parallelism shards by depth rather than width. It introduces pipeline bubbles (idle
+time) but tolerates higher-latency
+idx_ff2025ef communication, making it suitable for cross-node scaling.
+Concrete memory example
+To make this concrete, consider a 70B parameter model with Adam optimizer. In FP16,
+parameters take 140GB, gradients another 140GB, and Adam's optimizer states (FP32 master
+weights, momentum, variance) take 840GB—over 1TB total.
+With DDP on 8 GPUs, each GPU stores all 1TB+. With ZeRO-1, optimizer states are sharded:
+each GPU stores 140GB params + 140GB grads + 105GB optimizer = 385GB. With ZeRO-3,
+everything is sharded: each GPU stores roughly 140GB total (1/8 of each component). The
+memory scales linearly with GPU count—add more GPUs, use less memory per GPU.
+The catch is communication. ZeRO-3 must all-gather parameters before each layer and reduce-
+scatter gradients after. For models where layers are small relative to communication latency,
+this overhead can be significant. For large models with substantial per-layer computation, the
+overhead is amortized and ZeRO-3 works well.
+Summary
+This chapter covered two complementary approaches to scaling model training beyond what
+fits on a single GPU.
+State sharding (ZeRO, FSDP2) eliminates memory redundancy by distributing parameters,
+gradients, and optimizer states across GPUs. ZeRO's progressive stages—from optimizer-only
+sharding (Stage 1) to full parameter sharding (Stage 3)—let you trade communication
+Chapter 5
+254

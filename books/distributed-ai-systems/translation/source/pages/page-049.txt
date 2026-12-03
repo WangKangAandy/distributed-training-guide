@@ -1,0 +1,26 @@
+Looking at the derivatives, we
+idx_ab356dd1 can categorize activation functions based on whether their
+idx_ff39de63
+derivatives can be expressed purely in terms of the output h:
+Derivatives expressible in terms of output only: Sigmoid, Tanh, and Softplus fall into
+this category. As we saw with sigmoid, σ'(z) = h(1-h) depends only on h. Similarly,
+tanh'(z) = 1 - h2 and Softplus'(z) = σ(z) can be computed from the output. For these
+functions, you only need to store h during the forward pass.
+Derivatives requiring the input z: ReLU, Leaky ReLU, ELU, GELU, Swish, Mish, and
+the GLU family (GEGLU, ReGLU, SwiGLU) require storing z because their derivatives
+explicitly contain z or depend on the sign of z. For ReLU, you need to know whether z >
+0 or z ≤ 0 to compute the derivative. For GELU, Swish, Mish, and GLU variants, the
+derivative formulas contain z explicitly, making it impossible to recover z from h alone.
+Let's examine GELU and Swish in detail to illustrate why they require storing z. For GELU
+(Gaussian Error Linear Unit), the exact form uses the cumulative distribution function:
+where Φ is the cumulative distribution function of the standard normal distribution. The
+derivative is:
+where ϕ is the probability density function (PDF) of the standard normal. This derivative
+explicitly contains z in the term 
+.
+In practice, GELU is often approximated using tanh for computational efficiency.
+where c ≈ 0.044715 is a constant. The derivative of this approximation is:
+• 
+• 
+Chapter 1
+12

@@ -1,0 +1,37 @@
+choice—each node runs a complete model, and the router distributes requests with cache-
+aware routing and session affinity. This configuration typically achieves 50-100 ms TTFT,
+1000+ QPS, and 60-80% cache hit rates for conversational workloads.
+For models between 10B and 100B parameters requiring 2-8 GPUs, use tensor parallelism
+within each node and router-based distribution across nodes. Each node runs a TP group, and
+the router treats each TP group as a single worker. For models over 100B parameters, you'll
+need TP+PP across nodes, similar to vLLM's approach—the model is too large for router-based
+replication.
+MoE models combine expert parallelism with tensor parallelism. Enable DP Attention if the
+model has few KV heads, and use TBO/SBO for communication overlap. When prefill and
+decode have very different characteristics (long prompts with short generations, or vice versa),
+PD disaggregation lets you scale each phase independently.
+A few practical optimizations apply across deployment patterns. For communication, keep
+tensor parallelism within NVLink domains and configure NCCL appropriately for your network
+(NCCL_IB_DISABLE=0, NCCL_IB_GID_INDEX=3, NCCL_SOCKET_IFNAME=ib0). For memory
+efficiency, enable chunked prefill (‑‑enable‑chunked‑prefill with 
+‑‑max‑num‑batched‑tokens) for long-context workloads—this breaks long prompts into
+smaller chunks that interleave with decode operations, avoiding memory spikes, and pipeline
+bubbles (see Section Chunked prefill for smoother pipelines in Chapter 6). Quantization with FP8
+or INT4/AWQ reduces memory footprint and can improve throughput. For latency-sensitive
+workloads, use cache-aware routing and speculative decoding; for throughput-sensitive
+workloads, scale data parallelism, and enable all overlap options (‑‑tp‑comm‑overlap, 
+‑‑enable‑two‑batch‑overlap).
+Hands-on examples
+With the architectural concepts and optimization strategies in place, let's walk through
+complete deployment configurations for common scenarios.
+Basic multi-node deployment
+The simplest SGLang deployment runs 
+idx_02c8c723workers on multiple nodes with a router for load
+balancing. This pattern implements the router-based data parallelism architecture described
+in the Router-based distributed architecture section, where each worker holds a complete model
+and processes requests independently.
+# Start workers on each node
+for i in {1..4}; do
+    ssh node$i "python -m sglang.launch_server \
+349
+Cross-Request Optimization with SGLang

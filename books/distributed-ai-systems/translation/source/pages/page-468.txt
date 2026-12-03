@@ -1,0 +1,45 @@
+production deployments at scale often benefit from standardized solutions that handle the
+operational complexity of distributed inference.
+Several Kubernetes-native frameworks exist for
+idx_704a4612 LLM serving. KServe[1] provides enterprise-
+grade model serving with traffic governance (canary releases, A/B testing) and multi-model
+hosting, but requires Istio or Knative as dependencies. KubeAI[2] offers
+idx_af834222 a lightweight operator
+with scale-from-zero and prefix-aware load balancing, requiring no external dependencies—
+ideal for simpler deployments. vLLM production-stack[3] is the official vLLM deployment
+solution with LMCache integration for KV cache sharing
+idx_9a4cd98c across instances.
+This chapter
+idx_65125820 focuses on llm-d[4] because it provides a "batteries-included" deployment
+framework that assembles well-tested components (vLLM, Envoy, NIXL) into a cohesive
+system, offers production-ready Helm charts with minimal configuration, and supports
+advanced features like disaggregated prefill/decode and high-speed data transfer over
+InfiniBand RDMA. The choice between these frameworks depends on your specific
+requirements: KServe for enterprise traffic governance, KubeAI for lightweight zero-
+dependency deployments, vLLM production-stack for official vLLM support with KV cache
+sharing, and llm-d for deployments that need disaggregated inference or high-speed
+interconnects. A detailed comparison between the manual k3d approach and llm-d is provided
+in Table 9.2.
+What is llm-d?
+Think of llm-d 
+idx_cf531563as a "batteries-included" deployment framework that assembles best-in-class
+open-source components into a cohesive system. At its core, llm-d uses vLLM[5] as the model
+server—the same engine we deployed manually in the k3d section. But llm-d adds several
+layers of intelligence on top: the Inference Gateway (IGW)[6] acts as a smart request scheduler,
+Envoy Proxy[7] handles load balancing and routing, and NIXL[8] enables high-speed data
+transfer over fast interconnects like InfiniBand RDMA or TPU ICI. Kubernetes orchestrates all
+these components, ensuring they scale and recover gracefully.
+Key features
+Intelligent Inference Scheduling. One of 
+idx_3ed107f2llm-d's most valuable capabilities is its intelligent
+request routing. Traditional
+idx_6e4afbef load balancers distribute requests round-robin or based on simple
+metrics like connection count. But LLM inference has unique characteristics: a request with a
+10,000-token prompt behaves very differently from one with 100 tokens. llm-d's IGW
+understands this. It can predict request latency and route accordingly, ensuring that long
+requests don't block short ones. It also implements prefix-cache aware routing—if one vLLM
+instance already has the KV cache for a particular system prompt, subsequent requests with
+the same prefix get routed there, dramatically reducing time-to-first-token. For enterprise
+deployments, SLA-aware scheduling ensures premium customers get priority access to
+431
+Production LLM Serving Stack

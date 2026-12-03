@@ -1,0 +1,29 @@
+The decision framework is straightforward: use TP/PP first to make the model fit, then add DP
+to scale throughput. If your model fits on a single GPU and you need more throughput, DP is
+the simplest solution. If latency is your primary concern, TP (which reduces per-request
+latency by parallelizing computation) may be better than DP (which doesn't affect single-
+request latency at all).
+Pipeline Parallelism (PP)
+When models grow beyond 
+idx_daa09ff8what a single node can hold—think DeepSeek R1 at 671B
+parameters or LLaMA 405B—we need to distribute layers across multiple machines. This is
+where Pipeline Parallelism (PP) comes in.
+While tensor parallelism splits each layer horizontally (all GPUs work on the same layer
+simultaneously), pipeline parallelism splits the model vertically along layers. GPU 0 might
+hold layers 0-19, GPU 1 holds layers 20-39, and so on. Data flows through the pipeline
+sequentially: GPU 0 processes its layers and sends the output to GPU 1, which processes its
+layers and sends it to GPU 2, and so forth.
+The communication pattern is fundamentally different from TP. In tensor parallelism, every
+layer requires an all-reduce across all GPUs—high frequency, but the data stays within a node
+where NVLink provides fast interconnect. In pipeline parallelism, communication happens
+only at stage boundaries—much less frequent, but the data typically crosses node boundaries
+where network bandwidth is limited. This makes PP well-suited for multi-node deployments
+where inter-node bandwidth is the bottleneck.
+The pipeline bubble problem
+The sequential nature of pipeline idx_c0363d74 parallelism creates an efficiency challenge. When GPU 0 is
+processing a batch, GPUs 1 and 2 sit idle waiting for input. When GPU 2 is processing, GPUs 0
+and 1 are idle waiting for the next batch. In a naive implementation, each GPU is active only a
+fraction of the time—a massive waste of expensive hardware.
+Figure 6.12: Pipeline bubble
+Chapter 6
+298

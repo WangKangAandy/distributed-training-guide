@@ -1,0 +1,34 @@
+The scheduler splits CPU work into two logical parts. The "Scheduler CPU" handles pre-
+scheduling (collecting requests, matching prefixes in the radix tree, allocating memory) and
+post-scheduling (checking completion conditions, removing finished requests, updating
+cache). The "Launch CPU" handles kernel launches and result processing. These can overlap
+because they operate on different batches.
+To make this overlap work, SGLang uses a token placeholder mechanism. When the scheduler
+dispatches a batch to the GPU, it doesn't wait for results. Instead, it allocates placeholder
+tokens and continues scheduling the next batch. A background thread monitors GPU
+completion and replaces placeholders with actual tokens when
+idx_9ca36943 results are ready.
+The performance benefits are substantial: up to 2x throughput improvement over serial
+scheduling, with lower end-to-end latency because the GPU is always busy.
+Router-based distributed architecture
+Beyond its core execution engine, SGLang introduces request-level routing as a scaling
+primitive that complements traditional model parallelism. This is not a replacement for TP/PP
+—SGLang supports those just like vLLM. Rather, routing providesidx_70b20897 an additional scaling
+dimension for workloads where models fit on individual workers.
+The key distinction: eliminating intra-layer synchronization is impossible when using TP/PP—
+you still need all-reduce for TP, pipeline handoffs for PP. What router-based scaling eliminates
+is inter-request synchronization. Each worker processes requests independently, with no
+coordination overhead between workers. The router directs traffic based on load, cache
+locality, and session affinity.
+To be precise: router-based architecture eliminates cross-request synchronization (no
+coordination between workers processing different requests), but not intra-layer collective
+operations (TP still requires all-reduce, PP still requires pipeline handoffs, EP still requires all-
+to-all). If you use TP=8 within each worker, those 8 GPUs still synchronize on every layer—the
+router doesn't change that. What the router eliminates is the need for workers to coordinate
+with each other.
+This is most valuable when models fit on a single GPU or small TP group (2-8 GPUs). For very
+large models requiring extensive TP/PP across many GPUs, the router adds little value—you're
+limited by model parallelism anyway. But for smaller models serving high QPS, routing enables
+horizontal scaling without the communication overhead of traditional data parallelism.
+Chapter 7
+332

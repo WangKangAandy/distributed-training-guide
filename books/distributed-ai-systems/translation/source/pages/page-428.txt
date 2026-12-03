@@ -1,0 +1,33 @@
+Logging and output
+SLURM captures stdout and stderr 
+idx_cda10eccfrom your job and writes them to files. You can customize
+the filenames using special format codes:
+#SBATCH --output=train_%j.out    # %j = job ID
+#SBATCH --error=train_%j.err     # Separate file for stderr
+#SBATCH --output=train_%j_%N.out # %N = node name (useful for multi-node)
+One challenge with distributed training is that all ranks write to the same output file by
+default, making the output interleaved and hard to read. There are several strategies to handle
+this.
+The simplest approach is to use the ‑‑label flag with srun, which prefixes each line with the
+task ID:
+srun --label python train.py
+For more control, implement rank-specific logging in your Python code:
+import logging
+import torch.distributed as dist
+def setup_logging():
+    rank = dist.get_rank() if dist.is_initialized() else 0
+# Each rank logs to its own file
+    logging.basicConfig(
+        filename=f'train_rank_{rank}.log',
+        level=logging.INFO,
+format=f'[Rank {rank}] %(asctime)s - %(levelname)s - %(message)s'
+    )
+# Optionally, only rank 0 logs to console
+if rank == 0:
+        console = logging.StreamHandler()
+        console.setLevel(logging.INFO)
+        logging.getLogger().addHandler(console)
+This gives you separate log files for each rank, making it much easier to debug rank-specific
+issues.
+391
+Running Distributed Training with SLURM

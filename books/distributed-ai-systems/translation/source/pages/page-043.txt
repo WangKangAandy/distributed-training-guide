@@ -1,0 +1,39 @@
+Both use microscaling—effective memory is slightly above the nominal bits per value. See 
+Chapter 2 for hardware context and Chapter 5 for FP8 training.
+For training, BF16 (bfloat16) is preferred over FP16 (float16). BF16 has the same exponent range
+as FP32 (8 bits) but reduced mantissa (7 bits), giving it the same dynamic range as FP32. This
+makes training more stable—less likely to overflow or underflow. FP16 has a smaller exponent
+range (5 bits), which can cause numerical issues during training. Modern GPUs (A100, H100)
+have Tensor Cores optimized for BF16. For inference, both FP16 and BF16 work, but BF16 is still
+preferred for consistency with training.
+But model weights are just the start. During training, you also need space for gradients,
+optimizer states, and activations. For inference, you need KV cache for attention mechanisms.
+The KV cache is crucial for LLM inference—it stores the key-value pairs from previous tokens in
+the sequence, allowing the model to avoid recomputing attention over the entire sequence for
+each new token. This dramatically speeds up autoregressive generation, but it requires
+significant memory that scales with batch size and sequence length. The total memory
+requirement can be several times larger than just the model weights.
+Training memory requirements
+Training needs way 
+idx_b3602df8more memory than inference. You need to store model weights, gradients
+(one per parameter), optimizer states, and activations from the forward pass.
+Optimizer State
+The optimizer state
+idx_86db28a5 size depends on which optimizer you use. Take Stochastic Gradient
+Descent (SGD) as an example: the model weights are updated according to this formula:
+where:
+wt: model parameters at iteration t
+wt+1: updated parameters
+gt: gradient of loss w.r.t. parameters at iteration t (gt = ∇w L(wt))
+η: learning rate (used for both SGD and Adaptive Moment Estimation (Adam))
+The boxed variables are what we need to keep in memory. SGD only needs the learning rate η
+(a scalar) to update parameters. Looking at the formula, you compute gt during backprop, then
+subtract η gt from wt. The optimizer state is justη —negligible memory. You need to store wt
+(model weights) and gt (gradients), but no additional optimizer tensors.
+Adaptive Moment Estimation (Adam)'s formula is more complex:
+• 
+• 
+• 
+• 
+Chapter 1
+6

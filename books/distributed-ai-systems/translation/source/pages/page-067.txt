@@ -1,0 +1,27 @@
+Distributed inference: throughput scaling
+While training focuses on reducing 
+idx_ca381a67time-to-convergence, inference focuses on throughput—
+how many requests you can process per second. Distributed inference allows multiple GPUs to
+process different requests simultaneously, dramatically increasing throughput.
+We benchmarked ResNet18 inference on FashionMNIST to measure throughput scaling. Unlike
+training, inference has no gradient synchronization overhead—each GPU simply processes its
+assigned requests independently. This makes distributed inference highly efficient for serving
+scenarios.
+There are two common approaches to distributing inference requests. The data-split pattern
+(multi_gpu_inference.py) pre-divides requests among GPUs using DistributedSampler,
+where each GPU processes a fixed subset of data. This approach is simple and efficient for
+batch processing. The request-split pattern (multi_gpu_inference_queue.py) assigns
+requests dynamically in round-robin fashion, where each GPU processes requests as they are
+assigned, simulating a real queue system. This pattern is better for production serving where
+requests arrive asynchronously.
+Run the benchmarks. Start with the single-GPU baseline:
+python code/single_gpu_inference.py --requests 1000
+Then test distributed inference with the data-split pattern:
+torchrun --nproc_per_node=2 code/multi_gpu_inference.py --requests 1000
+torchrun --nproc_per_node=4 code/multi_gpu_inference.py --requests 1000
+torchrun --nproc_per_node=8 code/multi_gpu_inference.py --requests 1000
+And the request-split pattern:
+torchrun --nproc_per_node=2 code/multi_gpu_inference_queue.py \
+  --requests 1000
+Chapter 1
+30

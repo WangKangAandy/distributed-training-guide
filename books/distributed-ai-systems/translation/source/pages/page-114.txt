@@ -1,0 +1,48 @@
+lineidx_44bfd399 for edge inference, not the cloud TPU pods in the previous section. Regional vendors 
+idx_0c6010aasuch
+as Cambricon MLU matter where their stacks and supply chains fit your workload. Specs and
+SKUs change fast—check vendor docs before you lock in hardware.
+NPU architecture: AI cores and memory
+NPU architecture 
+idx_92bcbd4c enters on AI Cores—dedicated compute units for neural network
+operations. Each AI Core typically includes:
+Matrix multiplication units: Optimized for GEMM (General Matrix Multiply)
+operations
+Vector processing units: For element-wise operations, activations, normalization
+Specialized units: For operations like pooling, convolution, attention
+Memory hierarchy is critical. NPUs use high-bandwidth memory (HBM) similar to GPUs, but
+the memory subsystem is often simpler—fewer cache levels, more direct paths to compute
+units. This reduces latency but requires careful memory management.
+Training-focused datacenter NPUs today often ship 64–128+ GB HBM per chip with hundreds
+of TFLOPS of BF16/FP16 peak (vendor-dependent—well above the early 200–300 TFLOPS
+class). The architecture still centers on many AI Cores per die and matrix-heavy execution.
+Training vs inference NPUs
+Like GPUs, NPUs come in 
+idx_7e2b19d7training and 
+idx_29b7c7e2inference variants:
+Training NPUs need:
+High idx_097200beprecision support (FP32, BF16, FP16) for stable gradient computation
+Large memory capacity for model parameters, gradients, and optimizer states
+High-bandwidth interconnects for multi-chip training
+Flexibility to support various model architectures
+Inference NPUs (like Edge TPU) prioritize:
+Lower 
+idx_fb8f1960precision (INT8, INT4) for efficiency
+Lower power consumption for edge deployment
+Lower latency for real-time applications
+Cost efficiency for mass deployment
+The same chip rarely excels at both. Training requires flexibility and precision; inference
+requires efficiency and low cost.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+77
+GPU Hardware, Networking, and Parallelism Strategies

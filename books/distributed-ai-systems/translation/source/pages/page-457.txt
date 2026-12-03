@@ -1,0 +1,16 @@
+The CUDA version must be compatible with your NVIDIA driver. Run nvidia‑smi to see the
+maximum CUDA version your driver supports—you can use any version up to that number.
+Figure 9.3 shows the architecture of the resulting k3d GPU cluster. The host machine runs
+Docker Engine, which contains the k3d network with two nodes: a control plane (server-0)
+running Kubernetes control plane services, and a worker node (agent-0) running application
+workloads like vLLM pods. Both nodes use the custom k3s-cuda image and have GPU
+passthrough via ‑‑gpus=all. The NVIDIA device plugin runs as a DaemonSet, exposing
+physical GPUs to Kubernetes as nvidia.com/gpu resources.
+Figure 9.3: k3d GPU cluster architecture
+After running the three setup scripts, verify the cluster is working:
+kubectl get nodes
+# NAME                         STATUS   ROLES           AGE   VERSION
+# k3d-mycluster-gpu-server-0   Ready    control-plane   41s   v1.35.1+k3s1
+# k3d-mycluster-gpu-agent-0    Ready    <none>          37s   v1.35.1+k3s1
+Chapter 9
+420

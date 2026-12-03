@@ -1,0 +1,37 @@
+def setup_3d_parallelism(world_size: int, dp: int, tp: int, pp: int):
+"""Set up process groups for 3D parallelism."""
+assert dp * tp * pp == world_size, "DP × TP × PP must equal world_size"
+    rank = dist.get_rank()
+# Calculate position in 3D grid
+    dp_rank = rank // (tp * pp)
+    tp_rank = (rank // pp) % tp
+    pp_rank = rank % pp
+# Create process groups
+# Data parallel group: same TP and PP position
+# Tensor parallel group: same DP and PP position
+# Pipeline parallel group: same DP and TP position
+return dp_rank, tp_rank, pp_rank, dp_group, tp_group, pp_group
+# Test with 8 GPUs: DP=2, TP=2, PP=2
+dp_rank, tp_rank, pp_rank, dp_group, tp_group, pp_group = setup_3d_parallelism(
+    world_size=8, dp=2, tp=2, pp=2
+)
+print(f"Rank {dist.get_rank()}: DP={dp_rank}, TP={tp_rank}, PP={pp_rank}")
+print(f"DP group size: {dist.get_world_size(dp_group)}")
+print(f"TP group size: {dist.get_world_size(tp_group)}")
+print(f"PP group size: {dist.get_world_size(pp_group)}")
+Expected learning outcomes
+After completing these exercises, you should be able to:
+Compare and choose appropriate ZeRO stages for your workload
+Configure CPU offloading for training large models on limited GPU memory
+Understand tensor parallelism and implement parallel linear layers
+Implement pipeline parallelism with efficient scheduling
+Configure hybrid 3D parallelism for maximum scaling
+Analyze communication patterns in different parallelism strategies
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 5
+264

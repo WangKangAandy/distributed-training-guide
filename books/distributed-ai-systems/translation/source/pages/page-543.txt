@@ -1,0 +1,17 @@
+Other Books You May Enjoy
+If you enjoyed this book, you may be interested in these other books by Packt:
+GPU Programming with C++ and CUDA
+Paulo Motta
+ISBN: 9781805124542
+Manage GPU devices and accelerate your applications
+Apply parallelism effectively using CUDA and C++
+Choose between existing libraries and custom GPU solutions
+Package GPU code into libraries for use with Python
+Explore advanced topics such as CUDA streams
+Implement optimization strategies for resource-efficient execution 
+• 
+• 
+• 
+• 
+• 
+• 

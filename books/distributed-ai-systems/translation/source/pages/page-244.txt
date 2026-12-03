@@ -1,0 +1,36 @@
+Summary
+FSDP2 is PyTorch's answer to training models that don't fit on a single GPU. By sharding
+parameters, gradients, and optimizer states across GPUs, it lets you train models 8×, 16×, or
+larger than what a single GPU can hold.
+It's worth stepping back to understand what FSDP changes—and what it doesn't. FSDP
+transforms the memory ceiling from a single-GPU constraint to a cluster-wide constraint. A
+model that requires 160 GB of memory (parameters + gradients + optimizer states) can run on
+8 GPUs with 24 GB each, because each GPU holds only 1/8 of the total. This is a fundamental
+shift: you're no longer limited by the largest GPU you can buy, but by how many GPUs you can
+connect.
+However, FSDP is still data parallelism at its core. Each GPU processes different data batches,
+and the model computation itself isn't split across devices—every GPU executes the same
+operations, just on different shards that get all-gathered when needed. This distinguishes
+FSDP from model parallelism (tensor parallelism, pipeline parallelism), where different GPUs
+compute different parts of the model simultaneously. FSDP scales memory, not compute per
+sample. For compute scaling, you still rely on larger batch sizes across more GPUs, just like
+DDP.
+This architectural distinction matters when choosing your parallelism strategy. FSDP alone can
+take you surprisingly far—models up to hundreds of billions of parameters on large clusters.
+But for the largest models (trillion+ parameters) or when you need to reduce per-sample
+latency, you'll combine FSDP with tensor or pipeline parallelism. We cover these combinations
+in later chapters.
+The practical advice is simple: if DDP works, use DDP—it's faster and simpler. When your
+model outgrows a single GPU, try optimization first (mixed precision, activation
+checkpointing, gradient accumulation). If you're still OOM, switch to FSDP2. Start with full
+sharding and the DCP API for checkpointing, profile to find bottlenecks, and test on 2-4 GPUs
+before scaling to many nodes. Don't optimize blindly—let the profiler guide you.
+The code examples in this chapter are complete and runnable. Try them on your hardware to
+see sharding in action: each rank holds only its portion of the model, and the all-gather/
+reduce-scatter operations happen automatically.
+FSDP2 handles most large model training scenarios well. But what if even full sharding isn't
+enough? What if you need CPU or NVMe offloading to push memory limits further, or
+optimized communication patterns for training across many nodes? That's where DeepSpeed's
+ZeRO comes in. In the next chapter, we'll explore ZeRO-Offload, ZeRO-Infinity, and ZeRO++—
+207
+Scaling with Fully Sharded Data Parallel (FSDP)

@@ -1,0 +1,32 @@
+The example output shows a partition named "gpu" (the asterisk indicates it's the default)
+with 2 idle nodes. For more detailed node information, use scontrol show nodes. To verify
+that jobs can actually run, submit a simple test:
+srun -N 1 hostname
+srun -N 2 hostname
+The first command runs hostname on one node; the second runs it on both nodes
+simultaneously. If both commands complete successfully and print the expected node names,
+your SLURM setup is ready for distributed training experiments.
+Submitting distributed training jobs
+With SLURM configured and verified, the next step is submitting actual training jobs. SLURM
+provides two primary submission methods: srun for interactive execution and sbatch for
+batch submission. Understanding when to use each—and how to structure your job scripts—
+is essential for productive cluster usage.
+Interactive execution with srun
+For quick tests and
+idx_84770393 debugging, srun executes commands immediately on allocated resources.
+You specify what you need, and SLURM either runs your command right away (if resources are
+available) or waits until they become free. The code/train.py script is a self-contained
+example that automatically detects SLURM environment variables, initializes distributed
+training, and runs a simple 3-layer neural network (SimpleModel) on synthetic data
+(SimpleDataset)—useful for verifying your cluster setup:
+# Two nodes, 1 GPU each
+srun -N 2 --gres=gpu:1 --cpus-per-task=4 python code/train.py
+The flags tell SLURM exactly what resources your job requires: ‑N 2 requests two nodes, 
+‑‑gres=gpu:1 requests one GPU per node, and ‑‑cpus‑per‑task=4 allocates four CPU cores for
+data loading and preprocessing—a modest count suited to quick smoke tests. Production
+batch scripts later in this chapter request more cores (for example 28) when DataLoader
+workers and preprocessing need the headroom. SLURM finds nodes matching these
+requirements, sets up the environment, and runs your command across all allocated resources
+simultaneously.
+371
+Running Distributed Training with SLURM

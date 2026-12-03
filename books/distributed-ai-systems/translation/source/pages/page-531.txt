@@ -1,0 +1,52 @@
+vLLM Documentation: https://docs.vllm.ai/
+Speculative Decoding: https://arxiv.org/abs/2211.17192
+Memory-Efficient Attention
+Multi-head Latent Attention (DeepSeek-V2): https://arxiv.org/abs/2405.04434
+Ring Attention: https://arxiv.org/abs/2310.01889
+FlashAttention-2: https://arxiv.org/abs/2307.08691
+On-Device AI and Quantization
+GPTQ: Post-Training Quantization: https://arxiv.org/abs/2210.17323
+AWQ: Activation-aware Weight Quantization: https://arxiv.org/abs/2306.00978
+KV Cache Compression: https://arxiv.org/abs/2405.12981
+Google LiteRT: https://ai.google.dev/edge/litert
+Gemma 3n: https://ai.google.dev/gemma/docs/gemma-3n
+Reasoning and Agentic AI
+DeepSeek-R1: https://arxiv.org/abs/2501.12948
+ReAct: Reasoning and Acting in Language Models: https://arxiv.org/abs/
+2210.03629
+Fault Tolerance and Elastic Training
+PyTorch Elastic: https://pytorch.org/docs/stable/elastic/run.html
+TorchSnapshot: https://pytorch.org/torchsnapshot/
+Federated Learning
+FedAvg: Communication-Efficient Learning from Decentralized Data: https://
+arxiv.org/abs/1602.05629
+FedProx: Federated Optimization in Heterogeneous Networks: https://arxiv.org/
+abs/1812.06127
+SCAFFOLD: Stochastic Controlled Averaging: https://arxiv.org/abs/1910.06378
+Secure Aggregation for Privacy-Preserving ML: https://eprint.iacr.org/2017/281
+Flower Framework: https://flower.ai/
+NVIDIA FLARE: https://github.com/NVIDIA/NVFlare
+FedIT: Federated Instruction Tuning of LLMs: https://arxiv.org/abs/2409.12568
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 11
+494

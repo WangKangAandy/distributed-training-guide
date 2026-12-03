@@ -1,0 +1,31 @@
+The gradient depends on h—the activation output from the sigmoid layer. You need h stored in
+memory to compute this gradient.
+For 
+, the chain is longer:
+Expanding each term: 
+ (needs ŷ), 
+ (needs W2), 
+(needs h), and 
+ (needs input x).
+So:
+This gradient requires both h (the activation output from the sigmoid layer) and x (the input
+data). That's why activation outputs and input data must be kept in memory during the
+forward pass until their gradients are computed during backpropagation.
+An interesting observation is that z is not needed. Looking at the gradient computation, we
+need 
+ to compute 
+. For sigmoid, the derivative is σ'(z) = σ(z)(1-σ(z)) = h(1-h). Since
+we already have h stored from the forward pass, we can compute the derivative directly from h
+without needing the original z value. This is a property of sigmoid and some other activation
+functions—their derivatives can be expressed in terms of their outputs, so you don't need to
+store the pre-activation values.
+However, this isn't true for
+idx_d3c42951 all activation functions. Some activation functions 
+idx_35149f3chave derivatives
+that explicitly depend on the input value z, not just the output h. This means you cannot
+compute the derivative from h alone—you need to store the original z value.
+To understand which activation functions require storing the pre-activation value z versus
+those that can compute derivatives from the post-activation value h alone, let's examine the
+derivatives of common activation functions:
+Chapter 1
+10

@@ -1,0 +1,36 @@
+A configuration for Mixtral 8x7B training might look like:
+--num-experts 8
+--expert-model-parallel-size 8   # One expert per GPU
+--moe-router-topk 2              # Each token activates 2 experts
+--moe-router-load-balancing-type aux_loss
+--moe-grouped-gemm               # Batch expert computations
+--pipeline-model-parallel-size 4
+The ‑‑moe‑grouped‑gemm flag is worth noting: when a GPU hosts multiple experts (EP <
+num_experts), it batches the computations across experts into a single grouped matrix
+multiplication, significantly improving GPU utilization. For very large expert counts,
+specialized communication libraries like DeepEP[10] optimize the all-to-all token dispatching
+with low-latency GPU kernels and efficient cross-node transfers.
+The accompanying code/expert_parallel_demo.py is a from-scratch implementation that
+demonstrates the core EP mechanics 
+idx_7c966317without Megatron dependencies. It shows how a router
+assigns tokens to experts, how all-to-all communication dispatches tokens to their destination
+GPUs, how each GPU processes tokens with its local expert, and how another all-to-all returns
+results. The demo prints token distribution statistics so you can see how routing decisions
+affect load balance.
+torchrun --nproc_per_node=2 code/expert_parallel_demo.py
+An example run is in code/expert_parallel_demo.log.
+Why FSDP2 cannot replace Megatron
+A common misconception is that FSDP2 (or ZeRO) and Megatron are interchangeable—that
+you pick one or the other based on preference. This misunderstands what each system actually
+does.
+FSDP2idx_8e9e2b48 and ZeRO shard state: parameters, gradients, and optimizer states are distributed across
+GPUs, then gathered when needed for computation. The key assumption is that each layer's
+forward and backward pass fits on a single GPU. When GPU 0 needs to compute layer 5, it
+gathers layer 5's parameters from all GPUs, runs the computation locally, then releases the
+memory. The computation itself is not distributed—only the storage is.
+Megatron shards computation: a single layer's matrix multiplication is split across multiple
+GPUs, with each GPU computing a portion of the result. The communication happens inside
+the layer, not around it. This is fundamentally different from gathering parameters before
+computation.
+Chapter 5
+240

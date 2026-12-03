@@ -1,0 +1,35 @@
+    s += sgl.user("Can you give me a simple example?")
+    s += sgl.assistant(sgl.gen("response2", max_tokens=200))
+# Third turn
+    s += sgl.user("How is it different from traditional programming?")
+    s += sgl.assistant(sgl.gen("response3", max_tokens=200))
+# Run multi-turn conversation
+runtime = sgl.Runtime(model_path="Qwen/Qwen2.5-0.5B-Instruct")
+state = multi_turn_chat.run(
+    system_prompt="You are a helpful AI assistant that explains concepts clearly."
+)
+print("Turn 1:", state["response1"][:100], "...")
+print("Turn 2:", state["response2"][:100], "...")
+print("Turn 3:", state["response3"][:100], "...")
+# Check cache efficiency
+print(f"Cache stats: {runtime.get_cache_stats()}")
+Implement parallel generation with fork
+Use SGLang's fork mechanism to generate multiple responses in parallel.
+Requirements:
+Fork conversation state to explore multiple paths
+Generate diverse responses with different parameters
+Implement best-of-N selection
+Measure speedup vs. sequential generation
+Test your implementation:
+import sglang as sgl
+@sgl.function
+def parallel_generation(s, prompt: str, num_samples: int = 4):
+    s += sgl.user(prompt)
+# Fork to generate multiple responses
+    forks = s.fork(num_samples)
+• 
+• 
+• 
+• 
+361
+Cross-Request Optimization with SGLang

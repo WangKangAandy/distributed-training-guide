@@ -1,0 +1,37 @@
+    --sequence-parallel \
+    --use-distributed-optimizer \
+    --overlap-grad-reduce \
+    --overlap-param-gather \
+    --micro-batch-size 1 \
+    --global-batch-size 256 \
+    --mock-data \
+    --bf16
+The MoE-specific flags define the sparse architecture: ‑‑num‑experts 8 creates 8 expert
+networks per MoE layer, and ‑‑expert‑model‑parallel‑size 8 distributes them one per GPU
+within the expert-parallel group. ‑‑moe‑router‑topk 2 means each token is routed to 2
+experts. The optimization flags ‑‑moe‑grouped‑gemm and ‑‑moe‑permute‑fusion batch expert
+computations and fuse token rearrangement operations for efficiency. Pipeline parallelism
+(‑‑pipeline‑model‑parallel‑size 4) distributes the 
+idx_b2811ffa32 layers across 4 stages. Tensor
+parallelism is set to 1 since expert parallelism already distributes the computation.
+Complete training example with Megatron
+To tie everything together, let's
+idx_3ddec6e8 look at how to actually run a Megatron training job. The code/
+train_megatron_mcore.py script in this chapter demonstrates the essential pieces: initializing
+distributed state, creating a model with TransformerConfig, wrapping it with Megatron's 
+DistributedDataParallel, and running a training loop with proper gradient synchronization.
+Running on a single node with 4 GPUs:
+CUDA_DEVICE_MAX_CONNECTIONS=1 torchrun --nproc_per_node=4 \
+code/train_megatron_mcore.py
+For multi-node training, specify the cluster topology. On node 0:
+CUDA_DEVICE_MAX_CONNECTIONS=1 torchrun --nproc_per_node=4 --nnodes=2 \
+    --node_rank=0 \
+    --master_addr=node0 --master_port=29500 \
+    code/train_megatron_mcore.py
+And on node 1, the same command with ‑‑node_rank=1. The script uses Megatron Core's 
+GPTModel, which has tensor parallelism built in—you don't manually implement the column-
+parallel and row-parallel patterns. Megatron's DDP wrapper handles gradient synchronization
+with optimized communication overlap, and the distributed optimizer shards optimizer states
+automatically.
+Chapter 5
+248

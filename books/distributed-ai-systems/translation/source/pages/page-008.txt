@@ -1,0 +1,31 @@
+Distributed AI Systems: A practical guide to building scalable training, inference, and serving systems
+for production AI is the comprehensive blueprint the industry has desperately needed—and a
+book I wish Fuheng had written years ago.
+Fuheng Wu has done something remarkable with this text. He has demystified the black box of
+infrastructure engineering for AI. Rather than treating training, inference, and cluster
+management as isolated domains, this book treats them as an integrated lifecycle. It
+systematically walks the reader through the complete operational pipeline—from
+understanding the silicon and high-speed interconnects that form the physical bedrock, to
+mastering PyTorch DDP, FSDP, DeepSpeed ZeRO optimization, and Megatron-style tensor,
+pipeline, and expert parallelism for multi-node scaling.
+Crucially, this book recognizes that training is only half the battle. In real-world AI
+deployments, serving these models efficiently is where the economic and engineering viability
+of AI is won or lost. By diving deep into distributed inference fundamentals, vLLM, and
+SGLang, Fuheng equips engineers with the tools to tame memory fragmentation and unlock
+massive throughput. The book also covers running multi-node training on HPC clusters with
+SLURM and assembling a production serving stack with Kubernetes, GPU scheduling, and
+observability—so your systems don't just work in theory, they remain resilient and
+maintainable under real workloads.
+Whether you are a machine learning engineer seeking to scale your models beyond the limits
+of a single accelerator, a platform engineer tasked with building a modern AI cluster, or an
+architect designing the next generation of enterprise AI infrastructure, this book will serve as
+your definitive guide. Fuheng's hands-on, code-first approach translates intimidating
+infrastructure challenges into predictable, repeatable engineering methodologies.
+As you read these chapters, I encourage you to not just absorb the code, but to deeply study the
+underlying patterns of resource estimation, memory management, and network
+communication. The frameworks of today will inevitably evolve, but the distributed systems
+principles meticulously laid out in this book will remain the foundation of AI infrastructure for
+years to come.
+Gang Zhao
+Staff Engineer at NVIDIA, Anyscale, Meta, Uber
+June 2026

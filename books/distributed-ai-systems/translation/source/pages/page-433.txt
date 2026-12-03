@@ -1,0 +1,49 @@
+others can, and deadlocks from incorrect synchronization in custom code. Setting 
+TORCH_DISTRIBUTED_DEBUG=DETAIL and using a reasonable timeout in init_process_group
+helps diagnose these issues—at least the job will fail with an error message rather than
+hanging forever.
+Code summary
+sbatch: SLURM command to submit batch jobs
+srun: SLURM command to run interactive jobs
+squeue: SLURM command to view job queue
+scancel: SLURM command to cancel jobs
+sinfo: SLURM command to view cluster information
+sacct: SLURM command to view job accounting information
+scontrol: SLURM command for cluster control and configuration
+torchrun: PyTorch launcher compatible with SLURM
+SLURM_PROCID: SLURM environment variable for process ID
+SLURM_NTASKS: SLURM environment variable for number of tasks
+Useful links
+SLURM documentation and tools
+SLURM Workload 
+idx_41746d4aManager Documentation: https://slurm.schedmd.com/
+SLURM GitHub Repository: https://github.com/SchedMD/slurm
+Single-Node SLURM Cluster Docker: https://github.com/minyang-chen/single-
+node-slurm-cluster-docker
+DeepOps (GPU Cluster Deployment): https://github.com/NVIDIA/deepops
+PyTorch distributed training
+PyTorch Distributed Overview: https://pytorch.org/tutorials/beginner/
+dist_overview.html
+PyTorch FSDP Tutorial: https://pytorch.org/tutorials/intermediate/
+FSDP_tutorial.html
+PyTorch Distributed Checkpoint: https://pytorch.org/docs/stable/
+distributed.checkpoint.html
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 8
+396

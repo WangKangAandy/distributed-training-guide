@@ -1,0 +1,27 @@
+Gather
+As shown in Figure 1.17, Gather collects 
+idx_5f3f1cebdata from all ranks to the root rank. Each rank sends N
+values, and the root 
+idx_d6d2311breceives world_size × N values concatenated and ordered by rank index.
+This is an all-to-one communication pattern, where data flows from all ranks toward a single
+destination.
+Gather is the inverse of Scatter and is essential for centralized operations in distributed
+training. Unlike AllGather, which distributes collected data back to all ranks, Gather only sends
+data to the root rank, making it more efficient when only one rank needs the complete dataset.
+This is particularly useful for I/O operations, logging, checkpointing, and centralized decision-
+making.
+The primary use case for Gather is collecting results from all ranks to rank 0 for processing or
+saving. During training, each rank computes predictions, metrics, or intermediate results on its
+local data shard. Gather collects these results so rank 0 can aggregate them, save checkpoints,
+log global statistics, or perform centralized evaluation. Other common use cases include
+collecting validation predictions for ensemble evaluation, gathering feature representations for
+centralized analysis, collecting debugging information from all ranks, and aggregating model
+outputs for final inference or serving.
+Figure 1.17: Gather Operation: Collecting Data from All Ranks to Root
+The output ordering is deterministic—rank 0's data comes first, followed by rank 1's data, and
+so on. This ordering is crucial when reconstructing distributed data structures or when rank
+order matters for downstream processing. Theidx_7d36e648 root rank must pre-allocate the output list with
+space for all ranks' contributions, while 
+idx_d0ec41f7non-root ranks pass None for the output list parameter.
+Chapter 1
+42

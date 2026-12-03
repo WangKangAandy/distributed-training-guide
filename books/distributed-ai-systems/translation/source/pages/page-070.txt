@@ -1,0 +1,38 @@
+communication needs to happen. You don't think about network packets or hardware links at
+this level. You just write training loops and let PyTorch orchestrate the distributed operations.
+Below the framework, PyTorch organizes your tensors into buckets. Instead of sending each
+gradient tensor separately, DDP groups multiple tensors together. This reduces
+communication overhead. If you have thousands of small gradient tensors, sending them one
+by one would be inefficient. Bucketing batches them together, so you make fewer network
+calls. This happens automatically—you don't control it directly, but understanding it helps
+when you're debugging why communication takes longer than expected.
+The collective operations layer defines what communication pattern to use. AllReduce sums
+gradients across all ranks and distributes the result back. AllGather collects data from all ranks.
+Broadcast sends data from one rank to all others. These are the primitives that higher-level
+APIs like DDP use. When DDP synchronizes gradients, it's calling AllReduce under the hood.
+This layer defines what needs to happen, not how it's implemented.
+The data transfer layer is
+idx_68e7a319 where the actual implementation lives. NCCL (NVIDIA Collective
+Communications Library) is the most common backend for GPU training. It implements
+AllReduce and other collectives in ways optimized for NVIDIA GPUs. GLOO is a CPU-based
+backend, useful for testing when you don't have GPUs. PyTorch defaults to NCCL for GPU
+backends and GLOO for CPU backends, which covers most use cases. MPI is another option,
+mainly for CPU clusters. When you initialize a process group with backend="nccl", you're
+choosing which library will handle the actual data movement.
+The network topology determines how devices are connected. In a ring topology, GPUs form a
+ring—each GPU sends data to the next one in the ring. This is simple but can create
+bottlenecks. Fat-Tree topologies provide multiple paths between devices, reducing congestion.
+Mesh and Torus topologies offer different trade-offs between complexity and bandwidth. The
+topology affects how NCCL routes data, which impacts both bandwidth and latency.
+Physical links carry the data. NVLink connects GPUs within a single node at high bandwidth—
+roughly 600 GB/s–1.8 TB/s per GPU depending on generation (see Chapter 2). When you have
+multiple GPUs in one machine, they communicate over NVLink. InfiniBand with RDMA
+(Remote Direct Memory Access) enables direct memory access across nodes without involving
+the CPU. This is crucial for multi-node training. PCIe connects GPUs to CPUs, and Ethernet is
+slower but more common. The link layer determines the raw bandwidth available.
+At the bottom sits the physical hardware—GPUs for parallel compute, TPUs for tensor
+operations (see Chapter 2), CPUs for coordination. This layer determines your raw compute
+capacity and memory limits. No amount of optimization in the layers above can overcome
+hardware limitations here.
+33
+Introduction to Modern Distributed AI

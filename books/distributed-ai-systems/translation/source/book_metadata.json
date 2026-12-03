@@ -1,0 +1,103 @@
+{
+  "pdf_path": "C:\\Users\\andy.wang\\Desktop\\Personal\\Distributed AI Systems A practical guide to building scalable training, inference, and serving systems for production AI .pdf",
+  "pages": 560,
+  "source_pages": [
+    [
+      "frontmatter",
+      1,
+      31,
+      "Front matter"
+    ],
+    [
+      "preface",
+      32,
+      37,
+      "Preface"
+    ],
+    [
+      "chapter-01",
+      38,
+      93,
+      "Chapter 1: Introduction to Modern Distributed AI"
+    ],
+    [
+      "chapter-02",
+      94,
+      147,
+      "Chapter 2: GPU Hardware, Networking, and Parallelism Strategies"
+    ],
+    [
+      "chapter-03",
+      148,
+      207,
+      "Chapter 3: Distributed Training with PyTorch DDP"
+    ],
+    [
+      "chapter-04",
+      208,
+      253,
+      "Chapter 4: Scaling with Fully Sharded Data Parallel (FSDP)"
+    ],
+    [
+      "chapter-05",
+      254,
+      303,
+      "Chapter 5: Beyond State Sharding with DeepSpeed and Megatron"
+    ],
+    [
+      "chapter-06",
+      304,
+      355,
+      "Chapter 6: Distributed Inference and vLLM"
+    ],
+    [
+      "chapter-07",
+      356,
+      401,
+      "Chapter 7: Cross-Request Optimization with SGLang"
+    ],
+    [
+      "chapter-08",
+      402,
+      443,
+      "Chapter 8: Running Distributed Training with SLURM"
+    ],
+    [
+      "chapter-09",
+      444,
+      487,
+      "Chapter 9: Production LLM Serving Stack"
+    ],
+    [
+      "chapter-10",
+      488,
+      509,
+      "Chapter 10: Distributed Benchmarking and Performance Optimization"
+    ],
+    [
+      "chapter-11",
+      510,
+      535,
+      "Chapter 11: The Evolving Landscape of Distributed AI"
+    ],
+    [
+      "chapter-12",
+      536,
+      538,
+      "Unlock Your Exclusive Benefits"
+    ],
+    [
+      "appendix",
+      539,
+      541,
+      "Appendix: OpenAI-Compatible API Endpoints"
+    ],
+    [
+      "backmatter",
+      542,
+      560,
+      "Back matter and index"
+    ]
+  ],
+  "extracted_with": "PyMuPDF"
+}

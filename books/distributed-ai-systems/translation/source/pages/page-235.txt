@@ -1,0 +1,38 @@
+sharded state dicts are straightforward—each rank writes its shard, and you can load them
+back without all-gather.
+Setting up multi-node FSDP
+The setup is similar to 
+idx_2bb858a1multi-node DDP. On each node, you need to:
+Set environment variables for process group initialization
+Launch training with torchrun
+Ensure network connectivity between nodes
+On the master node (node 0):
+torchrun --nnodes=2 --nproc_per_node=8 --node_rank=0 
+--master_addr=<master_ip> --master_port=29500 code/train_fsdp2.py
+On worker node (node 1):
+torchrun --nnodes=2 --nproc_per_node=8 --node_rank=1 
+--master_addr=<master_ip> --master_port=29500 code/train_fsdp2.py
+Replace <master_ip> with the actual IP address of the master node. You can find it with:
+hostname -I
+Network configuration for multi-node
+For multi-node FSDP, network 
+idx_157fadc1bandwidth and latency are critical. FSDP does more
+communication than DDP (all-gather and reduce-scatter), so fast interconnects are even more
+important.
+InfiniBand is preferred over
+idx_6bb67608 Ethernet because:
+Higher bandwidth: 200-400 Gb/s per link vs. 10-100 Gb/s for Ethernet
+Lower latency: Sub-microsecond vs. microseconds
+RDMA support: Direct GPU-to-GPU memory access
+Make sure NCCL is using InfiniBand:
+export NCCL_IB_DISABLE=0 && export NCCL_DEBUG=INFO
+Check the NCCL logs to verify it's using InfiniBand. You should see messages like:
+NCCL INFO NET/IB: Using [device] for node [rank]
+1. 
+2. 
+3. 
+• 
+• 
+• 
+Chapter 4
+198

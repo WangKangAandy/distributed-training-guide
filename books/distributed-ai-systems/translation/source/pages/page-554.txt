@@ -1,0 +1,160 @@
+multi-node DDP
+128
+architecture
+129
+environment variables
+132
+example
+132
+network configuration
+131
+profiling
+146 – 148
+SLURM, using
+130
+training
+129, 130
+multi-node SGLang
+deployment
+342
+cache locality
+345
+fault tolerance
+345
+load balancing
+344
+router policies
+344
+router-based multi-node
+deployment
+343, 344
+session affinity
+345
+with tensor parallelism
+342
+multi-node training
+233
+multi-process data loading
+working
+125
+multi-tenant GPU sharing
+489
+N
+NCCL
+85
+NIXL
+336
+NVFP4
+5
+NVIDIA Nsight Systems
+456
+NVLink
+79
+NVLink-C2C
+72
+NVMe storage
+66
+NVSwitch
+80
+Neural Processing Unit
+(NPU)
+76
+architecture
+77
+inference
+77
+interconnects
+78
+landscape
+79
+scaling
+78
+significance
+76
+software stack
+78
+training
+77
+versus Graphics Processing
+Unit (GPU)
+78
+O
+observability
+415
+distributed tracing
+415
+metrics collection
+415
+structured logging
+415
+opaque XLA compilation
+errors
+75
+operator fusion
+326, 331
+optical circuit switching
+(OCS)
+73, 74
+optimizer state
+6, 7
+original FSDP
+175
+out of memory problem
+291
+P
+P99 latency
+63
+PCIe
+79
+PCIe lanes
+66
+PUE (Power Usage
+Effectiveness)
+63
+PagedAttention
+287
+connection, to distributed
+inference
+291
+padding FLOPs, eliminating
+289 – 291
+working
+288, 289
+Pipeline Parallelism (PP)
+90 – 92, 95, 
+231, 232, 293, 
+298, 337 – 341
+PyTorch profiler
+456
+parallelism
+86, 478
+communication revolution
+478
+composition patterns
+90, 91
+data parallelism
+89
+determination
+88
+hierarchical parallelism
+478
+model parallelism
+89
+right strategy, selecting
+252 – 254
+ring attention
+479
+sequence parallelism
+479
+strategies, combining
+90, 304 – 306
+taxonomy table
+87
+per-GPU throughput
+62
+per-parameter sharding
+175
+percentile latencies
+453
+517
+Index

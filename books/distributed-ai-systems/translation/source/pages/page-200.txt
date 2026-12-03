@@ -1,0 +1,48 @@
+Understanding how DDP works—gradient synchronization, bucketing, overlap—helps you
+write efficient training code and debug issues when they arise. The key concepts we've
+explored include:
+Gradient synchronization: DDP uses AllReduce to aggregate gradients across all
+processes, ensuring model consistency
+Computation-communication overlap: DDP overlaps gradient synchronization with
+computation to hide communication latency
+Process management: Using torchrun for launching and managing DDP processes
+Data sharding: Using DistributedSampler to ensure each process sees different data
+Performance optimization: Profiling, mixed precision, gradient accumulation, overlap
+hygiene, and bucket tuning
+Fault tolerance: Checkpointing and elastic training for long-running jobs
+DDP is mature, well-optimized, and suitable for most distributed training scenarios. However,
+for very large models that don't fit on a single GPU, you'll need to move beyond DDP to
+techniques like FSDP (Fully Sharded Data Parallel), which we'll cover in the next chapter. FSDP
+extends DDP by sharding model parameters across GPUs, enabling training of models that are
+too large for any single GPU's memory.
+Code summary
+torch.distributed.init_process_group(): Initialize the process group for
+distributed communication
+DistributedDataParallel: PyTorch wrapper for data-parallel distributed training
+DistributedSampler: Sampler that partitions dataset across multiple processes
+torch.distributed.all_reduce(): Collective operation that sums tensors across all
+ranks
+torch.distributed.barrier(): Synchronize all processes in the group
+torch.distributed.get_rank(): Get the rank of the current process
+torch.distributed.get_world_size(): Get the total number of processes
+torchrun: PyTorch launcher for distributed training
+torch.nn.parallel.DistributedDataParallel: DDP wrapper class
+torch.distributed.destroy_process_group(): Clean up the process group
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+163
+Distributed Training with PyTorch DDP

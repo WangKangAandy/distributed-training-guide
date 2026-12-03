@@ -1,0 +1,39 @@
+supports a 10 million token context window. Despite being a 17B parameter Mixture of Experts
+(MoE) model with 16 experts—where only a subset of experts are activated per token—the KV
+cache alone can exceed 1 TB of memory for a single sequence at full context length[5]. This
+scale of memory requirement renders single-node inference architectures infeasible, making
+distributed inference systems with dozens of GPUs not merely beneficial but fundamentally 
+idx_8a6b0e18necessary. The computational and memory demands of ultra-long context models establish
+distributed systems as the only viable deployment architecture.
+GPU requirements estimation
+Estimating GPU
+idx_960b8ab9 requirements requires accounting for both model memory and operational
+overhead. For training workloads, the calculation begins with the model's memory footprint,
+to which a 10-20% safety margin must be added to accommodate communication buffers and
+framework overhead. Consider a 13B parameter model using BF16 precision: the base memory
+requirement is approximately 72 GB per GPU. With the safety margin applied, this increases to
+85 GB. Since an A100 GPU provides 80 GB of memory, this configuration necessitates 2 GPUs
+using model parallelism or Fully Sharded Data Parallel (FSDP) strategies.
+Inference requirements follow a similar calculation methodology, combining model weights
+with KV cache memory. A 70B parameter model in BF16 requires 140 GB for weights alone.
+When accounting for KV cache overhead, the total memory requirement reaches 160-180 GB.
+This necessitates a minimum of 2 A100 GPUs, or alternatively, Int8 quantization can reduce
+weight memory to approximately 70 GB, potentially enabling single-GPU deployment with
+careful KV cache management.
+Real-World considerations
+Practical deploymentidx_6f2435e2 introduces additional memory overhead beyond the base model
+requirements. The PyTorch framework typically consumes 1-2 GB, while the operating system
+requires 5-10 GB. Distributed training architectures allocate an additional 2-5 GB per GPU for
+communication buffers. Checkpointing operations create temporary memory spikes that must
+be accounted for in capacity planning. A conservative approach adds a 20-30% buffer to base
+estimates to accommodate these overheads and operational variations.
+Memory optimization strategies play a critical role in practical deployments. Mixed precision
+training using BF16 (or FP16/BF16 for inference) reduces memory consumption by
+approximately 50% compared to FP32, with minimal impact on model accuracy. For inference
+workloads, Int8 quantization can further halve memory requirements while maintaining
+acceptable accuracy degradation. Monitoring actual memory usage through tools such as 
+nvidia‑smi provides empirical validation of theoretical estimates. It is important to recognize
+that activation memory scales linearly with batch size; when encountering out-of-memory
+(OOM) errors, reducing batch size represents the most immediate mitigation strategy.
+17
+Introduction to Modern Distributed AI

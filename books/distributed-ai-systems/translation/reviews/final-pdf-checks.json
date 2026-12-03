@@ -1,0 +1,170 @@
+{
+  "pdf_sha256": "5169d533ebd7a699265e3c2393ad21325feac177653fc7ee4031d9d5be5b58e5",
+  "pages": 454,
+  "bookmarks": [
+    [
+      1,
+      "分布式 AI 系统",
+      3
+    ],
+    [
+      1,
+      "前言",
+      22
+    ],
+    [
+      1,
+      "第1章 现代分布式 AI 导论",
+      27
+    ],
+    [
+      1,
+      "第2章 GPU硬件、网络与并行策略",
+      78
+    ],
+    [
+      1,
+      "第 3 章 使用 PyTorch DDP 进行分布式训练",
+      120
+    ],
+    [
+      1,
+      "第 4 章 使用全分片数据并行（FSDP）扩展训练规模",
+      165
+    ],
+    [
+      1,
+      "第 5 章 使用 DeepSpeed 与 Megatron：超越状态分片",
+      198
+    ],
+    [
+      1,
+      "第6章 分布式推理与 vLLM",
+      235
+    ],
+    [
+      1,
+      "第 7 章 使用 SGLang 进行跨请求优化",
+      279
+    ],
+    [
+      1,
+      "第 8 章 使用 SLURM 运行分布式训练",
+      313
+    ],
+    [
+      1,
+      "第 9 章：生产环境 LLM 服务栈",
+      344
+    ],
+    [
+      1,
+      "第 10 章 分布式基准测试与性能优化",
+      378
+    ],
+    [
+      1,
+      "第 11 章 分布式 AI 不断演进的格局",
+      396
+    ],
+    [
+      1,
+      "第 12 章 解锁你的专属权益",
+      416
+    ],
+    [
+      1,
+      "附录",
+      420
+    ],
+    [
+      1,
+      "书后资料",
+      422
+    ]
+  ],
+  "text_bounds_flags": [],
+  "blank_pages": [],
+  "text_coverage": [
+    {
+      "key": "frontmatter",
+      "text_nodes_checked": 501,
+      "missing": []
+    },
+    {
+      "key": "preface",
+      "text_nodes_checked": 70,
+      "missing": []
+    },
+    {
+      "key": "chapter-01",
+      "text_nodes_checked": 738,
+      "missing": []
+    },
+    {
+      "key": "chapter-02",
+      "text_nodes_checked": 793,
+      "missing": []
+    },
+    {
+      "key": "chapter-03",
+      "text_nodes_checked": 1025,
+      "missing": []
+    },
+    {
+      "key": "chapter-04",
+      "text_nodes_checked": 909,
+      "missing": []
+    },
+    {
+      "key": "chapter-05",
+      "text_nodes_checked": 792,
+      "missing": []
+    },
+    {
+      "key": "chapter-06",
+      "text_nodes_checked": 770,
+      "missing": []
+    },
+    {
+      "key": "chapter-07",
+      "text_nodes_checked": 685,
+      "missing": []
+    },
+    {
+      "key": "chapter-08",
+      "text_nodes_checked": 844,
+      "missing": []
+    },
+    {
+      "key": "chapter-09",
+      "text_nodes_checked": 760,
+      "missing": []
+    },
+    {
+      "key": "chapter-10",
+      "text_nodes_checked": 294,
+      "missing": []
+    },
+    {
+      "key": "chapter-11",
+      "text_nodes_checked": 381,
+      "missing": []
+    },
+    {
+      "key": "chapter-12",
+      "text_nodes_checked": 32,
+      "missing": []
+    },
+    {
+      "key": "appendix",
+      "text_nodes_checked": 20,
+      "missing": []
+    },
+    {
+      "key": "backmatter",
+      "text_nodes_checked": 886,
+      "missing": []
+    }
+  ]
+}

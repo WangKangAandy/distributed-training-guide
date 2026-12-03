@@ -1,0 +1,30 @@
+Decision tree: quick reference
+As shown in Figure 1.6, the decision framework is summarized in the decision tree below. Start
+by identifying your use case: training (or fine-tuning) versus inference and serving.
+Understanding the decision tree
+When training or fine-tuning, start by 
+idx_34f2153bchecking whether your model fits in memory. Calculate
+model size in BF16 (parameters × 2 bytes). If it exceeds single GPU capacity, you'll need model
+or parameter parallelism like FSDP or tensor parallelism. A 13B model needs 26GB for weights
+alone. Add Adam optimizer states and you're looking at 78GB total, which is cutting it close to
+an 80GB A100.
+If the model fits but training drags on for weeks or months, data parallelism can speed things
+up. Training a 7B model on 1T tokens takes about two weeks on 8 GPUs, compared to months
+on a single GPU.
+When both model size and training time are manageable, your fine-tuning approach matters.
+Parameter-efficient methods like LoRA and QLoRA change the equation. QLoRA on a 70B
+model fits in a 48GB GPU because it only trains adapter weights, while full fine-tuning of the
+same model needs multiple GPUs. But if the base model doesn't fit, you still need model
+parallelism regardless of which training method you choose.
+Large datasets where data loading becomes the bottleneck benefit from distributed data
+loading. Multi-terabyte datasets are good candidates for data parallelism.
+For inference or serving, the logic is similar. If the model exceeds single GPU memory, use
+model parallelism. A 70B model in BF16 needs 140GB for weights. With KV cache, you're
+looking at 160-180GB, which requires at least 2 A100 GPUs. If memory is fine but you need high
+throughput—thousands of requests per second—use multiple GPUs for distributed inference.
+Real-time services that need sub-second latency at high throughput often require tensor
+parallelism or multiple inference instances. When both memory and throughput fit within
+single GPU limits, stick with one GPU and use optimized engines like vLLM or SGLang to 
+idx_0a9ec382maximize efficiency.
+Chapter 1
+22

@@ -1,0 +1,36 @@
+Decoder layer structure
+In Phi-tiny, each decoder layer 
+idx_a570894f ollows the standard Transformer architecture with attention
+and MoE components:
+class PhiMoEDecoderLayer(nn.Module):
+def __init__(self, config: PhiMoEConfig, layer_idx: int):
+super().__init__()
+self.self_attn = PHIMOE_ATTENTION_CLASSES[config._attn_implementation]
+(config, layer_idx)
+self.block_sparse_moe = PhiMoESparseMoeBlock(config)
+self.input_layernorm = nn.LayerNorm(config.hidden_size, 
+eps=config.rms_norm_eps)
+self.post_attention_layernorm = nn.LayerNorm(config.hidden_size, 
+eps=config.rms_norm_eps)
+def forward(self, hidden_states, attention_mask=None, position_ids=None, 
+past_key_value=None, output_attentions=False, 
+output_router_logits=False, use_cache=False, **kwargs):
+        residual = hidden_states
+        hidden_states = self.input_layernorm(hidden_states)
+        hidden_states, self_attn_weights, present_key_value = self.self_attn(
+            hidden_states=hidden_states, attention_mask=attention_mask,
+            position_ids=position_ids, past_key_value=past_key_value,
+            output_attentions=output_attentions, use_cache=use_cache)
+        hidden_states = residual + hidden_states
+        residual = hidden_states
+        hidden_states = self.post_attention_layernorm(hidden_states)
+        hidden_states, router_logits = self.block_sparse_moe(hidden_states)
+        hidden_states = residual + hidden_states
+return (hidden_states, self_attn_weights if output_attentions else None,
+                present_key_value if use_cache else None, router_logits if
+output_router_logits else None)
+The MoE layer (block_sparse_moe) is invoked after the post-attention layer normalization,
+replacing the standard FFN with a routing mechanism that selects and combines outputs from
+multiple experts.
+301
+Distributed Inference and vLLM

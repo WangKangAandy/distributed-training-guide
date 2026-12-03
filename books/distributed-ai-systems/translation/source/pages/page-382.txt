@@ -1,0 +1,40 @@
+The shortest-queue policy routes to 
+idx_fa000879the worker with the fewest pending requests. This adapts
+to variable request lengths—workers processing long requests naturally receive fewer new
+requests.
+The power-of-two-choices policy samples 
+idx_6230c305two random workers and picks the less loaded
+one. This provides good load distribution with lower overhead than checking all workers, a
+classic technique from load balancing literature.
+Session affinity and cache locality
+Session affinity
+idx_3ea26c70 is one of SGLang's most powerful features for conversational workloads. The 
+idx_4342551aidea is simple: requests from the same conversation should go to the same worker, where the
+KV cache from previous turns is already warm.
+When a request arrives with a session_id, the router checks if there's an existing mapping for
+that session. If so, and the mapped worker is healthy, the request goes to that worker. If not,
+the router selects a worker using its policy and creates a new mapping.
+The latency benefits are dramatic. The first message in a conversation requires full prefill—
+computing KV cache for the entire prompt. But follow-up messages can reuse the cached KV
+from previous turns, skipping most of the prefill computation. In practice, this means 2-3x
+lower latency for follow-up requests in a conversation.
+This is something vLLM's model parallelism can't easily provide. In a TP/PP deployment,
+there's no natural "worker" to route to—the model is distributed across all GPUs. Session state
+would need to be explicitly managed and potentially transferred between requests. SGLang's
+router-based architecture makes session affinity a natural consequence of the design.
+Fault tolerance
+Router-based architecture 
+idx_fc671d86provides natural fault tolerance. The router continuously monitors
+worker health through periodic probes to each worker's /health endpoint. When a worker
+fails or becomes unresponsive, the router automatically removes it from the active pool and
+redistributes traffic to healthy workers.
+Circuit breakers prevent cascading failures. If a worker fails repeatedly (typically 5 consecutive
+failures), the router "opens" the circuit and stops sending requests to that worker for a timeout
+period. After the timeout, it sends a single probe request—if successful, the worker rejoins the
+pool; if not, the circuit stays open.
+Session migration handles the case where a worker holding active sessions fails. The router
+remaps affected sessions to healthy workers. The trade-off is that the KV cache must be
+recomputed on the new worker, so the first request after migration incurs full prefill latency.
+But subsequent requests benefit from the warm cache on the new worker.
+345
+Cross-Request Optimization with SGLang

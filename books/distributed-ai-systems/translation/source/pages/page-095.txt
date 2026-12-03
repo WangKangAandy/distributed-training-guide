@@ -1,0 +1,22 @@
+EFLOPS (exaFLOPS, 1018 operations per second): 1000 GPUs × 1000 TFLOPS = 106 TFLOPS =
+1000 PFLOPS = 1 EFLOPS.
+But here's the thing: raw
+idx_eede3307 FLOPS numbers don't tell the whole story. Peak throughput depends
+on precision—FP64 for traditional HPC, FP32 as a training baseline, FP16/BF16 for modern AI
+training, FP8 and lower for inference and quantization (see the precision-format table in 
+Chapter 1). When someone says "this cluster delivers 500 PFLOPS," ask at what precision: an
+HPC cluster might quote FP64, while an AI cluster quotes FP16 or BF16. The same hardware can
+show very different numbers depending on which format you measure.
+The growth in computational 
+idx_31a51e12demand for AI has been staggering. Large language models
+require computational resources that grow by orders of magnitude over a few years, depending
+on workload and model scaling, while hardware capabilities grow only about 3x in the same
+period. This gap is why distributed training isn't optional—it's the only way to train modern
+models in reasonable time.
+As shown in Figure 2.1, model memory requirements have grown exponentially while single-
+GPU memory capacity has increased more gradually. This widening gap makes distributed
+training not just beneficial, but essential for training modern large-scale models within
+reasonable timeframes [1].
+Figure 2.1: GPU Memory Capacity vs. Model Memory Requirements
+Chapter 2
+58

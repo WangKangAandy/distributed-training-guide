@@ -1,0 +1,23 @@
+5
+Beyond State Sharding with
+DeepSpeed and Megatron
+Extending memory capacity and sharding computation for very large models
+The future is already here. It's just unevenly distributed.
+William Gibson, Writer
+Beyond state sharding
+In the previous chapter, we explored FSDP—PyTorch's approach to sharding parameters,
+gradients, and optimizer states across GPUs. FSDP2's full sharding is functionally equivalent to
+DeepSpeed's ZeRO Stage 3[1]: both eliminate memory redundancy by ensuring each GPU holds
+only 1/N of the training state.
+State sharding
+idx_5232f76a solves the memory problem, but it doesn't change how computation happens.
+Every GPU still executes the same operations on the same model architecture—just with
+different data batches. For the largest models (100B+ parameters), this becomes limiting:
+individual layers may be too large for efficient single-GPU execution, or the model may be too
+deep to fit activations in memory even with checkpointing.
+This is where Megatron comes in[2]. Megatron's tensor parallelism splits large matrix
+operations across GPUs, and its pipeline 
+idx_e367ff2aparallelism shards the model along the depth
+dimension. These techniques shard computation itself, not just training state. They're essential
+for training frontier models and remain the backbone of large-scale training infrastructure at
+NVIDIA, Meta, and elsewhere.

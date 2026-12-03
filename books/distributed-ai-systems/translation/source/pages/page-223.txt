@@ -1,0 +1,34 @@
+return mp_policy
+# In fsdp_main: get policy once, then pass into every fully_shard call
+mp_policy = get_policies(train_config, rank)
+fsdp_kwargs = {}
+if mp_policy is not None:
+    fsdp_kwargs["mp_policy"] = mp_policy
+# ... later: fully_shard(block, **fsdp_kwargs) and fully_shard(model, 
+**fsdp_kwargs)
+FSDP2: load model, then shard each block and the root. The model is loaded with from_pretrained
+and moved to the device. There is no auto wrap policy: the script explicitly loops over 
+model.encoder.block and model.decoder.block (each element is a T5Block) and calls 
+fully_shard(block, **fsdp_kwargs) so each block becomes a separate sharded unit, then
+calls fully_shard(model, **fsdp_kwargs) to wrap the root. Order matters—children are
+sharded before the root.
+Note that this example omits the mesh parameter. When running with a single process group
+(the common case), fully_shard() infers the default mesh from the world size. For multi-
+dimensional parallelism (e.g., HSDP), you would explicitly pass mesh as shown in earlier
+sections. The code snippet below is from T5_training_FSDP2.py.
+from torch.distributed.fsdp import fully_shard
+model = T5ForConditionalGeneration.from_pretrained(model_name)
+model = model.to(device)
+# fsdp_kwargs already holds mp_policy from get_policies()
+# Shard encoder blocks (each T5Block becomes one FSDP unit)
+if hasattr(model, 'encoder') and hasattr(model.encoder, 'block'):
+for block in model.encoder.block:
+        fully_shard(block, **fsdp_kwargs)
+# Shard decoder blocks
+if hasattr(model, 'decoder') and hasattr(model.decoder, 'block'):
+for block in model.decoder.block:
+        fully_shard(block, **fsdp_kwargs)
+# Shard the entire model (root); children must already be sharded
+fully_shard(model, **fsdp_kwargs)
+Chapter 4
+186

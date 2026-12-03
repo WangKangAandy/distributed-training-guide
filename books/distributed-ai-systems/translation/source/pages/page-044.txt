@@ -1,0 +1,43 @@
+Variable definitions are as follows:
+β1: decay rate for the first moment (mean)
+β2: decay rate for the second moment (uncentered variance)
+mt-1: first-moment estimate from the previous step
+vt-1: second-moment estimate from the previous step
+ε : small constant for numerical stability
+t: iteration index used for bias correction
+Adam needs more. The formula shows it maintains two per-parameter tensors: mt-1 (first-
+moment estimate) and vt-1 (second-moment estimate). Both mt-1 and vt-1 have the same shape
+as wt—one value per parameter. So Adam stores mt-1 (1× model size) and vt-1 (1× model size),
+totaling 2× model size for optimizer states.
+β1 and β2 are hyperparameters - scalar constants (typically β1=0.9, β2=0.999). You store them
+once as configuration, not per parameter. Same with η (learning rate) and ε - they're scalars,
+negligible memory. Only tensors with the same shape as wt (one value per parameter) need
+significant memory: wt, gt, mt-1, and vt-1.
+That's why Adam needs 2× the model size for optimizer states compared to SGD's near-zero
+overhead. AdamW (Adam with decoupled weight decay) has the same memory requirements
+as Adam—both maintain mt-1 and vt-1, totaling 2× model size. The only difference is how
+weight decay is applied (AdamW applies it directly to parameters, while Adam adds it to
+gradients).
+Here's a summary of 
+idx_91299158optimizer state memory requirements
+idx_8fdab0b7 for common optimizers:
+Optimizer
+Optimizer States
+Memory
+SGD
+Learning rate η (scalar)
+~0×
+SGD+Momentum
+vt-1 (velocity/momentum)
+1×
+Nesterov
+vt-1 (velocity/momentum)
+1×
+• 
+• 
+• 
+• 
+• 
+• 
+7
+Introduction to Modern Distributed AI

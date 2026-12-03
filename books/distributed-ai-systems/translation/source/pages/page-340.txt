@@ -1,0 +1,37 @@
+        batch_size, sequence_length, hidden_dim = hidden_states.shape
+        hidden_states = hidden_states.view(-1, hidden_dim)
+        router_logits = self.gate(hidden_states)
+        routing_weights, selected_experts = sparsemixer(
+            router_logits, top_k=2, jitter_eps=self.router_jitter_noise, 
+            training=self.training)
+        final_hidden_states = torch.zeros(
+            (batch_size * sequence_length, hidden_dim), 
+            dtype=hidden_states.dtype, device=hidden_states.device)
+        expert_mask = torch.nn.functional.one_hot(
+            selected_experts, num_classes=self.num_experts).permute(2, 1, 0)
+for expert_idx in range(self.num_experts):
+            expert_layer = self.experts[expert_idx]
+            idx, top_x = torch.where(expert_mask[expert_idx])
+if top_x.shape[0] == 0:
+continue
+            current_state = hidden_states[None, top_x.tolist()].reshape(-1, 
+hidden_dim)
+            current_hidden_states = expert_layer(current_state) * \
+                routing_weights[top_x.tolist(), idx.tolist(), None]
+            final_hidden_states.index_add_(0, top_x, 
+current_hidden_states.to(hidden_states.dtype))
+return final_hidden_states.reshape(batch_size, sequence_length, 
+hidden_dim), router_logits
+The routing process has four 
+idx_f7f26717steps. First, a gate layer computes routing logits for each token
+over all experts—essentially asking "which experts should handle this token?" Second, the
+top-k experts (typically k=2) are selected based on these logits, and routing weights are
+computed to determine how much each expert's output should contribute. Third, each
+selected expert processes its assigned tokens. Finally, the expert outputs are aggregated,
+weighted by the routing scores, to produce the final output for each token.
+How Expert Parallelism modifies behavior
+Without the EP flag, vLLM 
+idx_a665fc03handles MoE models by sharding each expert's weights across GPUs
+using tensor parallelism—every GPU has a piece of every expert. With EP enabled, the
+303
+Distributed Inference and vLLM

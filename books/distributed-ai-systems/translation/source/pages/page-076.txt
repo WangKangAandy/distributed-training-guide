@@ -1,0 +1,30 @@
+Broadcast
+As shown in Figure 1.15, Broadcast 
+idx_d45e6d27copies data from a root rank to all other ranks. Only the root
+rank needs to have the data initially. After the operation, all ranks have identical data. This is a
+one-to-all communication
+idx_edccf7f9 pattern—the simplest form of data distribution in distributed
+systems.
+Broadcast is fundamental to distributed training initialization. When you start training, rank 0
+typically loads the model weights, optimizer state, or checkpoint data. These must be
+distributed to all ranks so every process starts with identical model parameters. Without
+Broadcast, each rank would need to independently load the same data, which wastes I/O
+bandwidth and storage access. Broadcast ensures all ranks begin training with synchronized
+state.
+Figure 1.15: Broadcast Operation: Sending Data from Root to All Ranks
+Use Broadcast for distributing model weights after loading from disk, sharing
+hyperparameters (learning rate, batch size, training configuration), synchronizing random
+seeds for reproducibility, and sending control signals or flags to coordinate distributed
+execution. In custom parallelism strategies, Broadcast is used to replicate model shards or
+synchronize state across pipeline stages.
+Broadcast is also a building 
+idx_33f155f8block for other collective operations. As mentioned in the
+AllReduce section, AllReduce 
+idx_37d875ffcan be decomposed into Reduce (collect data to root) followed by
+AllReduce Decomposition ReduceScatter followed by AllGather is equivalent to
+AllReduce. Some systems use this decomposition for optimization, particularly in FSDP,
+where the ReduceScatter and AllGather operations can be overlapped with
+computation to hide communication latency.
+Note
+39
+Introduction to Modern Distributed AI

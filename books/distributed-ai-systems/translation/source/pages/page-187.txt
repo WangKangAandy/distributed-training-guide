@@ -1,0 +1,39 @@
+accumulation window—otherwise, you pay for accumulation_steps collectives per optimizer
+step instead of one.
+Communication overlap optimization
+DDP is designed to 
+idx_9de7890aoverlap communication (AllReduce) with backward computation so that
+gradient synchronization does not add its full cost to the step time. How much overlap is
+achieved depends on how the training loop and data pipeline are set up. The following three
+aspects are worth attention.
+Avoid blocking operations in backward: Don't call synchronize() or blocking
+operations during backward pass 
+# WRONG: Blocks and prevents overlap
+loss.backward()
+torch.cuda.synchronize()  # Blocks!
+optimizer.step()
+# RIGHT: Let DDP handle synchronization
+loss.backward()
+optimizer.step()  # DDP synchronizes automatically
+Use asynchronous data loading: Keep data loading pipeline busy: 
+dataloader = DataLoader(
+    dataset,
+    batch_size=batch_size,
+    num_workers=8,  # Parallel data loading
+    pin_memory=True,  # Faster CPU->GPU transfer
+    prefetch_factor=2
+# Prefetch batches
+)
+Profile to verify overlap: Use profiler to see if AllReduce overlaps with compute: 
+with torch.profiler.profile(
+    activities=[ProfilerActivity.CUDA],
+    record_shapes=True,
+) as prof:
+    loss.backward()
+# Check if AllReduce overlaps with backward compute
+print(prof.key_averages().table())
+1. 
+2. 
+3. 
+Chapter 3
+150

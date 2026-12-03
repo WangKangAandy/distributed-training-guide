@@ -1,0 +1,49 @@
+complete traffic management picture: routing, load balancing, canary deployments, and A/B
+testing.
+Routing strategies
+There are three common approaches to routing requests in multi-model deployments:
+Feature-based routing examines the 
+idx_90ed3f20request content to determine which model is 
+idx_45397061best suited. For example, code-related prompts might route to Code Llama, while
+general chat goes to a conversational model. This approach works well when different
+models have distinct strengths, but requires careful keyword matching or classification
+logic.
+A/B traffic splits use consistent
+idx_051b46e1 hashing to assign users to model variants. The key
+insight is 
+idx_4a85646fusing the user ID (or session ID) as the hash input, ensuring the same user
+always gets the same model. This consistency is crucial for meaningful A/B
+comparisons—if users bounced between models randomly, you couldn't attribute
+performance differences to the model itself.
+Dynamic model selection considers
+idx_01553846 runtime factors like current load, latency
+idx_3b683147
+budgets, and cost constraints. A cost-sensitive request might route to a smaller,
+cheaper model, while a latency-critical request goes to the fastest available option. This
+approach requires tracking model performance metrics in real-time.
+The implementation of all three strategies is available in code/basic/routing.py. The 
+FeatureBasedRouter, ABRouter, and DynamicRouter classes demonstrate these patterns.
+Load balancing
+Once you've decided which 
+idx_3dd92a20model handles a request, you need to choose which instance of
+that model receives it. The three standard approaches are:
+Round-robin distributes 
+idx_5e7de5c1requests evenly across instances by cycling through them in order.
+It's
+idx_293fc2da simple and works well when instances have similar capacity and requests have similar cost.
+Least connections routes to the 
+idx_29ce21fdinstance with the fewest active requests. This naturally
+idx_49856b1e
+handles varying request durations—slow requests don't cause one instance to fall behind
+while others sit idle.
+Weighted balancing assigns
+idx_e51e3600 different capacities to instances, useful when you have
+idx_b0561c9a
+heterogeneous hardware (e.g., some instances on A100s, others on H100s).
+All three balancers, plus a health checker that integrates with them, are implemented in code/
+basic/load_balancer.py and code/basic/health_check.py.
+• 
+• 
+• 
+Chapter 9
+412

@@ -1,0 +1,14 @@
+Figure 9.10: llm-d multi-model serving architecture
+The llm‑d‑multi‑model/ directory provides a management script that handles all the
+complexity. Deploy both models with:
+cd code/llmd/llm-d-multi-model
+./manage-cluster-multi-models.sh start
+The script pins vLLM v0.14.1 to match llm-d v0.5.0—often a release or two behind the
+standalone code/basic/ stack (0.15.1 in the install command above), because llm-d tests
+against its own image matrix. It also requires a custom k3s-cuda image (the default k3s lacks
+NVIDIA container toolkit support). Build one for your CUDA version—run nvidia‑smi, then 
+cdcode/k3d&&./build.sh.vLLMandllm‑dmovequickly; update image tags in the deployment
+files as needed (see the README). Check cluster status with ./
+manage‑cluster‑multi‑models.sh status.
+437
+Production LLM Serving Stack

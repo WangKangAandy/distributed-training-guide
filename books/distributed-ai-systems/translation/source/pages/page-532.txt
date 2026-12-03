@@ -1,0 +1,47 @@
+References
+LMSYS/SGLang project updates. https://github.com/sgl-project/sglang, https://
+lmsys.org/blog/
+LatentMoE: Toward Optimal Accuracy per FLOP. https://arxiv.org/abs/2601.18089
+MoSE: Mixture of Slimmable Experts. https://arxiv.org/abs/2602.06154
+Elastic MoE: Inference-Time Expert Scaling. https://arxiv.org/abs/2501.03140
+ReMoE: Fully Differentiable Mixture-of-Experts with ReLU Routing. https://
+arxiv.org/abs/2412.14711
+GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers.
+https://arxiv.org/abs/2210.17323
+AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration.
+https://arxiv.org/abs/2306.00978
+Fast Inference from Transformers via Speculative Decoding. https://arxiv.org/abs/
+2211.17192
+Ring Attention with Blockwise Transformers for Near-Infinite Context. https://
+arxiv.org/abs/2310.01889
+Communication-Efficient Learning of Deep Networks from Decentralized Data.
+https://arxiv.org/abs/1602.05629
+NVIDIA FLARE: Federated Learning Application Runtime Environment. https://
+github.com/NVIDIA/NVFlare
+Federated Optimization in Heterogeneous Networks. https://arxiv.org/abs/
+1812.06127
+SCAFFOLD: Stochastic Controlled Averaging for Federated Learning. https://
+arxiv.org/abs/1910.06378
+Practical Secure Aggregation for Privacy-Preserving Machine Learning. https://
+eprint.iacr.org/2017/281
+Federated Instruction Tuning of LLMs with Domain Coverage Augmentation. https://
+arxiv.org/abs/2409.12568
+Flower: A Friendly Federated Learning Framework. https://flower.ai/
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+10. 
+11. 
+12. 
+13. 
+14. 
+15. 
+16. 
+495
+The Evolving Landscape of Distributed AI

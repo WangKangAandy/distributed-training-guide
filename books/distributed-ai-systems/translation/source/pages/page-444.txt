@@ -1,0 +1,23 @@
+9
+Production LLM Serving Stack
+Building end-to-end production systems for reliable LLM serving
+Everything fails all the time.
+Werner Vogels, CTO of Amazon
+Anatomy of a production LLM serving system
+In the idx_e561d930previous chapters, we explored how to train large models at scale using distributed
+techniques like DDP, FSDP, DeepSpeed, and Megatron-LM. We also examined inference
+engines like vLLM and SGLang that optimize single-node and multi-node inference. Now it's
+time to put these pieces together into a complete production system.
+AI model serving encompasses a broad spectrum of workloads. Traditional machine learning
+models—gradient boosted trees, linear models, and small neural networks—are typically
+served on CPUs with frameworks like TensorFlow Serving or Triton Inference Server. Computer
+vision models for image classification or object detection can also run efficiently on CPUs using
+optimized runtimes like ONNX Runtime, which has powered production CV workloads for
+years; GPUs are only necessary for the larger models or when throughput requirements are
+higher. These workloads have relatively predictable latency since input sizes are fixed.
+Diffusion models for image generation (Stable Diffusion, DALL-E) present unique challenges
+with their iterative denoising process, requiring careful batching strategies and often
+benefiting from techniques like classifier-free guidance caching.
+LLM serving, however, has its own distinct characteristics that set it apart from these other
+workloads. The autoregressive nature of text generation means that output length is
+unpredictable—a simple "yes" or "no" question might generate 2 tokens, while a code

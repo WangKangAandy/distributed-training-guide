@@ -1,0 +1,46 @@
+vLLM production-stack: https://docs.vllm.ai/en/stable/deployment/
+integrations/production-stack.html
+llm-d project: https://github.com/llm-d/llm-d
+vLLM inference engine: https://github.com/vllm-project/vllm
+Inference Gateway (IGW): https://github.com/kubernetes-sigs/gateway-api-
+inference-extension
+Envoy Proxy: https://www.envoyproxy.io/
+NIXL (NVIDIA Inference Xfer Library): https://github.com/ai-dynamo/nixl
+Istio service mesh: https://istio.io/
+Remote Direct Memory Access (RDMA) allows direct memory access between
+computers without involving the CPU or operating system
+Non-Volatile Memory Express (NVMe) is a high-speed storage interface protocol
+designed for SSDs
+https://github.com/llm-d/llm-d/issues/403
+Exercises
+Build an API gateway with model routing
+Implement an API gateway that routes requests to different model backends based on the 
+model field in the request body.
+Requirements:
+Function signature: 
+class ModelRouter:
+def __init__(self, model_endpoints: dict[str, str]):
+"""Initialize with mapping of model names to backend URLs."""
+pass
+async def route_request(self, request: dict) -> dict:
+"""Route request to appropriate backend based on model field."""
+pass
+Parse the model field from incoming requests
+Forward requests to the correct backend URL
+Handle cases where the requested model is not available (return 404)
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+9. 
+10. 
+11. 
+12. 
+• 
+• 
+• 
+• 
+443
+Production LLM Serving Stack

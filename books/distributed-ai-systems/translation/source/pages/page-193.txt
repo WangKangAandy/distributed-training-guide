@@ -1,0 +1,36 @@
+Advanced DDP features
+DDP has several advanced features for specialized use cases: gradient hooks, communication
+hooks, and join() for uneven inputs. These features give you fine-grained control over DDP's
+behavior when you need to customize gradient synchronization or handle edge cases.
+Gradient hooks
+Hooks can be registered on 
+idx_15108cc0parameters to inspect or modify gradients during the backward
+pass. The hook
+idx_2371a35d receives the gradient tensor and must return a gradient (the same or a modified
+one). Because the model is wrapped in DDP, the parameter is accessed via model.module.*:
+def gradient_hook(grad):
+# Inspect or modify gradient
+print(f'Gradient norm: {grad.norm().item()}')
+return grad  # Must return gradient
+# Register hook on a parameter
+model.module.fc.weight.register_hook(gradient_hook)
+Running a small example with:
+torchrun --nproc_per_node=2 code/ddp_gradient_hook.py
+produces output such as:
+  [rank 0] gradient norm: 5.7640
+Gradient hook ran during backward.
+Such hooks are often used to clip gradients, to log or monitor gradient norms during training,
+or to apply other per-parameter modifications before the optimizer updates the weights.
+Communication hooks
+Communication hooks replace
+idx_4b182c38 DDP's default gradient synchronization with custom logic. The
+hook is invoked
+idx_73a35972 once per bucket; it receives the bucket's buffer, performs whatever reduction
+or transformation is desired, and must return a future that completes with the (possibly
+modified) tensor so that DDP can continue. Registering a hook that performs a plain AllReduce
+looks like this:
+def allreduce_hook(state, bucket):
+"""Custom hook that does AllReduce on gradient bucket."""
+    tensor = bucket.buffer()
+Chapter 3
+156

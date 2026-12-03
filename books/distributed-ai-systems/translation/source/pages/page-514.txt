@@ -1,0 +1,25 @@
+Edge-cloud coordination
+The most interesting systems
+idx_51e7684d don't treat edge and cloud as separate worlds—they find ways to
+make them work together. Remember speculative decoding from Chapter 7? We used it to
+speed up inference on a single server by having a small draft model propose tokens that a
+larger model then verifies. The same idea works beautifully across the edge-cloud boundary.
+Picture your phone running a tiny but fast model. It generates a sequence of candidate tokens
+—maybe "The cat sat on the"—and ships them to a powerful cloud model. The cloud doesn't
+generate anything; it just checks whether each token matches what it would have produced.
+Verification is cheap: the cloud model can evaluate all five tokens in a single forward pass,
+whereas generating them one by one would take five passes. When the drafts are mostly
+correct (and for predictable text, they often are), you get cloud-quality output at edge-like
+speed. Gains are task-dependent: structured output such as code or JSON often reaches 3-4×
+end-to-end speedup, while open-ended creative text may improve only 1.2-1.5× because
+rejections are frequent[8].
+Figure 11.1: Edge-cloud speculative decoding workflow
+Figure 11.1 illustrates this dance. The edge device proposes tokens (yellow circles), sends them
+to the cloud, and the verifier stamps each one as accepted (green) or rejected (red). In this
+example, "on" gets rejected—perhaps the cloud model prefers a different preposition—so the
+edge will need to regenerate from that point. But four out of five tokens sailed through, saving
+significant latency.
+Intelligent routing pushes this coordination further. Not every request actually needs the
+cloud. A well-designed system estimates how hard each request is, checks how confident the
+477
+The Evolving Landscape of Distributed AI

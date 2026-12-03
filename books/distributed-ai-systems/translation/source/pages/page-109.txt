@@ -1,0 +1,40 @@
+MIG (Multi-Instance GPU) on A100 and H100 lets you partition a single GPU into multiple
+virtual GPUs. Each partition gets dedicated 
+idx_e9bb3a9fmemory and compute. This is useful for cloud
+providers who want to rent GPU time to multiple customers, but for training large models,
+you'll want the full GPU.
+NVLink-C2C in
+idx_e0e6fa1d Grace Hopper systems connects the CPU and GPU with 900 GB/s bandwidth
+(aggregate bidirectional). This lets the GPU access CPU memory directly, useful for models that
+don't fit in GPU memory. The Grace CPU has 512 GB LPDDR5X, so a GH200 system gives you
+608 GB total addressable memory (96 GB GPU + 512 GB CPU).
+When you're designing distributed systems, these architectural details determine your
+parallelism strategy. High NVLink bandwidth means tensor parallelism is viable. Large
+memory means you can fit bigger models or use fewer GPUs. Fast HBM means you can process
+larger batches without hitting memory bandwidth limits.
+While NVIDIA GPUs 
+idx_144d6a85dominate the distributed training landscape, it's worth understanding
+alternative accelerators. Google's Tensor Processing Units (TPUs) offer a different architectural
+approach optimized specifically for neural networks, and Neural Processing Units (NPUs)
+represent another domain-specific option. Understanding these alternatives helps when
+choosing hardware or porting code between platforms.
+Tensor Processing Unit (TPU)
+Google's Tensor 
+idx_59c41177Processing Unit (TPU) offers a different architectural approach from GPUs.
+TPUs are application-specific integrated circuits (ASICs) designed from the ground up for
+neural network workloads. If you're working at Google or using Google Cloud, you'll encounter
+TPUs. Understanding how they differ from GPUs helps when choosing hardware or porting
+code between platforms.
+Why TPUs exist
+Google started
+idx_1263d147 designing TPUs in 2013 when they realized that running neural networks on
+CPUs was too expensive. Their prediction: if people used 3 minutes of voice search per day with
+neural network-based speech recognition, they'd need to double their datacenter capacity.
+CPUs couldn't scale cost-effectively, and GPUs at the time (2013) weren't optimized for neural
+networks.
+TPU v1 shipped in 2016—just 15 months from design to deployment. That's fast for a chip. The
+first silicon worked without any mask changes, which is rare. The key insight: neural networks
+don't need the flexibility of CPUs or GPUs. They're mostly matrix multiplication, so you can
+build a chip that does one thing extremely well.
+Chapter 2
+72

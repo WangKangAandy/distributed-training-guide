@@ -1,0 +1,31 @@
+vLLM also supports 
+idx_f20509f6embedding models through the /v1/embeddings endpoint, which converts
+text into dense vector representations useful for semantic search and retrieval applications:
+curl http://localhost:8000/v1/embeddings \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "input": "This is a test sentence"
+  }'
+Install and run from package manager (uv, conda, pip)
+If you prefer not to use Docker, you can install vLLM directly into a Python environment. There
+are several package managers to choose from, each with its own advantages.
+Method 1: Using uv (Recommended)
+The uv package manager is a modern, fast 
+idx_0f9f880dalternative to pip that handles dependency
+resolution more efficiently. If you don't have it installed, you can get it with a single command:
+curl -LsSf https://astral.sh/uv/install.sh | sh
+Once installed, create a new Python environment and install vLLM:
+uv venv --python 3.12 --seed
+source .venv/bin/activate
+uv pip install vllm --torch-backend=auto
+The ‑‑torch‑backend=auto flagidx_0f01a107 is particularly useful because it automatically detects your
+CUDA driver version and selects the appropriate PyTorch index. If you need a specific CUDA
+version, you can specify it explicitly (e.g., ‑‑torch‑backend=cu126 for CUDA 12.6). For quick
+Setting temperature=0 enables greedy sampling, but vLLM does not guarantee
+complete reproducibility by default due to scheduling and batching optimizations. For
+fully deterministic results, you may need to set VLLM_ENABLE_V1_MULTIPROCESSING=0
+or enable batch invariance (see vLLM's reproducibility documentation).
+Note
+Chapter 6
+272

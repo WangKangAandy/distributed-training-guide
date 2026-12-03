@@ -1,0 +1,23 @@
+Inference benchmarking
+Inference benchmarking 
+idx_0ef5a2c9presents different
+idx_198185ad challenges than training. Request patterns are
+variable, caching effects matter, and tail latency requirements are strict. A training job that's
+10% slower is annoying; an inference endpoint that violates P99 SLA loses customers.
+Key inference metrics
+LLM inference has its own 
+idx_e797a3c7vocabulary of metrics that capture the unique characteristics of
+autoregressive generation. Understanding these metrics and their relationships is essential for
+effective benchmarking.
+Figure 10.4: Overview of LLM inference performance metrics
+Optimizing Multi-Node Training Clusters
+To improve scaling efficiency (e.g., from 52% to 80%), follow a systematic diagnostic
+process: (1) profile communication vs compute time, (2) check data loading
+throughput, (3) measure GPU utilization, (4) test network bandwidth between nodes.
+Common fixes map to specific bottlenecks: communication bottleneck → enable
+gradient compression and optimize bucket size; data loading bottleneck → increase 
+num_workers and use pin_memory=True; compute bottleneck → check for CPU-GPU
+synchronization points that serialize execution.
+Note
+461
+Distributed Benchmarking and Performance Optimization

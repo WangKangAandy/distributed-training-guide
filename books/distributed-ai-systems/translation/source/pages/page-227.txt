@@ -1,0 +1,38 @@
+Full state dict for evaluation
+Sometimes you
+idx_3aef2666 need a full (unsharded) state dict, for example to save a final model for
+inference or to share with others. You can gather all shards to rank 0:
+def save_full_checkpoint(model, optimizer, epoch, checkpoint_path):
+"""Save full (unsharded) checkpoint on rank 0."""
+    rank = torch.distributed.get_rank()
+# Get full state dict (gathers all shards to rank 0)
+    model_state_dict = get_model_state_dict(
+        model=model,
+        options=StateDictOptions(
+            full_state_dict=True,  # Gather all shards
+            cpu_offload=True,
+        ),
+    )
+    optim_state_dict = get_optimizer_state_dict(
+        model=model,
+        optimizers=optimizer,
+        options=StateDictOptions(
+            full_state_dict=True,
+            cpu_offload=True,
+        ),
+    )
+# Only rank 0 saves
+if rank == 0:
+        checkpoint = {
+"model": model_state_dict,
+"optimizer": optim_state_dict,
+"epoch": epoch,
+        }
+        torch.save(checkpoint, checkpoint_path)
+print(f"Full checkpoint saved to {checkpoint_path}")
+    torch.distributed.barrier()
+This gathers all shards
+idx_1dbd3b85 to rank 0, which uses more memory but gives you a single checkpoint
+file that can be loaded on any number of GPUs.
+Chapter 4
+190

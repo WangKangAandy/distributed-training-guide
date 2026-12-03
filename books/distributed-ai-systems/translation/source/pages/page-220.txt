@@ -1,0 +1,44 @@
+to fetch the CSV files into data/. The README there describes model choices (flan-t5-small
+through flan-t5-xxl), VRAM requirements, and command-line options.
+Running the example. Single-GPU baseline:
+python code/FSDP/T5_training_Single.py
+FSDP1 on 2 GPUs:
+torchrun --nnodes 1 --nproc_per_node 2 code/FSDP/T5_training_FSDP1.py
+FSDP2 on 2 GPUs:
+torchrun --nnodes 1 --nproc_per_node 2 code/FSDP/T5_training_FSDP2.py
+Larger models (e.g., ‑‑model‑name google/flan‑t5‑xl or google/flan‑t5‑xxl) may require a
+smaller batch size.
+Comparison. The numbers below are from example runs on H200 GPUs. Single-GPU training
+keeps the full model on one device; when the model fits, it can have the highest iteration
+throughput (it/s) per GPU, but with 2 GPUs the epoch completes in less wall-clock time
+because the batch is distributed (e.g. XL: 49 s vs 91 s). Single-GPU does not scale to models that
+exceed one GPU's memory such as FLAN-T5-XXL. FSDP1 and FSDP2 shard parameters,
+gradients, and optimizer state across GPUs, so memory per GPU drops and larger models can
+be trained.
+For the smaller FLAN-T5-XL (3B) model, single-GPU training fits on one H200; with 2 GPUs,
+FSDP1 cuts memory per GPU roughly in half and finishes each epoch in less wall-clock time (49
+s vs 91 s). That speedup comes mainly from spreading the batch across two GPUs—the per-
+GPU iteration rate (it/s) is nearly unchanged—not from FSDP making each step faster. Table
+4.1 gives the numbers.
+Mode
+GPUs
+Mem/GPU
+Peak mem/
+GPU
+Throughput
+Time/epoch
+Single
+1
+~43 GB
+~58 GB
+~4.36 it/s
+~91 s
+FSDP1
+2
+~22 GB
+~33 GB
+~4.09 it/s
+~49 s
+Table 4.1: FLAN-T5-XL (3B): single-GPU vs FSDP1 (2 GPUs). Example runs on H200 GPUs
+183
+Scaling with Fully Sharded Data Parallel (FSDP)

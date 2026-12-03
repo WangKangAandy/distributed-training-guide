@@ -1,0 +1,39 @@
+return results[0]  # Best config
+best = collect_hp_results("results")
+print(f"\nBest: LR={best['lr']}, BS={best['batch_size']}")
+Monitor and profile SLURM jobs
+Create monitoring tools for tracking distributed training jobs on SLURM.
+Requirements:
+Monitor GPU utilization across nodes
+Track training progress (loss, throughput)
+Detect stragglers and communication issues
+Generate real-time dashboard
+Alert on anomalies
+Test your implementation:
+import subprocess
+import time
+import json
+from datetime import datetime
+class SLURMJobMonitor:
+def __init__(self, job_id: int):
+self.job_id = job_id
+self.metrics_history = []
+def get_node_list(self) -> list[str]:
+"""Get list of nodes for this job."""
+        result = subprocess.run(
+            ["squeue", "-j", str(self.job_id), "-o", "%N", "-h"],
+            capture_output=True, text=True
+        )
+return self._expand_nodelist(result.stdout.strip())
+def get_gpu_utilization(self, node: str) -> dict:
+"""Get GPU utilization on a node via srun (works without SSH access)."""
+        result = subprocess.run(
+            ["srun", "-w", node, "nvidia-smi",
+"--query-gpu=utilization.gpu,memory.used,memory.total",
+• 
+• 
+• 
+• 
+• 
+Chapter 8
+404

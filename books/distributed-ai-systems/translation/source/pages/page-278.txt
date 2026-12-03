@@ -1,0 +1,39 @@
+Why does this distinction matter? Consider a model where a single attention layer has a 16K ×
+16K weight matrix. Even if you shard the parameters across 8 GPUs with FSDP2, when it's time
+to compute, one GPU must gather the full matrix and perform the multiplication. If that matrix
+doesn't fit in one GPU's memory, or if the computation is too slow on one GPU, FSDP2 cannot
+help—it only shards storage, not compute.
+This is where Megatron becomes necessary. With tensor parallelism, that 16K × 16K matrix is
+split across 8 GPUs, each holding a 16K × 2K slice. The computation happens in parallel, and
+only the results are communicated. No single GPU ever needs to hold or compute with the full
+matrix.
+The practical implication: FSDP2 and Megatron are complementary, not competing. You might
+use Megatron's tensor parallelism to split large layers across GPUs within a node, while using
+FSDP2-style sharding across nodes for memory efficiency. The choice isn't "which one," but
+"how to combine them."
+Hybrid Parallelism: combining state and computation
+sharding
+Given that FSDP2/ZeRO and Megatron 
+idx_c7ee5252solve different problems, the natural question is: can we
+use both? The answer is yes, and this is exactly what large-scale training systems do.
+Consider training a 70B parameter model on 64 GPUs across 8 nodes. Within each node (8
+GPUs connected by NVLink), you use Megatron's tensor parallelism with TP=8 to split the large
+matrix multiplications. Across nodes (connected by slower InfiniBand), you use ZeRO-3 or
+FSDP2 to shard the optimizer states and gradients—this reduces memory pressure without
+requiring the high-bandwidth communication that tensor parallelism demands. If the model
+is deep, you might add pipeline parallelism to distribute layers across node groups.
+This layered approach plays to each technique's strengths. Tensor parallelism needs high
+bandwidth (hence NVLink within a node), but it enables computation that wouldn't fit on a
+single GPU. State sharding tolerates higher latency (hence cross-node), but it dramatically
+reduces per-GPU memory. Pipeline parallelism adds another dimension of scaling with
+relatively modest communication.
+The choice between FSDP2 and ZeRO-3 for the state sharding layer depends on your
+ecosystem. FSDP2 integrates tightly with PyTorch's compiler stack (torch.compile) and is the
+native PyTorch solution. ZeRO-3, through DeepSpeed, offers additional features like CPU and
+NVMe offloading for memory-constrained setups, and has a mature ecosystem of
+optimizations. Both combine cleanly with Megatron-style computation sharding—they
+operate on orthogonal axes. If you already run Megatron Core with tensor or pipeline
+parallelism, Megatron's distributed optimizer or Megatron-FSDP is usually easier to wire up
+than bolting DeepSpeed ZeRO-3 onto idx_de85b9adthe same job, where process groups must be kept strictly
+241
+Beyond State Sharding with DeepSpeed and Megatron

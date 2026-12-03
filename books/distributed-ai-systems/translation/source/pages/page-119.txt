@@ -1,0 +1,42 @@
+Here's a simple CUDA kernel that adds two vectors:
+__global__ void vectorAdd(float *A, float *B, float *C, int N) {
+int i = blockIdx.x * blockDim.x + threadIdx.x;
+if (i < N) {
+        C[i] = A[i] + B[i];
+    }
+}
+You launch this with:
+vectorAdd<<<numBlocks, threadsPerBlock>>>(A, B, C, N);
+Each thread executes the same code (vectorAdd), but threadIdx.x gives each thread a unique
+ID, so they process different array elements. This is SPMD: one program, multiple data
+elements.
+SPMD is
+idx_d0ea06eb different from SIMD (Single Instruction, Multiple Data). SIMD is an execution model
+—hardware executes one instruction on multiple data elements simultaneously. SPMD is a
+programming model—you write code as if each thread is independent, even though hardware
+might execute them in SIMD fashion.
+CUDA's execution model: SIMT
+NVIDIA GPUs execute SPMD programs 
+idx_1b734bc5using SIMT (Single Instruction, Multiple Thread).
+Here's how it works:
+Thread hierarchy: CUDA organizes threads into a hierarchy:
+Thread: Theidx_a352ea6d smallest unit. Each thread has its own registers and can execute
+independently.
+Warp: A 
+idx_930cfe2agroup of 32 threads that execute together. This is the hardware scheduling
+unit.
+Block: A 
+idx_63353d5dgroup of threads (typically 128-1024) that can share memory and synchronize.
+Grid: A collection of 
+idx_ea566c62blocks that execute the same kernel.
+Warp execution: When you
+idx_e00f771f launch a kernel, the GPU groups threads into warps. All 32 threads
+in a warp execute the same instruction simultaneously (SIMD-style), but each thread operates
+on different data. If threads in a warp take different branches (divergence), the warp executes
+both paths sequentially, which hurts performance.
+• 
+• 
+• 
+• 
+Chapter 2
+82

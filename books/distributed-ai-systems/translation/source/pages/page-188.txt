@@ -1,0 +1,40 @@
+Tuning bucket sizes
+DDP groups gradients into buckets
+idx_c6816b88 for AllReduce. The default bucket size is 25 MB, but you can
+tune it:
+model = DDP(
+    model,
+    device_ids=[local_rank],
+    bucket_cap_mb=50
+# Increase from default 25 MB
+)
+Larger buckets mean fewer AllReduce calls and lower communication overhead, but gradients
+are synchronized later in the backward pass. Smaller buckets synchronize earlier and can
+improve overlap on slow interconnects, at the cost of more AllReduce invocations. Larger
+buckets tend to work well for large models, for fast interconnects such as NVLink, or when
+profiling shows that communication dominates. Smaller buckets are more appropriate for
+small models, for slow or cross-node links, or when memory for communication buffers is
+limited.
+A suitable value can be 
+idx_3388d395found by profiling a few choices (e.g. 10, 25, 50, and 100 MB), running a
+short training segment for each, and comparing throughput. The default 25 MB is a reasonable
+starting point for most setups.
+bucket_sizes = [10, 25, 50, 100]  # MB
+for bucket_size in bucket_sizes:
+    model = DDP(model, device_ids=[local_rank], bucket_cap_mb=bucket_size)
+# Run training for a few iterations
+# Measure throughput
+# Record results
+Finding unused parameters
+By default, DDP assumes all parameters 
+idx_934a18dcreceive gradients. If some parameters don't (e.g., in
+conditional models), DDP will hang waiting for gradients that never come.
+Enable find_unused_parameters=True:
+model = DDP(
+    model,
+    device_ids=[local_rank],
+    find_unused_parameters=True
+# Slower but handles unused params
+)
+151
+Distributed Training with PyTorch DDP

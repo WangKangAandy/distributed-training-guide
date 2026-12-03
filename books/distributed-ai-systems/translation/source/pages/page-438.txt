@@ -1,0 +1,33 @@
+    dist.init_process_group(backend="nccl")
+    rank = dist.get_rank()
+    world_size = dist.get_world_size()
+    local_rank = int(os.environ.get("LOCAL_RANK", 0))
+    torch.cuda.set_device(local_rank)
+# Get node information
+    node_name = os.environ.get("SLURMD_NODENAME", "unknown")
+print(f"Rank {rank}/{world_size} on {node_name}, GPU {local_rank}")
+# Test AllReduce bandwidth
+    sizes_mb = [1, 10, 100, 500]
+    results = []
+for size_mb in sizes_mb:
+        tensor = torch.randn(int(size_mb * 1e6 / 4)).cuda()
+# Warmup
+for _ in range(3):
+            dist.all_reduce(tensor)
+        torch.cuda.synchronize()
+# Benchmark
+        start = time.time()
+for _ in range(10):
+            dist.all_reduce(tensor)
+        torch.cuda.synchronize()
+        elapsed = time.time() - start
+        bandwidth = (size_mb * 2 * 10) / elapsed  # Ring AllReduce ≈ 2× data 
+moved; NCCL may pick Tree or other algorithms
+        results.append((size_mb, bandwidth))
+if rank == 0:
+print(f"Size: {size_mb:4d} MB, Bandwidth: {bandwidth:.1f} GB/s")
+# Test point-to-point (rank 0 to all others)
+if rank == 0:
+print("\nPoint-to-point latency:")
+401
+Running Distributed Training with SLURM

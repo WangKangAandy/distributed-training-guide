@@ -1,0 +1,10 @@
+Figure 6.6: Decode with KV cache
+Figure 6.6 shows the decode phase with KV cache enabled. The decode phase has a
+fundamentally different compute profile than prefill. With only one token being processed, the
+matrix multiplications are essentially matrix-vector operations. The arithmetic intensity is low
+—we're memory-bound, spending most of the time loading model 
+idx_3a510bc3weights from GPU memory
+rather than computing. This is why batching multiple decode requests together (continuous
+batching, covered later) is crucial for efficiency.
+285
+Distributed Inference and vLLM

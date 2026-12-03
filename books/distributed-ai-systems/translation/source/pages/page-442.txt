@@ -1,0 +1,36 @@
+"--format=csv,noheader,nounits"],
+            capture_output=True, text=True
+        )
+# Parse output
+        lines = result.stdout.strip().split("\n")
+        gpus = []
+for line in lines:
+            util, mem_used, mem_total = map(float, line.split(", "))
+            gpus.append({
+"utilization": util,
+"memory_used_gb": mem_used / 1024,
+"memory_total_gb": mem_total / 1024,
+            })
+return gpus
+def collect_metrics(self) -> dict:
+"""Collect metrics from all nodes."""
+        nodes = self.get_node_list()
+        metrics = {
+"timestamp": datetime.now().isoformat(),
+"nodes": {}
+        }
+for node in nodes:
+            metrics["nodes"][node] = self.get_gpu_utilization(node)
+self.metrics_history.append(metrics)
+return metrics
+def detect_anomalies(self) -> list[str]:
+"""Detect potential issues."""
+        anomalies = []
+if not self.metrics_history:
+return anomalies
+        latest = self.metrics_history[-1]
+for node, gpus in latest["nodes"].items():
+for i, gpu in enumerate(gpus):
+if gpu["utilization"] < 50:
+405
+Running Distributed Training with SLURM

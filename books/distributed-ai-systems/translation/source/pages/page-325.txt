@@ -1,0 +1,31 @@
+conventional attention implementations must pad all sequences to a common maximum
+length:
+(L2 + t)max = maxi (L2
+(i) + t(i))
+As a result, the cached keys and values used in attention have shape 
+, and the attention scores for the decode step are computed as:
+Although masking prevents 
+idx_8cc3378fpadded positions from influencing the output, the dot products
+involving padded tokens are still fully computed. Consequently, a large fraction of attention
+FLOPs is spent on tokens that carry no semantic information, especially when the context
+lengths within a batch vary widely.
+How PagedAttention works
+To solve the
+idx_6853009e fragmentation problem, PagedAttention must use fixed-size blocks. Continuous
+memory allocation inevitably leads to fragmentation when sequences have different lengths
+and finish at different times. The only viable approach is to partition the KV cache into fixed-
+size blocks that can be allocated and freed independently.
+PagedAttention divides the KV cache into fixed-size blocks, typically 16 tokens per block
+(denoted as Bsize), similar to memory pages in OS virtual memory. Each block contains the Key
+and Value vectors for a contiguous segment of tokens. For request i, the cached KV is
+represented as Ni = ⌈ (L2
+(i) + t(i)) / Bsize ⌉ blocks, each block storing keys and values with
+shape Block ∈ ℝB_size × Dqk/v.
+Each request maintains a block table that maps logical sequence positions to physical block
+addresses, similar to page tables in OS virtual memory. This allows sequences to be logically
+continuous while physically stored in discrete blocks scattered across GPU memory. Blocks are
+allocated and freed as sequences grow or complete. When a request finishes, its blocks are
+immediately returned to a shared block pool. Freed blocks can be immediately reused by new
+requests, eliminating fragmentation and enabling near-100% memory utilization.
+Chapter 6
+288

@@ -1,0 +1,37 @@
+Add basic health checking for backends
+Support both /v1/chat/completions and /v1/completions endpoints
+Test your implementation:
+import asyncio
+import httpx
+# Initialize router with model endpoints
+router = ModelRouter({
+"llama-3.2-1b": "http://localhost:8001",
+"qwen-0.5b": "http://localhost:8002",
+})
+# Test routing
+request = {
+"model": "llama-3.2-1b",
+"messages": [{"role": "user", "content": "Hello!"}],
+"max_tokens": 50
+}
+response = asyncio.run(router.route_request(request))
+print(f"Response from {request['model']}: {response}")
+# Test unknown model
+unknown_request = {"model": "unknown-model", "messages": []}
+try:
+    asyncio.run(router.route_request(unknown_request))
+except Exception as e:
+print(f"Expected error: {e}")
+Implement rate limiting middleware
+Create a rate limiting middleware that enforces per-client request quotas.
+Requirements:
+Class signature: 
+class RateLimiter:
+def __init__(self, requests_per_minute: int, burst_size: int = 5):
+"""Initialize rate limiter with limits."""
+pass
+• 
+• 
+• 
+Chapter 9
+444

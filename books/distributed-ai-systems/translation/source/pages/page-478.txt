@@ -1,0 +1,44 @@
+The k3d approach 
+idx_a0cfac9ewe explored earlier is valuable for learning and local development—you
+understand idx_fb4df5fcexactly what each component does because you built it yourself. But for
+production deployments serving real traffic, llm-d's battle-tested configurations and
+intelligent routing provide a more robust foundation. The transition is straightforward: the
+concepts are identical, only the implementation details change.
+Summary
+Serving LLMs in production involves far more than loading weights and accepting requests.
+We explored inference internals—tokenization, attention, KV caching—to understand why
+frameworks like vLLM and SGLang handle the complex orchestration of batching and memory
+management for us.
+We built a multi-model stack from scratch using k3d, gaining hands-on insight into services,
+routing, and API gateways. We then contrasted this with llm-d, where the same concepts—
+InferencePools, model-aware routing, health checks—are packaged into production-ready
+Helm charts with automatic model discovery.
+Production systems demand more than correctness: observability for debugging, canary
+deployments for safe rollouts, and cost optimization through autoscaling. The journey from
+laptop to millions of requests is substantial, but the patterns remain consistent: understand
+your workload, measure everything, and automate what you can.
+With serving infrastructure in place, a natural question arises: how well is it performing? The
+next chapter addresses this directly—benchmarking throughput, latency, and scaling
+efficiency with tools like genai-bench and PyTorch profiler.
+Code summary
+fastapi.responses.StreamingResponse: Stream generated tokens to clients over SSE
+fastapi.FastAPI: HTTP layer for inference gateways and model runners
+uvicorn: ASGI server to launch gateway, model runner, and tokenizer services
+httpx.AsyncClient: Async forwarding from API gateway to model runners
+pydantic.BaseModel: Validated request and response schemas for inference APIs
+transformers.AutoTokenizer: Standalone tokenization for billing, validation, and
+custom backends
+prometheus_client: TTFT, latency percentiles, and throughput metrics
+opentelemetry.trace: Distributed tracing spans across serving components
+kubectl: Deploy, inspect, and debug vLLM and SGLang workloads on Kubernetes
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+441
+Production LLM Serving Stack

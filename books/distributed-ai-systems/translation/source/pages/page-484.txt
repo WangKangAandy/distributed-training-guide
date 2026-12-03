@@ -1,0 +1,34 @@
+Test your implementation:
+import asyncio
+import random
+canary = CanaryDeployment(
+    stable_endpoint="http://localhost:8001",
+    canary_endpoint="http://localhost:8002"
+)
+# Start with 10% canary traffic
+canary.set_canary_percentage(10)
+# Simulate requests
+for i in range(100):
+    request = {"model": "test", "messages": []}
+# Simulate response (canary has higher error rate)
+is_canary=random.random()< 0.1
+success=random.random()> (0.1 if is_canary else 0.02)
+    latency = random.uniform(50, 200)
+    canary.record_result(is_canary, success, latency)
+if canary.should_rollback(error_threshold=0.05):
+print(f"Rollback triggered after {i+1} requests!")
+        canary.set_canary_percentage(0)
+break
+print(f"Final canary percentage: {canary.canary_percentage}%")
+Add distributed tracing with OpenTelemetry
+Instrument a multi-service LLM serving system with OpenTelemetry for end-to-end request
+tracing.
+Requirements:
+Create spans for each stage of request processing: 
+gateway.receive: Request received at gateway
+gateway.route: Routing decision
+• 
+◦ 
+◦ 
+447
+Production LLM Serving Stack

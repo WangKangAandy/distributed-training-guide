@@ -1,0 +1,32 @@
+concurrency, and preparing them for batching. The Scheduler is where SGLang's intelligence
+lives—it batches requests intelligently, prioritizes tasks
+idx_3a7db967 that can benefit from KV cache reuse
+through RadixAttention, and implements zero-overhead scheduling that overlaps CPU work
+with GPU computation. The GPU Workers execute 
+idx_4f4bb5b1the actual model inference, and can be
+organized for tensor parallelism (where workers collaborate on a single request) or as
+independent workers for data parallelism. Finally, the Detokenizer converts
+idx_08b2e251 generated tokens
+back into human-readable text, and the response flows back through the API Server to the
+client.
+For distributed deployments, SGLang 
+idx_28fd2956adds a Router (also called Model Gateway) layer above
+the API Server. The Router distributes requests across multiple SRT instances, maintaining
+session affinity so that requests from the same conversation go to the same worker (preserving
+KV cache locality). It includes a control plane for worker management, load monitoring, and
+health checking, plus a data plane that implements various load balancing policies.
+The architectural difference
+idx_360b8ece from vLLM lies in optimization focus. vLLM uses a scheduler-
+executor-worker pattern optimized for intra-request efficiency—PagedAttention for memory
+management, model parallelism for large models. SGLang's architecture additionally
+optimizes inter-request efficiency through RadixAttention and cache-aware scheduling. Both
+systems support TP/PP/EP for model parallelism; SGLang adds request-level routing as a
+complementary scaling primitive for workloads where models fit on individual workers.
+Figure 7.2: vLLM vs SGLang architecture comparison
+Figure 7.2 contrasts the two architectural approaches. On the left, vLLM's model parallelism
+requires workers to synchronize via all-reduce on every layer—necessary for splitting large
+models, but adding communication overhead. On the right, SGLang's router-based
+architecture distributes requests to independent workers, each holding a complete model.
+Workers process requests without inter-worker synchronization, and the router handles load
+325
+Cross-Request Optimization with SGLang

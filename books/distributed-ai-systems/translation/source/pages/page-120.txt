@@ -1,0 +1,41 @@
+Fine-grained multithreading (FGMT): GPUs use FGMT to hide memory latency. When one
+warp is waiting for memory, the scheduler
+idx_113e61cf switches to another warp that's ready to execute.
+This keeps the execution units busy even when individual warps are stalled.
+This is why GPU utilization matters. If you have enough warps, the GPU can hide latency by
+switching between them. If you don't have enough parallelism, warps sit idle waiting for
+memory and utilization drops.
+Why SIMT over SIMD?
+SIMT (what GPUs use) is more flexible than traditional SIMD (what CPUs use for
+vectorization):
+Data alignment: SIMD requires 
+idx_c5ba6e29data to be aligned and contiguous. SIMT doesn't—each thread
+can access different memory locations independently. This makes irregular memory patterns
+easier to handle.
+Branch divergence: In
+idx_8e3bc46b SIMD, if one element takes a different branch, you execute both paths
+and mask results. SIMT handles this more gracefully—threads can diverge, though it still costs
+performance.
+Programming model: SIMT
+idx_ec8e667c lets you write scalar code (one thread, one element) that gets
+compiled to SIMD execution. You don't need to manually vectorize or think about vector
+widths.
+Dynamic grouping: SIMT 
+idx_81d9519dhardware dynamically groups threads into warps. You don't need to
+know the warp size when writing code—the hardware handles it.
+CUDA thread indexing
+Understanding thread indexing is crucial for writing
+idx_5e9fec7e correct CUDA kernels. Each thread has
+identifiers:
+threadIdx.x/y/z: Thread's position within its block (0 to blockDim.x-1)
+blockIdx.x/y/z: Block's position within the grid
+blockDim.x/y/z: Number of threads per block (set at launch)
+gridDim.x/y/z: Number of blocks in the grid
+To compute a global thread ID for a 1D grid:
+int i = blockIdx.x * blockDim.x + threadIdx.x;
+• 
+• 
+• 
+• 
+83
+GPU Hardware, Networking, and Parallelism Strategies

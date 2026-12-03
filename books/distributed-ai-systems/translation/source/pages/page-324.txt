@@ -1,0 +1,33 @@
+vLLM's breakthrough innovation
+idx_cb1491e0 is PagedAttention, a memory management algorithm
+inspired by virtual memory paging in operating systems. PagedAttention is primarily designed
+to solve KV cache fragmentation in large-scale LLM serving by allocating the cache in fixed-size
+blocks. A crucial consequence of this block-based design is that attention computation no
+longer iterates over padded sequence ranges. Instead, it traverses only the blocks that actually
+exist for each request, thereby eliminating padding-related attention FLOPs.
+The KV cache fragmentation problem
+In production idx_91fcb1abenvironments, serving systems must handle multiple concurrent requests
+simultaneously. Each request maintains its own KV cache that grows dynamically as tokens are
+generated during autoregressive decoding. Different prompts and generation lengths result in
+different cache sizes, creating a fundamental allocation challenge.
+Traditional systems allocate contiguous memory blocks per request. When sequences finish or
+have different lengths, this approach leads to wasted space that cannot be efficiently reused.
+Figure 6.7: KV Cache memory fragmentation
+Figure 6.7 illustrates this problem. Request 1 has finished after generating 8 tokens, while
+Request 2 (4 tokens) and Request 3 (10 tokens) are still active. The memory originally allocated
+for Request 1 now sits idle—but why can't it be reused? The issue is that Request 2 and Request
+3 each require their KV cache to be stored in contiguous memory for efficient attention
+computation. Request 1's freed 8-token block might be too small for a new request that needs
+12 tokens, or too large for one that only needs 3 tokens. Even if the size matches, the freed block
+may not be adjacent to an existing request's cache, so it cannot extend that request's sequence.
+Meanwhile, Request 2 and Request 3 each reserve space for tokens they may never generate.
+Freed blocks from finished requests often go unused; active requests hold memory they may
+never fill. In high-concurrency serving, the combined waste can reach 60-80% of GPU memory
+—the range reported in the PagedAttention paper.[2]
+Beyond memory waste, traditional batching introduces a less obvious but equally critical
+inefficiency: padding-induced attention computation waste. In batched decoding, different
+requests typically have different effective context lengths. Let the batch size be B, and let the
+cached context length for request i be (L2
+(i) + t(i)). To batch these requests together,
+287
+Distributed Inference and vLLM

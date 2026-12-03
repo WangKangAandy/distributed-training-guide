@@ -1,0 +1,23 @@
+Router-based multi-node deployment
+For models that fit on a 
+idx_d29b7266single node (or small TP group), router-based deployment is usually
+better. Each node runs an independent worker with a complete model, and the router
+distributes requests across them.
+Figure 7.10: Router-based multi-node deployment
+Figure 7.10 shows the router-based architecture. The cache-aware router distributes requests
+across worker nodes, each holding a complete model. Workers process requests independently
+with no inter-worker synchronization—this is the key advantage over model parallelism,
+where workers must coordinate on every layer.
+The setup is straightforward. Launch a worker on each node:
+# Node 1
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --port 30000
+# Node 2
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --port 30000
+# Node 3
+python -m sglang.launch_server \
+343
+Cross-Request Optimization with SGLang

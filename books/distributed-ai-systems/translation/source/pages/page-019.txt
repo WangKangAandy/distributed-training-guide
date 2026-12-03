@@ -1,0 +1,46 @@
+CPU offloading • 194
+When to use offloading • 195
+Performance optimization
+.................................................................................
+ 195
+Profiling FSDP training • 195
+Optimizing communication • 196
+Optimizing activation memory • 197
+Memory profiling • 197
+Multi-node FSDP training
+..................................................................................
+ 197
+Setting up multi-node FSDP • 198
+Network configuration for multi-node • 198
+Checkpointing on multi-node • 199
+SLURM integration • 199
+Scaling considerations • 200
+Debugging FSDP issues
+.....................................................................................
+ 201
+Out of Memory (OOM) • 201
+Hanging or deadlocked • 201
+Slow training • 201
+Incorrect results • 202
+Debugging tools • 202
+Comparing FSDP2 with ZeRO and DDP
+.............................................................
+ 202
+Memory and performance • 203
+When to use what • 203
+Practical tips
+....................................................................................................
+ 203
+Initialization best practices • 204
+Data loading and gradient clipping • 204
+Mixed precision • 204
+Progressive Optimization • 204
+Advanced topics
+...............................................................................................
+ 205
+Hybrid sharding (HSDP) • 205
+Compiler integration • 205
+Other integrations • 205
+FSDP via SPMD for TPU/XLA • 205
+Table of Contents
+xviii

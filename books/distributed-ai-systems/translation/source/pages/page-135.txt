@@ -1,0 +1,40 @@
+This script displays essential GPU information:
+1  |import torch
+2  |print(f"CUDA available: {torch.cuda.is_available()}") 
+3  |print(f"Number of GPUs: {torch.cuda.device_count()}") 
+4  |for i in range(torch.cuda.device_count()):
+5  |    props = torch.cuda.get_device_properties(i) 
+6  |    vram_gb = props.total_memory / (1024**3) 
+7  |    print(f"GPU {i}: {props.name}")
+8  |    print(f"  Total memory: {vram_gb:.1f} GB")
+9  |    print(f"  Compute capability: {props.major}.{props.minor}")
+10 |    print(f"  Multiprocessors: {props.multi_processor_count}")
+Code explanation:
+2: Checks if CUDA is available on the system
+3: Gets the total number of GPUs
+5: Retrieves properties for each GPU
+6: Converts memory from bytes to GB
+Example output on an H100 system:
+CUDA available: True
+CUDA version: 12.1
+Number of GPUs: 8
+GPU 0: NVIDIA H100
+  Total memory: 80.0 GB
+  Compute capability: 9.0
+  Multiprocessors: 132
+...
+This confirms your
+idx_0f7a5d85 GPUs are detected and shows memory capacity, compute capability, and
+multiprocessor count. The compute capability (9.0 for H100) indicates which CUDA features
+are supported.
+Step 2: inspect hardware topology
+To understand how your GPUs are
+idx_873035d6 connected, use nvidia‑smi to inspect the topology (runs 
+instantly—no training job):
+nvidia-smi topo -m
+• 
+• 
+• 
+• 
+Chapter 2
+98

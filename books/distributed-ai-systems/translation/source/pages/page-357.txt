@@ -1,0 +1,41 @@
+computation, eliminating idle time. These optimizations work at the kernel and scheduler
+level, forming the foundation of SGLang's performance.
+On top of this execution engine, SGLang 
+idx_fa6adb0cintroduces request-level routing as a scaling
+primitive. Instead of only scaling through model parallelism (splitting weights), SGLang can
+scale through request routing (distributing requests to independent workers). A router directs
+traffic based on cache locality, session affinity, and load balancing. This is particularly effective
+for workloads where models fit on a single GPU or small TP group.
+The combination is powerful for specific workloads. For multi-turn conversations with shared
+system prompts, RadixAttention's prefix caching combined with session affinity can reduce
+latency by 2-3x on follow-up requests. But this benefit is conditional—it requires prefix reuse,
+conversational workloads, and non-batch-dominated scenarios. For batch throughput
+workloads or very large models requiring extensive model parallelism, vLLM's approach may
+be more appropriate.
+SGLang (Structured Generation Language) emerged from the 
+idx_7d7f8bceLMSYS team at UC Berkeley—
+the same group behind the Chatbot Arena leaderboard. While vLLM focused on memory
+efficiency through PagedAttention, SGLang's creators asked a different question: how can we
+optimize across requests, enabling them to share computation and benefit from each other?
+The answer led to RadixAttention for cross-request KV cache sharing, XGrammar for
+constrained structured output, and a zero-overhead scheduler that maximizes GPU utilization.
+Request-level routing emerged later as a production scaling layer that complements these core
+innovations.
+Prerequisites
+SGLang runs on Linux with 
+idx_2dd082b6Python 3.10 or later. You'll need an NVIDIA GPU with CUDA
+support for GPU-accelerated inference. While SGLang also supports other accelerators, NVIDIA
+remains the most common deployment target.
+Installation
+SGLang can be installed using several 
+idx_f8b0d5aemethods. Docker is the quickest way to try SGLang
+without installing dependencies locally.
+Docker Setup
+Pre-built Docker images are available on the SGLang Docker Hub page https://
+hub.docker.com/r/lmsysorg/sglang. These images bundle all dependencies, making it easy
+to get started.
+SGLang supports a
+idx_5a83e142 diverse range of model types, each optimized for different use cases. Base
+models like meta‑llama/Llama‑3.2‑1B are pre-trained language models that use the /v1/
+Chapter 7
+320

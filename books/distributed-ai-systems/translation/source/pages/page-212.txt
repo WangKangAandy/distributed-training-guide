@@ -1,0 +1,25 @@
+FSDP2 (introduced in 2024 via PyTorch RFC #114299[3]) takes
+idx_f0505d52 a different approach: per-
+parameter sharding using 
+idx_3abfe9cdDTensor with Shard(0). Instead of flattening, it shards each
+parameter tensor individually on dimension 0. A linear layer weight of shape (4096, 1024)
+with 4 GPUs becomes four shards of shape (1024, 1024)—each rank holds one quarter of the
+rows. No flattening, no FlatParameter class. When dimension 0 isn't evenly divisible by the
+world size, FSDP2 pads the tensor; very small parameters may be replicated instead of sharded.
+Figure 4.3: FSDP1 vs FSDP2 parameter layout
+Figure 4.3 illustrates the difference. FSDP1 (left) concatenates parameters W1, W2, W3 into a
+single flat tensor before sharding across ranks. FSDP2 (right) shards each parameter
+independently on dimension 0—each rank holds a slice of every parameter.
+The per-parameter
+idx_fe52fbba design is simpler (~3k lines of code vs ~14k for FSDP1) and more flexible.
+You can mix dtypes (some parameters in fp8, others in bf16), keep frozen and trainable
+parameters in the same group, save sharded checkpoints without gathering, and give
+compilers visibility into individual parameters for better optimization. The collectives are the
+same—All-Gather and Reduce-Scatter—but the parameter layout is fundamentally different.
+Original FSDP (FSDP1)
+The original FSDP (often called FSDP1) is
+idx_88ca8f3d the wrapper class FullyShardedDataParallel in 
+torch.distributed.fsdp. It flattens the parameters of each wrapped module into a single 
+FlatParameter object (one instance of the class) and shards that across ranks; the same all-
+175
+Scaling with Fully Sharded Data Parallel (FSDP)

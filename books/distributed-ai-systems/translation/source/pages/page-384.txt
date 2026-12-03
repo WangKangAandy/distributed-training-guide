@@ -1,0 +1,35 @@
+The ‑‑enable‑dp‑attention flag is particularly important for models with few KV heads (like
+those using MLA). It avoids duplicating KV cache across TP ranks, which would otherwise
+waste memory.
+SGLang's most distinctive 
+idx_6d9cd8d5MoE optimization is communication overlap. Two-Batch Overlap
+(TBO) splits the batch into micro-batches and pipelines them: while one micro-batch performs
+all-to-all communication, another runs attention computation. This can nearly double
+throughput by hiding communication latency behind computation. Single-Batch Overlap
+(SBO) achieves similar benefits within a single batch using multiple CUDA streams. Enable
+these with ‑‑enable‑two‑batch‑overlap or ‑‑enable‑single‑batch‑overlap.
+For best results, keep EP groups within NVLink domains when possible—all-to-all is
+bandwidth-intensive, and NVLink's 600+ GB/s far exceeds cross-node interconnects.
+Speculative Decoding
+Speculative decodingidx_d1fd59bb is an optimization technique that can significantly accelerate inference.
+The idx_1da287be core idea is to use a smaller, faster "draft" model to predict multiple tokens, then verify
+them in parallel with the larger "target" model.
+Traditional decoding generates one token at a time, with each step requiring a full forward
+pass through the model. This is memory-bound—the GPU spends most of its time loading
+model weights rather than computing. Speculative decoding changes this by batching multiple
+verification steps together.
+Here's how it works. The draft model (typically 2-4x smaller than the target) generates N draft
+tokens quickly. Then the target model verifies all N tokens in a single forward pass. If all draft
+tokens match what the target would have generated, you get N tokens for the cost of one
+forward pass—an N-fold speedup. If some tokens don't match, the target model's output is
+used from the first mismatch point, and the rejected tokens' KV cache is evicted.
+In practice, acceptance rates vary based on how well the draft model approximates the target.
+For well-matched model pairs (same family, same training data), acceptance rates of 70-90%
+are common, yielding 2-4x speedups.
+SGLang supports speculative decoding with configurable draft models:
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-7B-Instruct \
+    --speculative-draft-model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --speculative-num-draft-tokens 4
+347
+Cross-Request Optimization with SGLang

@@ -1,0 +1,20 @@
+The modern AI model lifecycle
+Building AI models isn't a
+idx_296622ed one-shot process. It's a cycle: you collect data, train a model, deploy
+it, see how it performs, then go back and improve the data or model. Each stage feeds into the
+next.
+Figure 1.5: Modern AI Model Lifecycle
+As shown in Figure 1.5, the lifecycle begins with data engineering, where terabytes of data are
+collected, curated, transformed, validated, cleaned, and prepared for training. Training follows,
+involving forward passes, backpropagation, gradient descent, hyperparameter tuning, and
+even fine-tuning. Once trained, models undergo inference optimization through quantization,
+ONNX conversion, operator fusion, and CUDA kernel optimization. Before deployment,
+comprehensive benchmarking evaluates model performance through precision and recall
+metrics, engineering performance profiling, bottleneck analysis, and stress testing, with
+distributed evaluation accelerating testing on large datasets. Production deployment requires
+autoscaling, scheduling, load balancing, observability, API gateways, and monitoring
+infrastructure to handle thousands of requests per second. Production feedback identifies data
+collection priorities and model failure modes, completing the cycle by informing subsequent
+data engineering efforts and model improvements.
+19
+Introduction to Modern Distributed AI

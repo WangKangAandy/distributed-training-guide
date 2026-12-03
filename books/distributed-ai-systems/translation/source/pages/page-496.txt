@@ -1,0 +1,24 @@
+This isn't a theoretical concern. Bugs in gradient synchronization, different effective batch
+sizes, or numerical precision issues can cause distributed training to converge to worse
+solutions. The loss curves might look similar, but downstream task accuracy can be 8% lower.
+Without systematic accuracy comparison, you'd never know.
+The validation approach is straightforward: train the same model with identical
+hyperparameters on both single-GPU and distributed setups, then compare accuracy on a
+held-out test set. Use statistical significance tests—a 0.5% accuracy drop with p=0.3 is
+probably noise, but a 0.5% drop with p=0.001 indicates a real problem that needs
+investigation.
+See code/accuracy_benchmark.py for
+idx_a2a06f8e functions to compare centralized vs. distributed training
+accuracy and test statistical significance.
+Network and communication profiling
+In distributed training, the network is 
+idx_24f045b7often the bottleneck. A single slow link between nodes
+can limit the entire system's performance. Understanding communication patterns and
+diagnosing network issues is essential for scaling efficiently.
+Figure 10.3: Ring AllReduce pattern and multi-node bandwidth hierarchy
+The bandwidth hierarchy matters enormously: NVLink between GPUs on the same node
+provides ~600 GB/s, InfiniBand between nodes provides ~200 GB/s, and Ethernet provides
+only ~12.5 GB/s (100 Gbps). Communication patterns that cross these boundaries pay
+significant latency penalties.
+459
+Distributed Benchmarking and Performance Optimization

@@ -1,0 +1,160 @@
+bus bandwidth
+101
+C
+CPU cores
+66
+CPU offloading
+194, 195
+CPU-GPU interaction
+65
+CUDA
+memory hierarchy
+84
+thread indexing
+83
+using
+84, 85
+Cambricon MLU
+77
+Central Processing Unit
+(CPU)
+64
+architecture
+64
+NUMA topology
+65
+requirements, for
+distributed training
+66
+Colossal-AI
+242
+Context Parallelism
+89, 95, 233, 234
+c10d backend
+161
+cache-aware policy
+344
+canary deployments
+413
+checkpointing
+best practices
+155
+challenge
+480
+checkpoints
+loading
+153
+saving
+153
+chip programming
+systems
+81
+chunked prefill
+299
+cluster throughput
+62
+clusters
+59, 60
+for HPC and AI training
+365
+cold start mitigation
+415
+collective operations
+36
+AllGather
+37, 38
+AllReduce
+36, 37
+AlltoAll
+46, 47
+Broadcast
+39
+Gather
+42
+Reduce
+40, 41
+ReduceScatter
+45
+Scatter
+43
+selecting
+48
+column parallelism
+294
+column-parallel linear
+229
+communication
+optimizing
+196
+communication efficiency
+62
+communication hooks
+156, 157
+communication latency
+63
+computation sharding
+versus state sharding
+228, 229
+computational power
+57, 58
+continuous batching
+292
+cost optimization
+416
+cost per token/sample
+454
+cross-modal
+481
+D
+DCP API
+187
+DDP performance
+bucket sizes, tuning
+151
+communication overlap
+optimization
+150
+computation-
+communication overlap,
+analyzing
+145, 146
+gradient accumulation
+149
+mixed precision training
+148, 149
+optimizing
+148
+profiling
+141
+static graph optimization
+152
+torch.profiler.profile, using
+141 – 143
+unused parameters, finding
+151
+DDP training
+debugging and
+troubleshooting
+133 – 141
+DGX (Deep GPU
+Xceleration)
+70
+Data Parallel (DP)
+versus Distributed Data
+Parallel (DDP)
+113
+Data Parallel Attention
+(DP Attention)
+348
+Data Parallelism
+339, 340
+Data Parallelism (DP)
+85, 113, 295, 
+337
+benefits
+297
+combining, with other
+strategies
+296
+Index
+512

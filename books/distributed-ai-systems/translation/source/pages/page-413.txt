@@ -1,0 +1,11 @@
+Figure 8.4: SLURM to PyTorch environment variable mapping
+Launching distributed training frameworks with
+SLURM
+With the SLURM basics covered, we 
+idx_47222cf8now turn to the practical question: how do you launch
+different distributed training frameworks on a SLURM cluster? Each framework has its own
+launcher and initialization pattern, but they all rely on the same SLURM environment variables
+we discussed above.
+Figure 8.5: Multi-node distributed training with SLURM
+Chapter 8
+376

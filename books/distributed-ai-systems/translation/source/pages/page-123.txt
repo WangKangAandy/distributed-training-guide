@@ -1,0 +1,40 @@
+ReduceScatter and AllGather for
+idx_20450aae FSDP-style sharding (Chapter 4); AllGather every layer in
+tensor parallelism (below).
+A 900 GB/s NVLink or 400 Gb/s InfiniBand port is an upper bound, not your AllReduce
+throughput. Collectives add startup latency, and NCCL may choose ring- or tree-style
+algorithms depending on message size and topology. Frameworks also hide some of the cost:
+DDP buckets gradients so AllReduce can overlap with backward compute (Chapter 3). That is
+why the interconnect section ended with NCCL benchmarks—effective collective bandwidth is
+what limits training, not the peak number on a slide.
+NCCL discovers the same topology you inspect with nvidia‑smi topo ‑m (hands-on below):
+NVLink versus PCIe between GPUs, NICs for inter-node traffic. When communication is slow
+or hangs, try these before you change your parallelism strategy:
+NCCL_DEBUG=INFO — prints which paths and algorithms NCCL picked (NVLink, PCIe,
+InfiniBand). Run a short job; turn off for long production runs.
+NCCL_IB_DISABLE=1 — disables InfiniBand/RoCE so traffic falls back to TCP sockets.
+Helps isolate a bad IB setup; use NCCL_IB_DISABLE=0 (or unset) on clusters that should
+train over IB.
+NCCL_TOPO_FILE=/path/to/topo.xml — overrides auto-discovered topology when
+visibility is wrong (containers, odd PCIe trees, partial GPU sets). Rare; see NCCL
+documentation for the XML format.
+On multi-node idx_bc941959 clusters, set NCCL_SOCKET_IFNAME (e.g. ib0) so NCCL uses the high-speed NIC
+from the interconnect section, not a management Ethernet port. Additional flags are covered
+with DDP troubleshooting in Chapter 3.
+The hands-on at the end of this chapter closes the loop: after topo ‑m, run code/
+allreduce_microbench.py with torchrun (same launch pattern as 
+distributed_basic_test.py in Chapter 1) to measure AllReduce on your real links. Compare
+the printed bus bandwidth to the NVLink and InfiniBand ranges above—that gap tells you
+how much headroom parallelism strategy can buy.
+With links, collectives, and NCCL behavior on the table, the next question is how to split model
+and batch across GPUs: the parallelism strategies that follow.
+Parallelism: core strategies
+There are several 
+idx_4b861dd5ways to split work across GPUs. Each has tradeoffs, and you'll often combine
+them. But first, let's get the terminology right—there's a lot of confusion about what counts as
+"model parallelism" versus "data parallelism."
+• 
+• 
+• 
+Chapter 2
+86

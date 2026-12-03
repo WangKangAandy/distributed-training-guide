@@ -1,0 +1,46 @@
+Multi-process data loading works as follows:
+Main process: Creates an
+idx_fe36e16e index queue and a result queue. It also spawns worker
+processes.
+Worker processes: Each worker process: 
+Reads indices from the index queue
+Fetches corresponding data from the dataset
+Applies transforms/preprocessing
+Puts processed data into the result queue
+Prefetching: While the main process is using the current batch for training, workers
+are already loading the next batch. This overlaps data loading with computation.
+Pin memory: If pin_memory=True, a separate thread copies data from CPU to GPU
+memory asynchronously, further overlapping data transfer with computation
+DistributedSampler integration: Whenidx_83f83948 using DistributedSampler, each process's 
+DataLoader only sees the indices assigned to that process. The sampler ensures no data overlap
+between processes.
+Performance tips:
+Set num_workers per rank (each process spawns its own workers, so the node runs 
+num_workers × world_size workers in total). A practical start is min(8,
+cpu_cores_per_node / gpus_per_node / 2) on each rank
+Use pin_memory=True for faster CPU-to-GPU transfer
+Set prefetch_factor=2 (default) to prefetch batches ahead
+Use persistent_workers=True to keep workers alive between epochs (reduces startup
+overhead)
+Device selection best practices
+When setting up DDP, you need to assign
+idx_4fa68be3 each process to a GPU. The standard approach:
+local_rank = int(os.environ['LOCAL_RANK'])
+torch.cuda.set_device(local_rank)
+device = torch.device(f'cuda:{local_rank}')
+This ensures process 0 uses GPU 0, process 1 uses GPU 1, etc. Always use LOCAL_RANK for device
+selection—don't use RANK (which is global across all nodes).
+1. 
+2. 
+◦ 
+◦ 
+◦ 
+◦ 
+3. 
+4. 
+• 
+• 
+• 
+• 
+125
+Distributed Training with PyTorch DDP

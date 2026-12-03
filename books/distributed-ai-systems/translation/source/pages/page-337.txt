@@ -1,0 +1,25 @@
+a dense model of equivalent compute cost, but those parameters are distributed across many
+experts that aren't all active simultaneously.
+Expert Parallelism (EP) is vLLM's mechanism for distributing these experts across GPUs.
+Unlike TP, DP, and PP which are standalone strategies, EP is a modifier flag
+(‑‑enable‑expert‑parallel) that changes how MoE layers behave when combined with TP or
+DP. You can't use EP alone—it requires TP_SIZE × DP_SIZE > 1 to take effect.
+To understand why EP matters, we need to first understand how MoE models work. Let's use
+Phi-tiny-MoE-instruct as a concrete example.
+Understanding MoE architecture
+In a standard transformer, the 
+idx_7006fcdafeed-forward network (FFN) after attention is a simple two-
+layer MLP. In an MoE model, this FFN is replaced with multiple expert networks—each expert
+is itself a complete MLP—plus a routing mechanism that decides which experts process each
+token.
+Figure 6.13: MoE architecture
+Figure 6.13 contrasts the two architectures. The left side shows a standard dense transformer
+layer: attention followed by a single FFN. The right side shows an MoE layer: attention
+followed by a router and multiple FFN experts (4 in this example). The router examines each
+token and decides which experts should process it—typically selecting the top-k experts (e.g.,
+top-2) based on learned routing weights. Each selected expert processes the token
+independently, and their outputs are combined. This sparse activation means that even though
+the model has 4× the FFN parameters, each token only activates a fraction of them, keeping
+compute cost similar to the dense model while increasing model capacity.
+Chapter 6
+300

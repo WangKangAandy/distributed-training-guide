@@ -1,0 +1,43 @@
+generation request might produce 2,000. This variability makes batching and resource
+allocation fundamentally different from fixed-output models. The KV cache grows linearly
+with sequence length, creating memory pressure that doesn't exist in traditional ML serving.
+And the streaming nature of chat applications means users expect to see tokens as they're
+generated, not just a final response.
+This chapter focuses specifically on LLM serving, building on the inference engines we covered
+in Chapters 6 and 7. The architectural patterns we discuss—routing, load balancing,
+observability—apply broadly to AI serving, but the specific implementations and trade-offs are
+tailored to the unique demands of large language models.
+A production LLM serving system is more than just a model running on a GPU. It's a complex
+distributed system with multiple components working together to provide reliable, scalable,
+and cost-effective inference services. Understanding this
+idx_f5ca5cd2 architecture is essential before diving
+into specific deployment strategies.
+A typical production serving stack includes the following components:
+API Gateway. The gateway 
+idx_8c040118sits between clients and the backend services, handling
+request routing, authentication, rate limiting, and load balancing. It's the single entry
+point that abstracts away the complexity of multiple model runners and routing
+decisions.
+Model Runner. This is the 
+idx_0d75a6bfheart of the system: a stateful, GPU-backed inference engine
+that manages model loading, KV cache, and continuous batching. In production, you'll
+typically use vLLM or SGLang (covered in Chapters 6 and 7) as the model runner, but
+the architectural principles apply regardless of which engine you choose.
+Monitoring and Observability. Production idx_78911241systems need visibility into what's
+happening. Rather than a standalone service, observability is typically integrated into
+each component through instrumentation libraries. This includes metrics collection
+(typically exported to Prometheus), distributed tracing (OpenTelemetry), and
+structured logging. Without observability, debugging production issues becomes
+nearly impossible.
+Tokenizer Service (optional). A 
+idx_283893cbstateless, lightweight service that handles text
+tokenization and detokenization. Modern inference engines like vLLM handle
+tokenization internally, so a separate tokenizer service is less common. It can be useful
+for counting tokens before inference (for billing or rate limiting), validating input
+length, or when using custom inference backends.
+• 
+• 
+• 
+• 
+Chapter 9
+408

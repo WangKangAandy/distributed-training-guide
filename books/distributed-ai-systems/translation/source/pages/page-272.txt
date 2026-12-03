@@ -1,0 +1,20 @@
+Figure 5.6: Sequence parallelism and context parallelism (ring attention)
+Figure 5.6 illustrates both techniques. Sequence parallelism (left) splits activations along the
+sequence dimension—each GPU stores only its portion of the sequence for LayerNorm and
+Dropout operations. Context parallelism (right) uses ring attention: each GPU holds local Q, K,
+V chunks, and K, V pairs rotate around a ring so every query can attend to all keys without any
+GPU holding the full sequence.
+A typical configuration for long-context training:
+--tensor-model-parallel-size 2
+--context-parallel-size 4        # Split 32K sequence across 4 GPUs = 8K per GPU
+--sequence-parallel              # Also enable sequence parallelism
+The rule of thumb: use context parallelism when sequence length exceeds 8K tokens and
+activation memory is your bottleneck. For shorter sequences, tensor parallelism and sequence
+parallelism are usually sufficient.
+The accompanying code/sp_demo.py illustrates these concepts. The memory mode calculates
+activation memory for various sequence lengths—you'll see that a 32K sequence with 32 layers
+can exceed 40GB, explaining why parallelism is necessary. The sequence_parallel mode
+shows how each GPU holds only a portion of the sequence and applies LayerNorm locally
+without communication. The ring_attention mode demonstrates the core ring attention
+235
+Beyond State Sharding with DeepSpeed and Megatron

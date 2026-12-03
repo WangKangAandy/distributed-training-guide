@@ -1,0 +1,30 @@
+Preface
+Large AI models now reach billions or even trillions of parameters. Training and serving them
+is no longer a single-GPU exercise—it is a distributed systems problem. You need to reason
+about GPU memory, high-speed interconnects, collective communication, job schedulers,
+inference batching, and production observability, often in the same week. Many resources
+explain one layer well: a training framework here, an inference engine there, a Kubernetes
+guide somewhere else. What has been missing is a single path from distributed training
+through inference to production serving, with runnable code you can execute on your own
+hardware.
+This book is that path. Complete with hands-on code examples, it guides you to build
+distributed AI systems from the ground up—covering everything from distributed training and
+inference to production serving. The goal is not to memorize APIs, but to build intuition: why
+gradient synchronization hangs, when FSDP beats DDP, how PagedAttention changes serving
+economics, what to profile before you tune. If you work through the examples chapter by
+chapter, you will be able to scale workloads from a single GPU to a multi-node cluster and
+deploy inference systems that are faster, more memory-efficient, and easier to operate. The
+frameworks will keep evolving; the systems patterns in this book are what endure.
+Who this book is for
+This book is for ML engineers, AI researchers, and DevOps engineers who need to train or serve
+large AI models at scale. Platform engineers, HPC cluster administrators, and cloud architects
+will be able to advance their skill set with this guide. A basic understanding of Python and
+PyTorch fundamentals is necessary to get started. Prior knowledge of distributed systems,
+cluster schedulers, or container orchestration is helpful but not required—the book covers
+these concepts from the ground up, starting with resource estimation, data preparation, and
+hardware fundamentals.
+What this book covers
+Chapter 1, Introduction to Modern Distributed AI, introduces resource estimation, data
+preparation, and your first distributed training example with PyTorch.
+Chapter 2, GPU Hardware, Networking, and Parallelism Strategies, covers GPU architecture, high-
+speed interconnects, and the parallelism strategies used throughout the rest of the book.

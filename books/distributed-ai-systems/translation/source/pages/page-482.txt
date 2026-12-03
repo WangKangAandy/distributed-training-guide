@@ -1,0 +1,36 @@
+async def check_rate_limit(self, client_id: str) -> bool:
+"""Return True if request is allowed, False if rate limited."""
+pass
+def get_remaining_requests(self, client_id: str) -> int:
+"""Return number of remaining requests for client."""
+pass
+Use token bucket algorithm for rate limiting
+Track requests per client (identified by API key or IP)
+Support burst capacity for handling traffic spikes
+Return appropriate headers (X‑RateLimit‑Remaining, X‑RateLimit‑Reset)
+Clean up stale client entries to prevent memory leaks
+Test your implementation:
+import asyncio
+import time
+limiter = RateLimiter(requests_per_minute=10, burst_size=5)
+async def test_rate_limiting():
+    client_id = "test-client-123"
+# Should allow burst of requests
+for i in range(5):
+        allowed = await limiter.check_rate_limit(client_id)
+        remaining = limiter.get_remaining_requests(client_id)
+print(f"Request {i+1}: allowed={allowed}, remaining={remaining}")
+# Should start rate limiting
+for i in range(10):
+        allowed = await limiter.check_rate_limit(client_id)
+if not allowed:
+print(f"Rate limited after {i+5} requests")
+break
+asyncio.run(test_rate_limiting())
+• 
+• 
+• 
+• 
+• 
+445
+Production LLM Serving Stack

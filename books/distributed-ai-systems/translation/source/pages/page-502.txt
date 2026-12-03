@@ -1,0 +1,36 @@
+The tool uses traffic scenarios to define request distributions. D(100,100) sends deterministic
+requests with exactly 100 input and 100 output tokens—useful for controlled comparisons.
+D(512,512) tests longer contexts. For realistic benchmarking, you'll want to test a matrix of
+scenarios: low concurrency with short context establishes baseline latency without batching
+effects; high concurrency with short context reveals how well your system batches requests;
+any concurrency with long context exposes memory pressure and KV cache behavior. When
+latency increases non-linearly as context length grows, you've found a memory bandwidth
+bottleneck.
+Installation is straightforward:
+pip install genai-bench
+See code/genai_bench_example.py for complete examples of running genai-bench
+programmatically, including single benchmarks, test matrices, and result analysis.
+Custom inference benchmarks
+For scenarios where genai-bench 
+idx_3c0c0373doesn't fit—custom models, non-standard APIs, or metrics
+specific to your application—building a custom benchmark provides the control you need. The
+key is measuring what matters for your use case while following the same rigorous
+methodology: warmup, multiple iterations, proper synchronization, and statistical reporting.
+Custom benchmarks are particularly valuable for CI/CD integration. You can define
+performance gates that fail builds when latency regresses or track metrics over time to catch
+gradual degradation before it affects users.
+Cold start vs warm performance
+The first request after loading a model behaves 
+idx_9246ae2dvery differently from subsequent requests.
+CUDA kernels must be JIT-compiled, memory must be allocated, and caches must be
+populated. Cold-start latency is often 3–5× warm decode for small models (1–3B), roughly 16×
+for mid-size LLMs where kernel compilation and cache fill dominate, and 50× or more for 70B+
+checkpoints that take minutes to load from disk.
+This matters enormously for autoscaling. If cold starts take 30 seconds but warm requests
+complete in 100 milliseconds, aggressive scale-down policies create a trap: you save money by
+terminating idle instances, but when traffic returns, users experience 30-second delays while
+new instances warm up. The solution is benchmarking both cold and warm performance, then
+using that data to configure autoscaler minimum instances. Keep enough warm instances
+running to handle baseline traffic without triggering cold starts.
+465
+Distributed Benchmarking and Performance Optimization

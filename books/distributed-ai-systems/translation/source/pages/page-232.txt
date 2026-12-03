@@ -1,0 +1,36 @@
+Sharded parameters are copied to the GPU before each all-gather; gradients and the optimizer
+step run on the CPU. This adds significant overhead but can be necessary for very large models.
+The actual slowdown depends on PCIe generation (3.0 vs 4.0 vs 5.0), CPU memory bandwidth,
+NUMA topology, and optimizer state size—empirically 20-50% is common, but your mileage
+will vary. If CPU RAM is also exhausted, NVMe offload is a DeepSpeed ZeRO-Infinity feature
+(Chapter 5), not something FSDP2 provides natively.
+When to use offloading
+CPU offloading idx_125d67d3 should come late in your optimization sequence. If you've already enabled full-
+shard and activation checkpointing, reduced batch size and sequence length as much as you
+can, and you're still hitting OOM, then offloading makes sense. For most models, full-shard
+plus activation checkpointing is enough without touching offloading.
+Performance optimization
+Once you have FSDP working, you'll want to optimize performance. The main bottlenecks are
+communication (all-gather/reduce-scatter) and activation memory. Let's look at how to profile
+and optimize.
+Profiling FSDP training
+Use PyTorch's profiler to 
+idx_2a4368cbunderstand where time is spent. A complete runnable example is in 
+code/fsdp2_profile.py:
+torchrun --nproc_per_node=2 code/fsdp2_profile.py
+The key pattern is wrapping your training loop with profile() and using record_function()
+to label different phases:
+from torch.profiler import profile, record_function, ProfilerActivity
+rank = dist.get_rank()
+with profile(
+    activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
+    record_shapes=True,
+    profile_memory=True,
+) as prof:
+for i in range(num_iterations):
+with record_function("forward"):
+            output = model(data)
+            loss = criterion(output, target)
+with record_function("backward"):
+195
+Scaling with Fully Sharded Data Parallel (FSDP)

@@ -1,0 +1,49 @@
+B - Find throughput saturation point
+B - Use synchronization barriers for accurate timing
+B - Both measure time between consecutive tokens
+B - Statistically significant accuracy degradation
+B - P95/P99 for SLA compliance
+C - efficiency = throughput_N / (throughput_1 × N)
+B - GPU interconnect topology
+B - Statistical significance and reproducibility
+Short Answer Guidelines:
+More GPUs means more gradient synchronization across more nodes, increasing
+AllReduce communication volume and potentially crossing slower interconnects (PCIe
+vs NVLink).
+High P99/P50 ratio (10x) indicates tail latency issues - most requests are fast but some
+experience significant delays, possibly due to garbage collection, resource contention,
+or cold cache effects.
+Gradient accumulation (fewer sync points), gradient compression (reduced data
+volume), overlapping communication with computation, using faster interconnects.
+Different quantization implementations, kernel optimizations, and numerical
+precision handling can cause slight accuracy variations even with identical weights.
+Samples/second measures complete training examples processed; tokens/second
+measures individual token generation rate, which varies with sequence length and
+batching.
+Expected learning outcomes
+After completing these exercises, you should be able to:
+Understand key benchmarking concepts and their practical implications
+Interpret benchmark metrics correctly (TTFT, ITL, TPS, scaling efficiency)
+Identify common pitfalls in distributed system benchmarking
+Analyze profiling output to diagnose performance bottlenecks
+Apply statistical thinking to benchmark results
+7. 
+8. 
+9. 
+10. 
+11. 
+12. 
+13. 
+14. 
+1. 
+2. 
+3. 
+4. 
+5. 
+• 
+• 
+• 
+• 
+• 
+Chapter 10
+472

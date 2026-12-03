@@ -1,0 +1,41 @@
+Perfect 
+idx_3d3de4eescaling gives you 1.0 (100%). In practice, you'll see 0.7-0.9 for well-optimized clusters. If
+scaling drops below 0.5, you have a communication bottleneck.
+GPU utilization is 
+idx_d3a1663asimpler—it's the percentage of time GPUs spend computing vs. waiting.
+You can check it with:
+nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader
+High utilization (90%+) is good, but it doesn't tell you if you're using the right kernels or if
+communication is blocking computation. MFU is more informative.
+Communication efficiency measures
+idx_c87a9750 how well you're using network bandwidth:
+Communication efficiency = Actual bandwidth / Theoretical bandwidth
+For InfiniBand HDR (200 Gb/s), you might achieve 180 Gb/s actual bandwidth, giving 90%
+efficiency. If efficiency is low, you might have topology issues, packet loss, or suboptimal
+communication patterns.
+Throughput (samples per second or tokens per second) is what you care about for training
+speed. There are two ways to 
+idx_a5d4b25bmeasure it:
+Cluster throughput (total
+idx_97b5cc69 tokens processed per second across all GPUs):
+Throughput_cluster = (Global batch size × Sequence length) / Total training time
+Per-GPU throughput (tokens
+idx_82a5611d per second per GPU):
+Throughput_per_GPU = (Global batch size × Sequence length) / (Total training time 
+× GPU count)
+Higher throughput is better, but you need to balance it with convergence—larger batches
+might train faster per iteration but need more iterations to converge.
+Resource utilization breaks
+idx_d46e92a8 down where time is spent:
+GPU compute time: Actual matrix multiplications
+Memory transfer time: Moving data between CPU and GPU, or between GPUs
+Communication time: Gradient synchronization, AllReduce operations
+Idle time: Waiting for data, synchronization, or other bottlenecks
+A well-optimized cluster spends 70-80% of time in compute, 10-20% in communication, and
+minimal time idle.
+• 
+• 
+• 
+• 
+Chapter 2
+62

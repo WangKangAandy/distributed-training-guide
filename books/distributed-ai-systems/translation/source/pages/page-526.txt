@@ -1,0 +1,48 @@
+Workload distribution
+Enterprise workload distribution 
+idx_48b50fe3shows no single dominant category:
+Workload type
+Share
+Inference at scale
+34.6%
+Foundation model training
+24.9%
+Domain-specific training
+23.3%
+Fine-tuning
+17.2%
+This diversity means that infrastructure must be flexible—optimized for one workload type, it
+won't serve the full range of needs.
+Organizations are adopting hybrid strategies:
+Public cloud: Handles elastic and variable workloads where demand is unpredictable
+On-premises: Serves high-volume production inference where predictable costs
+matter
+Near-edge data centers: Handle latency-sensitive, user-facing AI services
+Resource management
+Dynamic resource allocation is 
+idx_ad29df19essential when workloads vary. The AdaptiveGPUAllocator in 
+code/resource_management.py estimates GPU requirements based on:
+Model size (memory requirement)
+Batch size (throughput requirement)
+Job priority (business importance)
+It maintains a queue for jobs that can't be immediately scheduled and processes the queue as
+resources become available.
+Multi-tenant GPU sharing
+MultiTenantGPUScheduler implements
+idx_2c5a8e56 time-sliced GPU sharing:
+Priority-weighted round-robin scheduling
+Fair distribution across tenants
+Queue management for pending work
+Preemption for high-priority jobs
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+489
+The Evolving Landscape of Distributed AI

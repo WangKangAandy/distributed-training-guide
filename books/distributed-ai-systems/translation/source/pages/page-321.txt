@@ -1,0 +1,26 @@
+Time Complexity Analysis:
+With KV cache, the computational complexity changes dramatically:
+Prefill phase: Processes all L2 prompt tokens in parallel. The attention computation
+has complexity O(L2
+2 · D) for the self-attention over the prompt sequence. This is a
+one-time cost.
+Decode phase (per token): 
+Without KV cache: O(Ltotal
+2 · D) per step, where Ltotal = L2 + Lt grows with each
+generated token. For T generated tokens, total complexity is O(T · Ltotal
+2 · D),
+which becomes O(T3 · D) when Lt >> L2.
+With KV cache: Only compute K and V for the new token (shape B × 1 × Dqk),
+then perform attention with cached keys/values. The complexity per step is
+O(Ltotal · D) for the attention computation, where Ltotal is the current sequence
+length. For T generated tokens, total complexity is O(T · Ltotal · D) ≈ O(T2 · D)
+when Lt >> L2.
+The key improvement is reducing the quadratic dependency on sequence length in the decode
+phase to linear, making long-sequence generation feasible. However, this comes at the cost of
+memory: KV cache requires O(Ltotal · D) memory to store all cached Key and Value vectors.
+• 
+• 
+◦ 
+◦ 
+Chapter 6
+284

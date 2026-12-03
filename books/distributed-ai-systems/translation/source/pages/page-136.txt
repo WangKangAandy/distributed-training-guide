@@ -1,0 +1,36 @@
+This displays a connection matrix showing how GPUs connect to each other. Look for:
+NV18, NV12, NV4: NVLink connections (good—high bandwidth)
+PIX or PXB: PCIe connections (slower, but still functional)
+NODE or SYS: Crosses NUMA boundaries (adds latency)
+Example output showing NVLink connectivity:
+        GPU0    GPU1    GPU2    GPU3    GPU4    GPU5    GPU6    GPU7
+GPU0     X      NV18    NV18    NV18    NV18    NV18    NV18    NV18
+GPU1    NV18     X      NV18    NV18    NV18    NV18    NV18    NV18
+All GPUs showing NV18 connections means every GPU can communicate with every other GPU
+at NVLink speeds—ideal for tensor parallelism and other communication-heavy strategies.
+You can also check PCIe generation and width:
+nvidia-smi --query-gpu=name,memory.total,pcie.link.gen.max,pcie.link.width.max --
+format=csv
+This shows PCIe Gen 4/5 and x16 width, which determine CPU-GPU bandwidth (~31-64 GB/s
+per direction).
+Step 3: measure Single-GPU memory bandwidth
+Before testing inter-GPU 
+idx_92ab812acommunication, establish a baseline by measuring single-GPU
+memory bandwidth. This tells you the maximum memory throughput of each GPU:
+python code/bandwidth_test.py
+Expect a few seconds on a modern GPU (200 warmup-style iterations over 64 MB tensors).
+The script measures bandwidth by copying data within GPU memory. Each copy_ reads a and
+writes b, so we count 2× the tensor size per iteration (combined read+write traffic):
+1  |import torch
+2  |import time
+3  |size_mb = 64
+4  |iterations = 200
+5  |nbytes = size_mb * 1024 * 1024
+6  |a = torch.randn(nbytes // 4, device='cuda')
+7  |b = torch.empty_like(a) 
+8  |# Warmup
+• 
+• 
+• 
+99
+GPU Hardware, Networking, and Parallelism Strategies

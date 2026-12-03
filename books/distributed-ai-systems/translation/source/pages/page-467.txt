@@ -1,0 +1,34 @@
+The third entry with inference_server: null acts as a fallback—requests that don't specify
+an engine go to vLLM by default.
+Set up port forwarding and test both engines:
+kubectl port-forward svc/vllm-api-gateway 8080:8000 &
+First, a request without specifying the engine (routes to vLLM by default):
+$ curl http://localhost:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "meta-llama/Llama-3.2-1B-Instruct",
+       "messages": [{"role": "user", "content": "Hello!"}]}'
+{"id":"chatcmpl-9583dfa06c9b9669","object":"chat.completion","created":...,
+"model":"meta-llama/Llama-3.2-1B-Instruct","choices":[{"index":0,"message":{
+"role":"assistant","content":"Hello! How can I assist you today?"...
+"prompt_logprobs":null,"prompt_token_ids":null,"kv_transfer_params":null}
+Now explicitly route to 
+idx_ff0a8e8fSGLang by adding the inference_server field:
+$ curl http://localhost:8080/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "meta-llama/Llama-3.2-1B-Instruct",
+       "inference_server": "sglang",
+       "messages": [{"role": "user", "content": "Hello!"}]}'
+{"id":"e02f545aca204f...3b20","object":"chat.completion","created":...,
+"model":"meta-llama/Llama-3.2-1B-Instruct","choices":[{"index":0,"message":{
+"role":"assistant","content":"Hello! How can I assist you today?"...
+"usage":{"prompt_tokens":37,"total_tokens":47,"completion_tokens":10...}
+The gateway also aggregates the /v1/models endpoint, returning a combined list of all
+available models across all backends. For production deployments, you'll want to add
+authentication (API keys or OAuth tokens), rate limiting (per-client request quotas), and
+observability (request logging, latency metrics, error tracking). The code/k3d/gateway/
+api‑gateway.py includes example middleware for these concerns.
+Kubernetes deployment with llm-d
+In the previous section, we built a local k3d cluster to experiment with vLLM deployments.
+While this approach offers flexibility and a deep understanding of the underlying components,
+Chapter 9
+430

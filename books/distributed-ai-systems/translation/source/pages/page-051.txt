@@ -1,0 +1,34 @@
+for epoch in range(num_epochs):
+    model.train()                         # set to training mode
+for x_batch, y_batch in dataloader:   # iterate over batches
+        optimizer.zero_grad()             # 1. clear gradients
+        y_hat = model(x_batch)            # 2. forward pass
+        loss = criterion(y_hat, y_batch)  # 3. compute loss
+        loss.backward()                   # 4. backward pass
+        optimizer.step()                  # 5. update parameters
+Let's break down what happens in each step and what's stored in memory:
+Step 2 (Forward pass): The model computes predictions y_hat from inputs x_batch. During
+this process, it stores intermediate activations (like h in our earlier example) that will be
+needed for backpropagation. At this point, memory contains: model weights wt, activations,
+and optimizer states (like mt-1 and vt-1 for Adam) from previous iterations.
+Step 4 (Backward pass): loss.backward() computes gradients gt = ∇w L(wt) for all
+parameters. This requires the activations stored during the forward pass. Memory now
+contains: wt, activations (still needed), gradients gt, and optimizer states.
+Step 5 (Optimizer step): optimizer.step() updates parameters from wt to wt+1 using the
+gradients gt and the optimizer's internal state. For Adam, this means using mt-1 and vt-1 along
+with gt to compute the update. After this step, the optimizer states are updated (e.g., mt-1
+becomes mt, vt-1 becomes vt) and stored for the next iteration. Activations can now be freed
+since they're no longer needed.
+Activations, gradients, and optimizer states don't all exist in memory at the same time. During
+the forward pass, only activations are actively used—gradients don't exist yet, and optimizer
+states persist from previous iterations but aren't accessed. During the backward pass,
+activations, and gradients overlap because you need activations to compute gradients. During
+the optimizer step, gradients, and optimizer states overlap as the optimizer uses both to
+update parameters. Activations are typically freed after the backward pass completes, so they
+don't overlap with optimizer states.
+The peak memory idx_6e40a355 usage occurs 
+idx_9fea01b7during the backward pass when both activations and gradients
+are in memory simultaneously. After the backward pass, activations can be freed, so the
+optimizer step only needs gradients and optimizer states.
+Chapter 1
+14

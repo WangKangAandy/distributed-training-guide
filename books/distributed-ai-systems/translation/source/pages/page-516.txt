@@ -1,0 +1,40 @@
+but requires gradient synchronization. The optimal configuration depends on your model
+architecture, hardware topology, and batch size constraints.
+The HierarchicalParallelism class in code/parallelism.py manages the process group
+creation for all three dimensions, ensuring that each GPU knows which groups it belongs to for
+each type of parallelism.
+Sequence parallelism for long contexts
+As context lengths grow, sequence parallelism
+idx_a9049c8f becomes essential. The idea is to split the
+sequence dimension 
+idx_e232c0bdacross GPUs. Each GPU computes attention for its local chunk of the
+sequence, but attention requires seeing the full key and value tensors. This means all-
+gathering K and V from all sequence-parallel ranks.
+SGLang's pipeline parallelism reports strong long-prompt numbers: 3.31× prefill throughput
+on DeepSeek-V3.1, up to 81% TTFT reduction on million-token contexts, and 82.8% scaling
+efficiency. Those techniques address memory and latency; retrieval quality is a separate
+question—many models lose accuracy on long documents well below their advertised context
+limit.
+Ring attention
+We introduced ring attention in 
+idx_94cad53eChapter 5 as part of context parallelism (see Figure 5.6). Here
+we revisit it in
+idx_879a78c1 the context of scaling to million-token sequences.
+Ring attention[9] offers a memory-efficient alternative to standard sequence parallelism.
+Instead of all-gathering the full K and V tensors (which requires O(sequence_length) memory
+per GPU), ring attention passes K and V chunks around a ring of GPUs, computing partial
+attention scores at each step. Each GPU starts with its local Q, K, V chunks. In each round,
+GPUs compute attention between their local Q and the current K, V, then pass K and V to the
+next GPU. After N−1 rounds, every rank has attended over all keys and values.
+This trades 
+idx_f4800b91communication
+idx_9eb3bd7a rounds for memory efficiency—useful when you're memory-
+constrained but have communication bandwidth to spare. At million-token scale, this trade-
+off becomes increasingly attractive: the memory savings from avoiding full K, V all-gathers can
+be the difference between fitting a workload and running out of memory. The RingAttention
+class in code/parallelism.py implements this pattern.
+When things go wrong: fault tolerance
+At 99.9% daily reliability per GPU, a 100,000-GPU cluster should expect on the order of 100
+failures every 24 hours. The probability that every device survives the day is 0.999100,000 ≈
+479
+The Evolving Landscape of Distributed AI

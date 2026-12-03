@@ -1,0 +1,49 @@
+5: AllReduce sums tensors across all ranks
+15: Ring AllReduce moves ~2×(n−1)×size bytes on the network per iteration (NCCL may
+pick tree instead)
+Example output for 2 GPUs with NVLink (numbers vary by hardware and driver):
+AllReduce Benchmark Results
+World size: 2 GPUs
+Tensor size: 100 MB per GPU
+Iterations: 50
+Total time: 0.248 seconds
+Algorithm bandwidth: 40322.58 MB/s (39.38 GB/s)
+Bus bandwidth (ring estimate): 40322.58 MB/s (39.38 GB/s)
+For n = 2, the ring factor 2×(n−1)/n is 1, so algorithm and bus bandwidth coincide. For 4
+GPUs, bus bandwidth is 1.5× algorithm bandwidth under the ring model.
+Expected AllReduce bus bandwidth (message-size dependent; 100 MB is in a reasonable
+range):
+NVLink-connected GPUs: often tens of GB/s up to low hundreds of GB/s
+PCIe-only GPU pairs: often ~10–50 GB/s
+These are idx_c1ab1d66effective collective throughput numbers, not the peak NVLink link specs quoted in
+datasheets (300–900 GB/s per GPU on Ampere–Hopper, up to 1.8 TB/s on Blackwell B200). If
+you see much lower AllReduce bandwidth than the ranges above, check topology with 
+nvidia‑smi topo ‑m. GPUs connected only via PCIe will show significantly lower bandwidth,
+which affects what parallelism strategies are feasible.
+Step 5: analyze results
+Compare your measured bandwidths to theoretical values:
+Metric
+Your System
+Expected Range
+Notes
+Single-GPU HBM
+? GB/s
+H100: 2-3 TB/s A100:
+1.5-2 TB/s
+Lower values
+indicate memory
+bottlenecks
+Inter-GPU AllReduce
+(NVLink)
+? GB/s
+tens–low hundreds
+of GB/s (bus)
+From Step 4:
+message-size
+dependent
+• 
+• 
+• 
+• 
+Chapter 2
+102

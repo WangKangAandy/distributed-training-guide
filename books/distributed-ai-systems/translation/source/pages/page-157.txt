@@ -1,0 +1,27 @@
+        output = model(data)
+        loss = loss_fn(output, target)
+        loss.backward()
+        optimizer.step()
+if rank == 0:
+print(f'Epoch {epoch}, Loss: {loss.item():.4f}')
+    cleanup()
+if __name__ == '__main__':
+    main()
+Launch 
+idx_acb3fcedit with (from the chapter directory or pass the path to the script):
+torchrun --nproc_per_node=4 code/train_ddp_single_mini.py
+This launches 4 processes, one per GPU (assuming you have 4 GPUs). torchrun automatically
+sets RANK, LOCAL_RANK, WORLD_SIZE, MASTER_ADDR, and MASTER_PORT environment variables.
+The sample output is like:
+Epoch 0, Loss: 1.3706
+Epoch 1, Loss: 1.3595
+Epoch 2, Loss: 1.3488
+Epoch 3, Loss: 1.3386
+Epoch 4, Loss: 1.3287
+Epoch 5, Loss: 1.3193
+Epoch 6, Loss: 1.3103
+Epoch 7, Loss: 1.3016
+Epoch 8, Loss: 1.2932
+Epoch 9, Loss: 1.2852
+Chapter 3
+120

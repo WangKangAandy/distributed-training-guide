@@ -1,0 +1,38 @@
+Exercises
+Write a basic SLURM job script
+Create a SLURM job script for distributed PyTorch training with proper resource allocation.
+Requirements:
+Request 2 nodes with 4 GPUs each
+Set appropriate time limit and memory
+Configure environment variables for distributed training
+Handle NCCL initialization
+Add logging and error handling
+Test your implementation:
+#!/bin/bash
+#SBATCH --job-name=ddp-training
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=4
+#SBATCH --gres=gpu:4
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=128G
+#SBATCH --time=04:00:00
+#SBATCH --output=logs/%j.out
+#SBATCH --error=logs/%j.err
+# Your implementation here:
+# 1. Load modules (CUDA, Python, etc.)
+# 2. Set MASTER_ADDR and MASTER_PORT
+# 3. Set NCCL environment variables
+# 4. Launch distributed training with srun
+# Verify your script:
+# sbatch train.slurm
+# squeue -u $USER
+# cat logs/<job_id>.out
+Implement automatic checkpointing with SLURM
+Create a training script that handles SLURM preemption and time limits gracefully.
+• 
+• 
+• 
+• 
+• 
+Chapter 8
+398

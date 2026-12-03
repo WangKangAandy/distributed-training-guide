@@ -1,0 +1,32 @@
+optimizer states across data-parallel ranks. Activation recomputation trades compute for
+memory by recomputing activations during backward instead of storing them.
+--sequence-parallel
+--use-distributed-optimizer
+--recompute-activations        # When memory-constrained
+A few topology guidelines based on communication characteristics: Tensor parallelism and
+expert parallelism are communication-intensive—keep them within the NVLink domain
+(same node). Pipeline parallelism tolerates higher latency—it can span nodes. Context
+parallelism for long sequences works best within a node but can extend across nodes if
+necessary.
+Configuration patterns
+A few patterns 
+idx_4d5e13f1emerge from production training setups. For dense models under 10B
+parameters, tensor parallelism is often unnecessary—layers fit on one GPU, so state sharding
+(FSDP or ZeRO) handles memory while data parallelism handles scaling. For larger dense
+models (70B+), tensor parallelism becomes essential for the large matrix multiplications,
+typically TP=4 or TP=8 within a node. Pipeline parallelism adds another scaling dimension
+when you need more GPUs than fit in a TP group.
+MoE models follow a different pattern. Expert parallelism naturally distributes the experts,
+often replacing tensor parallelism for the expert layers entirely. A Mixtral-style 8x7B model
+might use EP=8 (one expert per GPU) with no tensor parallelism, plus pipeline parallelism for
+depth.
+Context parallelism appears when sequence length drives memory usage. For 8K+ token
+sequences, CP=2 or CP=4 can halve or quarter activation memory without the complexity of
+full model parallelism.
+Choosing the right strategy
+With so many parallelism techniques 
+idx_4b173ed0available, how do you decide which to use? The answer
+depends on your specific constraints: model size, layer size, sequence length, available
+hardware, and whether you're training a dense or MoE model.
+Chapter 5
+252

@@ -1,0 +1,37 @@
+export MASTER_PORT=${MASTER_PORT:-6000}
+export WORLD_SIZE=$SLURM_NTASKS
+export NCCL_DEBUG=WARN
+export NCCL_SOCKET_IFNAME=^docker,lo
+export NCCL_IB_DISABLE=0
+export CUDA_DEVICE_MAX_CONNECTIONS=1
+export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
+# Model and training configuration
+NUM_LAYERS=32; HIDDEN_SIZE=4096; NUM_ATTENTION_HEADS=32
+TP_SIZE=1; CP_SIZE=1; PP_SIZE=1
+MICRO_BATCH_SIZE=1; GLOBAL_BATCH_SIZE=128
+srun --chdir="$SCRIPT_DIR" --label \
+    bash -c "
+        source ~/miniconda3/etc/profile.d/conda.sh
+        conda activate research
+        export CUDA_VISIBLE_DEVICES=\$SLURM_LOCALID
+        export LOCAL_RANK=\$SLURM_LOCALID
+        export RANK=\$SLURM_PROCID
+        torchrun --nproc_per_node=1 --nnodes=\$SLURM_JOB_NUM_NODES \\
+            --node_rank=\$SLURM_NODEID --master_addr=\"$MASTER_ADDR\" \\
+            --master_port=\"$MASTER_PORT\" \"$PRETRAIN_SCRIPT\" \\
+            --use-mcore-models --num-layers $NUM_LAYERS \\
+            --hidden-size $HIDDEN_SIZE --num-attention-heads $NUM_ATTENTION_HEADS 
+\\
+            --tensor-model-parallel-size $TP_SIZE --pipeline-model-parallel-size 
+$PP_SIZE \\
+            --micro-batch-size $MICRO_BATCH_SIZE --global-batch-size 
+$GLOBAL_BATCH_SIZE \\
+            --bf16 --mock-data --tokenizer-type NullTokenizer --vocab-size 128256
+    "
+The script idx_f21c9aadstructure follows the same pattern as DeepSpeed: set job-level environment 
+idx_5ed48b92variables, then use srun to launch a bash subshell that sets per-process variables and invokes 
+torchrun. The model configuration variables (NUM_LAYERS, HIDDEN_SIZE, etc.) define an 8B
+parameter GPT model, while the parallelism variables (TP_SIZE, PP_SIZE, CP_SIZE) control
+how the model is distributed—adjust these based on your hardware and model size. The
+385
+Running Distributed Training with SLURM

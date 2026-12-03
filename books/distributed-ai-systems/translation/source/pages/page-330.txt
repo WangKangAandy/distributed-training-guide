@@ -1,0 +1,33 @@
+executor for multi-GPU inference on a single node, and a Ray-based executor for distributed
+inference across multiple nodes. The executor broadcasts commands to all workers and
+collects their results.
+Workers are the compute units, each 
+idx_a921959bassociated with one GPU (or other accelerator). A worker
+holds a shard of the model weights, manages its local KV cache, and executes the actual
+forward passes. In tensor-parallel configurations, workers coordinate through NCCL to
+perform collective operations like all-reduce. Each worker runs the same model code but
+operates on different data or model shards depending on the parallelism strategy.
+This architecture 
+idx_8bd9418fenables vLLM to scale from a single GPU to hundreds of GPUs across multiple
+nodes while maintaining the same programming model.
+Overview of parallelism strategies in vLLM
+Figure 6.11: Parallelism strategies in vLLM
+vLLM provides three fundamental parallelism strategies for distributing computation and
+memory across multiple GPUs. Tensor Parallelism (TP) shards 
+idx_063ece6dindividual layers across
+multiple GPUs within a node, with each GPU processing a portion 
+idx_8ed51211of each layer and results
+synchronized through collective communication. Data Parallelism (DP) creates multiple
+complete replicas of the model, each processing different requests independently to increase
+throughput. Pipeline Parallelism (PP) splits 
+idx_1f32877fthe model's layers across multiple GPUs or
+nodes, with data flowing through stages sequentially like an assembly line.
+Additionally, vLLM provides Expert Parallelism (EP) as a
+idx_281943b0 special modifier flag for Mixture-of-
+Experts (MoE) models. EP is not a standalone strategy—it modifies how MoE layers are
+distributed and must be combined with TP or DP. The ‑‑enable‑expert‑parallel flag
+changes communication patterns and expert distribution for MoE models.
+The following sections explore each strategy in detail, then discuss how they can be combined
+for optimal performance.
+293
+Distributed Inference and vLLM

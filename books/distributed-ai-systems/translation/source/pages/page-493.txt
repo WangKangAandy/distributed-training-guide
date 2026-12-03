@@ -1,0 +1,40 @@
+you're not getting 16x the throughput. Understanding this breakdown is the first step toward
+optimization: if communication dominates, you might benefit from gradient compression,
+larger batch sizes to amortize sync costs, or overlapping communication with computation.
+PyTorch profiler
+PyTorch's built-in profiler is your first tool for understanding training performance. It captures
+CPU and CUDA operations, memory allocations, and can export traces for visualization.
+Basic Usage:
+The PyTorch profileridx_c4ad0e14 captures both CPU and CUDA operations, giving you a complete picture of
+where time is spent. The key is labeling your code regions with record_function so you can
+identify bottlenecks by phase. Key configuration options include:
+activities: Specify CPU and CUDA to capture both host and device operations
+record_shapes: Records tensor shapes, useful for understanding memory patterns
+profile_memory: Tracks memory allocations and deallocations
+with_stack: Captures Python call stacks for deeper debugging
+The output table shows operations
+idx_daaf677a sorted by total CUDA time. Look for operations consuming
+disproportionate time—these are your optimization targets. The exported trace.json can be
+viewed in chrome://tracing for detailed timeline analysis.
+Advanced Profiling with Schedule:
+For multi-iteration analysis, use a profiling schedule that handles warmup automatically. The
+schedule parameters control the profiling lifecycle: wait skips cold start iterations, warmup runs
+iterations without recording, active profiles the specified number of iterations, and repeat
+cycles through this pattern multiple times. The tensorboard_trace_handler automatically
+saves traces for visualization with TensorBoard.
+See code/pytorch_profiler.py for complete implementations of both basic and scheduled
+profiling.
+NVIDIA Nsight Systems
+For deeper analysis—especially of 
+idx_a4353a09CUDA kernels and NCCL communication—NVIDIA Nsight
+Systems provides system-level profiling that PyTorch's profiler can't match.
+Command Line Usage:
+# Profile training script
+nsys profile --trace=cuda,nvtx,osrt \
+    --output=training_profile.nsys-rep \
+• 
+• 
+• 
+• 
+Chapter 10
+456

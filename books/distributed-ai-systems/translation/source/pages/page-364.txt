@@ -1,0 +1,23 @@
+Figure 7.3: RadixAttention prefix sharing
+Figure 7.3 illustrates how RadixAttention shares KV cache across requests. Suppose three
+requests arrive with a common system prompt: "You are helpful. What is Python?", "You are
+helpful. Explain ML.", and "You are helpful. Write code." The radix tree stores the shared prefix
+"You are helpful. " once (green node), while each request's unique suffix is stored separately
+(yellow nodes).
+The KV cache for "You are helpful. " is computed once and shared by all three requests. Each
+unique suffix is computed separately. The savings compound as more requests share the same
+prefix.
+The performance benefits are substantial—but conditional on workload characteristics. For
+workloads with long shared prefixes (system prompts, few-shot examples, multi-turn
+conversations), RadixAttention can reduce prefill computation by up to 90%. For workloads
+without prefix sharing (unique prompts, single-turn interactions), the benefit is minimal.
+Memory efficiency improves because shared prefixes are stored once rather than per request.
+Latency drops 2-3x for requests that hit the cache. And throughput increases because reduced
+per-request memory enables larger batch sizes.
+SGLang's scheduler
+idx_15d91b58 is aware of the radix cache and uses it to optimize batch formation. When 
+idx_ae972ba5selecting the next batch to run, the scheduler sorts requests by their longest matching prefix
+length and prioritizes requests with longer shared prefixes. This maximizes cache hit rates and
+GPU utilization.
+327
+Cross-Request Optimization with SGLang

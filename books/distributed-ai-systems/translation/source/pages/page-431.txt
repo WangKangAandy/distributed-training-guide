@@ -1,0 +1,35 @@
+When using FSDP, leverage torch.distributed.checkpoint for efficient distributed saves
+that don't require gathering the full model to a single rank. For DeepSpeed and Megatron-LM,
+use their built-in checkpointing mechanisms, which handle sharded state correctly.
+Most importantly, always test your resume logic before starting a long run. Submit a short job,
+let it checkpoint, cancel it, and verify that resuming produces the same training dynamics.
+Discovering a bug in your checkpoint loading after losing a week of training is painful.
+Handling failures
+At scale, failures are inevitable. Nodes crash, network connections drop, and jobs get
+preempted. Design your training pipeline with
+idx_9e027ead this in mind.
+Implement health checks that detect hung processes—a common failure mode where one rank
+crashes but others wait indefinitely at a collective operation. PyTorch's init_process_group
+accepts a timeout parameter; set it to something reasonable (e.g., 30 minutes) so hung jobs
+eventually fail rather than consuming resources indefinitely.
+Ensure your data loading is robust to transient filesystem issues. Shared filesystems under
+heavy load can occasionally return errors; wrapping data loading in retry logic with
+exponential backoff prevents these transient issues from killing your job.
+Finally, consider implementing automatic job resubmission for preemptible queues. Many
+clusters offer lower-priority queues with shorter wait times but the possibility of preemption.
+A wrapper script that detects preemption and resubmits the job (with 
+‑‑dependency=singleton to prevent duplicates) can dramatically improve your effective
+throughput on busy clusters.
+Troubleshooting common issues
+Even with careful setup, things can go wrong. This section covers the most common issues
+you'll encounter and how to diagnose them.
+Nodes not available
+Sometimes your 
+idx_78b0b649job sits in the queue with status PD (pending) longer than expected. The first
+step is checking whether the nodes you're requesting are actually available:
+sinfo -N -l
+This shows each node's state. Common states include idle (available), alloc (in use), down
+(unavailable), and drain (administratively disabled). If nodes are down or drained, you'll need
+to wait for them to come back or adjust your job to use different nodes.
+Chapter 8
+394

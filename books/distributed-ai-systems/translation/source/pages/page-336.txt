@@ -1,0 +1,37 @@
+Figure 6.12 illustrates this problem. Time flows left to right, and each row represents a GPU in
+the pipeline. The colored blocks show when each GPU is actively processing a batch—GPU 0
+(first stage) processes first, then passes data to GPU 1, which processes and passes to GPU 2.
+The white gaps between colored blocks are "pipeline bubbles": periods when a GPU sits idle
+because it's waiting for data from the previous stage or waiting for the next batch to arrive. In a
+3-stage pipeline processing a single batch, each GPU is idle 2/3 of the time. With expensive
+hardware like H100s costing thousands of dollars per hour, this idle time translates directly to
+wasted money.
+vLLM addresses this with request groups (also called virtual engines). Instead of processing
+one batch at a time, the system maintains multiple independent request streams. While GPU 2
+is processing Group 1, GPU 1 can be processing Group 2, and GPU 0 can be processing Group 3.
+The pipeline stays full, and all GPUs stay busy.
+The trade-off is that KV cache must be split among request groups. With 4 pipeline stages, each
+group gets roughly 1/4 of the total KV cache capacity. This limits the maximum batch size per
+group, which can reduce efficiency for memory-bound decode operations that benefit from
+larger batches.
+Chunked prefill for smoother pipelines
+Another source of pipeline bubbles is the mismatch between prefill and decode. Prefill
+processes many tokens in parallel and is compute-intensive; decode processes one token at a
+time and is memory-bound. A long prefill can take 10x longer than a decode step, creating
+bubbles as faster decode operations wait for slower prefills.
+Chunked prefill solves
+idx_796c509f this by breaking long prefills into smaller chunks that interleave with
+decode operations. Instead of processing a 4096-token prompt all at once, the system might
+process 512 tokens per iteration, spreading the prefill cost across multiple steps. This smooths
+out the pipeline and prevents any single long prefill from blocking other requests.
+Chunked prefill is enabled by default in vLLM v1, but the chunk size may need tuning for your
+workload. Too large, and you get bubbles; too small, and you add overhead from the extra
+iterations. Profile your specific prefill-to-decode ratio to find the sweet spot.
+Expert Parallelism (EP): A modifier flag for MoE
+models
+Mixture-of-Experts (MoE) models like Mixtral, DeepSeek, and Phi-MoE present a unique
+parallelism challenge. Unlike dense idx_0e80e6d4models where every parameter is used for every token,
+MoE models route each token to only a subset of "experts"—typically 2 out of 8, 16, or even 256
+total experts. This sparse activation pattern means the model has many more parameters than
+299
+Distributed Inference and vLLM

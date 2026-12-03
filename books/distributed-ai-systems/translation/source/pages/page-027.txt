@@ -1,0 +1,50 @@
+Load balancing • 412
+Canary deployments and A/B testing • 413
+Operations: observability, reliability, and cost
+....................................................
+ 414
+Observability • 415
+Reliability and fault tolerance • 415
+Cost optimization • 416
+Deploying LLM serving on kubernetes
+...............................................................
+ 416
+Local development with k3d • 419
+Deploying vLLM on k3d • 421
+Cleanup • 424
+Multi-Model and Multi-Engine serving • 424
+Multi-Model routing • 424
+Multi-Engine routing • 427
+Kubernetes deployment with llm-d
+..................................................................
+ 430
+What is llm-d? • 431
+Key features • 431
+Deployment architecture • 433
+Getting started with llm-d • 434
+Well-Lit paths • 435
+Monitoring and observability • 436
+Choosing Your Path • 436
+Multi-Model serving • 436
+Comparing k3d and llm-d approaches • 440
+Summary
+..........................................................................................................
+ 441
+Code summary
+..................................................................................................
+ 441
+Useful links
+......................................................................................................
+ 442
+References
+........................................................................................................
+ 442
+Exercises
+..........................................................................................................
+ 443
+Build an API gateway with model routing • 443
+Implement rate limiting middleware • 444
+Implement canary deployment with automated rollback • 446
+Add distributed tracing with OpenTelemetry • 447
+Table of Contents
+xxvi

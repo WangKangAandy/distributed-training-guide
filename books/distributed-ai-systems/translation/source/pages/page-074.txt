@@ -1,0 +1,29 @@
+algorithms like ring AllReduce or tree AllReduce, which minimize communication steps and
+bandwidth usage. The ring algorithm, for example, requires only (world_size - 1)
+communication steps, compared to 2 × (world_size - 1) steps for the Reduce+Broadcast
+sequence.
+# Each rank has different input
+tensor = torch.tensor([rank + 1, rank + 2, rank + 3], device=device)
+# After all_reduce with SUM, all ranks have the same result
+dist.all_reduce(tensor, op=dist.ReduceOp.SUM)
+# Result: [sum(1..world_size), sum(2..world_size+1), sum(3..world_size+2)]
+Run the demo:
+OMP_NUM_THREADS=1 torchrun --nproc_per_node=2 code/collective-operation/
+demo_allreduce.py
+The idx_a2b80140 communication cost of AllReduce scales with both data size and world size, but optimized
+idx_d9691079
+implementations like NCCL's ring AllReduce achieve near-linear scaling efficiency. For large
+models with millions of parameters, AllReduce can become a bottleneck, which is why
+techniques like gradient compression, bucketing, and overlapping communication with
+computation are crucial for performance.
+AllGather
+Figure 1.14: AllGather Operation: Gathering Data from All Ranks
+As illustrated in Figure 1.14, AllGather 
+idx_8f0166e2collects data from all ranks and distributes the
+concatenated result to every rank. Each rank contributes N values, and every rank receives
+world_size × N values. The output is ordered by rank
+idx_0cce86b0 index, with rank 0's data first, followed by
+rank 1's data, and so on. This is an all-to-all communication pattern where every rank both
+sends and receives data from all other ranks.
+37
+Introduction to Modern Distributed AI

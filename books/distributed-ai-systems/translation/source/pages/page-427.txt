@@ -1,0 +1,29 @@
+Job monitoring
+The most basic 
+idx_6bb32f6dmonitoring starts 
+idx_03555d97with squeue, which shows the state of jobs in the queue.
+Wrapping it with watch gives you a live dashboard:
+# Watch job queue, refreshing every second
+watch -n 1 squeue -u $USER
+# Get detailed information about a specific job
+scontrol show job <job_id>
+# Watch a specific job's state changes
+watch -n 1 scontrol show job <job_id>
+The scontrol show job output includes useful details like the allocated nodes, start time,
+time limit, and current state. For running jobs, you can check GPU utilization across all
+allocated nodes:
+# Check GPU usage across all nodes in your allocation
+srun -N 2 nvidia-smi
+# For a running batch job, attach to its step instead of SSH
+srun --jobid=<job_id> nvidia-smi
+To monitor job output in real-time, use tail ‑f on the output file. By default, SLURM writes
+output to slurm‑<job_id>.out in the submission directory:
+tail -f slurm-<job_id>.out
+For long-running jobs, the sacct command provides historical information, including resource
+usage:
+# Show completed jobs with resource usage
+sacct -j <job_id> --format=JobID,JobName,Elapsed,MaxRSS,MaxVMSize,State
+# Show all your recent jobs
+sacct -u $USER --starttime=2024-01-01
+Chapter 8
+390

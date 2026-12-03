@@ -1,0 +1,35 @@
+Notation
+We use the following notation throughout this section:
+B: batch size
+L1: length of an attending sequence (query);
+l1: index of a position in this sequence
+L2: length of a being attended sequence (key/value);
+l2: index of a position in this sequence
+D: model hidden size (dimension of hidden states/tokens)
+H: number of attention heads
+Dqk: dimension of a query/key vector
+Dv: dimension of a value vector, and D = Dv × H
+L: notation used when L1 = L2
+Text generation process: prefill and decode
+Figure 6.2: Input shape
+Figure 6.2 illustrates the
+idx_077a478a input tensor structure. When serving generation requests, we typically
+batch multiple prompts for higher throughput. The input has shape B × L2 × D, where B is the
+batch size, L2 is the prompt length (number of tokens), and D is the hidden dimension (e.g.,
+4096 for LLaMA-7B). Each token is represented as a D-dimensional embedding vector, and the
+entire prompt becomes a matrix that flows through the transformer layers.
+Text generation occurs in two distinct phases, each with fundamentally different
+computational characteristics. Understanding these phases is essential for optimizing
+inference performance.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+279
+Distributed Inference and vLLM

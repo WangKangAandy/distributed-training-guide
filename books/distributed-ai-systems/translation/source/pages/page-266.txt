@@ -1,0 +1,41 @@
+model's parameters, gradients, and optimizer states across GPUs so that no single device needs
+to hold everything. When you need to compute a layer, you all-gather its parameters from the
+other GPUs, perform the forward and backward passes, and then discard the gathered
+parameters. The key assumption here is that once you have the parameters in hand, the
+computation itself fits comfortably on one GPU.
+This assumption holds remarkably well for models up to tens of billions of parameters. A 7B
+model's largest layer might have a weight matrix of shape 4096×16384—about 270 million
+parameters, or roughly 500MB in FP16. That's well within what a modern GPU can handle in a
+single matrix multiplication.
+But what happens when models grow to hundreds of billions of parameters? Consider a
+hypothetical 175B model where the hidden dimension is 12,288 and the MLP intermediate
+dimension is 49,152. A single weight matrix in the MLP could be 12,288×49,152—over 600
+million parameters, requiring 1.2GB just for that one matrix. The activations scale similarly. At
+some point, even with perfect state sharding, the computation of a single layer becomes too
+large: the matrix multiplication itself exceeds what one GPU can efficiently execute or the
+intermediate activations overflow GPU memory.
+This is where state 
+idx_2f418b31sharding reaches its limit. You can shard the storage as
+idx_c4f1ecfe finely as you want,
+but if the computation itself doesn't fit, no amount of clever memory management will help.
+Megatron addresses precisely this failure mode by taking the next logical step: instead of just
+sharding where the model lives, it shards how the model computes.
+Tensor Parallelism: sharding the layer
+Megatron's core contribution is Tensor Parallelism (TP)—a technique that splits individual
+matrix operations across multiple GPUs. Theidx_dd21d46a key insight is elegant: matrix multiplication is
+inherently parallelizable along certain dimensions, and we can exploit this to distribute both
+the computation 
+idx_3eb7096fand the memory footprint.
+Consider a simple linear layer Y = XW where X is the input and W is a weight matrix. If W has
+shape d × 4d (typical for an MLP's first projection), we can split it column-wise into two halves:
+W = [W0 | W1]. Now GPU 0 holds W0 and GPU 1 holds W1. Given the same input X on both
+GPUs, each computes its portion: Y0 = XW0 and Y1 = XW1. The full 
+idx_39e92daeoutput is simply Y = [Y0 | Y1]
+—no communication needed, just a logical concatenation. This is called column-parallel
+linear.
+But what about the next layer? It expects a full input, not a split one. Here's 
+idx_897db364where row-
+parallel linear comes in. If the weight matrix of the second layer is split row-wise as W' =
+[W'0; W'1] (stacked vertically), then each GPU can compute a partial result using its local
+229
+Beyond State Sharding with DeepSpeed and Megatron

@@ -1,0 +1,42 @@
+        transformer_auto_wrap_policy,
+        min_num_params=1e6
+    )
+)
+# Verify wrapping
+def count_fsdp_units(module, depth=0):
+    count = 1 if isinstance(module, FSDP) else 0
+for child in module.children():
+        count += count_fsdp_units(child, depth + 1)
+return count
+print(f"Number of FSDP units: {count_fsdp_units(fsdp_model)}")
+Implement mixed precision with FSDP
+Configure and benchmark FSDP with different mixed precision policies.
+Requirements:
+Test three precision configurations: 
+Full FP32 (baseline)
+BF16 compute with FP32 parameters
+BF16 compute with BF16 parameters and gradients
+Measure: 
+Memory savings vs FP32
+Training loss convergence
+Throughput improvement
+Handle gradient scaling for FP16 (if applicable)
+Test your implementation:
+from torch.distributed.fsdp import MixedPrecision
+import torch
+# Define precision policies
+fp32_policy = MixedPrecision()
+bf16_compute_policy = MixedPrecision(
+    param_dtype=torch.float32,
+    reduce_dtype=torch.float32,
+• 
+◦ 
+◦ 
+◦ 
+• 
+◦ 
+◦ 
+◦ 
+• 
+213
+Scaling with Fully Sharded Data Parallel (FSDP)

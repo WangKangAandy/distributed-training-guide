@@ -1,0 +1,40 @@
+compute resources, while load-aware balancing distributes work based on each instance's
+current capacity rather than just counting connections.
+Prefill/Decode Disaggregation. Perhaps 
+idx_99eed4eathe most innovative feature of llm-d is its support for
+disaggregated inference. In traditional LLM serving, a single GPU handles both the prefill
+phase (processing the input prompt) and the decode phase (generating output tokens one by
+one). These phases have very different computational profiles: prefill is compute-bound and
+parallelizable, while decode is memory-bandwidth-bound and sequential. By separating them
+onto different server pools, llm-d can optimize each independently. Prefill servers can use
+larger batch sizes and higher GPU utilization, while decode servers can be tuned for low
+latency. The challenge is transferring the KV cache between them—this is where NIXL shines,
+using RDMA to move gigabytes of cache data in milliseconds. A sidecar container coordinates
+these transfers, ensuring decode servers receive the KV cache exactly when they need it.
+Disaggregated Prefix Caching. Building 
+idx_421fc2c8on vLLM's KVConnector abstraction, llm-d
+implements a sophisticated caching hierarchy. Independent caching (sometimes called N/S for
+North/South) offloads KV cache to local memory and NVMe storage, allowing a single instance
+to serve more concurrent requests than its GPU memory would normally allow. Shared caching
+(E/W for East/West) enables KV cache transfer between instances, so if one server has
+computed the cache for a common system prompt, others can retrieve it rather than
+recomputing. For the most demanding deployments, global indexing provides a cluster-wide
+view of cached prefixes, enabling optimal routing decisions at the cost of additional
+coordination overhead.
+Variant Autoscaling. Traditional
+idx_13d6c47c Kubernetes autoscaling (HPA) scales based on CPU or
+memory utilization, but LLM workloads need smarter scaling. llm-d's variant autoscaler
+measures the actual capacity of each model server instance—how many tokens per second it
+can generate given current memory pressure. It then analyzes recent traffic patterns: the mix of
+request sizes, quality-of-service requirements, and arrival rates. Based on this analysis, it
+calculates the optimal mix of prefill servers, decode servers, and instances reserved for latency-
+tolerant batch requests. This enables true SLO-level efficiency, scaling up before latency
+degrades rather than after.
+Hardware Support: One of llm-d's strengths is its broad hardware compatibility. The project
+directly tests and validates deployments on NVIDIA GPUs (A100, L4, and newer), AMD GPUs
+(MI250 and newer), Google TPUs (v5e and newer), and Intel Data 
+idx_5bd36e13Center GPU Max series
+(Ponte Vecchio). This multi-vendor support is increasingly important as organizations seek to
+avoid lock-in and optimize costs across different cloud providers.
+Chapter 9
+432

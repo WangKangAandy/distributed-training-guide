@@ -1,0 +1,54 @@
+Deploy multi-model serving on k3d • 449
+Expected learning outcomes • 450
+Chapter 10: Distributed Benchmarking and Performance
+Optimization
+451
+The performance gap in distributed systems
+......................................................
+ 451
+Why benchmarking matters
+.............................................................................
+ 452
+Benchmarking fundamentals
+............................................................................
+ 453
+Understanding percentile latencies • 453
+Efficiency metrics • 453
+Benchmarking methodology • 454
+Training benchmarking
+....................................................................................
+ 454
+Key training metrics • 455
+PyTorch profiler • 456
+NVIDIA Nsight Systems • 456
+Custom training benchmark • 457
+Measuring scaling efficiency • 458
+Validating distributed training accuracy • 458
+Network and communication profiling • 459
+Scaling bottleneck analysis • 460
+Inference benchmarking
+....................................................................................
+ 461
+Key inference metrics • 461
+Benchmarking tools: genai-bench • 464
+Custom inference benchmarks • 465
+Cold start vs warm performance • 465
+Reasoning and multi-step models • 466
+Validating inference accuracy • 466
+Summary
+.........................................................................................................
+ 467
+Code summary
+.................................................................................................
+ 468
+Useful links
+......................................................................................................
+ 468
+Reference
+.........................................................................................................
+ 469
+Exercises
+..........................................................................................................
+ 469
+xxvii
+Table of Contents

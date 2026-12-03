@@ -1,0 +1,37 @@
+References
+https://docs.vllm.ai/en/latest/models/supported_models.html
+Kwon et al., Efficient Memory Management for Large Language Model Serving with 
+PagedAttention, 2023.https://arxiv.org/abs/2309.06180
+Exercises
+Implement KV cache management
+Implement a simplified KV cache manager to understand how vLLM manages memory during
+inference.
+Requirements:
+Class signature: 
+class KVCacheManager:
+def __init__(self, num_layers: int, num_heads: int, head_dim: int, 
+block_size: int, num_blocks: int):
+"""Initialize KV cache with block-based allocation."""
+pass
+def allocate(self, seq_id: int, num_tokens: int) -> list[int]:
+"""Allocate blocks for a sequence. Return block indices."""
+pass
+def free(self, seq_id: int):
+"""Free all blocks for a sequence."""
+pass
+def get_cache(self, seq_id: int) -> tuple[torch.Tensor, torch.Tensor]:
+"""Get K and V tensors for a sequence."""
+pass
+Use block-based allocation (like PagedAttention)
+Track free and allocated blocks
+Support dynamic growth as sequences generate tokens
+Implement defragmentation (optional)
+1. 
+2. 
+• 
+• 
+• 
+• 
+• 
+311
+Distributed Inference and vLLM

@@ -1,0 +1,162 @@
+T
+T5 (FLAN-T5)
+182
+TPU 8t workloads
+75
+TPU 8t/8i
+73
+TPU Pod
+architecture
+73
+TPU7x/Ironwood
+73
+Tensor Cores
+71
+Tensor Parallelism (TP)
+89, 92, 95, 228
+– 230, 293, 294,
+337, 338, 341
+benefits
+294
+usage
+295
+Tensor Processing Unit
+(TPU)
+72
+architecture
+73
+generations
+73
+programming model
+75
+significance
+72
+Sparse Core
+75
+versus Graphics Processing
+Unit (GPU)
+74, 75
+TensorFlow through XLA
+73
+Through Pascal (2016)
+69
+Time to First Token
+(TTFT)
+462
+Tokenizer
+324
+Tokens per Second (TPS)
+462
+Torch Distributed Elastic
+(TDE)
+160
+Torchcomms
+478
+Trainium
+79
+Trainium2
+76
+Transformer Engine
+71
+Trillium
+73
+text generation process
+279
+decode
+281 – 283
+prefill
+280
+thread
+82
+throughput
+62
+top-k sparsification
+490
+torch.profiler.profile
+using, for DDP analysis
+141 – 143
+torchrun
+126
+using
+118 – 120
+traffic shifting
+413
+training
+20, 267
+training NPUs
+versus inference NPUs
+77
+training benchmarking
+454
+bottleneck analysis, scaling
+460
+custom training benchmark
+457
+distributed training
+accuracy, validating
+458, 459
+key training metrics
+455
+network and
+communication profiling
+459, 460
+scaling efficiency,
+measuring
+458
+training stage
+13 – 16
+training strategy
+decision tree
+91, 92
+considerations
+94
+tree AllReduce
+115, 116
+V
+Volta and Ampere
+(2017-2020)
+69
+v5e/v5p
+73
+vLLM
+268
+architecture
+292, 293
+basic setup, with Tensor
+Parallelism
+306
+conda, used for installation
+273
+custom chunked prefill
+configuration
+307
+deploying, on k3d
+421 – 423
+deployment modes, for
+data parallelism
+296, 297
+Docker setup
+268 – 272
+installation
+268
+multi-node, with TP and PP
+306
+offline inference
+274
+online inference
+275
+parallelism strategies
+293
+pip, used for installation
+273
+prerequisites
+268
+profiling, with Nsight
+Systems
+308
+uv, used for installation
+272
+vLLM production-stack
+431
+Index
+520

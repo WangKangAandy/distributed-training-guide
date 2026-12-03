@@ -1,0 +1,32 @@
+In practice, DeepSpeed-Ulysses
+idx_dc6e3939 shines in scenarios where you want sequence parallelism
+without the complexity of ring attention's partial softmax handling. It integrates cleanly with
+ZeRO and other DeepSpeed optimizations.
+The accompanying code/ulysses_demo.py implements the core Ulysses algorithm from
+scratch. It demonstrates the two all-to-all operations: all_to_all_seq_to_head transposes
+from (batch, local_seq, num_heads, head_dim) to (batch, full_seq, local_heads, head_dim), and 
+all_to_all_head_to_seq reverses this transformation. Between these two operations, each
+GPU runs standard self-attention on its subset of heads—no partial softmax accumulation
+required.
+torchrun --nproc_per_node=2 code/ulysses_demo.py
+An example run is in code/ulysses_demo.log. When should you choose Ulysses over ring
+attention? If you're already in the DeepSpeed ecosystem and want straightforward sequence
+parallelism with moderate parallelism degrees, Ulysses is the easier path. If you're scaling to
+very long sequences (100K+ tokens) with large parallelism degrees, ring attention's
+communication overlap may provide better efficiency.
+Expert Parallelism: scaling MoE models
+Mixture-of-Experts (MoE) models 
+idx_bdf0dcb9present a unique scaling opportunity: instead of making
+every layer wider, we add multiple "expert" sub-networks and route each token to only a
+subset of them. A model like Mixtral 8x7B has 8 experts per MoE layer, but each token only
+activates 2 of them. This means the model has the capacity of a much larger network while
+keeping per-token computation manageable. But how do we distribute these experts across
+GPUs?
+This is 
+idx_2f4fb826where Expert Parallelism (EP) comes in. The idea is natural: if we have 8 experts and 8
+GPUs, put one expert on each GPU. When a token needs to be processed by expert 3, it gets
+routed to GPU 3, processed, and the result is sent back. The communication pattern is all-to-
+all: tokens from all GPUs may need to go to any expert, and results flow back to their origin.
+Figure 5.8 illustrates this distribution pattern.
+Chapter 5
+238

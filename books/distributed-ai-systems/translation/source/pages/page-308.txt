@@ -1,0 +1,31 @@
+To test actual inference, try a simple text completion request. The /v1/completions endpoint
+accepts a prompt and generates continuation text:
+curl http://localhost:8000/v1/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "facebook/opt-125m", "prompt": "The result of 1+1 is", 
+"max_tokens": 3}'
+For chat-style models (instruction-tuned models designed for conversational interactions),
+use the /v1/chat/completions endpoint instead. This endpoint expects a list of messages
+with roles (system, user, assistant) rather than a raw prompt:
+curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "messages": [
+      {"role": "user", "content": "Hello, how are you?"}
+    ]
+  }'
+If you need deterministic output (the same result every time for the same input), set 
+"temperature": 0 to enable greedy sampling, which always selects the highest probability
+token:
+curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "messages": [
+      {"role": "user", "content": "Hello, how are you?"}
+    ],
+    "temperature": 0
+  }'
+271
+Distributed Inference and vLLM

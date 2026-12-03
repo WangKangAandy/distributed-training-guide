@@ -1,0 +1,39 @@
+        loss = criterion(output, target)
+    scaler.scale(loss).backward()
+    scaler.step(optimizer)
+    scaler.update()
+Clear cache (between jobs only): torch.cuda.empty_cache() returns reserved-
+but-unused memory to the driver; it does not lower peak memory during an
+active training step. Calling it inside the training loop forces synchronization and
+slows training—use it between separate jobs or processes, not every iteration.
+Performance issues
+If training runs but is slow, the bottleneck is usually communication, data loading, or
+inefficient kernels.
+Symptom: GPU utilization is low or training is slower than expected.
+Common causes:
+Data loading bottleneck: If CPU can't keep up with GPU, GPUs sit idle 
+# Increase num_workers
+dataloader = DataLoader(dataset, num_workers=8, pin_memory=True)
+# Or use prefetching
+from torch.utils.data import DataLoader
+dataloader = DataLoader(dataset, num_workers=8, prefetch_factor=2)
+Small batch size: If batch size is too small, GPUs aren't fully utilized 
+# Increase batch size (if memory allows)
+batch_size = 128
+# Instead of 32
+Communication overhead: If model is small or communication is slow, AllReduce
+dominates 
+# Profile to see where time is spent
+with torch.profiler.profile(
+    activities=[torch.profiler.ProfilerActivity.CPU, 
+torch.profiler.ProfilerActivity.CUDA],
+    record_shapes=True,
+) as prof:
+# Training step
+pass
+◦ 
+1. 
+2. 
+3. 
+139
+Distributed Training with PyTorch DDP

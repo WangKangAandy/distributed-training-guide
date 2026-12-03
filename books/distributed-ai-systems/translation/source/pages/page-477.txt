@@ -1,0 +1,48 @@
+Comparing k3d and llm-d approaches
+Table 9.2
+idx_fddcc1e0summarizes the key differences between our manual k3d setup and llm-d's
+production stack. The most significant differences are in routing and load balancing: while our
+k3d setup uses
+idx_9024f1e2 a custom API gateway with basic round-robin distribution, llm-d's Inference
+Gateway is Kubernetes-native and prefix-cache aware—it routes requests to pods that already
+have relevant KV cache entries, reducing redundant computation. For multi-model
+deployments, k3d requires manual service mapping in the gateway configuration, whereas
+llm-d automatically discovers ModelService instances and builds the routing table. The
+monitoring story is similar: k3d requires manual Prometheus/Grafana setup, while llm-d
+includes pre-configured dashboards out of the box.
+Feature
+k3d (Manual)
+llm-d (Production)
+Setup
+Manual YAML files
+Helm charts (automated)
+Routing
+Custom API Gateway
+Inference Gateway (K8s native)
+Load Balancing
+Basic round-robin
+Intelligent (prefix-cache-aware)
+Monitoring
+Manual setup
+Built-in Prometheus/Grafana
+Scaling
+Manual pod management
+HPA-ready, autoscaling support
+Multi-Model
+Manual service mapping
+Automatic discovery
+Production
+Features
+Limited
+Full production stack
+Table 9.2: Comparison of k3d and llm-d deployment approaches
+llm-d follows a "vLLM-first" design philosophy. The Inference Gateway's intelligent
+features—prefix-cache aware routing, NIXL-based KV cache transfer, and the inference
+scheduler—are tightly integrated with vLLM's internals. SGLang support is under
+active development (tracked in GitHub issue #403[12]), but as of this writing, llm-d's
+native routing doesn't support engine selection. For readers interested in multi-engine
+deployments, the code/llmd/llm‑d‑multi‑engine/ directory provides a workaround
+using a custom API gateway layer—see the README for details.
+Note
+Chapter 9
+440

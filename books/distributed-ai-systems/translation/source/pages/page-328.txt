@@ -1,0 +1,41 @@
+Unlike OS page management that focuses on address mapping and access correctness,
+PagedAttention is optimized for efficient attention computation. Custom CUDA kernels read
+KV cache from non-contiguous blocks while maintaining coalesced memory access patterns,
+ensuring high GPU utilization. This attention-aware design means the system understands
+how attention operations access memory and optimizes accordingly.
+The benefits are 
+idx_b09b3354substantial. Memory efficiency improves dramatically because fragmentation
+waste from variable-length sequences is eliminated, enabling near-100% memory utilization.
+Production deployments can serve 2-4x more concurrent requests with the same GPU memory
+compared to traditional approaches. More importantly, padding overhead is completely
+eliminated, meaning zero FLOPs are wasted on padding. This dramatically improves
+throughput in real serving scenarios.
+Flexible batching becomes possible because requests with different sequence lengths can be
+batched efficiently without padding. The system supports dynamic batching where batch
+composition changes every step, enabling efficient serving of highly variable workloads. Long
+context support is also enhanced, as the system efficiently handles variable-length contexts
+without pre-allocating maximum memory. Very long sequences of 100K+ tokens can be served
+by allocating blocks on demand. The design handles high concurrency naturally, built for high-
+churn workloads with frequent request arrivals and completions.
+Connection to distributed inference
+PagedAttention solves 
+idx_e20f952bmemory efficiency within a single GPU, but what happens when even
+an efficiently-managed single GPU isn't enough? This is where distributed inference becomes
+essential. When models exceed single GPU memory capacity, when throughput requirements
+exceed what one GPU can deliver, or when models are simply too large for a single node, we
+need to spread the workload across multiple devices.
+The combination of PagedAttention for memory efficiency and distributed parallelism for
+scalability is what enables vLLM to serve the largest models in production. PagedAttention
+ensures we're not wasting memory on fragmentation, while tensor, data, and pipeline
+parallelism let us scale beyond single-GPU limits.
+Motivation: the "out of memory" problem
+As language models grow
+idx_8ba38b9f larger, a fundamental constraint emerges: they simply don't fit on a
+single GPU. DeepSeek R1 has 671 billion parameters. LLaMA 3.1 405B, as the name suggests, has
+405 billion parameters. Even with an H100's 80GB of HBM, storing 405B parameters in FP16 (2
+bytes per parameter) would require 810GB—ten times what a single GPU provides.
+One approach is quantization: reducing precision from FP16 to FP8 or even INT4. This helps,
+but has limits. FP8 halves memory 
+idx_59cf5a5drequirements, so our 405B model now needs "only" 405GB
+291
+Distributed Inference and vLLM

@@ -1,0 +1,15 @@
+Environment setup
+In this book, we will use 
+idx_d25ca54cPyTorch as our main framework, and the code can be cloned from this
+book's git repo.
+git clone https://github.com/PacktPublishing/Distributed-AI-Systems
+To run the code, it is best if you have access to a multiple-GPU machine, such as A10, A100 or
+H100/200 or even B200. If you don't have access to multiple GPUs locally, Kaggle offers free
+multi-GPU environments. Log in to https://www.kaggle.com, click Create, and select
+Notebook.
+Figure 1.7: Kaggle Notebook Creation
+Once you've created a 
+idx_c1c9bdfbJupyter notebook, go to Settings → Accelerator and select GPU T4x2.
+Figure 1.8: Kaggle GPU Settings
+Chapter 1
+24

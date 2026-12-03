@@ -1,0 +1,31 @@
+If you're running a local test cluster (as described in the virtual node setup section), you may
+need to manually resume nodes after a restart:
+scontrol update NodeName=node[6-7] State=RESUME
+GPU allocation issues
+When jobs fail with GPU-related errors, first verify that SLURM sees the GPUs correctly:
+scontrol show nodes | grep Gres
+This shows the generic resources (including GPUs) configured for each node. If GPUs aren't
+showing up, check the gres.conf file in your SLURM configuration directory. You can also test
+GPU allocation directly:
+srun -N 1 --gres=gpu:1 nvidia-smi -L
+If this fails, the issue is likely in SLURM's GPU configuration rather than your training script.
+Communication Errors
+Distributed training failures often manifest as NCCL errors or timeouts during collective
+operations. Start by verifying basic network connectivity between nodes:
+srun -N 2 bash -c 'echo "$(hostname): $(ping -c 1 node6 | grep time=)"'
+If nodes can't reach each other, check firewall rules, and network configuration. For NCCL-
+specific issues, enable detailed logging with NCCL_DEBUG=INFO to see exactly where
+communication fails. Common culprits include incorrect network interface selection (fix with 
+NCCL_SOCKET_IFNAME), InfiniBand configuration issues (try NCCL_IB_DISABLE=1 to fall back to
+Ethernet), and port conflicts (change MASTER_PORT if the default is in use).
+Job hanging
+Perhaps the most frustrating issue is a job that starts but then hangs indefinitely. This typically
+happens when one rank crashes or gets stuck while others wait at a collective operation.
+First, check if all processes are actually running by examining the job's output files and using 
+squeue ‑j <job_id> to see the job state. If the job shows as running but produces no output,
+try SSHing to the allocated nodes and checking process status with ps aux | grep python.
+Common causes of hangs include mismatched world sizes (one rank thinks there are more
+processes than actually launched), data 
+idx_9ee29538loading issues where one rank can't access a file that
+395
+Running Distributed Training with SLURM

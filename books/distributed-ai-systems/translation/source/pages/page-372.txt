@@ -1,0 +1,28 @@
+profiles mean that mixing the phases on the same hardware leads to suboptimal utilization—
+either compute or memory bandwidth is underutilized at any given time.
+In a unified system, prefill and decode compete for the same resources. A long prefill can block
+decode workers, causing latency spikes for users waiting for tokens. In data-parallel setups,
+one worker might be doing prefill while another handles decode, leading to inconsistent
+latency.
+PD disaggregation solves this by separating the workloads entirely. Dedicated prefill workers
+handle initial prompt processing, optimized for compute throughput. Dedicated decode
+workers handle token generation, optimized for low latency. The router directs new requests to
+prefill workers, then transfers the KV cache to decode workers for generation.
+This is 
+idx_d9212a0cfundamentally different from vLLM's pipeline parallelism (PP), which
+idx_72ff360d splits model
+layers across stages. PP requires strict synchronization between stages—each stage must wait
+for the previous one. PD disaggregation separates workload types rather than model layers,
+allowing independent scaling without synchronization overhead.
+PD disaggregation architecture
+The data flow in PD 
+idx_b5677894disaggregation involves both a control plane and a data plane, with the
+router orchestrating both.
+Figure 7.9: PD disaggregation architecture
+Figure 7.9 shows the complete flow. A single router handles both ingress and egress. In Phase 1,
+requests arrive and the router dispatches them to a prefill worker (compute-bound). The
+router also selects which decode worker will handle generation—this is the control plane
+(dashed arrow). In Phase 2, the prefill worker transfers KV cache blocks directly to the selected
+decode worker via RDMA or Mooncake—this is the data plane, a worker-to-worker transfer
+335
+Cross-Request Optimization with SGLang

@@ -1,0 +1,32 @@
+On the worker node (node 1):
+torchrun --nnodes=2 --nproc_per_node=2 --node_rank=1 \
+  --master_addr=<master_ip> --master_port=29500 code/train_ddp_multi_mini.py
+Replace <master_ip> with the actual IP of the master node. You can find it with:
+hostname -I
+Or if you have multiple interfaces:
+ip addr show | grep inet
+For larger 
+idx_f9c57ca1runs (e.g. 4 nodes × 8 GPUs), use the same pattern and set ‑‑nnodes=4, 
+‑‑nproc_per_node=8, and ‑‑node_rank=0,1,2,3 on the respective nodes.
+Using SLURM for Multi-Node launch
+Most HPC
+idx_661d7ad7 clusters use SLURM for job scheduling. We cover SLURM and multi-node launch in
+detail in Chapter 8; below is a minimal example for the same 2 nodes × 2 GPUs layout used
+above:
+#!/bin/bash
+#SBATCH --job-name=ddp_train
+#SBATCH --nodes=2
+#SBATCH --ntasks-per-node=2
+#SBATCH --gres=gpu:2
+#SBATCH --time=24:00:00
+#SBATCH --partition=gpu
+# Get node list
+export MASTER_ADDR=$(scontrol show hostnames $SLURM_JOB_NODELIST | head -n 1)
+export MASTER_PORT=29500
+export WORLD_SIZE=$SLURM_NTASKS
+export RANK=$SLURM_PROCID
+export LOCAL_RANK=$SLURM_LOCALID
+# Launch training
+srun python code/train_ddp_multi_mini.py
+Chapter 3
+130

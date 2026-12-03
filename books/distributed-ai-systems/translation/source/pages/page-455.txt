@@ -1,0 +1,20 @@
+Figure 9.2: Kubernetes primitives for LLM serving
+Figure 9.2 illustrates how these primitives fit together in a typical setup. External traffic enters
+through an Ingress, which routes to a Service that load-balances across Deployments. Each
+Deployment manages multiple Pods running vLLM, with the Horizontal Pod Autoscaler (HPA)
+scaling replicas based on demand. The two Deployments (model-v1 and model-v2) enable
+canary deployments with weighted traffic splitting (90%/10%). At the bottom, GPU nodes
+schedule workloads using the NVIDIA device plugin.
+Rather than implementing these patterns from scratch, Kubernetes lets you declare your
+desired state and handles the implementation details. This declarative approach—combined
+with a rich ecosystem of operators and tools—is why production LLM serving stacks like vLLM
+Production Stack and llm-d are built on Kubernetes.
+We'll explore 
+idx_2c748cb7Kubernetes-based LLM serving in two steps. First, we'll set up a local
+development idx_07e78af0environment using k3d (to run k3s (Rancher Labs' minimal Kubernetes
+distribution) in docker: https://k3d.io/), a lightweight Kubernetes distribution that runs
+entirely in Docker. This gives us a safe playground to experiment with configurations before
+deploying to production. Then, we'll deploy llm-d (Production LLM Serving on Kubernetes: 
+https://llm-d.ai/), a production-ready serving stack that implements all the patterns we've
+Chapter 9
+418

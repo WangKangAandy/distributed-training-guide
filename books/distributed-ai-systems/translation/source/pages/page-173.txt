@@ -1,0 +1,40 @@
+DDP
+# Then scale up
+torchrun --nproc_per_node=2 code/train_ddp_multi_mini.py
+Wrong results or inconsistent gradients
+Two problems are often confused. Loss that does not decrease or diverges usually indicates a
+real bug (data sharding, learning rate after global batch scaling, missing set_epoch(), etc.).
+Different loss values across separate runs with the same command is often normal—CUDA
+and NCCL are not fully deterministic unless you enable slow deterministic mode.
+Symptoms:
+Loss doesn't decrease or diverges → treat as a bug (see When loss stalls or diverges
+below)
+Different curves on separate runs with the same seed → often expected; only chase bit-
+level reproducibility for regression tests
+When loss stalls or diverges, check the following:
+Missing DistributedSampler.set_epoch(): Without this, all epochs see data in the
+same order 
+# WRONG: Same data order every epoch
+for epoch in range(10):
+for data, target in dataloader:
+# Training...
+# RIGHT: Shuffle data each epoch
+for epoch in range(10):
+    sampler.set_epoch(epoch)  # CRITICAL
+for data, target in dataloader:
+# Training...
+Different random seeds across ranks: If each process seeds RNGs differently, ranks
+will disagree and 
+idx_ae13078ctraining can look wrong. Use the same seed setup on every rank: 
+# Set seeds on all processes
+def set_seed(seed):
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    np.random.seed(seed)
+    random.seed(seed)
+• 
+• 
+1. 
+2. 
+Chapter 3
+136

@@ -1,0 +1,6 @@
+Figure 1.12: The Distributed AI Stack: From Framework to Physical Layer
+At the top sits the framework layer. This is where you write your code—PyTorch's 
+torch.distributed module, DDP, FSDP, and the rest. When you define a model and call 
+loss.backward(), PyTorch handles the gradient computation and decides when
+Chapter 1
+32

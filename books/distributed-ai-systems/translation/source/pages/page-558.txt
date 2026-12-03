@@ -1,0 +1,47 @@
+von Neumann
+architecture
+64
+W
+Wan2.2
+176
+warp
+82
+warp execution
+82
+weighted balancing
+412
+well-lit paths
+435
+workers
+293
+workload distribution
+489
+wrap policy
+184
+X
+XGrammar
+326, 329
+structured output decoding
+329, 330
+XLA (Accelerated Linear
+Algebra)
+75
+Z
+ZeRO
+202
+ZeRO++
+226 – 228
+ZeRO-1
+218 – 220
+ZeRO-2
+220, 221
+ZeRO-3
+221
+ZeRO-Infinity
+223 – 225
+ZeRO-Offload
+222
+zero-overhead scheduler
+319, 326, 331
+521
+Index

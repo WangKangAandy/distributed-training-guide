@@ -1,0 +1,44 @@
+9  |for _ in range(10):
+10 |    b.copy_(a) 
+11 |torch.cuda.synchronize()
+12 |# Benchmark
+13 |t0 = time.time()
+14 |for _ in range(iterations):
+15 |    b.copy_(a)
+16 |torch.cuda.synchronize()
+17 |t1 = time.time()
+18 |bytes_moved = 2 * nbytes * iterations  # read a + write b per iteration
+19 |bandwidth_gb_per_s = bytes_moved / (1024**3) / (t1 - t0)
+20 |print(f"Effective bandwidth (read+write): {bandwidth_gb_per_s:.2f} GB/s")
+Code explanation:
+6: Creates
+idx_a00b4d37 a tensor on GPU (float32 = 4 bytes per element)
+7: Creates an empty tensor of the same size
+10: Copies data within GPU memory
+18: Each copy moves 2× nbytes (read from a, write to b)
+Example results (hardware-dependent):
+GPU Memory Bandwidth Test
+Data size: 64 MB
+Iterations: 200
+Effective bandwidth (read+write): 1980.45 GB/s
+Typical effective copy bandwidth (read+write combined):
+H100: 2-3 TB/s (2000-3000 GB/s)
+A100: 1.5-2 TB/s (1500-2000 GB/s)
+H200: 2-3 TB/s (2000-3000 GB/s)
+If your measured bandwidth is significantly lower, you might have memory bandwidth
+saturation or other bottlenecks. This baseline helps you understand whether memory
+bandwidth is limiting your training performance.
+Step 4: benchmark Inter-GPU communication
+For distributed training, inter-GPU
+idx_b062625f communication bandwidth is often more critical than
+single-GPU memory bandwidth. The allreduce_microbench.py script measures AllReduce
+performance across multiple GPUs—launch with torchrun the same way you ran 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 2
+100

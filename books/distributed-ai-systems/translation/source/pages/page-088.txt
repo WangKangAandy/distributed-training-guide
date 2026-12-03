@@ -1,0 +1,46 @@
+dist.scatter(): Scatters a list of tensors from the source rank to all other ranks
+dist.reduce_scatter(): Reduces tensors across all ranks and scatters the result to all
+ranks
+dist.all_to_all(): Sends different data chunks from each rank to every other rank
+References
+The tilde (~) indicates approximate parameter counts. Many large models are closed-
+source, so exact parameter counts are not publicly disclosed. These approximations are
+based on inference from model architecture, training costs, and industry estimates.
+Wu, "The LLM Parameter Lie," Summer in Charlotte (diary), June 7, 2026. https://
+wu-99.com/diary/20260607.html#the-llm-parameter-lie. Discusses MoE total vs.
+active parameters, unreliable regression-based probes, industry estimates for frontier
+closed models (GPT-4 ~1.76T total, Claude Opus 4.x ~5T MoE, GPT-5/Gemini 3.1 in a
+~2T–5T band), and Claude Mythos 5 as the first publicly discussed ~10T-class model
+(~800B–1.2T active per token).
+SemiAnalysis, "GPT-4 Architecture, Infrastructure, Training Dataset, Costs, Vision,
+MoE," 2023; Epoch AI, "Compute Trends Across Three eras of Machine Learning," 2023
+Epoch AI, "Trends in GPU price-performance," 2024; SemiAnalysis, "The Cost of
+Training Large Language Models," 2023; OpenAI, "GPT-4 Technical Report," 2023
+Llama 4 in vLLM - https://blog.vllm.ai/2025/04/05/llama4.html
+Training estimates assume Adam optimizer and moderate batch size. Actual values
+vary based on architecture, sequence length, and batch size.
+AllReduce is the most common collective operation in distributed training
+Exercises
+Process group initialization
+Implement a function to initialize a distributed process group with proper error handling.
+Requirements:
+Function signature: setup_distributed(rank, world_size, backend='nccl')
+Initialize the process group using torch.distributed.init_process_group()
+Set the CUDA device for the current rank: torch.cuda.set_device(rank)
+Add error handling for cases where CUDA is not available
+• 
+• 
+• 
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+• 
+• 
+• 
+• 
+51
+Introduction to Modern Distributed AI

@@ -1,0 +1,43 @@
+# Gather for forward pass
+full_params = gather_parameters(sharded, world_size=4)
+print(f"Full params size: {sum(p.numel() for p in full_params.values())}
+elements")
+Compare FSDP sharding strategies
+Write a benchmark comparing different FSDP sharding strategies and their memory/
+performance tradeoffs.
+Requirements:
+Test three sharding strategies: 
+FULL_SHARD: Shard parameters, gradients, and optimizer states
+SHARD_GRAD_OP: Shard gradients and optimizer states only
+NO_SHARD: No sharding (like DDP)
+Measure for each strategy: 
+Peak GPU memory usage
+Training throughput (samples/second)
+Communication volume
+Use a model that doesn't fit in single GPU memory with NO_SHARD
+Generate comparison table and plots
+Test your implementation:
+from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
+from torch.distributed.fsdp import ShardingStrategy
+strategies = [
+    ShardingStrategy.FULL_SHARD,
+    ShardingStrategy.SHARD_GRAD_OP,
+    ShardingStrategy.NO_SHARD,
+]
+results = {}
+for strategy in strategies:
+    model = create_large_model()  # e.g., 7B parameter model
+    fsdp_model = FSDP(model, sharding_strategy=strategy)
+    memory, throughput = benchmark_training(fsdp_model, num_steps=100)
+• 
+◦ 
+◦ 
+◦ 
+• 
+◦ 
+◦ 
+◦ 
+• 
+• 
+211
+Scaling with Fully Sharded Data Parallel (FSDP)

@@ -1,0 +1,30 @@
+Figure 7.6: RadixAttention tree evolution and LRU eviction-3. Source: Zheng et al., 2023
+As pressure mounts in panels (8) and (9), entire conversation branches disappear, but the
+frequently accessed system prompt and active sessions survive. The tree self-prunes, keeping
+what matters and discarding what doesn't.
+Under the hood, SGLang implements RadixAttention through a two-level memory pool (as of
+SGLang v0.5). The first level maps each request to its tokens' KV cache indices. The second level
+stores the actual KV cache data, organized as [num_layers, max_tokens, num_heads,
+head_dim]. The radix tree sits on top of these pools, tracking which prefixes are cached and
+enabling efficient lookup and sharing.
+Structured output decoding with XGrammar
+Many applications need LLMs to 
+idx_404b5a60generate output in specific formats—JSON for API responses,
+SQL for database queries, or custom schemas for domain-specific tasks. The naive approach to
+constraint decoding checks each generated token against grammar rules and masks invalid
+tokens. But with vocabularies of 128K tokens (like Llama-3), checking every token at each step
+becomes computationally prohibitive.
+SGLang routes structured output
+idx_d76b3c4c through XGrammar by default, with Outlines and llguidance
+as alternative grammar backends. XGrammar precompiles valid token sets into finite-state
+machines for context-free rules—for example, when generating a boolean, only "true" and
+"false" tokens remain valid. This precompilation covers most tokens in typical JSON or schema
+constraints. For context-sensitive rules (such as balanced parentheses), it uses pushdown
+automata with tree-based stack management to avoid expensive stack snapshots.
+The result is structured output idx_8e4e2ba7 with guaranteed validity and minimal overhead. Here is the
+OpenAI-compatible call on a running server:
+curl http://localhost:30000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+329
+Cross-Request Optimization with SGLang

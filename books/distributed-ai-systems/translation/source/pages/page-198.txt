@@ -1,0 +1,40 @@
+idx_ef3553aaruns an elastic agent that starts and monitors local workers, participates in rendezvous, and
+restarts the worker group when a node fails or leaves: the agent stops all workers, runs a new
+rendezvous, and restarts. Agents coordinate
+idx_cc36388e via a rendezvous backend. The c10d backend
+idx_fd1a41ff
+uses a TCP store and needs no extra services; you pass ‑‑rdzv‑backend=c10d and 
+‑‑rdzv‑endpoint=host:port (port defaults to 29400). The etcd and etcd-v2 backends use an
+etcd server (v2 API must be enabled); prefer etcd-v2, as the etcd 
+idx_d11f616cbackend is legacy and 
+idx_e0648eefmay be
+removed.
+Launching elastic training
+Run the same torchrun command on 
+idx_4cf5c449every node (or let your job scheduler do it). On a single
+node, fault-tolerant training is runnable as-is with the rendezvous endpoint on localhost:
+torchrun --nnodes=1 --nproc_per_node=2 --max_restarts=2 \
+    --rdzv_id=elastic_one_node --rdzv_backend=c10d \
+    --rdzv_endpoint=127.0.0.1:29400 \
+    code/train_elastic_checkpoint.py
+One process is started per GPU; if one fails, the launcher restarts the group up to 
+‑‑max_restarts times. The script train_elastic_checkpoint.py loads and saves checkpoints
+so that after a restart, training resumes from the last epoch.
+Multi-node elastic (2–4 nodes, 2 GPUs per node, up to 3 restarts): run the same command on
+every node, replacing the endpoint with the master's hostname or IP:
+torchrun --nnodes=2:4 --nproc_per_node=2 --max_restarts=3 \
+    --rdzv_id=my_job --rdzv_backend=c10d \
+    --rdzv_endpoint=MASTER_HOST:29400 \
+    code/train_elastic_checkpoint.py
+‑‑rdzv_id must be the same on all nodes; ‑‑rdzv_endpoint is the host and port where the
+c10d store runs (the master node). For fault-tolerant mode with a fixed number of nodes (no
+elasticity), use ‑‑nnodes=2 instead of ‑‑nnodes=2:4.
+Progress across restarts is only preserved when the training script checkpoints: load the latest
+checkpoint at startup (if present), train, and save periodically (e.g. every epoch). Only rank 0
+should write; use a temporary file then rename for atomic writes (see the Checkpointing
+section earlier in this chapter). The script code/train_elastic_checkpoint.py used in the
+commands above follows this pattern. For clearer error summaries (including tracebacks)
+when a worker fails, the entrypoint can be decorated with @record from 
+torch.distributed.elastic.multiprocessing.errors.[2]
+161
+Distributed Training with PyTorch DDP

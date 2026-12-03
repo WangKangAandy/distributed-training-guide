@@ -1,0 +1,37 @@
+Alternatively, you can use SLURM's built-in MPI support without torchrun:
+#!/bin/bash
+#SBATCH --nodes=2
+#SBATCH --gres=gpu:1
+#SBATCH --ntasks-per-node=1
+export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n 1)
+export MASTER_PORT=$((29500 + RANDOM % 1000))
+export WORLD_SIZE=$SLURM_NTASKS
+export RANK=$SLURM_PROCID
+export LOCAL_RANK=$SLURM_LOCALID
+srun python code/train_ddp.py
+This approach 
+idx_ce7e773arequires your Python code to use init_method='env://', which 
+idx_08bc5c93reads RANK, 
+WORLD_SIZE, MASTER_ADDR, and MASTER_PORT from environment variables.
+FSDP with SLURM {#sec:slurm-fsdp-example}
+As discussed in Chapter 4, FSDP
+idx_28a7e9f2 shards model parameters, gradients, and optimizer states
+across GPUs, dramatically
+idx_767ab044 reducing per-GPU memory requirements for large models. The
+SLURM launch pattern is identical to DDP—you use torchrun the same way. The difference is
+in the Python code where you wrap the model with FullyShardedDataParallel instead of 
+DistributedDataParallel. The example below uses FSDP1's CPUOffload helper; on PyTorch
+2.4+ with FSDP2, swap in fully_shard() and CPUOffloadPolicy. As in Chapter 4, only the
+Python wrapper changes, not the SLURM script.
+Training script structure (full version in code/train_fsdp.py):
+import torch
+import torch.distributed as dist
+from torch.distributed.fsdp import FullyShardedDataParallel as FSDP
+from torch.distributed.fsdp import CPUOffload
+from torch.distributed.fsdp.wrap import size_based_auto_wrap_policy
+def main():
+    dist.init_process_group(backend='nccl')
+    rank = dist.get_rank()
+    model = MyLargeModel()
+379
+Running Distributed Training with SLURM

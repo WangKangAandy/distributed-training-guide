@@ -1,0 +1,171 @@
+Intelligent Inference
+Scheduling
+431
+monitoring and
+observability
+436
+Multi-Model serving
+436 – 439
+path selection
+436
+Prefill/Decode
+Disaggregation
+432, 435
+Variant Autoscaling
+432
+versus k3d
+440, 441
+well-lit paths
+435
+Wide Expert-Parallelism
+435
+load balancing
+412
+least connections
+412
+round-robin
+412
+weighted balancing
+412
+M
+MIG (Multi-Instance
+GPU)
+72
+MTBF (Mean Time
+Between Failures)
+63
+MTTR (Mean Time To
+Recovery)
+63
+MXFP8
+5
+Matrix Multiply Unit
+(MXU)
+73
+Megatron
+217, 228
+complete training example
+248
+context parallelism
+234
+distributed optimizer
+243
+Pipeline Parallelism
+231, 232
+real-world training
+configurations
+245 – 248
+sequence parallelism
+233
+Tensor Parallelism (TP
+229, 230
+Megatron Core
+242
+Megatron-FSDP
+242
+Megatron-LM
+with SLURM
+383 – 387
+MoE architecture
+300
+decoder layer structure
+301
+expert structure
+302
+routing mechanism
+302, 303
+MoSE (Mixture of
+Slimmable Experts)
+475
+Model FLOPS Utilization
+(MFU)
+61
+Mooncake
+336
+PD disaggregation
+350, 351
+Multi-Engine routing
+427 – 430
+Multi-Model routing
+424 – 427
+Multi-Node FSDP
+checkpointing
+199
+network configuration
+198
+scaling considerations
+200
+setting up
+198
+SLURM integration
+199, 200
+manual sharded
+checkpointing
+188, 189
+memory
+66
+memory efficiency
+454
+memory fragmentation
+286
+memory profiling
+197
+metrics collection
+415
+micro-batches
+231
+mixed precision
+15, 116, 184
+mixture of experts
+475
+modalities
+482
+model parallelism
+85, 89, 113
+Context Parallelism
+89
+Expert Parallelism (EP)
+90
+Pipeline Parallelism (PP)
+90
+Sequence Parallelism
+89
+Tensor Parallelism (TP)
+89
+model resource requirements
+estimating
+5
+GPU
+17
+inference
+16, 17
+memory
+6 – 16
+real-world considerations
+17
+model selection
+416
+modern AI
+distribution
+2
+scale challenge
+4
+modern AI model
+lifecycle
+19, 20
+inference
+20
+serving
+21
+training
+20
+multi-agent patterns
+487
+hierarchical processing
+487
+parallel processing
+487
+sequential processing
+487
+Index
+516

@@ -1,0 +1,38 @@
+across two GPUs, with each holding ~70B parameters. But the benefits go deeper than just
+fitting larger models.
+Consider what happens to KV cache capacity. Suppose a 140B model leaves only ~20 GB free on
+a 141 GB H200 once weights are loaded. With TP=2, each GPU holds half the weights and frees
+roughly ~70 GB for KV cache—often the real reason to add tensor parallelism, even when the
+model could technically squeeze onto fewer GPUs.
+Tensor parallelism also reduces latency by effectively multiplying memory bandwidth. During
+inference, especially in the decode phase, we're often memory-bound—waiting for weights to
+be loaded from HBM rather than waiting for computation. With TP=2, we're loading from two
+GPUs' worth of HBM simultaneously, doubling effective bandwidth.
+The trade-off is communication overhead. Every layer requires an all-reduce operation,
+transferring data of size batch_size × sequence_length × hidden_size. On systems with
+NVLink (providing 600+ GB/s between GPUs), this overhead is manageable. On PCIe-only
+systems (32 GB/s), communication can dominate runtime for prefill-heavy workloads—
+sometimes consuming 60% or more of total time.
+One additional constraint to keep in mind: the number of attention heads must be divisible by
+the tensor parallel size. The same rule applies to KV heads in grouped-query and multi-query
+models—if the count does not divide evenly, vLLM may replicate KV heads internally. If your
+model has 32 heads and you want TP=6, you'll need padding or a different TP size. Most
+modern models are designed with power-of-two head counts specifically to enable flexible TP
+configurations.
+When to use Tensor Parallelism
+Tensor parallelism is the right 
+idx_2a5940d3choice when your model doesn't fit on a single GPU and you
+have good interconnect (NVLink) available. It's particularly effective for latency-sensitive
+workloads where you want all GPUs contributing to each request. Be cautious with prefill-
+heavy workloads on PCIe-only systems—profile your specific workload to understand the
+communication-to-computation ratio before committing to a TP configuration.
+Data Parallelism (DP) for throughput scaling
+Tensor parallelism
+idx_a6ba0267 splits a single model across GPUs to handle larger models or reduce latency.
+But what if your model already fits on one GPU (or a small TP group), and your bottleneck is
+simply serving more concurrent requests? This is where Data Parallelism (DP) comes in.
+The concept is straightforward: instead of splitting one model across multiple GPUs, we create
+multiple complete copies of the model, each running independently on its own GPU (or TP
+group). Each replica handles different requests, and a load balancer distributes incoming
+295
+Distributed Inference and vLLM

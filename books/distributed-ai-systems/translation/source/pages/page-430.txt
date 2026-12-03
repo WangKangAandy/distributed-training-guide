@@ -1,0 +1,35 @@
+When the profiler 
+idx_3e70e38adoesn't give you enough information about communication issues, NCCL
+provides its own debugging output. Add these environment variables to your SLURM script:
+export NCCL_DEBUG=INFO        # Detailed NCCL logging
+export NCCL_DEBUG_SUBSYS=ALL  # All subsystems
+export TORCH_DISTRIBUTED_DEBUG=DETAIL  # PyTorch distributed debugging
+These produce verbose output showing exactly what NCCL is doing—connection
+establishment, ring topology, bandwidth measurements, and any errors. This level of detail is
+invaluable when debugging hangs or unexpected slowdowns, but the output volume makes it
+impractical for production runs. Enable these flags selectively when investigating specific
+issues.
+Best practices
+After working through the examples above, a few patterns emerge that are worth highlighting
+explicitly.
+Resource allocation
+One common mistake is relying
+idx_43515554 on cluster defaults for resource allocation. Different clusters
+have different defaults, and what works on your lab cluster may fail silently on a shared HPC
+system. Always specify resources explicitly in your batch scripts: ‑‑nodes, ‑‑gres, 
+‑‑cpus‑per‑task, ‑‑mem, and ‑‑time. This makes your scripts portable and self-documenting.
+When you need guaranteed exclusive access to nodes—common for large-scale training where
+you want to avoid interference from other jobs—use the ‑‑exclusive flag. This ensures no
+other jobs share your allocated nodes, even if you're not using all their resources.
+Memory allocation deserves special attention. GPU out-of-memory errors are obvious, but CPU
+memory exhaustion can cause silent failures or mysterious crashes. Request enough memory
+with ‑‑mem (per node) or ‑‑mem‑per‑cpu, and remember that data loading workers consume
+CPU memory too.
+Checkpointing strategy
+For long training runs, checkpointing strategy
+idx_f9475122 can make the difference between losing days of
+work and seamlessly resuming after an interruption. Save checkpoints at regular step intervals
+rather than just at epoch boundaries—if your epochs are long, an epoch-based strategy means
+losing significant progress on failure.
+393
+Running Distributed Training with SLURM

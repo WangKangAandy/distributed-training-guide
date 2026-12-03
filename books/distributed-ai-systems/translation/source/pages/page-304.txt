@@ -1,0 +1,25 @@
+6
+Distributed Inference and vLLM
+Serving large language models at scale with high throughput and low latency
+Inference is the new web app.
+Clayton Coleman, Distinguished Engineer at Google
+From training to inference
+The previous chapters covered how to train large models across multiple GPUs—state sharding
+with ZeRO and FSDP, computation sharding with Megatron's tensor and pipeline parallelism.
+But training is only half the equation. Once you have a trained model, you need to serve it to
+users, and serving brings an entirely different set of challenges.
+Trainingidx_475a3a81 optimizes for throughput: process as many tokens as possible per second, amortized
+over long training runs. Inference optimizes for latency and throughput simultaneously: users
+expect responses in milliseconds, while the system must handle thousands of concurrent
+requests. Training processes fixed batch sizes; inference must handle variable-length requests
+arriving at unpredictable times. Training can checkpoint and restart; inference must always be
+available.
+The memory characteristics also differ fundamentally. During training, memory is dominated
+by optimizer states (momentum, variance) and activation checkpoints. During inference, there
+are no optimizer states—memory is dominated by model weights and
+idx_499a328b the KV cache, the key-
+value pairs stored from previous tokens to avoid recomputation during autoregressive
+generation. For long sequences, the KV cache can exceed the model weights in size.
+This chapter introduces vLLM, the inference 
+idx_d5c6ed14engine that made PagedAttention and continuous
+batching standard in production LLM serving. We'll explore how PagedAttention

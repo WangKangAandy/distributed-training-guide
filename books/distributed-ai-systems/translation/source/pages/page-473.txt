@@ -1,0 +1,41 @@
+accelerator utilization. For organizations deploying MoE models at scale, this path can
+dramatically reduce latency and increase throughput.
+Monitoring and observability
+Production LLM serving demands visibility into system 
+idx_0e399bdabehavior. llm-d integrates with
+standard Kubernetes monitoring stacks—Prometheus for metrics collection, Grafana for
+visualization. Beyond generic metrics like CPU and memory, llm-d exposes LLM-specific
+telemetry: request latency distributions, tokens-per-second throughput, GPU utilization across
+the fleet, and crucially, KV cache hit rates. This last metric is particularly telling: high hit rates
+indicate that the prefix-aware routing is working effectively, while low hit rates suggest you
+might need cache warming strategies or routing policy adjustments.
+Choosing Your Path
+For teams new to production 
+idx_a317161fLLM serving, the intelligent inference scheduling path offers the
+gentlest learning curve with immediate benefits. You can deploy it with minimal configuration
+changes from a basic vLLM setup, yet gain meaningful latency and throughput improvements
+from smarter routing.
+As your deployment matures and you encounter specific bottlenecks, the other paths become
+relevant. If users complain about slow time-to-first-token on long documents, prefill/decode
+disaggregation can help—but only if you have the network bandwidth to transfer the KV cache
+efficiently. If you're deploying MoE models and seeing suboptimal GPU utilization, expert
+parallelism may be the answer.
+The key is to monitor your metrics and let them guide your evolution. Watch KV cache hit rates
+to assess routing effectiveness. Track TTFT and TPOT separately to understand where latency
+comes from. Monitor GPU utilization to identify underutilized capacity. And tune autoscaling
+parameters based on actual traffic patterns rather than theoretical estimates—set minimum
+replicas high enough to handle baseline load without cold starts, maximum 
+idx_728519fdreplicas to
+accommodate peaks, and target QPS based on observed capacity per instance.
+Multi-Model serving
+Just as we deployed 
+idx_f1733424multiple models with k3d, llm-d supports multi-model serving with
+production-grade infrastructure. The code/llmd/llm‑d‑multi‑model/ directory contains
+deployment configurations for serving Llama-3.2-1B and Qwen2.5-0.5B on vLLM.
+Figure 9.10 shows llm-d's multi-model architecture. Each model gets its own ModelService,
+and the InferencePool automatically discovers and routes requests based on the model field—
+no manual service mapping required. This is the key difference from our k3d setup: instead of
+manually configuring routing rules, llm-d discovers ModelService instances and builds the
+routing table automatically.
+Chapter 9
+436

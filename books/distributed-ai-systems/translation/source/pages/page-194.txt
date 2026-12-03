@@ -1,0 +1,35 @@
+# Custom AllReduce (e.g., with compression)
+    dist.all_reduce(tensor, async_op=False)
+# Return future (DDP expects this)
+    fut = torch.futures.Future()
+    fut.set_result(tensor)
+return fut
+# Register hook
+model.register_comm_hook(state=None, hook=allreduce_hook)
+A runnable example is in code/ddp_comm_hook.py. From the chapter directory, run:
+$ torchrun --nproc_per_node=2 code/ddp_comm_hook.py
+Output is printed from inside the hook as each bucket is reduced; for example:
+  [rank 0] comm hook: AllReduce on bucket (numel=2048)
+  [rank 0] comm hook: AllReduce on bucket (numel=1024)
+  [rank 0] comm hook: AllReduce on bucket (numel=64)
+Typical idx_4a866eca pplications include gradient compression (e.g. quantization or sparsification), custom
+idx_9d97c9c8reduction operations, and gradient filtering. Communication hooks are advanced: an incorrect
+implementation can break DDP or cause incorrect training, so they are best used only when the
+synchronization semantics are well understood.
+Handling uneven inputs with join()
+When different processes 
+idx_e17a9364have different amounts of data (uneven inputs), some ranks finish
+their iteration before others; DDP then hangs because the remaining processes are still waiting
+in collective communication. The join() context manager avoids this by letting early-finished
+processes participate in dummy AllReduce operations so they stay in sync with ranks that are
+still training. The training loop is wrapped with model.join():
+from torch.nn.parallel import DistributedDataParallel as DDP
+model = DDP(model, device_ids=[local_rank])
+# Wrap training loop with join()
+with model.join():
+for data, target in dataloader:
+# Training step
+        output = model(data)
+        loss = criterion(output, target)
+157
+Distributed Training with PyTorch DDP

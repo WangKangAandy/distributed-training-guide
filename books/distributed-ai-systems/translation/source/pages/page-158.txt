@@ -1,0 +1,25 @@
+Understanding the environment variables
+When using torchrun, these 
+idx_3155dbe7environment variables are set automatically:
+Figure 3.6: RANK, LOCAL_RANK, WORLD_SIZE for a single node with 4 GPUs
+Figure 3.6 shows RANK and LOCAL_RANK for a single node with four GPUs (as in the torchrun
+‑‑nproc_per_node=4 example above). Variables:
+RANK: Global rank of this process (0 to WORLD_SIZE-1)
+LOCAL_RANK: Local rank within this node (0 to number of GPUs per node - 1)
+WORLD_SIZE: Total number of processes
+MASTER_ADDR: IP address of the master node (for single-node, this is localhost)
+MASTER_PORT: Port for process group initialization (torchrun picks a free port)
+For single-node training, you typically only care about LOCAL_RANK (to set which GPU this
+process uses) and RANK (to identify the main process for logging/checkpointing).
+Using DistributedSampler
+The key to data parallelism is ensuring each
+idx_08b823e3 process sees different data. DistributedSampler
+does this by sharding the dataset across processes.
+Figure 3.7: DistributedSampler shards dataset across ranks
+• 
+• 
+• 
+• 
+• 
+121
+Distributed Training with PyTorch DDP

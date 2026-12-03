@@ -1,0 +1,34 @@
+Test your implementation:
+# Start server (in terminal)
+python -m vllm.entrypoints.openai.api_server \
+    --model Qwen/Qwen2.5-0.5B-Instruct \
+    --port 8000
+import httpx
+import asyncio
+from typing import AsyncIterator
+class VLLMClient:
+def __init__(self, base_url: str = "http://localhost:8000"):
+self.base_url = base_url
+self.client = httpx.AsyncClient(timeout=60.0)
+async def chat(self, messages: list[dict], stream: bool = False) -> str | 
+AsyncIterator[str]:
+"""Send chat completion request."""
+pass
+async def list_models(self) -> list[str]:
+"""List available models."""
+pass
+async def main():
+    client = VLLMClient()
+# List models
+    models = await client.list_models()
+print(f"Available models: {models}")
+# Chat completion
+    messages = [{"role": "user", "content": "What is machine learning?"}]
+    response = await client.chat(messages)
+print(f"Response: {response}")
+# Streaming
+print("Streaming: ", end="")
+async for chunk in await client.chat(messages, stream=True):
+print(chunk, end="", flush=True)
+317
+Distributed Inference and vLLM

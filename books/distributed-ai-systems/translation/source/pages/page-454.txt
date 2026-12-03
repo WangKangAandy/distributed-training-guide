@@ -1,0 +1,47 @@
+For LLM serving specifically, Kubernetes 
+idx_8f4ca4c7provides native primitives for many of the patterns
+we've 
+idx_a1f31b9d iscussed:
+Concept
+Kubernetes Primitive
+In Practice
+Load Balancing
+Services, Ingress
+Model-aware routing
+via gateway
+Autoscaling
+HPA (Horizontal Pod Autoscaler: 
+https://kubernetes.io/docs/
+tasks/run-application/
+horizontal-pod-autoscale/), KEDA
+(Kubernetes Event-driven Autoscaling: 
+https://keda.sh/)
+Scale on requests-per-
+second or queue depth
+Health Checks
+Liveness/Readiness Probes
+/health, /ready
+endpoints
+Canary Deployments
+Ingress traffic splitting
+Weighted routing
+between model
+versions
+Observability
+Prometheus, OpenTelemetry
+Latency, throughput,
+GPU metrics
+Fault Tolerance
+Pod restart (PodDisruptionBudget: 
+https://kubernetes.io/docs/
+tasks/run-application/configure-
+pdb/)
+Graceful shutdown
+with request draining
+GPU Scheduling
+Device plugin, requests/limits
+nvidia.com/gpu: 1 in
+pod spec
+Table 9.1: Kubernetes primitives
+417
+Production LLM Serving Stack

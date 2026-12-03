@@ -1,0 +1,36 @@
+overhead, so make sure the memory savings justify it. And confirm mixed precision is actually
+enabled if your hardware supports it.
+Incorrect results
+Incorrect results usually come from one of a few 
+idx_480ef0b6places. First, check that all ranks use the same
+random seed:
+torch.manual_seed(42)
+torch.cuda.manual_seed_all(42)
+Second, verify DistributedSampler is set up correctly and you're calling 
+sampler.set_epoch(epoch) each epoch—forgetting this means all epochs see the same
+shuffle. Third, check that gradients are being synchronized by printing gradient norms across
+ranks. If all else fails, run the same model on a single GPU to establish a baseline, then scale up
+and compare.
+Debugging tools
+A few tools help with
+idx_3d9ba266 FSDP debugging. For NCCL issues, export NCCL_DEBUG=INFO (or 
+NCCL_DEBUG_SUBSYS=ALL for more detail) shows what's happening at the communication
+layer. The PyTorch profiler (covered earlier) reveals communication patterns and bottlenecks.
+For memory issues, torch.cuda.memory_summary() gives a detailed breakdown. And for
+distributed-specific problems, 
+torch.distributed.set_debug_level(torch.distributed.DebugLevel.DETAIL) enables
+verbose logging from the distributed runtime.
+Comparing FSDP2 with ZeRO and DDP
+Choosing between DDP, ZeRO (DeepSpeed), and FSDP2 depends on your model size and
+ecosystem preferences.
+DDP is the 
+idx_6c65c544simplest option. Every GPU holds a full copy of the model, gradients, and optimizer
+state. Communication is just gradient synchronization (AllReduce), which is well-optimized.
+Use DDP when your model fits on a single GPU—this covers most models up to ~7B
+parameters on modern GPUs with mixed precision.
+ZeRO (from DeepSpeed) does idx_17b11c2estaged sharding: ZeRO-1 shards optimizer states, ZeRO-2 adds
+gradients, and ZeRO-3 shards everything including parameters. It's production-tested and
+integrates with DeepSpeed's other features like ZeRO-Offload (CPU) and ZeRO-Infinity
+(NVMe). The trade-off is adding DeepSpeed as a dependency and learning its APIs.
+Chapter 4
+202

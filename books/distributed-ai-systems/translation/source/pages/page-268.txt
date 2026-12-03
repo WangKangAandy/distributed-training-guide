@@ -1,0 +1,39 @@
+Modern implementations overlap this communication with computation using techniques like 
+‑‑tp‑comm‑overlap in Megatron. While one layer's all-reduce is in flight, the next layer's
+computation can begin, hiding much of the latency.
+When tensor parallelism is enabled, sequence parallelism becomes 
+idx_12028d0ba natural extension.
+Instead of replicating activations across all TP ranks, sequence parallelism splits activations
+along the sequence dimension. This reduces activation memory by a factor equal to the TP
+degree—essential for training with long contexts where activation memory can dominate.
+A typical configuration looks like:
+--tensor-model-parallel-size 2    # 2-way tensor parallelism
+--sequence-parallel               # Enable sequence parallelism (recommended with 
+TP)
+--tp-comm-overlap                 # Overlap TP communication with computation
+To see tensor parallelism in action at a lower level, you can run the pure PyTorch
+implementation in the code examples:
+# Tensor parallelism demo with 2 GPUs
+torchrun --nproc_per_node=2 code/tensor_parallel_mlp.py
+This example implements column-parallel and row-parallel linear layers from scratch,
+showing exactly how weight matrices are split and how the all-reduce combines partial
+results. Running it helps build intuition for what Megatron does under the hood. An example
+log is located at code/tensor_parallel_mlp.log.
+Pipeline Parallelism: sharding the depth
+Tensor parallelism
+idx_4b5e956a splits individual layers across GPUs, but there's another dimension we can
+exploit: the model's depth. A 32-layer Transformer doesn't need all 32 layers on every GPU—
+we can assign layers 0–15 to one GPU and layers 16–31 to another. This
+idx_2dfe6d0a is Pipeline Parallelism
+(PP).
+The idea is intuitive: data flows through the model like water through a pipe. GPU 0 processes
+the first half of the layers, then passes the intermediate activations to GPU 1, which processes
+the second half. But here's the catch—if we naively process one batch at a time, GPU 1 sits idle
+while GPU 0 is working, and vice versa. This "pipeline bubble" can waste up to 50% of
+compute.
+The solution is to split the batch into smaller micro-batches and pipeline them. While GPU 1 is
+processing micro-batch 1 through layers 16–31, GPU 0 can start 
+idx_306c10c4processing micro-batch 2
+through layers 0–15. With enough micro-batches in flight, we keep all GPUs busy most of the
+231
+Beyond State Sharding with DeepSpeed and Megatron

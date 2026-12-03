@@ -1,0 +1,38 @@
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --disaggregation-mode decode \
+    --port 30001 \
+    --base-gpu-id 1 \
+    --disaggregation-ib-device mlx5_roce0
+# Router with PD-aware scheduling
+python -m sglang_router.launch_router \
+    --pd-disaggregation \
+    --prefill http://127.0.0.1:30000 \
+    --decode http://127.0.0.1:30001 \
+    --port 8080
+The ‑‑disaggregation‑ib‑device mlx5_roce0 flag specifies the RDMA device for KV cache
+transfer between prefill and decode workers. This is critical for performance—without RDMA,
+KV cache blocks must traverse the network stack, adding significant latency. The idx_be31dc06Mooncake
+transfer 
+idx_bcc66c97engine handles the zero-copy data movement, as described in the Transfer Engines
+section.
+In production, you'd typically run multiple prefill and decode workers, with the ratio
+determined by your workload's prefill-to-decode compute ratio. For long-context workloads
+(prefill-heavy), you might use a 2:1 or 3:1 prefill-to-decode ratio; for chatbot workloads
+(decode-heavy), a 1:2 ratio may be more appropriate.
+Testing session affinity
+Session affinity routes 
+idx_20897f5bconsecutive requests from the same conversation to the same worker,
+maximizing KV cache reuse. This example demonstrates how to use session IDs and measure
+the resulting speedup—the mechanism is described in the Session Affinity and Cache Locality
+section.
+import requests
+router_url = "http://router:8080/v1/chat/completions"
+session_id = "test-session-123"
+model = "Qwen/Qwen2.5-0.5B-Instruct"
+# First request creates session and computes KV cache
+response1 = requests.post(router_url, json={
+"model": model,
+"messages": [{"role": "user", "content": "Hello!"}],
+351
+Cross-Request Optimization with SGLang

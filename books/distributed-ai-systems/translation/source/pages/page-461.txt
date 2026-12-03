@@ -1,0 +1,36 @@
+collectives hang with little diagnostic output. The manifests mount a larger volume (emptyDir
+with medium: Memory, or an equivalent ‑‑shm‑size on the container) sized for your tensor-
+parallel width.
+For larger models that don't fit on a single GPU, you can shard the model by setting 
+‑‑tensor‑parallel‑size to the number of GPUs and updating the resource limits accordingly.
+The code/k3d/README.md file provides detailed guidance on multi-GPU configurations and
+troubleshooting common issues.
+Cleanup
+When you're done experimenting, clean up the cluster to free resources:
+k3d cluster delete mycluster-gpu
+docker rmi k3s-cuda:<your-tag>  # optional, removes the custom image
+Multi-Model and Multi-Engine serving
+With a single vLLM deployment running successfully, we can now explore more sophisticated
+serving patterns. Production deployments rarely serve just one model—you might have
+different models for different tasks (a small model for simple queries, a larger one for complex
+reasoning), or you might want to A/B test different models or inference engines.
+The code/k3d/ directory provides two management scripts that automate these deployment
+patterns:
+manage‑cluster‑multi‑models.sh: Deploys multiple models (Llama-3.2-1B + Phi-
+tiny-MoE) using a single engine (vLLM)
+manage‑cluster‑multi‑engines.sh: Deploys the same model (Llama-3.2-1B) on
+multiple engines (vLLM + SGLang)
+Multi-Model routing
+The key insight is that an API 
+idx_0c29055agateway can route requests based on the model field in the
+OpenAI-compatible request body. When a client sends a request specifying "model":
+"meta‑llama/Llama‑3.2‑1B‑Instruct", the gateway looks up which Kubernetes service hosts
+that model and forwards the request accordingly. This creates a unified endpoint where clients
+don't need to know which backend server handles which model.
+Figure 9.7 illustrates this architecture. Client applications send requests to the API gateway,
+which parses the model field and forwards the request to the appropriate vLLM service. Each
+model runs in its own pod with a dedicated Kubernetes service.
+• 
+• 
+Chapter 9
+424

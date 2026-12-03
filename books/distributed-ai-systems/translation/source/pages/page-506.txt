@@ -1,0 +1,44 @@
+NVIDIA NIM Benchmarking: https://docs.nvidia.com/nim/benchmarking/llm/
+latest/index.html
+IBM FMWork: https://github.com/IBM/fmwork
+Accuracy Benchmarking
+GLUE Benchmark: https://gluebenchmark.com/
+MMLU Benchmark: https://github.com/hendrycks/test
+HumanEval (Code Generation): https://github.com/openai/human-eval
+HELM (Holistic Evaluation): https://crfm.stanford.edu/helm/
+Hugging Face Evaluate: https://huggingface.co/docs/evaluate/
+GenAI-Bench (Text-to-Visual): https://linzhiqiu.github.io/papers/genai_bench/
+NVIDIA NeMo Evaluator: https://github.com/NVIDIA-NeMo/Evaluator
+Papers and Standards
+MLPerf Inference Benchmark: https://arxiv.org/abs/1911.02549
+LLM-Inference-Bench: https://arxiv.org/abs/2411.00136
+MLCommons: https://mlcommons.org/
+Reference
+genai-bench: LLM inference benchmark from the SGLang project with configurable
+input/output length distributions. https://github.com/sgl-project/genai-bench
+Exercises
+Multiple choice questions
+1. What is the primary purpose of warmup iterations in benchmarking?
+A) To increase the total benchmark runtime B) To eliminate cold-start effects like JIT
+compilation and cache warming C) To reduce GPU memory usage D) To test error handling
+code paths
+2. When measuring Time to First Token (TTFT), which phases are included?
+A) Only the model forward pass B) Tokenization, prefill computation, and first token
+generation C) All token generation including the final token D) Only network latency
+3. A distributed training job shows 85% scaling efficiency at 8 GPUs. What does this
+mean?
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+1. 
+469
+Distributed Benchmarking and Performance Optimization

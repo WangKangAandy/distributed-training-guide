@@ -1,0 +1,29 @@
+Figure 3.1: DDP Workflow
+Figure 3.1 illustrates the complete DDP training workflow. Data flows from the dataloader to
+each GPU's data shard, through forward and backward passes, then gradients are synchronized
+across all GPUs before model parameters are
+idx_d0a18e4a updated. The magic happens during the
+backward pass—DDP automatically aggregates gradients from all processes using efficient
+collective communication primitives (like AllReduce) and ensures every process has the same
+updated parameters.
+The basic flow
+Following the workflow shown in Figure 3.1, here's what happens during a single training step
+with DDP:
+Forward pass: Each
+idx_c9f7d16d process runs forward on its own data shard. The model is identical
+on all processes, but each process sees different data thanks to DistributedSampler. As
+illustrated in the figure, data flows from the dataloader to each GPU's data shard, then
+through the model for forward computation.
+Backward pass: Each
+idx_595fec44 process computes gradients locally. This is where DDP kicks in—
+instead of each process updating its model independently, DDP collects all gradients.
+The backward pass computes gradients for each parameter in parallel across all GPUs.
+Gradient synchronization: DDP uses AllReduce (via NCCL on GPUs) to sum gradients
+across all processes, then
+idx_5c71809f divides by world_size so every rank holds the mean gradient
+—the same update you would get from one GPU with the global batch. This is the
+1. 
+2. 
+3. 
+Chapter 3
+112

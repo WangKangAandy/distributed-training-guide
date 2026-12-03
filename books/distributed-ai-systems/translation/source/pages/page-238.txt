@@ -1,0 +1,36 @@
+Debugging FSDP issues
+FSDP adds complexity, and 
+idx_cbed76b8when things go wrong, the error messages aren't always helpful.
+Here's how to approach common problems.
+Out of Memory (OOM)
+OOM errors are common when
+idx_359fee6d first setting up FSDP. A quick sanity check is whether
+parameters are actually sharded. Under FSDP2 they are DTensors—param.shape is the global
+shape, so use the local tensor to see your shard:
+for name, param in model.named_parameters():
+    local = param.to_local() if hasattr(param, "to_local") else param
+print(f"{name}: local_shape={local.shape}, device={param.device}")
+If parameters look right but you're
+idx_c57ea28e still OOM, activations are likely the culprit. Use the memory
+profiling approach from earlier to confirm, then reduce batch size, sequence length, or enable
+activation checkpointing. Also watch for memory leaks—tensors accumulating across
+iterations because you forgot to detach or delete them.
+Hanging or deadlocked
+FSDP hangs when processes get out of sync. The most
+idx_b57dbbb9 common cause is conditional logic that
+only some ranks execute:
+# BAD: only rank 0 runs this collective-triggering code
+if rank == 0:
+    model.some_operation()
+# GOOD: all ranks execute the same code
+model.some_operation()
+Other causes: unbalanced data (one rank runs out of batches before others), checkpoint
+loading failures on some ranks, or NCCL issues. For NCCL problems, enable debug logging with
+export NCCL_DEBUG=INFO and look for errors in the output.
+Slow training
+If training is slower than expected, profile first—guessing wastes time. Check whether
+communication overlaps with computation; if not, try 
+idx_6294f0efprefetching. For multi-node, verify
+InfiniBand is being used (NCCL_DEBUG=INFO shows this). Activation checkpointing adds ~30%
+201
+Scaling with Fully Sharded Data Parallel (FSDP)

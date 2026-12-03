@@ -1,0 +1,32 @@
+Federated learning for LLMs
+Applying federated learning to large languageidx_98164a24 models presents unique challenges. A 7B
+parameter model can't fit on a smartphone, and even fine-tuning requires significant memory.
+Recent work explores several approaches:
+Federated Fine-Tuning with LoRA: Instead of updating all parameters, clients train low-rank
+adapters. This reduces communication (only adapter weights are exchanged) and memory
+(adapters are small). FedIT[15] and similar approaches make federated LLM fine-tuning
+practical.
+Split Learning: The model is split between client and server. Clients run early layers on their
+data and send activations (not raw data) to the server, which completes the forward pass. This
+enables training large models without requiring clients to hold the full model.
+On-Device Personalization: Rather than training a single global model, each device maintains
+a personalized version. The global model provides a starting point; local fine-tuning adapts to
+individual users. This is particularly relevant for assistants that should reflect user preferences.
+The flower framework
+Flower[16] has emerged as the leading 
+idx_4c17046bopen-source federated learning framework. It provides:
+A simple API for defining federated training loops
+Support for various aggregation strategies (FedAvg, FedProx, etc.)
+Integration with PyTorch, TensorFlow, and JAX
+Simulation capabilities for development and research
+Production deployment tools
+The framework abstracts away much of the complexity, letting researchers focus on algorithms
+rather than infrastructure. A basic federated training setup requires just a few dozen lines of
+code.
+• 
+• 
+• 
+• 
+• 
+485
+The Evolving Landscape of Distributed AI

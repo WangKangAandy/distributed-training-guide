@@ -1,0 +1,33 @@
+Finally, remember that reshard_after_forward defaults to True, which saves memory by
+resharding after forward but requires an additional all-gather in backward. If you have
+memory headroom and communication is your bottleneck, try setting it to False to keep
+parameters unsharded between passes.
+Initialization best practices
+For very large models, create on the meta 
+idx_e8ac1f21device first, apply FSDP, then move to the actual
+device and initialize:
+with torch.device("meta"):
+    model = Transformer(args)
+fully_shard(model, mesh=mesh)
+model.to_empty(device=device)
+model.reset_parameters()
+This avoids ever materializing the full model on a single device. Make sure all ranks use the
+same seed so parameters initialize identically.
+Data loading and gradient clipping
+Use DistributedSampler and call sampler.set_epoch(epoch) each epoch—forgetting this
+means all epochs 
+idx_6d760593see the idx_cfa7b4e6same shuffle. Gradient clipping works with FSDP; just call 
+torch.nn.utils.clip_grad_norm_ as usual and FSDP handles the unsharding/resharding
+automatically.
+Mixed precision
+BF16 is generally better
+idx_11fe0283 than FP16 for parameters (wider dynamic range, less overflow risk).
+Keep gradient reduction in FP32 (reduce_dtype=torch.float32) for numerical stability. Get
+FSDP working without mixed precision first, then add it.
+Progressive Optimization
+Start simple: FSDP2 with mixed 
+idx_5c60c06cprecision. If you hit OOM, add activation checkpointing. Still
+OOM? Reduce batch size or sequence length. CPU offloading is the last resort—it works, but
+the slowdown is significant. Don't optimize prematurely; get it working first.
+Chapter 4
+204

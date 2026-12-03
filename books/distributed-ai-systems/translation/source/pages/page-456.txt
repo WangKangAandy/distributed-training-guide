@@ -1,0 +1,39 @@
+discussed—routing, autoscaling, observability, and fault tolerance—as Kubernetes-native
+resources.
+Local development with k3d
+k3d wraps k3s (Lightweight Kubernetes: https://k3s.io/), a lightweight
+idx_19722c6c Kubernetes
+distribution, inside Docker containers, giving you a fully
+idx_48176092 functional Kubernetes cluster in
+minutes. It's lightweight (no VMs needed), supports GPU passthrough, and produces
+manifests that work unchanged on production clusters. This makes it ideal for developing and
+testing LLM serving configurations before deploying to production.
+The complete k3d setup scripts 
+idx_513b5318are available in code/k3d/. The setup involves three main
+steps: installing prerequisites, building a custom GPU-enabled k3s image, and creating the
+cluster.
+cd code/k3d
+# Step 1: Install prerequisites (NVIDIA Container Toolkit, k3d)
+./install-prerequisites.sh
+# Step 2: Build custom k3s-cuda image
+./build.sh
+# Step 3: Create cluster with GPU support
+./create-cluster.sh
+The install‑prerequisites.sh script checks for NVIDIA drivers, installs the NVIDIA
+Container Toolkit, and installs k3d. The build.sh script creates a custom k3s image with CUDA
+and NVIDIA runtime support—necessary because the default k3s image doesn't include GPU
+support.
+The custom image combines k3s with CUDA and the NVIDIA Container Toolkit. The key files
+are code/k3d/Dockerfile and code/k3d/device‑plugin‑daemonset.yaml. The Dockerfile
+uses a multi-stage build to copy k3s binaries into an NVIDIA CUDA base image, then installs
+the container toolkit and configures containerd to use the NVIDIA runtime. The device plugin
+manifest is automatically deployed when the cluster starts, making GPUs visible to Kubernetes
+as nvidia.com/gpu resources.
+The build.sh script auto-detects your local CUDA version and fetches the latest k3s release, so
+in most cases you can simply run it without arguments. If you need a specific version, override
+with environment variables:
+# Use specific versions (check hub.docker.com/r/rancher/k3s and hub.docker.com/r/
+nvidia/cuda)
+K3S_TAG=v1.32.0-k3s1 CUDA_TAG=13.0.0-base-ubuntu24.04 ./build.sh
+419
+Production LLM Serving Stack

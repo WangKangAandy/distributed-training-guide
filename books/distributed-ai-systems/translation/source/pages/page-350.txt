@@ -1,0 +1,38 @@
+"""Execute one generation step. Return completed requests."""
+pass
+def get_batch(self) -> list[int]:
+"""Get current batch of request IDs."""
+pass
+Maintain a queue of pending requests
+Add new requests to running batch when space available
+Remove completed requests immediately
+Prioritize prefill for new requests
+Test your implementation:
+scheduler = ContinuousBatchingScheduler(max_batch_size=8, max_seq_len=2048)
+# Simulate incoming requests
+import time
+import random
+for i in range(20):
+# Add request with random prompt length
+    prompt_len = random.randint(10, 100)
+    scheduler.add_request(request_id=i, prompt_tokens=list(range(prompt_len)))
+# Run generation steps
+for _ in range(5):
+        completed = scheduler.step()
+if completed:
+print(f"Completed: {completed}")
+print(f"Step {i}: batch size = {len(scheduler.get_batch())}")
+Benchmark vLLM throughput
+Write a comprehensive benchmark for vLLM inference throughput under different
+configurations.
+Requirements:
+Test variables: 
+Batch sizes: 1, 4, 8, 16, 32
+• 
+• 
+• 
+• 
+• 
+◦ 
+313
+Distributed Inference and vLLM

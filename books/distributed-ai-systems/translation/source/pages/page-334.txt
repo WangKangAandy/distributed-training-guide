@@ -1,0 +1,37 @@
+# Node 1 (worker node)
+vllm serve $MODEL --headless --data-parallel-size 4 --data-parallel-size-local 2 \
+                  --data-parallel-start-rank 2 \
+                  --data-parallel-address 10.99.48.128 --data-parallel-rpc-port 
+13345
+This mode provides a single HTTP endpoint with automatic load balancing based on queue
+lengths, making deployment simpler. The limitation is that the API server can become a
+bottleneck at large DP sizes—use ‑‑api‑server‑count to scale out API servers if needed.
+External Load Balancing
+Each DP rank is deployed as a separate vLLM instance with its own endpoint:
+# Rank 0
+CUDA_VISIBLE_DEVICES=0 vllm serve $MODEL --data-parallel-size 2 --data-parallel-
+rank 0 --port 8000
+# Rank 1
+CUDA_VISIBLE_DEVICES=1 vllm serve $MODEL --data-parallel-size 2 --data-parallel-
+rank 1 --port 8001
+An external load 
+idx_cf1dad00balancer (e.g., nginx, HAProxy) routes requests to different ranks based on
+real-time telemetry (queue lengths, KV cache usage), request characteristics (prefix caching
+opportunities), and health status. This mode offers better scalability for large DP deployments,
+more sophisticated KV-cache-aware load balancing, and independent scaling of each rank.
+Benefits and Trade-Offs
+Data parallelism's appeal lies in its
+idx_161f8082 simplicity and effectiveness. Throughput scales linearly—
+double the replicas, double the throughput. Each replica maintains its own KV cache, so total
+cache capacity also scales linearly. If one replica fails, the others continue serving, providing
+natural fault tolerance. And because replicas don't communicate during inference, there's no
+communication overhead eating into your compute budget.
+The trade-offsidx_3b222948 are equally clear. Memory efficiency suffers because each replica stores a
+complete copy of model weights. For a 70B model, four DP replicas means storing 280B
+parameters worth of weights across the system—versus 70B with tensor parallelism. Load
+balancing becomes important: a naive round-robin approach ignores the fact that different
+replicas may have different KV cache utilization, leading to suboptimal performance. And for
+MoE models, the "independence" of DP breaks down because expert routing requires cross-
+replica communication.
+297
+Distributed Inference and vLLM

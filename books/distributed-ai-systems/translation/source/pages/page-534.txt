@@ -1,0 +1,23 @@
+A VLM (Vision-Language Model) uses cross-modal attention. Explain what this means
+and one challenge in distributing it.
+Compare top-k gradient sparsification with quantization for gradient compression.
+What are the trade-offs?
+Hands-on exercise
+Implement basic MoE routing
+Create a simple MoE router that:
+Takes input tokens and routes them to top-k experts
+Computes load balancing loss
+Returns weighted expert outputs
+Reference code/moe_layer.py for guidance. Test with 4 experts, top-2 routing, and measure
+expert utilization across a batch of inputs.
+Get this book's PDF version and more
+Scan the QR code (or go to packtpub.com/unlock). Search for this book by name, confirm the
+edition, and then follow the steps on the page.
+Note: Keep your invoice handy. Purchases made directly from Packt don't require an invoice.
+3. 
+4. 
+• 
+• 
+• 
+497
+The Evolving Landscape of Distributed AI

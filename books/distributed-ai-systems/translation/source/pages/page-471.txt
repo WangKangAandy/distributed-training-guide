@@ -1,0 +1,39 @@
+backend already have the relevant prefix cached? Based on this analysis, the IGW routes the
+request to the optimal model server. This is fundamentally different from traditional load
+balancers that distribute requests round-robin or based on connection counts—the IGW
+makes routing decisions based on the actual computational cost of each request.
+Behind the IGW sit the model servers that perform inference. In standard mode, each server
+handles the complete inference pipeline. But llm-d also supports disaggregated mode, where
+servers specialize: prefill servers process input prompts (compute-intensive, parallelizable),
+while decode servers generate output tokens (memory-bandwidth-bound, latency-sensitive).
+When a prefill server finishes processing a prompt, a NIXL[8] sidecar transfers the KV cache to
+the assigned decode server using RDMA[10], often completing in milliseconds even for large
+caches. This separation allows each server type to be optimized independently—prefill servers
+can batch aggressively for throughput, while decode servers tune for minimal latency.
+For deployments that serve 
+idx_d7ecfbbbmany requests with shared prefixes (common system prompts,
+few-shot examples), llm-d can optionally store KV cache on shared NVMe[11] storage. This
+enables cluster-wide prefix caching: when one server computes the cache for a popular prefix,
+other servers can retrieve it rather than recomputing, dramatically reducing redundant work
+across the fleet.
+Getting started with llm-d
+Deploying llm-d requires a 
+idx_6b55f43aproduction-grade Kubernetes cluster running version 1.29 or later.
+Unlike our local k3d experiments, llm-d is designed for environments with serious hardware:
+you'll need accelerators capable of running large models (think A100s or newer for 70B+
+parameter models), and ideally fast interconnects like NVLink within nodes and InfiniBand or
+RoCE RDMA between nodes. For Google Cloud deployments, TPU ICI and DCN provide similar
+high-bandwidth connectivity.
+The installation process leverages Helm, Kubernetes' package manager. After adding the llm-d
+repository, a single helm install command deploys the entire stack—vLLM model servers,
+the Inference Gateway, Envoy proxy, and all the supporting infrastructure. The beauty of Helm
+is that complex configurations become simple key-value pairs: enabling the Inference Gateway,
+specifying which model to serve, setting tensor parallelism for multi-GPU inference.
+Configuration happens through a values.yaml file that reads almost like a specification
+document. You declare what you want—two IGW replicas with cache-aware routing, vLLM
+serving Llama 3.1 70B across four GPUs at 90% memory utilization, separate prefill and decode
+server pools with their own replica counts and GPU allocations—and Helm translates this into
+the dozens of Kubernetes resources needed to make it happen. The autoscaling section is
+particularly elegant: rather than scaling on CPU utilization (which means little for GPU
+Chapter 9
+434

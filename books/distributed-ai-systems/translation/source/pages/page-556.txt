@@ -1,0 +1,167 @@
+operator fusion
+331
+parallelism strategies
+337
+PD disaggregation, with
+Mooncake
+350, 351
+Pipeline Parallelism
+339
+prefill/decode (PD)
+disaggregation
+334, 335
+prerequisites
+320
+RadixAttention
+326 – 328
+router-based distributed
+architecture
+332, 333
+session affinity, testing
+351, 352
+speculative decoding
+347
+Tensor Parallelism
+338
+XGrammar
+329, 330
+zero-overhead scheduler
+331, 332
+SGLang Runtime (SRT)
+324
+SGLang model gateway
+architecture
+333
+SIMD execution units
+85
+SIMT (Single Instruction,
+Multiple Thread
+82
+SIMT, over SIMD
+branch divergence
+83
+data alignment
+83
+dynamic grouping
+83
+programming model
+83
+SLURM
+architecture
+367
+common issues,
+troubleshooting
+394, 395
+distributed training,
+profiling
+392, 393
+environment variables
+373 – 375
+for AI training
+366
+job monitoring
+390
+logging and output
+391
+multi-node cluster,
+simulating
+369
+setting up, for multi-GPU
+training
+368
+setup and verification
+370
+useful links
+396
+with DDP
+377 – 379
+with DeepSpeed
+380 – 383
+with FSDP
+379, 380
+with Megatron-LM
+383 – 387
+SLURM, best practices
+checkpointing strategy
+393
+failures, handling
+394
+resource allocation
+393
+SPMD (Single Program,
+Multiple Data)
+81, 82, 294
+in distributed training
+85
+Scaffold
+484
+Scatter
+43
+Scheduler
+292, 325
+Sequence Parallelism
+89, 92, 231 – 
+233, 479
+Sharded Data Parallelism
+(FSDP/ZeRO)
+89 – 91
+Sparse Core
+73 – 75
+SuperPOD
+70, 76
+salloc command
+388
+sbatch
+for batch submission
+372, 373
+scale compute
+59
+scale memory
+59
+scale storage
+59
+scaling efficiency
+454
+scheduler-executor-
+worker pattern
+292
+sequence length
+233
+serving
+21
+shortest-queue policy
+345
+single-GPU baseline
+182
+single-GPU memory bandwidth
+measuring
+99, 100
+single-node DDP
+setting up
+118
+slurmctld
+367
+slurmd
+367
+slurmdbd
+367
+speculative decoding
+347
+spot instances
+416
+squeue
+390
+srun
+for interactive execution
+371, 372
+state sharding
+217, 228
+versus computation
+sharding
+228, 229
+structured logging
+415
+systolic arrays
+73
+519
+Index

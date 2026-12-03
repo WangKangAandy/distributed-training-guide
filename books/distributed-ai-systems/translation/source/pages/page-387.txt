@@ -1,0 +1,38 @@
+        --model Qwen/Qwen2.5-0.5B-Instruct \
+        --port 30000"
+done
+# Start router
+python -m sglang_router.launch_router \
+    --worker-urls http://node1:30000 http://node2:30000 http://node3:30000 http://
+node4:30000 \
+    --policy cache_aware \
+    --port 8080
+The ‑‑policy cache_aware flag enables the router's intelligent request distribution based on
+prefix cache locality. When a request arrives, the router examines its prefix and routes it to the
+worker most likely to have relevant KV cache entries—this is how RadixAttention's cross-
+request optimization extends to distributed deployments. Without this flag, the router falls
+back to round-robin distribution, which still provides load balancing but loses the cache
+locality benefits.
+For production deployments, you'll want to add health checks (‑‑health‑check‑interval),
+connection timeouts, and potentially TLS termination at the router level. The router exposes
+Prometheus metrics at /metrics for monitoring request latency, cache hit rates, and per-
+worker load distribution.
+PD disaggregation with Mooncake
+For workloads with 
+idx_3f5fbe8edistinct prefill and decode characteristics—such as long prompts with
+short generations, or RAG applications where context is large but responses are brief—PD
+idx_3da4b0df
+disaggregation separates these phases onto specialized workers. This architecture, detailed in
+the Prefill/Decode Disaggregation section, allows independent scaling of compute-bound
+prefill and memory-bound decode resources.
+# Install transfer engine
+uv pip install mooncake-transfer-engine
+# Prefill worker (compute-optimized)
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --disaggregation-mode prefill \
+    --port 30000 \
+    --disaggregation-ib-device mlx5_roce0
+# Decode worker (memory-optimized)
+Chapter 7
+350

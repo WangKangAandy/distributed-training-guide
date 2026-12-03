@@ -1,0 +1,39 @@
+Canary deployments and A/B testing
+Beyond routing to existing models, you need strategies for safely introducing new model
+versions. Canary deployments allow you to gradually roll out new models while monitoring for
+issues. A/B testing enables comparing model performance in production. Both techniques are
+essential for safe, data-driven model updates.
+Canary Deployment. The idea behindidx_457e16a8 canary deployment is simple: instead of switching all
+traffic to a new model at once, you start by sending a small percentage (say, 10%) to the new
+"canary" model while the rest continues to the stable version. You monitor both versions,
+comparing error rates, and latency. If the canary performs well, you gradually increase its
+traffic share. If it performs poorly, you roll back immediately with minimal user impact. The
+key metrics to track are error rate and latency—a reasonable promotion policy might allow the
+canary to have up to 10% higher error rate and 20% higher latency than the stable version, with
+rollback triggered if the canary's error rate exceeds twice the stable version's rate.
+Traffic Shifting. This is the
+idx_1fdb5b5b mechanism for gradually moving users from stable to canary. A
+typical progression might be: 10% → 25% → 50% → 75% → 100%. At each step, you wait for
+enough requests to accumulate (statistical significance) before deciding whether to proceed or
+roll back.
+A/B Testing. A/B testing
+idx_246aa31e differs from canary deployment in its goal: canaries are about safe
+rollouts, while A/B tests are about comparing alternatives to make data-driven decisions. An A/
+B test might compare two different models, two different prompt templates, or two different
+inference configurations. The critical requirement is consistent assignment—the same user
+must always see the same variant, achieved through consistent hashing of the user ID.
+A sample implementation lives in code/basic/canary.py. The imports below assume your
+working directory is code/basic/:
+from canary import CanaryDeployment, TrafficShifter, ABTestFramework, ABTestConfig
+# Example 1: Canary deployment for a new model version
+canary = CanaryDeployment(
+    stable_model="llama-2-7b-v1",
+    canary_model="llama-2-7b-v2",
+    traffic_percent=0.1
+# Start with 10% to canary
+)
+# Route a request
+model = canary.route({"prompt": "Hello"})  # Returns stable or canary model
+# After getting response, record metrics
+413
+Production LLM Serving Stack

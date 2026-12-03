@@ -1,0 +1,34 @@
+dist.init_process_group(
+    backend='nccl',
+    timeout=timedelta(minutes=60),  # default is 30 minutes
+)
+For the NCCL backend, that timeout is enforced on collectives only when blocking wait is
+enabled. Set these before init_process_group (PyTorch 2.2+ names; older releases use 
+NCCL_ASYNC_ERROR_HANDLING and NCCL_BLOCKING_WAIT without the TORCH_ prefix):
+export TORCH_NCCL_ASYNC_ERROR_HANDLING=1
+export TORCH_NCCL_BLOCKING_WAIT=1
+For hang debugging, add targeted NCCL logging (verbose but readable):
+export NCCL_DEBUG=INFO
+export NCCL_DEBUG_SUBSYS=INIT,COLL
+Debugging hangs:
+Add logging 
+idx_3cb93361to see where each process gets stuck:
+import logging
+logging.basicConfig(level=logging.INFO)
+def setup():
+    rank = int(os.environ['RANK'])
+    local_rank = int(os.environ['LOCAL_RANK'])
+    logging.info(f'Rank {rank}: Starting setup')
+    torch.cuda.set_device(local_rank)
+    logging.info(f'Rank {rank}: Set device')
+    dist.init_process_group(backend='nccl')
+    logging.info(f'Rank {rank}: Initialized process group')
+return rank
+Run with one process first to test basic correctness:
+# Test single-process first
+CUDA_VISIBLE_DEVICES=0 python code/train_ddp_multi_mini.py  # Should work without 
+DDP
+# Then test with torchrun
+torchrun --nproc_per_node=1 code/train_ddp_multi_mini.py  # Single process with 
+135
+Distributed Training with PyTorch DDP

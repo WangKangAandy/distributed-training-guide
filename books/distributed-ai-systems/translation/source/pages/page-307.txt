@@ -1,0 +1,32 @@
+Model Name in HF
+Model Type
+Params
+sentence‑transformers/all‑MiniLM‑L6‑v2
+Embedding
+22M
+To use any of these models, replace the model name in the Docker command:
+... vllm/vllm-openai:latest <MODEL_NAME>
+For example:
+... vllm/vllm-openai:latest meta-llama/Llama-3.2-1B-Instruct
+The ‑‑runtime nvidia ‑‑gpus all flag enables GPU access. To use specific GPUs, replace 
+‑‑gpus all with ‑‑gpus '"device=0"' for a single GPU or ‑‑gpus '"device=0,1"' for
+multiple GPUs. You can also set ‑‑env "CUDA_VISIBLE_DEVICES=0,1" to limit visible GPUs.
+The ‑v $HOME/.cache/huggingface:/root/.cache/huggingface volume mount shares your
+local Hugging Face cache with the container, avoiding
+idx_65a5f10e repeated model downloads. The
+container path /root/.cache/huggingface assumes the container runs as root. Adjust this
+path if your container uses a different user or set the HF_HOME environment variable to
+customize the cache location.
+The ‑‑ipc=host flag allows the container to access the host's shared memory, which PyTorch
+uses for efficient data sharing during tensor parallel inference.
+The model name is specified as a positional argument after the image tag. You can append
+additional vLLM engine arguments after the model name.
+Verify the Setup
+Once the container is running, you can verify it's working correctly through a series of API calls.
+The vLLM server exposes an OpenAI-compatible REST API, which means you can use familiar
+endpoints and request formats. Start by checking that the server is healthy and responsive:
+curl http://localhost:8000/health
+You can also list the available models to confirm which model the server is serving:
+curl http://localhost:8000/v1/models
+Chapter 6
+270

@@ -1,0 +1,31 @@
+print(f"Prompt: {output.prompt!r}")
+print(f"Generated: {output.outputs[0].text!r}")
+Run the script with:
+python code/offline_inference.py
+Online inference
+Start an 
+idx_d78cc86eOpenAI-compatible API server:
+# Start the server with a chat model
+vllm serve Qwen/Qwen2.5-0.5B-Instruct --port 8000
+In another terminal, test the server:
+# List available models
+curl http://localhost:8000/v1/models
+# Test chat completion (for instruction-tuned models)
+curl http://localhost:8000/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "messages": [
+            {"role": "user", "content": "Hello, how are you?"}
+        ]
+    }'
+# Test completion (for base models)
+curl http://localhost:8000/v1/completions \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "facebook/opt-125m",
+        "prompt": "The result of 1+1 is",
+        "max_tokens": 3
+    }'
+275
+Distributed Inference and vLLM

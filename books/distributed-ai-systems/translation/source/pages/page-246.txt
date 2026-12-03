@@ -1,0 +1,41 @@
+Tutorials and guides
+UvA Deep Learning - Data Parallel FSDP (JAX): https://uvadlc-
+notebooks.readthedocs.io/en/latest/tutorial_notebooks/scaling/JAX/
+data_parallel_fsdp.html
+Hugging Face - FSDP and DeepSpeed: https://huggingface.co/docs/accelerate/
+concept_guides/fsdp_and_deepspeed
+Hugging Face - FSDP1 vs FSDP2: https://huggingface.co/docs/accelerate/en/
+concept_guides/fsdp1_vs_fsdp2
+Introduction to Parallelism: https://ggrigorev.me/posts/introduction-to-
+parallelism/
+Research
+PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel (2023): https://
+arxiv.org/abs/2304.11277
+Distributed Training Optimization (2024): https://arxiv.org/abs/2411.00284
+Projects
+Wan2.2 (FSDP + DeepSpeed Ulysses for multi-GPU inference): https://github.com/
+Wan-Video/Wan2.2
+Notes and references
+https://github.com/Wan-Video/Wan2.2
+Rajbhandari et al., "ZeRO: Memory Optimizations Toward Training Trillion Parameter
+Models," SC 2020. https://arxiv.org/abs/1910.02054
+https://github.com/pytorch/pytorch/issues/114299
+T5 (Text-to-Text Transfer Transformer) is an encoder-decoder model from Google that
+frames NLP tasks as text-to-text. FLAN-T5 is the instruction-tuned family of T5 models
+(e.g. flan-t5-small, flan-t5-xl, flan-t5-xxl), used for tasks like summarization and
+question answering.
+https://docs.pytorch.org/xla/master/spmd.html
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+1. 
+2. 
+3. 
+4. 
+5. 
+209
+Scaling with Fully Sharded Data Parallel (FSDP)

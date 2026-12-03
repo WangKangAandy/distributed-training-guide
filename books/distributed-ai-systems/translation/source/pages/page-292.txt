@@ -1,0 +1,42 @@
+overhead for memory savings. Extensions like ZeRO-Offload and ZeRO-Infinity push memory
+to CPU and NVMe when GPU memory is exhausted, though with throughput penalties. ZeRO+
++ optimizes multi-node communication through quantization and hierarchical partitioning.
+Computation sharding (Megatron) addresses a different problem: when individual layers are
+too large or too slow for a single GPU. Tensor parallelism splits matrix multiplications across
+GPUs within a layer. Pipeline parallelism distributes model depth across pipeline stages.
+Context parallelism and sequence parallelism handle long sequences by sharding activations.
+Expert parallelism distributes MoE experts naturally.
+The key insight is that these approaches are orthogonal. State sharding reduces memory
+redundancy; computation sharding reduces per-GPU computational load. Modern large-scale
+training combines both: tensor parallelism within nodes (where NVLink provides bandwidth),
+pipeline parallelism across nodes (where latency is tolerable), and state sharding for optimizer
+memory efficiency.
+The decision framework is incremental. Start with the simplest approach that works—often
+just state sharding for models under 30B parameters. Add tensor parallelism when layers
+become the bottleneck. Add pipeline parallelism for very deep models or multi-node scaling.
+Add context parallelism for long sequences. Add expert parallelism for MoE models. Each
+dimension adds complexity, so add them only when needed.
+So far, we've focused on distributed training. But training is only half the story. Once you've
+trained a model, you need to serve it efficiently. The next part of this book shifts to distributed
+inference: how to run large models at scale, handle high-throughput workloads, and serve
+models in production.
+Code summary
+deepspeed.initialize(): Initialize DeepSpeed engine with ZeRO configuration
+deepspeed.DeepSpeedEngine: DeepSpeed engine wrapper for model training
+megatron.core.parallel_state: Megatron parallel state management
+megatron.core.tensor_parallel: Megatron tensor parallelism utilities
+megatron.core.pipeline_parallel: Megatron pipeline parallelism utilities
+deepspeed.zero.Init(): DeepSpeed ZeRO initialization context manager
+deepspeed.zero.OffloadOptimizerConfig: Configuration for ZeRO-Offload
+deepspeed.zero.OffloadParamConfig: Configuration for ZeRO-Infinity parameter
+offload
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+255
+Beyond State Sharding with DeepSpeed and Megatron

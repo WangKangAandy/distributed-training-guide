@@ -1,0 +1,41 @@
+Launching distributed jobs
+The modern approach uses torchrun, which 
+idx_4e99370chandles process spawning automatically:
+torchrun --nproc_per_node=2 code/multi_gpu_ddp.py
+This launches 2 processes on the current machine. For multi-node training, specify ‑‑nnodes, 
+‑‑node_rank, and ‑‑master_addr as well.
+This command uses several distributed primitives we've covered: init_process_group() to
+set up communication, barrier() to synchronize dataset downloading, DistributedSampler
+to partition data, and DDP, which internally uses allreduce() to synchronize gradients during 
+loss.backward().
+This chapter walked through resource estimation, decision frameworks, and practical
+examples for distributed AI systems. The core idea is simple: estimate your requirements first,
+then decide whether you actually need distributed systems. Don't assume you need them—
+calculate memory and compute needs, check if your model fits, and only then consider
+distribution.
+Now that we understand when and why to use distributed systems, we need to understand the
+hardware they run on. The next chapter explores GPU hardware, networking topologies, and
+the fundamental parallelism strategies that make distributed AI possible. Understanding these
+foundations is crucial for making informed decisions about which distributed approach to use.
+Code summary
+torch.distributed: Core module for distributed computing in PyTorch (training and
+inference)
+dist.init_process_group(): Initialize the process group for distributed
+communication with backends (NCCL, Gloo)
+dist.all_reduce(): Apply reduction (sum, max, min, etc.) to tensors across all ranks
+and stores result in all ranks
+dist.all_gather(): Collective operation that gathers tensors from all ranks and
+concatenates them on all ranks
+dist.broadcast(): Broadcasts a tensor from the source rank to all other ranks
+dist.reduce(): Reduces tensors from all ranks to a single destination rank (typically
+rank 0)
+dist.gather(): Gathers tensors from all ranks to a single destination rank
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 1
+50

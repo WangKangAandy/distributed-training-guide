@@ -1,0 +1,33 @@
+Chapter 3, Distributed Training with PyTorch DDP, walks through data parallelism on single-
+node and multi-node clusters, including debugging and performance tuning.
+Chapter 4, Scaling with Fully Sharded Data Parallel (FSDP), explains parameter sharding, hybrid
+sharding, and checkpointing for memory-efficient training.
+Chapter 5, Beyond State Sharding with DeepSpeed and Megatron, covers DeepSpeed ZeRO
+optimization and Megatron-style tensor, pipeline, and expert parallelism, and when to choose
+each framework.
+Chapter 6, Distributed Inference and vLLM, introduces inference fundamentals, PagedAttention,
+continuous batching, and tensor/expert parallelism for serving.
+Chapter 7, Cross-Request Optimization with SGLang, explores structured generation, radix
+attention, and router-based serving optimizations.
+Chapter 8, Running Distributed Training with SLURM, shows how to launch and manage multi-
+node training jobs on HPC clusters.
+Chapter 9, Production LLM Serving Stack, builds a complete serving stack with Kubernetes, GPU
+scheduling, routing, and observability.
+Chapter 10, Distributed Benchmarking and Performance Optimization, covers benchmarking
+methodologies, profiling tools, and systematic performance tuning.
+Chapter 11, The Evolving Landscape of Distributed AI, surveys emerging trends including MoE
+architectures, edge–cloud coordination, and future directions.
+To get the most out of this book
+You will need a machine with at least one NVIDIA GPU to run most examples; multi-GPU and
+multi-node setups are used in later chapters on distributed training and inference. Linux is the
+primary environment throughout, and all code examples use Python with PyTorch. Familiarity
+with the command line, virtual environments, and basic deep learning concepts (models,
+optimizers, loss functions) will help you move faster.
+We recommend cloning the example code repository and working through each chapter's
+exercises in order—the early chapters establish hardware and parallelism concepts that later
+chapters build on. When you do not have local GPU access, cloud notebooks (such as Kaggle)
+with multiple GPUs can substitute for some exercises, as described in Chapter 1. For cluster-
+focused chapters, a SLURM environment or a local Kubernetes cluster with GPU nodes is ideal
+but not strictly required to understand the launch patterns and configuration.
+Preface
+xxxii

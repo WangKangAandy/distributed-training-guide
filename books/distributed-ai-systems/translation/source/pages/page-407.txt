@@ -1,0 +1,22 @@
+Figure 8.2: Virtual multi-node cluster on a single physical machine
+Figure 8.2 shows the virtual node setup. Two slurmd daemons (node6 and node7) run on the
+same physical machine but listen on different ports. Each virtual node is mapped to a specific
+GPU through gres.conf, allowing you to test multi-node distributed training code locally.
+Quick setup and verification
+The provided setup script automates the 
+idx_76923ff1configuration process—creating a SLURM config
+directory, writing slurm.conf and gres.conf for the virtual nodes, initializing state
+directories, and starting slurmctld plus one slurmd per virtual node:
+cd code
+bash slurm_setup.sh
+Once the daemons are running, verify the cluster is working correctly. First, add SLURM to your
+PATH (replace $SLURM_PREFIX with your installation prefix, typically /opt/slurm or $HOME/
+slurm):
+export PATH=$SLURM_PREFIX/bin:$PATH
+The sinfo command shows the cluster's partition and node status:
+sinfo
+# Example output:
+# PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
+# gpu*         up   infinite      2   idle node[6-7]
+Chapter 8
+370

@@ -1,0 +1,38 @@
+result, verified = broadcast_and_verify(data, root=0)
+print(f"Rank {rank}: {result}, Verified: {verified}")
+DistributedSampler wrapper
+Create a wrapper class for DistributedSampler that automatically handles epoch setting.
+Requirements:
+Class name: AutoEpochDistributedSampler
+Inherit from torch.utils.data.distributed.DistributedSampler
+Override __iter__() to automatically call set_epoch() with an internal epoch counter
+Add a method reset() to reset the epoch counter
+Add a method get_epoch() to return the current epoch number
+The sampler should increment the epoch counter each time __iter__() is called
+Test your function:
+from torch.utils.data import Dataset, DataLoader
+import torch.distributed as dist
+# Dummy dataset
+class DummyDataset(Dataset):
+def __init__(self, size=100):
+self.data = list(range(size))
+def __len__(self):
+return len(self.data)
+def __getitem__(self, idx):
+return self.data[idx]
+dataset = DummyDataset(100)
+sampler = AutoEpochDistributedSampler(
+    dataset,
+    num_replicas=world_size,
+    rank=rank
+)
+dataloader = DataLoader(dataset, batch_size=10, sampler=sampler)
+# Iterate through epochs - epoch should auto-increment
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 1
+54

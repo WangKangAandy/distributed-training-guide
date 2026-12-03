@@ -1,0 +1,37 @@
+37 |    model = DDP(model, device_ids=[local_rank])
+38 |    for epoch in range(10):
+39 |        # CRITICAL: Set epoch for DistributedSampler
+40 |        # This ensures different shuffling each epoch
+41 |        sampler.set_epoch(epoch)
+42 |        for batch_idx, (data, target) in enumerate(dataloader):
+43 |            data = data.to(device)
+44 |            target = target.to(device)
+45 |            # Training step...
+46 |            pass
+47 |    cleanup()
+A runnable version of this pattern is in code/train_ddp_sampler.py. From the chapter
+directory, run:
+$ export CUDA_VISIBLE_DEVICES=0,1,2,3
+$ torchrun --nproc_per_node=4 code/train_ddp_sampler.py
+Example output:
+Epoch 0 avg loss: 1.2798
+Epoch 1 avg loss: 1.2930
+Epoch 2 avg loss: 1.2105
+Epoch 3 avg loss: 1.2596
+Epoch 4 avg loss: 1.0808
+Epoch 5 avg loss: 1.0864
+Epoch 6 avg loss: 1.0570
+Epoch 7 avg loss: 1.0612
+Epoch 8 avg loss: 1.0212
+Epoch 9 avg loss: 0.9214
+Done.
+DistributedSampler assigns each process a disjoint subset of the dataset. For example, with 4
+processes and 1000 samples, each process receives 250 samples. Shuffling is controlled by the
+sampler: set shuffle=True on the sampler, and leave the DataLoader's shuffle at its default
+(or omit it), since the sampler already determines the order of indices.
+At the start of each
+idx_950ff20a epoch you must call sampler.set_epoch(epoch). This seeds the sampler's
+shuffle with the epoch index so that each epoch sees a different ordering. If you omit this call,
+every epoch will iterate over the data in the same order.
+123
+Distributed Training with PyTorch DDP

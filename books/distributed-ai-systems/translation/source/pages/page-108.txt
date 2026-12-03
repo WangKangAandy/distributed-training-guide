@@ -1,0 +1,46 @@
+unified memory like CPU NUMA. The benefit is fast intra-rack communication for trillion-
+parameter training, not one logical device with no distributed code.
+Choosing the right GPU
+For most distributed training, you'll be
+idx_7c92e3b8 choosing between H100, H200, or B200. Here's the
+decision tree:
+H100: Still the
+idx_ca3139d2 workhorse. 80 GB memory, 3 TB/s bandwidth, 900 GB/s NVLink. Good
+balance of performance and availability. Use this if you're building a cluster now and
+need proven hardware.
+H200: Same 
+idx_05c62ba3compute as H100 but 141 GB memory. Use this if you're memory-bound—
+larger models, longer sequences, or when you want bigger batch sizes. The extra
+memory costs more but can reduce the number of GPUs you need.
+B200: Flagship 
+idx_aea52883Blackwell for training—192 GB HBM, 8 TB/s memory bandwidth, 1.8
+TB/s NVLink per GPU. Use it when you need maximum throughput and can get
+capacity; the dual-die design gives you roughly 2× the H100's compute, at a premium,
+and availability varies by quarter and region.
+One thing to watch: availability matters 
+idx_c0cb759bas much as the spec sheet. Demand spikes and
+product transitions often leave older GPUs in production while newer SKUs ramp, so lead
+times, cloud quotas, and which generation is easiest to buy can flip quarter to quarter. Confirm
+any backlog rumor with your vendor or cloud provider before you freeze a design—high-
+demand parts have seen multi-month waits in past cycles, and that eases or returns as new
+silicon ships. Roadmap announcements beyond Blackwell can reshuffle what you can actually
+source, so check again when you're ready to buy.
+For inference, the calculus changes. B200's FP4 performance (20 PFLOP) makes it attractive for
+high-throughput inference, but the cost per request matters more than peak FLOPS. Many
+inference deployments still use A100 or even consumer GPUs because they're cheaper and
+good enough.
+Architecture features that matter
+Tensor Cores are the idx_b71bb1e5secret sauce. They're specialized units that do matrix multiplication
+10-100x 
+idx_b7aa88a6faster than CUDA cores. Every modern training framework (PyTorch, TensorFlow, JAX)
+uses them automatically through cuBLAS and cuDNN. You don't need to write special code—
+just make sure you're using FP16/BF16/FP8 precision.
+Transformer Engine (Hopper and Blackwell) automatically switches between FP8 and FP16
+during training. It monitors activation 
+idx_255d8798statistics and uses FP8 when safe, FP16 when needed for
+accuracy—the source of the up-to-6× transformer training claims cited above[3].
+• 
+• 
+• 
+71
+GPU Hardware, Networking, and Parallelism Strategies

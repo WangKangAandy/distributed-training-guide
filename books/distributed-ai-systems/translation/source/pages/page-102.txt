@@ -1,0 +1,25 @@
+CPU-GPU Interaction
+Figure 2.3: CPU-GPU Interaction
+When you run idx_0d7d45dadistributed training, here's what happens:
+CPU launches GPU kernels: Your Python code (running on CPU) calls PyTorch, which
+generates CUDA kernels. The CPU sends these to the GPU via PCIe.
+CPU manages memory: CPU allocates GPU memory, transfers data from CPU RAM to
+GPU memory, and coordinates multi-GPU communication
+CPU handles communication: For multi-node training, CPU processes handle
+network communication (InfiniBand, Ethernet) and coordinate with NCCL for GPU
+collectives
+As shown in Figure 2.3, the PCIe connection between CPU and GPU is often a bottleneck. PCIe
+Gen 4 x16 gives you about 31.5 GB/s per direction (~63 GB/s bidirectional), while NVLink
+between GPUs gives 300-900 GB/s per GPU on Ampere–Hopper (up to 1.8 TB/s on Blackwell
+B200), aggregate bidirectional. This is why you want GPUs to communicate directly via
+NVLink, not through the CPU.
+NUMA and CPU affinity
+Modern servers have 
+idx_f883bb3emultiple CPU sockets (NUMA nodes). Each socket has its own memory
+controllers and PCIe lanes. GPUs connected to different sockets have different memory access
+patterns.
+1. 
+2. 
+3. 
+65
+GPU Hardware, Networking, and Parallelism Strategies

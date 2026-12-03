@@ -1,0 +1,44 @@
+That's the ideal setup. Every GPU can communicate with every other GPU at NVLink speeds. In
+a standard server, you might see some GPUs only connected via PIX or PXB, which means
+they're going through PCIe. That still works, but you'll want to be more careful about which
+GPUs you pair together for communication-heavy operations.
+One more thing: notice the CPU affinity column. GPUs 0-3 might be on NUMA node 0, while
+GPUs 4-7 are on NUMA node 1. If you're doing multi-node training, try to keep processes on the
+same NUMA node when possible—cross-NUMA communication adds latency.
+Key architecture milestones
+Through Pascal (2016): Fermi and Pascal
+idx_d6010154 established CUDA and early NVLink for multi-GPU
+systems—you
+idx_cd4674cf are unlikely to see them in production AI clusters today.
+Volta and Ampere (2017–2020): Volta
+idx_fe39fe61 introduced Tensor Cores; the A100 (Ampere) added
+TF32/BF16, NVLink 3.0 (600 GB/s per GPU), and NVSwitch. A100s remain common for
+inference and older training fleets, but new large-scale training builds have moved on.
+Hopper (2022) is the
+idx_52c906b4 current workhorse for distributed training. The H100 brought FP8,
+Transformer Engine for dynamic precision switching, and NVLink 4.0 (900 GB/s per GPU,
+aggregate bidirectional). The H200 keeps the same compute but adds HBM3e capacity (141 GB
+vs 80 GB on H100)—important when model state and activations dominate memory.
+Blackwell (2024) is 
+idx_bcacb630the high-end NVIDIA training generation if you're building a new cluster
+today. Roadmaps already name successors such as Vera Rubin, so check SKU lists and lead
+times with your vendor or cloud provider before you commit. The B200 doubles NVLink
+bandwidth to 1.8 TB/s per GPU (aggregate bidirectional), uses a dual-die package (two dies per
+module), and raises HBM bandwidth to 8 TB/s per GPU—roughly 2× the transformer training
+throughput of an H100 at scale. Within the same generation, higher-memory Blackwell
+variants (e.g., B300-class GPUs) add HBM capacity for very large models; they often
+idx_ef39e7b4 trade
+higher power and stricter cooling requirements for the extra headroom.
+What these numbers mean for training
+When you're choosing GPUs for distributed training, you care about three things:
+Memory capacity and bandwidth: A 70B parameter 
+idx_9060922amodel with FP16 weights needs about
+140 GB just for the model. Add gradients, optimizer states (Adam uses 2x model size), and
+activations, and you're looking at 500+ GB per training step. The H100 has 80 GB HBM3, the
+H200 has 141 GB, and the B200 has 192 GB (288 GB on higher-memory Blackwell variants such
+as B300-class GPUs). More memory means larger batch sizes or fewer GPUs needed.
+HBM bandwidth matters too. The A100 has 2 TB/s, H100 has 3 TB/s, and B200 has 8 TB/s (all
+per GPU). However, interconnect bandwidth (NVLink/InfiniBand) is typically the main
+bottleneck for gradient synchronization across GPUs. HBM bandwidth primarily affects local
+69
+GPU Hardware, Networking, and Parallelism Strategies

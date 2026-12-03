@@ -1,0 +1,87 @@
+{
+  "pages": 454,
+  "chapters": [
+    {
+      "key": "frontmatter",
+      "title": "分布式 AI 系统",
+      "page": 3
+    },
+    {
+      "key": "preface",
+      "title": "前言",
+      "page": 22
+    },
+    {
+      "key": "chapter-01",
+      "title": "第1章 现代分布式 AI 导论",
+      "page": 27
+    },
+    {
+      "key": "chapter-02",
+      "title": "第2章 GPU硬件、网络与并行策略",
+      "page": 78
+    },
+    {
+      "key": "chapter-03",
+      "title": "第 3 章 使用 PyTorch DDP 进行分布式训练",
+      "page": 120
+    },
+    {
+      "key": "chapter-04",
+      "title": "第 4 章 使用全分片数据并行（FSDP）扩展训练规模",
+      "page": 165
+    },
+    {
+      "key": "chapter-05",
+      "title": "第 5 章 使用 DeepSpeed 与 Megatron：超越状态分片",
+      "page": 198
+    },
+    {
+      "key": "chapter-06",
+      "title": "第6章 分布式推理与 vLLM",
+      "page": 235
+    },
+    {
+      "key": "chapter-07",
+      "title": "第 7 章 使用 SGLang 进行跨请求优化",
+      "page": 279
+    },
+    {
+      "key": "chapter-08",
+      "title": "第 8 章 使用 SLURM 运行分布式训练",
+      "page": 313
+    },
+    {
+      "key": "chapter-09",
+      "title": "第 9 章：生产环境 LLM 服务栈",
+      "page": 344
+    },
+    {
+      "key": "chapter-10",
+      "title": "第 10 章 分布式基准测试与性能优化",
+      "page": 378
+    },
+    {
+      "key": "chapter-11",
+      "title": "第 11 章 分布式 AI 不断演进的格局",
+      "page": 396
+    },
+    {
+      "key": "chapter-12",
+      "title": "第 12 章 解锁你的专属权益",
+      "page": 416
+    },
+    {
+      "key": "appendix",
+      "title": "附录",
+      "page": 420
+    },
+    {
+      "key": "backmatter",
+      "title": "书后资料",
+      "page": 422
+    }
+  ],
+  "sha256": "5169d533ebd7a699265e3c2393ad21325feac177653fc7ee4031d9d5be5b58e5",
+  "pdf": "C:\\Users\\andy.wang\\Desktop\\repo\\distributed-training-guide\\output\\pdf\\Distributed-AI-Systems-zh-CN.pdf"
+}

@@ -1,0 +1,37 @@
+parallelism, pipeline parallelism) addresses computational load: instead of one GPU
+computing an entire layer, multiple GPUs share the work.
+These axes are
+idx_0f047adc independent. You can have state sharding without computation sharding (a 7B
+model with ZeRO-3), computation sharding without state sharding (a 70B model with TP=8
+and full parameter replication), or both (a 405B model with TP, PP, and FSDP). The choice
+depends on which bottleneck you're hitting.
+Building a hybrid configuration
+Let's walk 
+idx_a17d8253through how you might configure a 70B model training on 64 GPUs across 8 nodes.
+Each node has 8 GPUs connected by NVLink; nodes are connected by InfiniBand.
+Start with tensor parallelism. The model's hidden dimension is 8192, and each attention layer
+has large weight matrices. We set TP=4, splitting each layer's computation across 4 GPUs
+within a node. This requires high-bandwidth communication (NVLink), so we keep the TP
+group within a single node.
+Next, consider pipeline parallelism. The model has 80 layers, and even with TP=4, storing all
+layers' activations is challenging. We set PP=2, splitting the model into two pipeline stages of
+40 layers each. Pipeline communication (sending activations between stages) is less frequent
+than TP communication, so it can tolerate the slower inter-node InfiniBand.
+Finally, data parallelism. With TP=4 and PP=2, each "model replica" uses 8 GPUs. We have 64
+GPUs total, so DP=8: eight replicas process different micro-batches in parallel. We enable FSDP
+to shard optimizer states across these 8 replicas, reducing per-GPU memory.
+The math: Total GPUs = TP × PP × DP = 4 × 2 × 8 = 64. From a single GPU's perspective, it stores
+1/8 of the optimizer states (FSDP), computes 1/4 of each layer (TP), and handles 1/2 of the
+model's depth (PP).
+Why this works
+This layered approach succeeds because each technique addresses a different constraint. FSDP
+eliminates redundant optimizer state storage—critical for Adam's momentum and variance
+tensors. Tensor parallelism enables matrix multiplications that wouldn't fit or would be too
+slow on a single GPU. Pipeline parallelism bounds activation memory by limiting how many
+layers are active simultaneously. Each technique has costs (communication overhead, pipeline
+bubbles), but when applied to the right bottleneck, the benefits outweigh the costs.
+Choosing your configuration
+The decision process is 
+idx_c043b750incremental. Start simple and add complexity only when needed.
+Chapter 5
+250

@@ -1,0 +1,49 @@
+State sharding (State category): Answers "No" to questions 1 and 2, "Yes" to question
+3. Examples: FSDP (Chapter 4), ZeRO (Chapter 5). These are NOT model parallelism—
+they shard state but don't split computation.
+Data parallelism (Data category): Answers "No" to questions 1 and 2, "Yes" to question
+3. Example: DDP (Chapter 3). Each GPU processes different samples independently.
+Data parallelism: replicated and sharded
+Replicated Data Parallelism (DDP) (see Chapter 3) is 
+idx_31ac1befthe simplest. You replicate the entire
+model on each
+idx_8a01b22a GPU and split the batch across
+idx_cb8bc3fc GPUs. Each GPU processes different data
+samples independently, then you synchronize gradients using AllReduce. It's easy to
+implement and works great when your model fits on a single GPU. The downside is that you're
+storing the full model on every GPU, so memory usage scales with the number of GPUs.
+Sharded Data Parallelism (FSDP/ZeRO) doesn't 
+idx_b42877d4replicate the model. Instead, you shard
+idx_7dc580fe
+parameters, gradients, and optimizer states across GPUs. FSDP (see Chapter 4) shards all three.
+ZeRO (see Chapter 5) has stages—Stage 1 shards optimizer states, Stage 2 adds gradients, Stage
+3 adds parameters. Both let you train much larger models with the same number of GPUs.
+FSDP and ZeRO are not model parallelism—they shard state, not computation. Each GPU still
+processes samples independently. You're just not storing the full model state on each GPU.
+Model parallelism: compute sharding
+Model parallelism
+idx_03e6092e means the computation of a single sample is split across multiple GPUs.
+There are
+idx_fe3078d8 several ways to do this:
+Tensor Parallelism (TP) splits
+idx_7d81f38c individual layers across GPUs. Instead of replicating a layer,
+you split the 
+idx_af98f60fweight matrix. For example, if you have a linear layer with a 4096×4096 weight
+matrix, you might split it into two 4096×2048 matrices on two GPUs. During the forward pass,
+each GPU computes part of the output, then you AllGather to combine results. This lets you fit
+larger layers, but communication happens every layer, which can be expensive.
+Sequence Parallelism splits 
+idx_e428e9eecomputation along the sequence length dimension. Different 
+idx_d0bc0c11GPUs handle different token positions in the same sequence. This is often combined with
+tensor parallelism in systems like Megatron-LM (see Chapter 5). It's useful for very long
+sequences where attention computation becomes the bottleneck.
+Context Parallelism is
+idx_483a35f5 similar to sequence parallelism but specifically for long-context
+scenarios. It
+idx_1d001dff splits attention computation and KV cache management across GPUs, allowing
+you to handle context windows that don't fit on a single GPU. This is particularly important for
+inference with long prompts (see Chapter 6).
+• 
+• 
+89
+GPU Hardware, Networking, and Parallelism Strategies

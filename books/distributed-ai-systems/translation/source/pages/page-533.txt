@@ -1,0 +1,46 @@
+DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning.
+https://arxiv.org/abs/2501.12948
+Deep Gradient Compression: Reducing the Communication Bandwidth for Distributed
+Training. https://arxiv.org/abs/1712.01887
+Exercises
+Multiple choice questions
+What is the primary advantage of MoE (Mixture of Experts) architectures? 
+a) Faster training convergence b) Scales model capacity without proportional compute
+increase c) Eliminates the need for distributed training d) Reduces model size
+In a typical MoE layer with 64 experts and top-2 routing, how many experts process
+each token? 
+a) 1 b) 2 c) 32 d) 64
+What is the main bottleneck for on-device LLM inference on mobile devices? 
+a) CPU compute b) Storage space c) Memory bandwidth d) Battery capacity
+What does speculative decoding achieve in edge-cloud scenarios? 
+a) Reduces model size b) Uses a small draft model to propose tokens verified by a larger
+model c) Eliminates network latency d) Compresses gradients
+At 100K GPU scale with 99.9% per-GPU reliability, approximately how many failures
+occur per day? 
+a) 1 b) 10 c) 100 d) 1000
+What is the purpose of load balancing loss in MoE training? 
+a) Reduce memory usage b) Encourage uniform expert utilization c) Speed up inference
+d) Compress model weights
+Which communication pattern is most expensive in expert parallelism? 
+a) Broadcast b) Reduce c) All-to-all d) Gather
+What does Ring Attention trade for reduced memory usage? 
+a) Accuracy b) More communication rounds c) Larger batch sizes d) Fewer experts
+Short answer questions
+Explain why inference workloads now consume over 55% of AI infrastructure spending,
+while training was dominant just a few years ago.
+Describe the key difference between synchronous and asynchronous checkpointing,
+and why async checkpointing matters at scale.
+17. 
+18. 
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+7. 
+8. 
+1. 
+2. 
+Chapter 11
+496

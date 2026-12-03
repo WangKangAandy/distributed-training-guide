@@ -1,0 +1,27 @@
+variables is essential for writing portable code that works across different cluster
+configurations.
+At the job level, SLURM provides variables describing the overall allocation. SLURM_JOB_ID
+gives a unique identifier useful for naming log files and checkpoints. SLURM_JOB_NAME contains
+the name you specified with ‑‑job‑name (or defaults to the script name). SLURM_JOB_NODELIST
+lists allocated nodes in compressed format—for example, node[6‑7] or gpu‑node‑[001‑004]
+—while SLURM_JOB_NUM_NODES gives the count. SLURM_SUBMIT_DIR records the directory from
+which you submitted the job, useful for locating config files or data relative to your submission
+location.
+For distributed training, the process-level variables are most critical. Each task launched by
+SLURM receives SLURM_PROCID, a globally unique rank from 0 to NTASKS-1 that identifies this
+process among all processes in the job. SLURM_LOCALID gives the local rank within the current
+node (0 to tasks-per-node-1), which you typically use for GPU binding—process with 
+SLURM_LOCALID=0 uses GPU 0 on that node, and so on. SLURM_NODEID identifies which node
+this process runs on (0 to NUM_NODES-1), and SLURM_NTASKS provides the total task count,
+equivalent to world size in distributed training terminology. SLURM_TASKS_PER_NODE indicates
+how many tasks run on each node, though this may vary across nodes in heterogeneous
+allocations.
+Resource-related variables help you tune performance. SLURM_CPUS_PER_TASK tells you how
+many CPU cores are available per task—useful for setting num_workers in your DataLoader.
+SLURM_GPUS_ON_NODE reports the GPU count on the current node, and SLURM_MEM_PER_NODE
+gives the memory allocation in MB. When you request GPUs with ‑‑gres=gpu:N, SLURM's
+GRES plugin sets CUDA_VISIBLE_DEVICES so each task sees only its allocated GPUs—typically
+remapped to cuda:0, cuda:1, … within that task. You usually bind with LOCAL_RANK rather than
+guessing from global rank; this prevents conflicts when multiple jobs share a node.
+Chapter 8
+374

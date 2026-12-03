@@ -1,0 +1,45 @@
+process those lookups with dedicated HBM paths—algorithm-hardware co-design that GPUs
+usually handle in software.
+If you train recommendation models or models with large embedding tables, check whether
+your GCP SKU includes Sparse Core. For transformer-only workloads it matters less.
+Beyond GPUs and TPUs, another class of accelerators has emerged: Neural Processing Units
+(NPUs), which represent a broader category of domain-specific AI chips. While less common in
+large-scale training, NPUs are worth understanding as they represent a different trade-off
+between flexibility and efficiency.
+Neural Processing Unit (NPU)
+Neural Processing Units (NPUs) represent
+idx_436e3e80 another approach: domain-specific architecture
+(DSA) chips optimized for AI workloads. NPUs are ASICs (Application-Specific Integrated
+Circuits) designed from the ground up for neural network operations, trading general-purpose
+flexibility for efficiency.
+What makes NPUs different
+NPUs areidx_31b251e6 built around AI Cores—specialized units optimized for matrix multiplication,
+convolution, and other neural network primitives. Early 
+idx_00fb0bd2GPUs grew out of graphics; today's
+training GPUs lean on similar specialized blocks (Tensor Cores, matrix units), so the historical
+"GPU vs NPU" story is as much about software and go-to-market as about a fundamentally
+different die.
+The architecture tradeoff is a useful mental model, not a hard boundary:
+CPUs — general-purpose control and orchestration
+GPUs — throughput-oriented parallel processors with a large software stack
+NPUs — AI-first designs that trade flexibility for efficiency
+Convergence: Those lines are blurring. Modern datacenter GPUs are less "graphics chips"
+every generation—NVIDIA Tensor Cores are domain-specific matrix engines for training and
+inference, and AMD MI300X (CDNA3) dedicates much of the die to matrix units and HBM in
+ways that look very NPU-like. Pure NPUs still differ in software (proprietary stacks, edge focus),
+but when you're choosing hardware you're usually comparing degrees of specialization, not
+three separate species. Ecosystem (CUDA/ROCm, PyTorch, NCCL) still matters more than the
+label on the slide.
+You'll still run into a mixed deployment 
+idx_ed3e431dlandscape. Huawei Ascend (910C and later) pairs
+datacenter NPUs with rack-scale SuperPoD systems
+idx_c29cd2bd on custom interconnects—common in
+China and some export markets. AWS Trainium is
+idx_3c4dca77 Amazon's training ASIC on EC2, from 
+Trainium2 instances up to
+idx_a4461d28 multi-rack clusters. Google's Edge TPU is a separate, low-power
+• 
+• 
+• 
+Chapter 2
+76

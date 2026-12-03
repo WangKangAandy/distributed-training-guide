@@ -1,0 +1,41 @@
+Step 3: Is computation of one sample split across devices?
+If you're still memory-limited or want better throughput, you might need to split computation.
+This is where true model parallelism comes in.
+Step 4: How is computation split?
+Tensor/Head/Hidden dimension: Use tensor parallelism (see Chapter 5). Good for
+large layers that don't fit on one GPU. Requiresidx_6c1479a7 fast interconnects (NVLink or high-
+bandwidth InfiniBand) since communication happens every layer.
+Sequence length: Use sequence parallelism (see Chapter 5). Often combined with
+tensor parallelism for very long
+idx_cd2e1aad sequences.
+Layer/Stage: Use pipeline parallelism (see Chapter 5). Good for deep models where
+you have enough GPUs to split layers. Watch 
+idx_ee8d1863out for pipeline bubbles.
+Experts/Sparse routing: Use expert parallelism (see Chapter 5). Only for MoE
+models. Requires good load 
+idx_2f08f366balancing.
+Step 5: Hybrid combinations
+Most large models use combinations:
+DP + TP: Data parallelism inter-node, tensor parallelism intra-node
+DP + PP: Data parallelism with pipeline stages
+DP + TP + PP: All three combined for very large models
+DP + EP: Data parallelism with expert parallelism for MoE
+Step 6: System-level optimizations
+If memory is still
+idx_d9d28837 insufficient:
+Activation checkpointing: Recompute activations during backward (almost always
+used with FSDP, see Chapter 4)
+CPU/NVMe offloading: Move optimizer states or parameters off GPU (slower but
+enables larger models)
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 2
+92

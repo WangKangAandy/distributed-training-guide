@@ -1,0 +1,35 @@
+example uses mock data (‑‑mock‑data) for demonstration; for real training, you'd provide
+actual data paths and a proper tokenizer. Remember to replace the conda path and
+environment name in the script with your own setup before submitting:
+cd code/megatron
+sbatch run.slurm
+One thing you'll notice when training with Megatron-LM is that checkpoint files can be quite
+large. For an 8B parameter model, you might see checkpoint directories like this:
+code/megatron/checkpoints/gpt_8b/iter_0000010/
+27G     __0_0.distcp
+27G     __0_1.distcp
+27G     __1_0.distcp
+27G     __1_1.distcp
+24K     common.pt
+4.0K    metadata.json
+Why so large? The math is straightforward: model parameters in bf16 consume 8.03B × 2 bytes
+= 16.06 GB, while Adam optimizer states in fp32 require 8.03B × 8 bytes = 64.24 GB (4 bytes
+each for momentum and variance). That's already ~80 GB theoretically, and the actual size of
+~108 GB includes additional overhead from distributed optimizer sharding, file format
+metadata, and alignment padding for efficient parallel I/O. Each rank saves its own shard
+(__0_0.distcp, __0_1.distcp, etc.) to enable parallel save/load operations across the cluster.
+To manage checkpoint storage, consider using ‑‑save‑interval to control how frequently
+checkpoints are saved, implementing checkpoint rotation to keep only recent checkpoints, and
+using a distributed filesystem that can handle the I/O load.
+Another practical consideration is checkpoint format conversion. Megatron-LM saves
+checkpoints in a distributed format (.distcp files) that requires Megatron-LM to load. If you
+want to use your trained model with other frameworks like vLLM or SGLang for inference, or
+simply load it with vanilla PyTorch, you'll need to convert the checkpoint. The provided
+conversion script (code/megatron/convert_megatron_checkpoint.py) handles this:
+python code/megatron/convert_megatron_checkpoint.py \
+    --checkpoint-dir code/megatron/checkpoints/gpt_8b/iter_0000010 \
+    --output-dir exported_checkpoint \
+    --format pytorch \
+    --num-layers 32 --hidden-size 4096 --num-attention-heads 32 \
+Chapter 8
+386

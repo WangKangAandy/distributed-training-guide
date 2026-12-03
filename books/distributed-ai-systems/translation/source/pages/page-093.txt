@@ -1,0 +1,25 @@
+    model = create_model(int(size))
+    sync_time = measure_sync_time(model, num_iterations=10)
+print(f"Model size: {size/1e6:.1f}M params, "
+f"Avg sync time: {sync_time:.2f} ms, "
+f"World size: {dist.get_world_size()}")
+Expected learning outcomes
+After completing these exercises, you should be able to:
+Calculate memory requirements for different model sizes and precisions
+Initialize distributed process groups correctly
+Understand how gradient synchronization works in DDP
+Use collective operations (AllReduce, Broadcast) effectively
+Work with DistributedSampler for data partitioning
+Measure and analyze communication overhead in distributed training
+Get this book's PDF version and more
+Scan the QR code (or go to packtpub.com/unlock). Search for this book by name, confirm the
+edition, and then follow the steps on the page.
+Note: Keep your invoice handy. Purchases made directly from Packt don't require an invoice.
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 1
+56

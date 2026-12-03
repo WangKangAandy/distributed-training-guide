@@ -1,0 +1,35 @@
+# Call this after setup(), before creating model
+set_seed(42)
+Data leakage: If DistributedSampler isn't used correctly, processes might see
+overlapping data 
+# WRONG: Using shuffle=True in DataLoader with DistributedSampler
+dataloader = DataLoader(dataset, shuffle=True, sampler=sampler)  #
+Conflict!
+# RIGHT: Shuffle in sampler, not DataLoader
+sampler = DistributedSampler(dataset, shuffle=True)
+dataloader = DataLoader(dataset, sampler=sampler)  # No shuffle=True here
+When separate runs differ but loss still looks healthy, that is usually CUDA/NCCL non-
+determinism, not a DDP bug. To tighten
+idx_16fd0a76 reproducibility for regression tests (slower training):
+torch.backends.cudnn.deterministic = True
+torch.backends.cudnn.benchmark = False
+torch.use_deterministic_algorithms(True)
+Verifying correctness:
+Compare single-GPU vs multi-GPU loss trends with the same global batch size and learning
+rate. They need not match step-by-step; a large systematic gap (e.g. 4× worse loss with 4 GPUs)
+suggests a setup bug such as wrong per-GPU batch size or gradients summed instead of
+averaged.
+CUDA out of memory
+OOM errors are common when scaling to multiple GPUs. The issue is that DDP replicates the
+model on each GPU, so memory usage scales with the number of GPUs.
+Symptom: RuntimeError: CUDA out of memory during training.
+Common causes:
+Batch size too large: Even with DDP, per-GPU batch size matters 
+# If global batch size is 128 and you have 4 GPUs
+# Per-GPU batch size should be 32, not 128
+global_batch_size = 128
+per_gpu_batch_size = global_batch_size // world_size
+3. 
+1. 
+137
+Distributed Training with PyTorch DDP

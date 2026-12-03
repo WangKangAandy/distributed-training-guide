@@ -1,0 +1,24 @@
+Multi-Node rchitecture
+Figure 3.9: RANK and LOCAL_RANK for 2 nodes × 2 GPUs (multi-node)
+Figure 3.9 shows the
+idx_689c6d67 layout for two nodes with two GPUs each: WORLD_SIZE 4, with RANKs 0–
+3. Node 0 runs the processes with RANK 0 and 1 (each with LOCAL_RANK 0 and 1); node 1 runs
+RANK 2 and 3 (again LOCAL_RANK 0 and 1 on that node). The same pattern scales—e.g. 4
+nodes × 8 GPUs per node gives world size 32, with 8 processes per node.
+Communication cost follows that layout. GPUs on the same node use NVLink (hundreds of GB/
+s); GPUs on different nodes use InfiniBand or Ethernet, which is slower per link (tens of GB/s)
+but can still yield high aggregate bandwidth. NCCL exploits this by reducing inside each node
+first, then across nodes, then broadcasting the result back—keeping cross-node traffic down.
+Launching Multi-Node training
+Multi-node training idx_d3ae5bc5 requires every process to agree on where to rendezvous and how many
+processes there are. That means specifying: the master node's address and port, total number
+of nodes, and each node's rank. One way to do that is to run torchrun on each node and pass
+these as flags; torchrun then sets MASTER_ADDR, MASTER_PORT, WORLD_SIZE, NODE_RANK, and 
+NNODES (and per-process RANK, LOCAL_RANK) for you. Job schedulers like SLURM (see below) are
+another common way—they set the same variables from the job layout.
+For the 2 nodes × 2 GPUs layout above, run the following on each node. On the master node
+(node 0):
+torchrun --nnodes=2 --nproc_per_node=2 --node_rank=0 \
+  --master_addr=<master_ip> --master_port=29500 code/train_ddp_multi_mini.py
+129
+Distributed Training with PyTorch DDP

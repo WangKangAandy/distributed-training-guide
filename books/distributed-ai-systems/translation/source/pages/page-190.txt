@@ -1,0 +1,41 @@
+Saving checkpoints
+Only rank 0 should write checkpoints to
+idx_e81990d4 avoid race conditions:
+def save_checkpoint(model, optimizer, epoch, loss, filepath):
+    rank = dist.get_rank()
+if rank == 0:
+        checkpoint = {
+'epoch': epoch,
+'model_state_dict': model.module.state_dict(),  # Note: .module
+'optimizer_state_dict': optimizer.state_dict(),
+'loss': loss,
+        }
+# Save scaler state if using AMP
+if scaler is not None:
+            checkpoint['scaler_state_dict'] = scaler.state_dict()
+        torch.save(checkpoint, filepath)
+print(f'Checkpoint saved: {filepath}')
+# All processes wait for rank 0 to finish
+    dist.barrier()
+When saving DDP model 
+idx_7a4fd56bstate, the state dict must be taken from the underlying module via 
+model.module.state_dict(), not from the DDP wrapper itself (model.state_dict()),
+because the DDP wrapper exposes the real model as its .module attribute.
+Loading checkpoints
+Each process loads the same 
+idx_1d091fadcheckpoint file so that all replicas resume from an identical state:
+def load_checkpoint(model, optimizer, filepath, scaler=None):
+    rank = dist.get_rank()
+# All processes load from the same file
+    checkpoint = torch.load(filepath, map_location=f'cuda:{rank}')
+# Load model state
+    model.module.load_state_dict(checkpoint['model_state_dict'])
+# Load optimizer state
+    optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
+# Load scaler state if using AMP
+if scaler is not None and 'scaler_state_dict' in checkpoint:
+        scaler.load_state_dict(checkpoint['scaler_state_dict'])
+    start_epoch = checkpoint['epoch'] + 1
+    best_loss = checkpoint['loss']
+153
+Distributed Training with PyTorch DDP

@@ -1,0 +1,33 @@
+    --max-num-batched-tokens 2048 \
+    --port 8000
+This configuration uses 32 GPUs total (4 TP × 8 PP). Each pipeline stage holds roughly 84B
+parameters (671B / 8), sharded across 4 GPUs within that stage. Chunked prefill
+(‑‑enable‑chunked‑prefill) interleaves long prompts with decode work; 
+‑‑max‑num‑batched‑tokens 2048 caps how many prompt tokens are processed per step—
+without this, one long prompt can stall the pipeline while other requests wait.
+Custom chunked prefill configuration
+For offline batch inference
+idx_c257aee0 or when you need fine-grained control over the engine
+configuration, use the Python API directly. This example shows how to configure chunked
+prefill programmatically.
+# vLLM configuration for optimal chunked prefill
+from vllm import LLM, SamplingParams
+llm = LLM(
+    model="meta-llama/Llama-2-70b-hf",
+    tensor_parallel_size=4,
+    pipeline_parallel_size=2,
+    enable_chunked_prefill=True,
+    max_num_seqs=256,  # Adjust based on your KV cache
+    max_num_batched_tokens=1024,  # Max tokens per scheduler step; tune for your 
+prefill/decode mix
+)
+# Generate text
+sampling_params = SamplingParams(temperature=0.8, top_p=0.95)
+outputs = llm.generate(["Hello, how are you?"], sampling_params)
+The max_num_seqs parameteridx_5b7c875c limits concurrent sequences, which directly affects KV cache
+memory usage. With 256 sequences and a 4K context length, you need memory for 256 × 4K ×
+(key_size + value_size) per layer. Setting max_num_batched_tokens=1024 limits how many
+prompt tokens the scheduler prefills at once, so long prompts are interleaved with decode
+steps from other requests.
+307
+Distributed Inference and vLLM

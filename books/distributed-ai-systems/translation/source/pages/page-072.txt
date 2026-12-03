@@ -1,0 +1,30 @@
+The basic initialization pattern looks like this:
+import torch.distributed as dist
+def setup(rank, world_size):
+    dist.init_process_group(
+        backend="nccl",  # Use NCCL for GPU communication
+        rank=rank,       # This process's rank
+        world_size=world_size  # Total number of processes
+    )
+    torch.cuda.set_device(rank)  # Set which GPU this process uses
+The simplest test to verify your distributed setup works is in code/
+distributed_basic_test.py. It's a basic distributed test that verifies process group
+initialization and communication. It doesn't use DDP—it just tests that multiple processes can
+communicate.
+Test with multiple GPUs:
+torchrun --nproc_per_node=2 code/distributed_basic_test.py
+If you only have one GPU but want to test the distributed logic, simulate multiple processes on
+a single GPU:
+CUDA_VISIBLE_DEVICES=0 torchrun --nproc_per_node=2 code/multi_gpu_simulation.py
+Either way, you'll see "Rank 0 says hello" and "Rank 1 says hello" printed from different
+processes, confirming that your distributed setup works.
+When you start running distributed training or inference with torchrun, you might notice a
+warning about OMP_NUM_THREADS. This happens because PyTorch wants to control CPU thread
+usage to avoid overloading your system. You can
+idx_1de06fad silence the warning by setting 
+OMP_NUM_THREADS=4 (or whatever value fits your system) right before the torchrun command:
+OMP_NUM_THREADS=4 torchrun --nproc_per_node=2 code/distributed_basic_test.py
+Set it in your shell before torchrun starts—setting it inside your Python script won't work
+because torchrun checks the environment before launching your processes.
+35
+Introduction to Modern Distributed AI

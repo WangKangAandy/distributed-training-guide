@@ -1,0 +1,43 @@
+excels for high-QPS interactive workloads where many concurrent sessions share common
+patterns.
+PD disaggregation takes this further by separating prefill (compute-bound) from decode
+(memory-bound) into specialized workers. The router dispatches new requests to prefill
+workers, which transfer KV cache blocks directly to decode workers via RDMA. Each worker
+type can be scaled independently and tuned for its specific resource profile.
+When should you choose SGLang over vLLM? The decision isn't about which system is
+"better"—it's about which optimization focus matches your workload. SGLang shines when
+cross-request optimization matters: chatbot platforms with shared system prompts, multi-
+turn conversations where session affinity preserves KV cache, high-QPS deployments where
+router-based scaling avoids model parallelism overhead, and applications requiring structured
+output. vLLM excels when you're serving very large models that require extensive TP/PP across
+many GPUs, when batch throughput matters more than latency, or when single-shot prompts
+without prefix reuse dominate your traffic.
+It's worth noting that vLLM also supports prefix caching and session pinning—the systems
+aren't mutually exclusive in their capabilities. They represent different design tradeoffs,
+different answers to the question of what to optimize. Many production deployments use both:
+vLLM for batch processing and large model serving, SGLang for interactive APIs where
+RadixAttention and session affinity provide latency benefits. A routing layer directs traffic to
+the appropriate backend based on workload characteristics.
+We've now covered both sides of distributed AI: training systems (DDP, FSDP, DeepSpeed,
+Megatron) that optimize for throughput and memory efficiency during model development,
+and inference systems (vLLM, SGLang) that optimize for latency and throughput when serving
+trained models. The next chapter provides a hands-on guide to running these workloads on
+HPC clusters using Slurm, the job scheduler that powers most research clusters and cloud GPU
+providers.
+Code summary
+sglang.Engine: High-level offline inference API
+sglang.srt.server.LaunchEngine: Launch SGLang inference engine
+sglang.srt.hf_transformers_utils: HuggingFace transformers integration
+sglang.srt.engine: SGLang engine for request processing
+sglang.srt.server: SGLang server for distributed serving
+sglang.srt.model_config: Model configuration for SGLang
+sglang.srt.tokenizer: Tokenizer utilities for SGLang
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 7
+354

@@ -1,0 +1,44 @@
+tokenizer.encode: Tokenization
+model.inference: Model inference
+tokenizer.decode: Detokenization
+gateway.respond: Response sent
+Add attributes to spans: 
+model.name: Name of the model
+request.tokens: Number of input tokens
+response.tokens: Number of output tokens
+latency.ttft_ms: Time to first token
+latency.total_ms: Total latency
+Propagate trace context across service boundaries
+Export traces to console or Jaeger
+Test your implementation:
+from opentelemetry import trace
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import ConsoleSpanExporter, 
+SimpleSpanProcessor
+# Setup tracing
+provider = TracerProvider()
+provider.add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter()))
+trace.set_tracer_provider(provider)
+tracer = trace.get_tracer("llm-serving")
+async def process_request(request: dict):
+with tracer.start_as_current_span("gateway.receive") as span:
+        span.set_attribute("model.name", request.get("model", "unknown"))
+with tracer.start_as_current_span("tokenizer.encode"):
+            tokens = tokenize(request["messages"])
+            span.set_attribute("request.tokens", len(tokens))
+with tracer.start_as_current_span("model.inference"):
+            output = await model.generate(tokens)
+◦ 
+◦ 
+◦ 
+◦ 
+• 
+◦ 
+◦ 
+◦ 
+◦ 
+◦ 
+• 
+• 
+Chapter 9
+448

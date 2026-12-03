@@ -1,0 +1,35 @@
+Choosing the right operation
+So when do you use which 
+idx_5213928doperation? For gradient synchronization, AllReduce (see Figure 1.13)
+is the standard choice. DDP uses it automatically when you wrap your model—you don't need
+to call it yourself. If you need to collect embeddings or metrics from all ranks, AllGather (see 
+Figure 1.14) is what you want. It gives every rank a copy of data from all other ranks.
+When you have data on one rank that needs to go to everyone else, Broadcast (see Figure 1.15) is
+the simplest option. Think of it as one-to-all communication. The inverse is Gather (see Figure
+1.17)—when all ranks have data and you need to collect it on one rank, usually rank 0 for
+logging or saving. Scatter (see Figure 1.18) does the opposite, distributing different chunks from
+one rank to all others.
+For sharded parallelism strategies like FSDP, you'll see ReduceScatter (see Figure 1.19) and
+AlltoAll (see Figure 1.20). ReduceScatter combines reduction with scattering, which is efficient
+when each rank only needs a shard of the result. AlltoAll is the most general case, where every
+rank sends different data to every other rank. This shows up in tensor parallelism.
+Most of the time, you won't call these operations directly. DDP handles AllReduce (see Figure
+1.13) for you during gradient synchronization. FSDP uses ReduceScatter (see Figure 1.19) and
+AllGather (see Figure 1.14) under the hood. But understanding what each operation does helps
+when you're debugging why communication is slow or when you need to implement custom
+parallelism strategies that the standard APIs don't cover.
+DistributedDataParallel (DDP)
+Among the various distributed training 
+idx_efeabe7astrategies, DDP is the simplest to understand and use.
+It requires minimal changes to your single-GPU training code, and it's the most common
+starting point for distributed training. This section provides a brief overview of DDP. Chapter 3
+covers DDP in depth with detailed implementation, optimization techniques, and best
+practices.
+AlltoAll Requires NCCL
+AlltoAll requires the NCCL backend. GLOO (CPU backend) doesn't support it. If you see
+an error with ‑‑use_cpu, switch to GPU mode. This limitation exists because AlltoAll's
+complex communication pattern benefits significantly from GPU-optimized
+communication libraries like NCCL.
+Note
+Chapter 1
+48

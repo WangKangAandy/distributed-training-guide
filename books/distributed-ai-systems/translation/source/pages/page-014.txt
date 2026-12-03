@@ -1,0 +1,46 @@
+Central Processing Unit (CPU)
+............................................................................
+ 64
+CPU Architecture Basics • 64
+CPU-GPU Interaction • 65
+NUMA and CPU affinity • 65
+CPU requirements for distributed training • 66
+Graphics Processing Unit (GPU)
+..........................................................................
+ 66
+Understanding GPU memory and compute architecture • 66
+Key architecture milestones • 69
+What these numbers mean for training • 69
+Graphics Processing Unit (GPU) product families • 70
+Choosing the right GPU • 71
+Architecture features that matter • 71
+Tensor Processing Unit (TPU)
+.............................................................................
+ 72
+Why TPUs exist • 72
+TPU architecture: systolic arrays • 73
+TPU generations • 73
+TPU pod architecture • 73
+TPU vs GPU: when to use which • 74
+TPU programming model • 75
+Sparse core (since v4) • 75
+Neural Processing Unit (NPU)
+.............................................................................
+ 76
+What makes NPUs different • 76
+NPU architecture: AI cores and memory • 77
+Training vs inference NPUs • 77
+NPU software stack • 78
+NPU vs. GPU: when to choose which • 78
+NPU interconnects and scaling • 78
+The NPU landscape • 79
+High-Speed interconnects: the network backbone
+...............................................
+ 79
+Chip programming systems: SPMD and CUDA
+.....................................................
+ 81
+Programming models vs. execution models • 81
+SPMD: single program, multiple data • 81
+xiii
+Table of Contents

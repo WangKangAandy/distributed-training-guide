@@ -1,0 +1,37 @@
+Tensor Parallelism: weight sharding
+When a model is too large for a
+idx_f29b937c single GPU, tensor parallelism (TP) splits model weights across
+multiple GPUs. SGLang's 
+idx_72f0ffc8TP implementation uses the same Megatron-style algorithm as vLLM
+—column-parallel and row-parallel linear layers with all-reduce communication—but is
+tailored to work with SGLang's scheduler and RadixAttention.
+The core idea is straightforward: each layer's weights are partitioned across TP ranks, each GPU
+stores 1/TP of the weights, and all-reduce operations after each layer combine partial results.
+For attention layers, the QKV projections are split column-wise across ranks. For MLP layers,
+the up projection uses column parallelism and the down projection uses row parallelism.
+The communication overhead is significant: all-reduce operations happen after every attention
+and MLP layer. This makes TP highly sensitive to network topology—it works best when all
+GPUs in a TP group are connected via NVLink within a single node. Cross-node TP is possible
+but requires high-bandwidth interconnects like InfiniBand.
+Here's how to configure TP for a single node with 8 GPUs:
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --tp 8
+For multi-node TP (when the model is too large for a single node), you need to specify the
+distributed initialization address and node ranks:
+# Node 0
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --tp 16 \
+    --dist-init-addr 172.16.4.52:20000 \
+    --nnodes 2 \
+    --node-rank 0
+# Node 1
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --tp 16 \
+    --dist-init-addr 172.16.4.52:20000 \
+    --nnodes 2 \
+    --node-rank 1
+Chapter 7
+338

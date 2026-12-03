@@ -1,0 +1,38 @@
+one exchange between nodes is needed to share S0 and S1. Within each node, GPUs already
+have identical data, so no intra-node communication is
+idx_3dfa24b8 required for the replicated portion.
+This dramatically reduces the amount of slow inter-node traffic.
+The third technique, quantized gradients (qgZ), applies
+idx_22feb1f5 the same INT8 quantization to
+gradients during reduce-scatter.
+The configuration enables these optimizations selectively:
+ds_config = {
+"train_batch_size": 32,
+"optimizer": {"type": "Adam", "params": {"lr": 1e-4}},
+"fp16": {"enabled": True},
+"zero_optimization": {
+"stage": 3,
+"zero_quantized_weights": True,      # qwZ
+"zero_hpz_partition_size": 2,        # hpZ (GPUs per node)
+"zero_quantized_gradients": True
+# qgZ
+    }
+}
+The zero_hpz_partition_size should match the number of GPUs per node in your cluster. To
+experiment with individual optimizations:
+deepspeed --num_gpus=2 code/zero_pp_example.py --enable_qwz
+deepspeed --num_gpus=2 code/zero_pp_example.py --enable_hpz
+To enable all three optimizations together:
+deepspeed --num_gpus=2 code/zero_pp_example.py --enable_qwz --enable_hpz --
+enable_qgz
+You should see output like:
+Model: 124.0M parameters
+World size: 2
+ZeRO++ features:
+  qwZ (Quantized Weights): True
+  hpZ (Hierarchical Partitioning): True
+  qgZ (Quantized Gradients): True
+...
+Using quantizer for weights: CUDAQuantizer
+227
+Beyond State Sharding with DeepSpeed and Megatron

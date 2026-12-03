@@ -1,0 +1,56 @@
+Docker Setup • 320
+Overview of the SGLang architecture
+................................................................
+ 324
+SGLang core theory
+..........................................................................................
+ 326
+RadixAttention: prefix cache reuse • 326
+Structured output decoding with XGrammar • 329
+Operator fusion • 331
+Zero-overhead scheduler • 331
+Router-based distributed architecture
+...............................................................
+ 332
+SGLang model gateway architecture • 333
+When Router-based architecture excels • 333
+Prefill/Decode disaggregation
+...........................................................................
+ 334
+PD disaggregation architecture • 335
+Transfer engines • 336
+PD disaggregation setup • 336
+Distributed inference architecture and parallelism strategies
+.............................
+ 337
+Tensor Parallelism: weight sharding • 338
+Pipeline Parallelism: layer sharding • 339
+Data Parallelism: Request-level replication • 339
+Hybrid Parallelism: combining strategies • 341
+Communication patterns • 341
+Multi-node SGLang deployment
+.......................................................................
+ 342
+Multi-node with Tensor Parallelism • 342
+Router-based multi-node deployment • 343
+Router policies and load balancing • 344
+Session affinity and cache locality • 345
+Fault tolerance • 345
+Expert for MoE models
+.....................................................................................
+ 346
+Speculative Decoding
+.......................................................................................
+ 347
+Data-Parallel attention
+.....................................................................................
+ 348
+Production deployment patterns
+......................................................................
+ 348
+Hands-on examples
+..........................................................................................
+ 349
+Basic multi-node deployment • 349
+xxiii
+Table of Contents

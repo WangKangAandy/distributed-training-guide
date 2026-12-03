@@ -1,0 +1,36 @@
+training when restarts are needed. Manual process spawning is only necessary when the
+launcher cannot meet a specific deployment or scheduling requirement.
+Set seeds for reproducibility. Random seeds should be set on all processes:
+def set_seed(seed):
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    np.random.seed(seed)
+    random.seed(seed)
+    torch.backends.cudnn.deterministic = True
+set_seed(42)  # After setup(), before creating model
+Profile before optimizing. Guessing what is slow is unreliable; profiling identifies bottlenecks:
+with torch.profiler.profile(
+    activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
+    record_shapes=True,
+) as prof:
+# Training step
+pass
+print(prof.key_averages().table(sort_by="cuda_time_total"))
+Monitor GPU utilization. GPU utilization can be watched in real time with watch ‑n 1
+nvidia‑smi or tools like dstat:
+# Real-time monitoring
+watch -n 1 nvidia-smi
+# Or use dstat
+dstat -cdngy
+Low utilization often indicates a data-loading or communication bottleneck.
+Use mixed precision. For most training, mixed precision (FP16/BF16) reduces memory use and
+often doubles throughput with minimal code change; it is worth enabling unless there is a
+specific reason not to.
+Keep checkpoints. Long training jobs often fail; checkpoints should be saved regularly and
+loading should be tested.
+Test multi-node early. Multi-node
+idx_64152a08 training has different failure modes than 
+idx_8e596ca3single-node
+(network issues, differing hardware); if multi-node is planned, it should be tested early.
+159
+Distributed Training with PyTorch DDP

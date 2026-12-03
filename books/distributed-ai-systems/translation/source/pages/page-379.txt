@@ -1,0 +1,36 @@
+NVLink domains), and multiple communication backends (NCCL for general use, DeepEP for
+MoE, Mooncake for RDMA).
+Multi-node SGLang deployment
+SGLang supports two
+idx_9ca7283c fundamentally different approaches to multi-node deployment. For
+large models that don't fit on a single node, you use tensor parallelism (TP) and/or pipeline
+parallelism (PP) across nodes—similar to vLLM. For smaller models, you use a router-based
+architecture with replicated workers on each node—SGLang's distinctive approach.
+The choice depends on your model size and workload characteristics. Router-based
+deployment avoids communication overhead and enables features like session affinity, but
+requires each node to hold a complete model. TP/PP deployment enables serving models too
+large for a single node, but adds synchronization overhead.
+Multi-node with Tensor Parallelism
+For models requiringidx_65e7c4b4 TP across nodes, you need to configure distributed initialization. The 
+‑‑dist‑init‑addr parameter specifies the master node's address for NCCL initialization. Each
+node needs a unique ‑‑node‑rank (0 for master; 1, 2, ... for workers), and ‑‑nnodes specifies the
+total node count.
+Here's an example deploying a model across 2 nodes with TP=16 (8 GPUs per node):
+# Node 0 (master node)
+python3 -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --tp 16 \
+    --dist-init-addr 172.16.4.52:20000 \
+    --nnodes 2 \
+    --node-rank 0
+# Node 1 (worker node)
+python3 -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --tp 16 \
+    --dist-init-addr 172.16.4.52:20000 \
+    --nnodes 2 \
+    --node-rank 1
+Replace 172.16.4.52:20000 with your master node's IP address and an available port. Both
+nodes must be able to reach this address for NCCL initialization.
+Chapter 7
+342

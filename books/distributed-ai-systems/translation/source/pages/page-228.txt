@@ -1,0 +1,27 @@
+Prefetching: optimizing communication
+With checkpointing 
+idx_d021d8e2sorted out, the next concern is performance. FSDP adds communication
+overhead—every forward pass needs an all-gather to reconstruct parameters, and every
+backward pass needs a reduce-scatter for gradients. Fast interconnects like NVLink reduce this
+overhead, but they don't eliminate it.
+One way to hide this latency is prefetching: start fetching parameters for the next layer while
+the current layer is still computing. The key insight is that modern GPUs can execute
+computation and communication concurrently on different hardware units (CUDA streams for
+compute, NVLink/PCIe for transfers). If computation takes longer than communication, the
+all-gather finishes before it's needed and you pay no latency penalty.
+Figure 4.7: Prefetching timeline: without vs. with
+Figure 4.7 illustrates the difference. Without prefetching (top), each layer must wait for its all-
+gather (AG) to complete before computing—the operations are sequential. With prefetching
+(bottom), while layer L₀ computes, the all-gather for L₁ runs in parallel on a separate stream.
+By the time L₀ finishes, L₁'s parameters are already available. The total time shrinks because
+communication is hidden behind computation.
+Forward prefetching
+Forward prefetching all-gathers
+idx_e5ba8087 parameters for upcoming layers while processing the current 
+idx_fe0ef00clayer:
+def set_modules_to_forward_prefetch(model, num_to_forward_prefetch):
+"""Set forward prefetching for transformer layers."""
+for i, layer in enumerate(model.layers):
+if i >= len(model.layers) - num_to_forward_prefetch:
+191
+Scaling with Fully Sharded Data Parallel (FSDP)

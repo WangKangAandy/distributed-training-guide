@@ -1,0 +1,41 @@
+loss.backward()
+# Sync gradients manually
+sync_gradients(model, world_size=dist.get_world_size())
+# Verify: gradients should be identical across all ranks
+print(f"Rank {dist.get_rank()}: weight grad sum = 
+{model.weight.grad.sum().item():.4f}")
+Compare DP vs DDP performance
+Write a benchmark script that compares DataParallel (DP) and DistributedDataParallel (DDP)
+performance.
+Requirements:
+Create a ResNet-50 model for benchmarking
+Implement training loop for both DP and DDP
+Measure: 
+Throughput (samples/second)
+GPU memory usage per device
+GPU utilization percentage
+Run with 2, 4, and 8 GPUs (if available)
+Plot scaling efficiency: efficiency = (N_gpu * throughput_N) / (1 *
+throughput_1)
+Test your implementation:
+import torch
+import torch.nn as nn
+from torchvision.models import resnet50
+import time
+def benchmark_dp(model, batch_size, num_iterations):
+"""Benchmark DataParallel."""
+    model = nn.DataParallel(model)
+# ... training loop
+return throughput
+def benchmark_ddp(model, batch_size, num_iterations, rank, world_size):
+"""Benchmark DistributedDataParallel."""
+• 
+• 
+• 
+◦ 
+◦ 
+◦ 
+• 
+• 
+165
+Distributed Training with PyTorch DDP

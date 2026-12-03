@@ -1,0 +1,75 @@
+{
+  "output": "Distributed-AI-Systems-zh-CN.md",
+  "inputs": [
+    {
+      "key": "frontmatter",
+      "sha256": "57246fdbb67c0ad87fc1bafa38053b629fb058088bad063084188dd942e2cb06"
+    },
+    {
+      "key": "preface",
+      "sha256": "4277c75ac5b28267d547d62517a042b41f6b3cc41b6f25e0e939df837f9a8c5e"
+    },
+    {
+      "key": "chapter-01",
+      "sha256": "9ec545e690b450c17d356c7f0d76a7408c872bc3526ecce447cbd53f7ba2f313"
+    },
+    {
+      "key": "chapter-02",
+      "sha256": "546902101b65ecdb9bf0375be131fe604bff1d2698ace380a6aaa8b7adfa3b01"
+    },
+    {
+      "key": "chapter-03",
+      "sha256": "37a184a21de758c8ee258ec785c8d1b2898edabe1d37535aa812d8253e53d67c"
+    },
+    {
+      "key": "chapter-04",
+      "sha256": "afd372cb01b1c88be1312d0a1c1d9db1ac3074098095e7949f428b2e8b36f5eb"
+    },
+    {
+      "key": "chapter-05",
+      "sha256": "0b7b4e98ebcab986d9f403a62e13da93fac0fa78ca5a8c87f0130c15ae503b70"
+    },
+    {
+      "key": "chapter-06",
+      "sha256": "293befbf1bd4be9fbc048daedbc77c7065658121c619f2f46be58f7d029b8061"
+    },
+    {
+      "key": "chapter-07",
+      "sha256": "d78d6435ae9e1e320fb453b97679d2fa8231357ba571ba398ec6797f7530abd9"
+    },
+    {
+      "key": "chapter-08",
+      "sha256": "d67d4f40419885621849ba969e9a11bc67b584fba77daa35c16f24ea18a42879"
+    },
+    {
+      "key": "chapter-09",
+      "sha256": "29dc479ee56f73f254a69234a6cf8cf01f0269bf8fe2f63e0cd54288d9927e9d"
+    },
+    {
+      "key": "chapter-10",
+      "sha256": "0acfb9c182d5fcb171f67b794ff720a4e580a355df3481aa85e0bdd02c5e640b"
+    },
+    {
+      "key": "chapter-11",
+      "sha256": "748030d2c16a177f094893d4d6903a03090e35a82b5438f47e9fb8ab4612d7c5"
+    },
+    {
+      "key": "chapter-12",
+      "sha256": "0d48809b5004498aa679378c7afca9d6c4ba8fe8c82347f52d241625e8db615a"
+    },
+    {
+      "key": "appendix",
+      "sha256": "07cc6524d11358c8e1fb27f57bdb85ddf2c646a5077b4833b37c7b481ac49128"
+    },
+    {
+      "key": "backmatter",
+      "sha256": "ff165d50dd9a16375fd2d4ecbc2047154b4eee65973abcd35dbc7bd540b4c7dc"
+    }
+  ],
+  "transformations": [
+    "Concatenate in source order",
+    "Add chapter navigation anchors",
+    "Rebase image paths and direct chapter links outside code fences"
+  ],
+  "pdf_generated": false
+}

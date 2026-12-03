@@ -1,0 +1,36 @@
+# Get optimizer state dict (also sharded)
+    optim_sd = optimizer.state_dict()
+    checkpoint_path = os.path.join(checkpoint_dir, f"epoch_{epoch}")
+    os.makedirs(checkpoint_path, exist_ok=True)
+# Each rank saves its shard
+    model_path = os.path.join(checkpoint_path, f"model_rank_{rank}.pt")
+    optim_path = os.path.join(checkpoint_path, f"optim_rank_{rank}.pt")
+    torch.save(model_sd, model_path)
+    torch.save(optim_sd, optim_path)
+# Save metadata on rank 0
+if rank == 0:
+        metadata = {"epoch": epoch, "world_size": 
+torch.distributed.get_world_size()}
+        torch.save(metadata, os.path.join(checkpoint_path, "metadata.pt"))
+print(f"Checkpoint saved to {checkpoint_path}")
+def load_checkpoint_manual(model, optimizer, checkpoint_dir, epoch):
+"""Manually load sharded checkpoint."""
+    rank = torch.distributed.get_rank()
+    checkpoint_path = os.path.join(checkpoint_dir, f"epoch_{epoch}")
+# Each rank loads its shard
+    model_path = os.path.join(checkpoint_path, f"model_rank_{rank}.pt")
+    optim_path = os.path.join(checkpoint_path, f"optim_rank_{rank}.pt")
+    model_sd = torch.load(model_path, map_location="cpu")
+    optim_sd = torch.load(optim_path, map_location="cpu")
+    model.load_state_dict(model_sd)
+    optimizer.load_state_dict(optim_sd)
+if rank == 0:
+        metadata = torch.load(os.path.join(checkpoint_path, "metadata.pt"))
+print(f"Checkpoint loaded from {checkpoint_path}, epoch 
+{metadata['epoch']}")
+return epoch
+The manual 
+idx_f34cd07eapproach gives you more control but requires careful handling of sharded state
+dicts. The DCP API is recommended for most use cases.
+189
+Scaling with Fully Sharded Data Parallel (FSDP)

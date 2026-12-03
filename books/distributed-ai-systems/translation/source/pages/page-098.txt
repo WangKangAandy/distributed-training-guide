@@ -1,0 +1,40 @@
+Key metrics for AI clusters
+When you're evaluating or optimizing an AI cluster, you need concrete metrics. Raw FLOPS
+numbers are marketing—what matters is how efficiently you
+idx_d36a93fd use the hardware. Here are the
+metrics that actually matter:
+Model FLOPS Utilization (MFU) is the 
+idx_84edc672most important metric for training efficiency. It
+measures what percentage of peak hardware FLOPS you're actually using:
+MFU = (Model FLOPs per iteration / Iteration time) / Peak FLOPS
+MFU tells you if you're compute-bound or limited by something else. A well-optimized cluster
+might achieve 40-60% MFU for large models. If MFU is low (say, 20%), you're likely hitting
+memory bandwidth limits, communication bottlenecks, or inefficient kernel launches.
+For a 70B parameter transformer model training on H100 GPUs, you might see:
+Theoretical FLOPs per iteration: ~860 TFLOP (depends on batch size, sequence
+length)
+Iteration time: ~2.0 seconds
+Actual FLOPS per second: ~860 TFLOP / 2.0 s ≈ 430 TFLOPS
+Peak H100 FLOPS: ~989 TFLOPS (BF16)
+MFU: 430/989 ≈ 43%
+That puts you in the 40-60% range many teams aim for on large models. If MFU is much lower
+(say, 20%), you're likely hitting memory bandwidth limits, communication overhead, or small
+batch sizes that don't keep GPUs busy.
+You can run the same check on your own training jobs. Start with how many tokens each step
+touches—on one GPU that's usually microbatch size times sequence length; multiply by data-
+parallel width if you want the whole cluster. For a dense transformer, a workable FLOP
+estimate is about six times the parameter count per token (forward and backward combined)
+[2]. Your trainer logs give you step time; divide those FLOPs by wall-clock seconds and by the
+peak matmul rate from the datasheet at the precision you train in—BF16 or FP16 on an H100,
+not the FP8 number on the marketing slide. The 70B walk-through above is just those pieces
+plugged into one line.
+Linear scaling measures
+idx_d3e47447 how well performance scales with cluster size. The formula is:
+Linear scaling = (Multi-GPU throughput) / (Single-GPU throughput × GPU count)
+• 
+• 
+• 
+• 
+• 
+61
+GPU Hardware, Networking, and Parallelism Strategies

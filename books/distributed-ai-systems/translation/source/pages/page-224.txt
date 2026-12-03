@@ -1,0 +1,37 @@
+For models that do not fit in memory even for loading, see Initialization best practices (meta
+device, to_empty, and reset_parameters).
+Checkpointing with FSDP2
+Once your model is sharded and training, you'll want to save checkpoints. Long runs can fail—
+hardware errors, preemptions, bugs—and losing days of progress is painful. With FSDP2,
+checkpointing is simpler than before: because sharded state dicts match the training
+representation, each rank just saves its shard directly. No gathering to rank 0, no resharding on
+load. Saving and loading happen locally, which is faster and uses less memory.
+There are two approaches: using the Distributed Checkpoint (DCP) API or manually handling
+sharded state dicts.
+Using the DCP API (recommended)
+The DCP API is the 
+idx_6f4c9268recommended way to save and load FSDP2 checkpoints. It handles all the
+complexity of sharded state dicts. A complete runnable example is in code/
+fsdp2_checkpoint_dcp.py:
+torchrun --nproc_per_node=2 code/fsdp2_checkpoint_dcp.py
+The key
+idx_900b04fb functions are save_checkpoint_dcp and load_checkpoint_dcp:
+from torch.distributed.checkpoint.state_dict import (
+    get_model_state_dict, get_optimizer_state_dict,
+    set_model_state_dict, set_optimizer_state_dict, StateDictOptions,
+)
+import torch.distributed.checkpoint as dcp
+def save_checkpoint_dcp(model, optimizer, epoch, checkpoint_dir):
+"""Save checkpoint using DCP API."""
+    model_state_dict = get_model_state_dict(
+        model=model,
+        options=StateDictOptions(full_state_dict=False, cpu_offload=True),
+    )
+    optim_state_dict = get_optimizer_state_dict(
+        model=model, optimizers=optimizer,
+        options=StateDictOptions(full_state_dict=False, cpu_offload=True),
+    )
+    checkpoint_path = os.path.join(checkpoint_dir, f"epoch_{epoch}")
+    dcp.save({"model": model_state_dict, "optimizer": optim_state_dict, "epoch": 
+187
+Scaling with Fully Sharded Data Parallel (FSDP)

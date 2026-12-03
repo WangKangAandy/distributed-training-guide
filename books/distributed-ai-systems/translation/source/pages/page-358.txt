@@ -1,0 +1,33 @@
+completions endpoint for text completion. Chat models such as Qwen/
+Qwen2.5‑0.5B‑Instruct are fine-tuned for conversations and use /v1/chat/completions.
+Embedding models like Qwen/Qwen3‑Embedding‑0.6B generate vector representations
+through /v1/embeddings. For more specialized tasks, SGLang supports diffusion language
+models for non-autoregressive generation, multimodal models that accept images and videos
+alongside text, rerank models for search result ordering, and reward models for reinforcement
+learning applications. SGLang also accelerates diffusion models for image and video
+generation tasks.
+The SGLang server exposes an OpenAI-compatible API, making it a drop-in replacement for
+applications already using the OpenAI API format. For a complete list of endpoints with
+detailed descriptions and usage examples, see the OpenAI-Compatible API Endpoints
+section in the Appendix.
+Pull the Latest Image
+Pull the latest Docker image. The runtime image requires approximately 16GB of disk space.
+docker pull lmsysorg/sglang:latest-runtime
+The latest‑runtime tag provides a production-ready image with minimal dependencies.
+There's also a latest tag that includes development tools and build dependencies, but at
+around 35GB, it's significantly larger. For most use cases, the runtime image is sufficient.
+Run the Docker Container
+The Docker image runs an OpenAI-compatible server. To avoid hardcoding the model name,
+set it as an environment variable:
+export SGLANG_MODEL="Qwen/Qwen2.5-0.5B-Instruct"
+Then run the container:
+docker run --runtime nvidia --gpus all \
+  -v $HOME/.cache/huggingface:/root/.cache/huggingface \
+  --env "HF_TOKEN=$HF_TOKEN" \
+  --env "SGLANG_MODEL=$SGLANG_MODEL" \
+  -p 30000:30000 --ipc=host --shm-size 32g \
+  lmsysorg/sglang:latest-runtime \
+  python3 -m sglang.launch_server \
+    --model-path $SGLANG_MODEL \
+321
+Cross-Request Optimization with SGLang

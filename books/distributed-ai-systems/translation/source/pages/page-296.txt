@@ -1,0 +1,37 @@
+def benchmark_zero_stage(model, stage: int, num_steps: int = 100):
+"""Benchmark a specific ZeRO stage."""
+    ds_config = {
+"train_batch_size": 32,
+"zero_optimization": {
+"stage": stage,
+"offload_optimizer": {"device": "none"},
+"offload_param": {"device": "none"},
+        },
+"bf16": {"enabled": True},
+    }
+    model_engine, optimizer, _, _ = deepspeed.initialize(
+        model=model,
+        config=ds_config,
+    )
+# Benchmark training
+    memory, throughput = run_training(model_engine, num_steps)
+return memory, throughput
+# Compare stages
+results = {}
+for stage in [1, 2, 3]:
+    model = create_model()  # Fresh model for each stage
+    memory, throughput = benchmark_zero_stage(model, stage)
+    results[f"ZeRO-{stage}"] = {"memory_gb": memory, "throughput": throughput}
+print("Stage | Memory (GB) | Throughput (tok/s)")
+for name, metrics in results.items():
+print(f"{name} | {metrics['memory_gb']:.1f} | {metrics['throughput']:.1f}")
+Implement CPU offloading
+Configure and benchmark DeepSpeed ZeRO-Offload for training models larger than GPU
+memory.
+Requirements:
+Configure ZeRO Stage 3 with CPU offloading
+Test optimizer state offloading
+• 
+• 
+259
+Beyond State Sharding with DeepSpeed and Megatron

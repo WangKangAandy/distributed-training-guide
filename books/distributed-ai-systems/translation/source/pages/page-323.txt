@@ -1,0 +1,50 @@
+Summary of Inference Stages
+The following table summarizes the tensor shapes and operations during the prefill and
+decoding phases:
+Stage
+Shape
+Notes
+Prefill Phase
+Input Xprompt
+B × L2 × D
+Prompt sequence
+Process all tokens
+Parallel
+Same as training
+Cache K, V
+B × L2 × Dqk/v
+For reuse
+Decoding Phase
+Input xt
+B × 1 × D
+Single new token
+Qt = xt WQ
+B × 1 × Dqk
+Query for new token
+Ktextcached
+B × (L2 + t) × Dqk
+All previous keys
+Vtextcached
+B × (L2 + t) × Dv
+All previous values
+Attention scores
+B × 1 × (L2 + t)
+New token attends to all
+previous
+Attention At
+B × 1 × (L2 + t)
+Upper triangular
+Output Zt
+B × 1 × Dv
+Concat heads
+B × 1 × (H · Dv)
+Final output
+B × 1 × D
+Single generated token
+PagedAttention: solving KV cache fragmentation
+While KV cache dramatically improves computational efficiency, it introduces a critical
+challenge in production serving systems: memory fragmentation. When idx_6011fb4a serving multiple
+concurrent requests, each with different sequence lengths that grow dynamically, traditional
+memory allocation strategies lead to significant waste and limit throughput.
+Chapter 6
+286

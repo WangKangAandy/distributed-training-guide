@@ -1,0 +1,24 @@
+Figure 6.9: Padding vs PagedAttention
+Figure 6.9 contrasts the two approaches. In traditional batching (left), three requests with
+lengths 4, 7, and 3 tokens must all be padded to the maximum length of 7. The attention kernel
+computes over all 21 positions (7 × 3), but only 14 contain actual tokens—7 positions (33%) are
+wasted on padding. With PagedAttention (right), each request's attention computation visits
+only its actual tokens. No padding exists, so all FLOPs contribute to meaningful computation.
+During decoding, the attention computation for request i iterates only over the blocks listed in
+its block table.
+where Bi denotes the set of blocks owned by request i. Crucially, this computation depends
+only on (L_2^{(i)} + t^{(i)}), not on (L_2 + t)max. Tokens that do not exist for a given request
+are never visited by the attention kernel because the corresponding blocks do not exist in the
+block table.
+With PagedAttention, padding tokens are not masked after computation—they are never part
+of the computation. The attention kernel does not launch dot products for padded positions.
+As a result, the number of attention FLOPs for each request is proportional to its true context
+length rather than the maximum context length in the batch. This property eliminates
+padding-related FLOPs entirely and is a key enabler for efficient continuous batching in large-
+scale LLM serving systems.
+The performance improvement in vLLM comes from both effects working together.
+Fragmentation reduction allows more concurrent requests to be served simultaneously, while
+zero padding FLOPs increase the effective compute utilization of decode attention. These are
+two sides of the same block-based design decision.
+Chapter 6
+290

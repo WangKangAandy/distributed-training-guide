@@ -1,0 +1,20 @@
+Tokens per Second (TPS) measures
+idx_9f3085f6 generation throughput. Total TPS per system 
+idx_26713ea1accounts for
+all concurrent requests—as concurrency increases, total TPS increases until GPU compute
+saturates, then may decrease due to memory pressure.
+Figure 10.5: TPS timeline showing concurrent request throughput
+Requests per Second (RPS) captures idx_17d795c9 the full request lifecycle, including queuing and routing.
+Unlike TPS, this metric reflects actual API capacity.
+End-to-End Request Latency (e2e_latency) is 
+idx_a725eb13the total time from submitting a query to
+receiving the complete response, capturing tokenization, prefill, all token generation, and
+detokenization.
+Figure 10.6: End-to-end request latency pipeline
+Time to First Token (TTFT) measures how long until the first token appears. Users perceive
+this as "response time." TTFT includes tokenization, the prefill phase (processing the entire
+input prompt), generating the first 
+idx_bbc6a350token, and
+idx_5a3efa64 de-tokenization.
+Chapter 10
+462

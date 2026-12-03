@@ -1,0 +1,35 @@
+If not, you need model parallel inference.
+Step 3: How is computation split?
+Tensor/Head/Hidden dimension: Use tensor parallelism. Common in inference
+systems like vLLM (see Chapter 6) and TensorRT-LLM. Requires 
+idx_a4f33506fast interconnects.
+Long Context/KV: Use context parallelism (see Chapter 6). Essential for long-context
+inference where the context window doesn't fit on 
+idx_6f1c5ca8one GPU. Splits attention
+computation and KV cache across GPUs.
+Layer/Stage: Use pipeline parallelism. Less 
+idx_2e0a970c ommon in inference than training, but
+useful for very large models where you want to keep latency low.
+Experts: Use expert parallelism. Only for 
+idx_e9cc11ddMoE models. Routes tokens to experts on
+different GPUs.
+Step 4: Is memory or KV cache the bottleneck?
+For inference, KV cache can be a major memory bottleneck, especially with long contexts and
+many concurrent requests. Use system-level serving techniques:
+KV Cache Paging / PagedAttention: Virtualize KV cache memory, allowing you to
+serve more concurrent requests than would fit in GPU memory. Used in vLLM (see 
+Chapter 6).
+KV Cache Disaggregation: Store KV cache on separate devices or in CPU memory,
+fetching as needed. Useful for very long contexts (see Chapter 6).
+CPU/NVMe Offloading: Move model parameters or KV cache off GPU. Slower but
+enables serving larger models or more 
+idx_049c1edaconcurrent requests (see Chapter 9).
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+95
+GPU Hardware, Networking, and Parallelism Strategies

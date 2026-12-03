@@ -1,0 +1,38 @@
+Practical tips
+Profile before you optimize. Use nvidia‑smi to watch memory usage, and PyTorch's
+profiler to see where time is spent. You might think communication is the bottleneck,
+but it could be data loading or something else.
+Use NCCL for GPU collectives. It's optimized and handles NVLink automatically. The
+alternative backends (GLOO, MPI) are slower.
+Mixed precision helps. FP16 or BF16 cuts memory and bandwidth in half. Most
+models train fine with it, and the speedup is significant.
+Watch out for NUMA. If you're on a multi-socket system, try to keep processes on the
+same NUMA node. Cross-NUMA communication adds latency.
+Test on small scale first. Get your parallelism strategy working on 2-4 GPUs before
+scaling to many nodes. Debugging is much easier at small scale.
+Hands-On: hardware inspection and bandwidth
+testing
+Understanding your hardware topology and
+idx_98c6c73c bandwidth characteristics is crucial before
+designing idx_caa97bc5distributed training strategies. This hands-on section walks through inspecting GPU
+hardware, measuring memory bandwidth, and benchmarking inter-GPU communication.
+Environment Setup
+The code examples are available in the code/ directory. If you haven't already, clone the
+repository:
+git clone https://github.com/PacktPublishing/Distributed-AI-Systems
+cd Distributed-AI-Systems/chapter2-gpu-hardware-networking-and-parallelism-
+strategies
+You'll need a machine with at least one GPU (preferably multiple GPUs) to run these examples.
+For multi-GPU tests, you'll need 2 or more GPUs connected via NVLink or PCIe.
+Step 1: inspect GPU hardware
+Start by verifying your GPU setup and gathering
+idx_e5f90b76 basic hardware information. Run the 
+check_cuda.py script (expect well under a second):
+python code/check_cuda.py
+• 
+• 
+• 
+• 
+• 
+97
+GPU Hardware, Networking, and Parallelism Strategies

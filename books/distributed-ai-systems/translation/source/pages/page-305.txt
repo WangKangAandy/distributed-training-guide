@@ -1,0 +1,39 @@
+revolutionized KV cache management, how continuous batching keeps GPUs busy as requests
+arrive and finish, and how distributed inference patterns let you serve models that exceed a
+single GPU's memory.
+Introduction to vLLM
+When researchers at UC Berkeley set out to build a better LLM serving system in 2023, they
+faced a fundamental 
+idx_bae60dd8question: why do existing systems waste so much GPU memory? The
+answer led them to create vLLM (virtual Large Language Model), an inference engine that
+revolutionized how we think about KV cache management.
+The key insight was that traditional serving systems treat KV cache like a monolithic block—
+allocating contiguous memory for each request and hoping for the best. This approach,
+borrowed from training frameworks, works poorly for inference where requests arrive
+unpredictably, have wildly different lengths, and finish at different times. vLLM's
+breakthrough was to apply operating system concepts—specifically, virtual memory and
+paging—to KV cache management. The result is PagedAttention, which we'll explore in detail
+later in this chapter.
+Today, vLLM 
+idx_8044b88bhas become the de facto standard for LLM serving, powering production
+deployments at companies ranging from startups to hyperscalers. Its combination of high
+throughput, memory efficiency, and ease of use makes it an excellent starting point for
+understanding distributed inference.
+Prerequisites
+vLLM runs on Linux with 
+idx_52e0839cPython 3.10 or later. You'll need an NVIDIA GPU with CUDA support
+—while vLLM also supports AMD GPUs and other accelerators, NVIDIA remains the most
+common deployment target. Make sure you have a compatible CUDA version installed; vLLM's
+pip package typically bundles the necessary CUDA runtime, but having a matching driver is
+essential.
+Installation
+vLLM can be 
+idx_4bc3913finstalled using several methods. Docker is the quickest way to try vLLM
+without installing dependencies locally.
+Docker Setup
+Docker provides the quickest way to get 
+idx_4726b7c4started with vLLM without installing dependencies
+locally. Pre-built images are available on the vLLM Docker Hub page
+https://hub.docker.com/r/vllm/vllm-openai.
+Chapter 6
+268

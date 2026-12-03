@@ -1,0 +1,33 @@
+import torch.nn as nn
+from torch.nn.parallel import DistributedDataParallel as DDP
+def main():
+    dist.init_process_group(backend='nccl')
+    rank = dist.get_rank()
+    local_rank = int(os.environ["LOCAL_RANK"])
+    device = torch.device(f'cuda:{local_rank}')
+    model = nn.Linear(10, 1).to(device)
+    model = DDP(model, device_ids=[local_rank])
+for epoch in range(10):
+# ... training code ...
+if rank == 0:
+print(f"Epoch {epoch} completed")
+    dist.destroy_process_group()
+if __name__ == '__main__':
+    main()
+The SLURM batch script sets up the environment and launches via torchrun (full version in 
+code/train_ddp.sh):
+#!/bin/bash
+#SBATCH --nodes=2
+#SBATCH --gres=gpu:1
+#SBATCH --ntasks-per-node=1
+export MASTER_ADDR=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n 1)
+export MASTER_PORT=$((29500 + RANDOM % 1000))
+srun torchrun \
+    --nproc_per_node=1 \
+    --nnodes=$SLURM_JOB_NUM_NODES \
+    --node_rank=$SLURM_NODEID \
+    --master_addr=$MASTER_ADDR \
+    --master_port=$MASTER_PORT \
+    code/train_ddp.py
+Chapter 8
+378

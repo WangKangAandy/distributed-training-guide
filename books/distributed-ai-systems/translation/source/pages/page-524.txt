@@ -1,0 +1,29 @@
+Multi-agent patterns
+How do you orchestrate multiple agents 
+idx_1d7c3762working together? Three patterns have emerged as the
+workhorses of multi-agent systems, each suited to different problem structures.
+Figure 11.3: Three common multi-agent coordination patterns
+Figure 11.3 illustrates these patterns. In sequential processing, agents form a pipeline: one
+extracts information, the next reasons about it, the third formats
+idx_75be2848 the response. Each agent's
+output becomes the next agent's input. This works well when the task naturally decomposes
+into stages with clear handoffs.
+Parallel processing takes a 
+idx_5ce6ae5cdifferent approach—multiple agents tackle the same task
+simultaneously. Perhaps you want diverse perspectives: one agent might find a creative
+solution while another finds a safe one. Or you're racing strategies, taking whichever finishes
+first. Results flow to an aggregator that combines or selects among them.
+Hierarchical processing mirrors how 
+idx_c1e90e75human teams often work. A coordinator receives the
+task, breaks it into subtasks, and delegates to specialized workers. The workers report back
+(green dashed arrows in the figure), and the coordinator synthesizes their results into a final
+output. This shines for complex tasks that decompose naturally—the coordinator handles
+strategy while workers handle tactics.
+The code/agentic_inference.py file implements all three patterns, along with the routing
+logic to choose among them based on task characteristics.
+Distributed tool execution
+When an agent 
+idx_8507c323decides to call a tool, where does that tool actually run? Not all tools are created
+equal. A code interpreter needs a sandboxed environment with proper security isolation—you
+487
+The Evolving Landscape of Distributed AI

@@ -1,0 +1,39 @@
+For most on-prem clusters, InfiniBand 
+idx_e7c9b582is still the default choice. If you have existing Ethernet
+infrastructure instead, RoCE is a viable alternative. Bandwidth and latency still dominate
+gradient sync at scale, so benchmark what your environment actually provides.
+If you're buying hardware, DGX systems are pre-integrated—NVIDIA ships you a complete
+system with GPUs, CPUs, networking (including InfiniBand), and software stack. HGX is more
+modular—it's a baseboard design that OEMs use to build custom servers. Both can include
+NVSwitch for intra-node communication and InfiniBand for inter-node.
+To actually measure your interconnect bandwidth, you can use NCCL tests or write a simple
+benchmark. The code/bandwidth_test.py script gives you a basic single-GPU test. For multi-
+GPU intra-node, you'll want to use nccl‑tests. For inter-node clusters, NCCL tests will show
+you InfiniBand bandwidth.
+Understanding hardware is only half the story. To write efficient distributed training code, you
+also need to understand how chips are programmed. The programming model (how you write
+code) and execution model (how hardware runs it) are different layers, and knowing both
+helps when debugging performance or porting code between platforms.
+Chip programming systems: SPMD and CUDA
+Understanding how chips 
+idx_cdd8816bare programmed helps you write efficient distributed training code.
+The programming model (how you write code) and execution model (how hardware runs it)
+are different layers, and knowing both helps when debugging performance or porting code
+between platforms.
+Programming models vs. execution models
+Programming models are 
+idx_73f392d6abstractions for developers. They define how you structure code,
+what concepts you use (threads, blocks, kernels), and how you express parallelism. You write
+code using the programming model.
+Execution models describe idx_cfa48349 how hardware actually runs your code. The hardware might
+execute SIMD instructions, but you program it using threads. The compiler bridges this gap.
+For distributed training, you're usually working at the programming model level (PyTorch,
+TensorFlow, JAX), but understanding the execution model helps when things go wrong or
+when you need to optimize.
+SPMD: single program, multiple data
+SPMD (Single Program, Multiple Data) is the
+idx_444bf3dd programming model that CUDA uses. The idea:
+you write one program (kernel), and it runs on multiple threads, each processing different
+data.
+81
+GPU Hardware, Networking, and Parallelism Strategies

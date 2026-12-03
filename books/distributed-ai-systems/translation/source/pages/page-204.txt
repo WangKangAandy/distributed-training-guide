@@ -1,0 +1,43 @@
+Sync buckets in reverse order (last layer first, like DDP)
+Measure and report communication time per bucket
+Test your implementation:
+from torchvision.models import resnet50
+model = resnet50().cuda()
+bucketer = GradientBucketer(model, bucket_size_mb=25.0)
+# Show bucket structure
+buckets = bucketer.create_buckets()
+for i, bucket in enumerate(buckets):
+    size_mb = sum(p.numel() * 4 / 1e6 for p in bucket)
+print(f"Bucket {i}: {len(bucket)} params, {size_mb:.1f} MB")
+# Forward/backward
+x = torch.randn(32, 3, 224, 224).cuda()
+loss = model(x).sum()
+loss.backward()
+# Sync with timing
+import time
+start = time.time()
+bucketer.sync_all()
+print(f"Total sync time: {(time.time() - start) * 1000:.1f} ms")
+Implement Fault-Tolerant DDP training
+Create a training script with checkpointing and automatic recovery from failures.
+Requirements:
+Save checkpoints periodically (every N steps)
+Checkpoint should include: 
+Model state dict
+Optimizer state dict
+Learning rate scheduler state
+Current epoch and step
+Random states (torch, numpy, python)
+Implement automatic resume from latest checkpoint
+• 
+• 
+• 
+• 
+◦ 
+◦ 
+◦ 
+◦ 
+◦ 
+• 
+167
+Distributed Training with PyTorch DDP

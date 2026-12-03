@@ -1,0 +1,39 @@
+Expert structure
+Each expert in Phi-tiny is a 
+idx_20ce21f9complete MLP with three linear projections:
+class PhiMoEBlockSparseTop2MLP(nn.Module):
+def __init__(self, config: PhiMoEConfig):
+super().__init__()
+self.ffn_dim = config.intermediate_size
+self.hidden_dim = config.hidden_size
+self.w1 = nn.Linear(self.hidden_dim, self.ffn_dim, bias=False)
+self.w2 = nn.Linear(self.ffn_dim, self.hidden_dim, bias=False)
+self.w3 = nn.Linear(self.hidden_dim, self.ffn_dim, bias=False)
+self.act_fn = ACT2FN[config.hidden_act]
+def forward(self, hidden_states):
+        current_hidden_states = self.act_fn(self.w1(hidden_states)) * 
+self.w3(hidden_states)
+        current_hidden_states = self.w2(current_hidden_states)
+return current_hidden_states
+The expert uses a gated activation
+idx_12e3893a pattern: w1 projects to the intermediate dimension and is
+activated, w3 provides a gating signal, and w2 projects back to the hidden dimension. This
+structure is similar to standard Transformer FFNs but with multiple specialized experts.
+Routing mechanism
+The PhiMoESparseMoeBlock implements
+idx_859e37df the routing logic that selects which experts process
+each token:
+class PhiMoESparseMoeBlock(nn.Module):
+def __init__(self, config):
+super().__init__()
+self.hidden_dim = config.hidden_size
+self.num_experts = config.num_local_experts
+self.top_k = config.num_experts_per_tok
+self.gate = nn.Linear(self.hidden_dim, self.num_experts, bias=False)
+self.router_jitter_noise = config.router_jitter_noise
+self.experts = nn.ModuleList([
+            PhiMoEBlockSparseTop2MLP(config) for _ in range(self.num_experts)
+        ])
+def forward(self, hidden_states):
+Chapter 6
+302

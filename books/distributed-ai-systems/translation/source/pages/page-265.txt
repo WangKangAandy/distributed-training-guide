@@ -1,0 +1,42 @@
+...
+Step 0, Loss: 10.9776
+...
+ZeRO++ training complete!
+Peak GPU memory: 4.00 GB
+The CUDAQuantizer message confirms INT8 quantization is active. Note that ZeRO++ requires
+FP16 precision—the quantization features dequantize to FP16, so using BF16 will cause dtype
+mismatches.
+ZeRO++ is most 
+idx_0e2f808cvaluable for large-scale multi-node training where inter-node communication
+is the bottleneck. For single-node training or small clusters, the benefits are modest since
+intra-node communication is already fast.
+Megatron: computation parallelism as a second axis
+So far, we have focused on state sharding—how to distribute parameters, gradients, and
+optimizer states across GPUs to reduce memory
+idx_aba7ce47 footprint. Techniques such as FSDP2 and
+DeepSpeed ZeRO fundamentally address a memory redundancy problem: eliminating replicated
+model state so that larger models can fit within the aggregate GPU memory budget.
+However, state sharding alone is not sufficient for the largest models. As model sizes continue
+to grow, a second, orthogonal limitation emerges: computation itself becomes too large to
+execute efficiently on a single GPU, even when memory is fully sharded. This is where
+Megatron enters the picture.
+Megatron-LM emerged from NVIDIA's 
+idx_575d628fApplied Deep Learning Research team in 2019,
+introduced in the paper "Megatron-LM: Training Multi-Billion Parameter Language Models
+Using Model Parallelism."[4] At the time, GPT-2 with 1.5B parameters was considered large,
+and the research community was just beginning to explore how to scale beyond what a single
+GPU could handle. The NVIDIA team recognized that simply adding more GPUs for data
+parallelism wouldn't solve the fundamental problem: some layers were simply too large to
+compute on one device. Their solution was to split individual matrix operations across GPUs—
+what they called tensor parallelism. The original Megatron paper demonstrated training of an
+8.3B parameter model, unprecedented
+idx_00a61c4b at the time. Since then, Megatron's techniques have
+become foundational infrastructure for training models like GPT-3 (175B), Llama (up to 405B),
+and virtually every frontier model today.
+State sharding vs. computation sharding
+To understand what 
+idx_9db7766aMegatron brings to the table, it helps to step back and
+idx_d18cd65e think about what
+FSDP and ZeRO actually do. These techniques solve a storage problem: they distribute the
+Chapter 5
+228

@@ -1,0 +1,42 @@
+Hybrid Parallelism: combining strategies
+Real-world deployments often 
+idx_2f579a30combine multiple parallelism strategies. The most common
+pattern is TP within 
+idx_1ee045e0nodes (leveraging NVLink) combined with either PP across nodes or
+router-based DP.
+For large models that require multiple nodes, TP+PP is typical. With 32 GPUs across 4 nodes,
+you might use TP=8 (within each node) and PP=4 (across nodes). Each pipeline stage has an 8-
+GPU TP group, and stages communicate via point-to-point transfers.
+For high-throughput deployments with models that fit on smaller GPU groups, TP+DP (via
+router) is often better. With 16 GPUs, you might run 4 independent workers, each using TP=4.
+The router distributes requests across workers with no synchronization overhead.
+For MoE models, expert parallelism (EP) adds another dimension. A large MoE deployment
+might use TP=4 within nodes, PP=2 across node pairs, and EP=16 to distribute experts. The
+communication patterns become complex—all-reduce for TP, point-to-point for PP, all-to-all
+for EP—but the parallelism dimensions are orthogonal and can be configured independently.
+Communication patterns
+Each parallelism strategy has a characteristic communication pattern. Understanding these
+patterns helps you choose the right strategy and optimize performance.
+Tensor Parallelism uses
+idx_0943197a all-reduce after each layer. Every GPU sends its partial result to every
+other GPU, and they all compute the sum. The communication volume is O(hidden_size ×
+batch_size) per layer, and it happens frequently—after every attention and MLP layer. This
+makes TP highly sensitive to interconnect bandwidth.
+Pipeline Parallelism uses
+idx_a60cbc49 point-to-point communication between adjacent stages. Only
+neighboring stages communicate, and they only send activations (not gradients, since this is
+inference). The communication volume is similar to TP, but the frequency is lower—once per
+micro-batch rather than per layer.
+Expert Parallelism uses 
+idx_e0cf4d2dall-to-all communication for token routing. Each GPU sends tokens
+destined for remote experts and receives tokens destined for local experts. The communication
+pattern is more complex than TP or PP because the routing is data-dependent—different
+tokens go to different experts.
+Router-based DP has no
+idx_12a19439 communication during inference. Each worker operates
+independently, and the router handles request distribution. This is why router-based
+architecture achieves lower latency for appropriate workloads.
+To optimize communication, SGLang supports overlapping communication with computation
+(enable with ‑‑tp‑comm‑overlap), topology-aware placement (keeping TP groups within
+341
+Cross-Request Optimization with SGLang

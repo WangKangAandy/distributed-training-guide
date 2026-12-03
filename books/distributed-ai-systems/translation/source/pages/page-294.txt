@@ -1,0 +1,46 @@
+Research
+Arctic Long Sequence Training: Scalable Training for Multi-Million Token Sequences
+(2025): https://arxiv.org/abs/2507.19845
+SuperOffload: Large-Scale LLM Training on Superchips (2025): https://arxiv.org/
+abs/2502.19811
+ZenFlow: Stall-Free Offloading Engine (2025): https://arxiv.org/abs/2502.07846
+DeepCompile: Compiler Optimization for Distributed Training (2025): https://
+arxiv.org/abs/2505.11432
+Universal Checkpointing for Large-Scale Training (2024): https://arxiv.org/abs/
+2503.15758
+Ring Attention with Blockwise Transformers for Near-Infinite Context (2024): 
+https://arxiv.org/abs/2310.01889
+DeepSpeed Ulysses: System Optimizations for Enabling Training of Extreme Long
+Sequence Transformer Models (2023): https://arxiv.org/abs/2309.14509
+References
+Rajbhandari et al., "ZeRO: Memory Optimizations Toward Training Trillion Parameter
+Models" (2020). https://arxiv.org/abs/1910.02054
+Shoeybi et al., "Megatron-LM: Training Multi-Billion Parameter Language Models
+Using Model Parallelism" (2019). https://arxiv.org/abs/1909.08053
+Wang et al., "ZeRO++: Extremely Efficient Collective Communication for Giant Model
+Training" (2023). https://arxiv.org/abs/2306.10209. Every forward pass requires
+an all-gather to reconstruct parameters; every backward pass does the same, plus a
+reduce-scatter for gradients. For large models on multi-node clusters, this
+communication can dominate training time.
+Shoeybi et al., "Megatron-LM: Training Multi-Billion Parameter Language Models
+Using Model Parallelism," arXiv:1909.08053, 2019. https://arxiv.org/abs/
+1909.08053
+Narayanan et al., "Efficient Large-Scale Language Model Training on GPU Clusters
+Using Megatron-LM," SC 2021. https://arxiv.org/abs/2104.04473
+Huang et al., "GPipe: Efficient Training of Giant Neural Networks using Pipeline
+Parallelism," NeurIPS 2019. https://arxiv.org/abs/1811.06965
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+257
+Beyond State Sharding with DeepSpeed and Megatron

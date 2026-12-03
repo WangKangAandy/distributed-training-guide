@@ -1,0 +1,27 @@
+FSDP2: the per-parameter sharding API
+For new projects, FSDP2 offers
+idx_dad43717 a cleaner design. Instead of wrapping modules in a class, FSDP2
+uses fully_shard() as a function that modifies modules in place—more functional and
+composable. This is a significant departure from the original FSDP, which used a wrapper class
+similar to DDP.
+Here's what the API looks like. A complete runnable example is in code/train_fsdp2.py:
+torchrun --nproc_per_node=2 code/train_fsdp2.py
+The core pattern:
+from torch.distributed.fsdp import fully_shard, MixedPrecisionPolicy
+from torch.distributed.device_mesh import init_device_mesh
+# Initialize device mesh
+mesh = init_device_mesh("cuda", (world_size,))
+# Apply FSDP to your model
+fully_shard(
+    model,
+    mesh=mesh,
+    mp_policy=MixedPrecisionPolicy(param_dtype=torch.bfloat16),
+)
+The key difference from the original FSDP is that fully_shard() modifies the model in place. It
+doesn't return a wrapped model—your model becomes an FSDP model. This makes it easier to
+compose with other transformations and works better with torch.compile.
+For a minimal transformer example with hierarchical sharding (each block wrapped
+separately), see code/fsdp2_basic.py:
+torchrun --nproc_per_node=2 code/fsdp2_basic.py
+177
+Scaling with Fully Sharded Data Parallel (FSDP)

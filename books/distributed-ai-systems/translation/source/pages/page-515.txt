@@ -1,0 +1,41 @@
+edge model feels, glances at network conditions, and decides: handle locally or send to the
+cloud? Simple queries—"What time is it in Tokyo?"—stay on device. Complex reasoning tasks
+go to the cloud. The routing logic can even learn from past decisions, getting better at
+predicting which requests will succeed locally.
+The code/edge_cloud.py file implements these patterns: EdgeCloudSpeculativeDecoding for
+the draft-verify loop, IntelligentOffloading for complexity-based routing, and 
+AdaptiveRouter which improves over time.
+Parallelism at scale
+The parallelism
+idx_30e2ff81 strategies we covered earlier—data parallelism (DDP in Chapter 3, FSDP in 
+Chapter 4), tensor parallelism, and pipeline parallelism (Chapter 5)—remain foundational.
+But at 100K+ GPU scale, new challenges emerge that require new solutions.
+The communication revolution
+PyTorch's 
+idx_42e4329fintroduction of Torchcomms
+idx_56310675 marked a significant evolution in distributed training
+infrastructure. The previous communication stack, while functional, was showing its age at
+massive scale. Torchcomms was designed from the ground up for 100K+ GPU deployments
+with several key innovations.
+First, it decouples communication primitives from PyTorch's core, allowing researchers to
+iterate on new collectives and backends independently. Second, it uses eager initialization and
+model-specific hints to optimize communicator and resource allocation at massive scale.
+Third, it supports heterogeneous hardware—mixed deployments across multiple vendors and
+GPU generations within a single training job. Fourth, it builds in fault-tolerance mechanisms
+that were previously afterthoughts.
+Meta's NCCLX backend, released alongside Torchcomms, and RCCLX for AMD platforms,
+deliver 10-50% speedups on AllReduce operations through techniques like Direct Data Access
+(DDA). These aren't incremental improvements—they can mean the difference between a
+training run that's economically viable and one that isn't.
+Hierarchical parallelism
+At scale, you don't choose one 
+idx_a26a234dparallelism strategy—you combine them. A typical large
+training 
+idx_355ef19brun might use data parallelism across nodes, tensor parallelism within nodes, and
+pipeline parallelism across model stages. The math is straightforward: if you have world_size
+GPUs, then dp_size × tp_size × pp_size = world_size.
+The art is in choosing the right combination. Tensor parallelism has low communication
+overhead within a node (NVLink is fast) but high overhead across nodes. Pipeline parallelism
+can hide communication latency but introduces bubble overhead. Data parallelism scales well
+Chapter 11
+478

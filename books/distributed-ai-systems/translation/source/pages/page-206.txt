@@ -1,0 +1,41 @@
+Requirements:
+Use torch.cuda.Event to measure communication time
+Profile different collective operations: 
+AllReduce (gradient sync)
+Broadcast (parameter sync)
+AllGather (if used)
+Measure bandwidth utilization: bandwidth = data_size / time
+Compare with theoretical peak bandwidth
+Generate a report showing communication bottlenecks
+Test your implementation:
+import torch
+import torch.distributed as dist
+def profile_allreduce(tensor_size_mb: float, num_iterations: int = 10):
+"""Profile AllReduce performance."""
+    tensor = torch.randn(int(tensor_size_mb * 1e6 / 4)).cuda()
+# Warmup
+for _ in range(3):
+        dist.all_reduce(tensor)
+    torch.cuda.synchronize()
+# Profile
+    start = torch.cuda.Event(enable_timing=True)
+    end = torch.cuda.Event(enable_timing=True)
+    start.record()
+for _ in range(num_iterations):
+        dist.all_reduce(tensor)
+    end.record()
+    torch.cuda.synchronize()
+    time_ms = start.elapsed_time(end) / num_iterations
+    bandwidth_gbps = (tensor_size_mb * 2 / 1000) / (time_ms / 1000)  # Ring 
+AllReduce: 2x data
+return time_ms, bandwidth_gbps
+• 
+• 
+◦ 
+◦ 
+◦ 
+• 
+• 
+• 
+169
+Distributed Training with PyTorch DDP

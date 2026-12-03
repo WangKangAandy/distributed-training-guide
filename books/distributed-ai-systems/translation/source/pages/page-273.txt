@@ -1,0 +1,30 @@
+pattern: each GPU starts with local Q, K, V chunks, then K and V rotate around the ring. After
+one full rotation, every query has attended to all keys, yet no GPU ever held the full sequence.
+# Show activation memory scaling (single GPU)
+python code/sp_demo.py --mode memory
+# Sequence parallelism: split activations along sequence dim (2 GPUs)
+torchrun --nproc_per_node=2 code/sp_demo.py --mode sequence_parallel
+# Context parallelism via ring attention (2 GPUs)
+torchrun --nproc_per_node=2 code/sp_demo.py --mode ring_attention
+Example logs for these runs are in code/sequence_parallel.log and code/
+ring_attention.log.
+DeepSpeed-Ulysses: an alternative to ring attention
+Ring attention is not the only way to parallelize attention across long sequences. DeepSpeed
+introduced DeepSpeed-Ulysses[9], a different 
+idx_c25dd9abapproach that trades communication pattern
+for simplicity.
+The key insight behind Ulysses is straightforward: instead of rotating KV chunks around a ring,
+why not just gather the full sequence before attention and scatter it back afterward? In ring
+attention, each GPU computes partial attention scores against different KV chunks and
+accumulates them—this requires careful bookkeeping of softmax normalization across
+chunks. Ulysses sidesteps this complexity entirely.
+Here's how it works. Before the attention computation, each GPU holds a chunk of the
+sequence with shape (batch, local_seq, num_heads, head_dim). Ulysses performs an all-to-all
+communication that reorganizes the data: instead of each GPU holding all heads for a portion
+of idx_356a4f0dthe sequence, each GPU now holds all sequence positions for a portion of the heads. After
+this transpose, the shape becomes (batch, full_seq, local_heads, head_dim). Now each GPU can
+compute standard self-attention on its subset of heads—no partial scores, no accumulation,
+just regular attention. After attention, another all-to-all reverses the transformation, returning
+to the original partitioning.
+Chapter 5
+236

@@ -1,0 +1,507 @@
+{
+  "source_pdf_sha256": "004bb6ccf8353c77c066bb90acfacb2766bed383c36a380ed804a2d0577d1ed0",
+  "translation_sha256": "546902101b65ecdb9bf0375be131fe604bff1d2698ace380a6aaa8b7adfa3b01",
+  "pages": [
+    {
+      "pdf_page": 94,
+      "translation_lines": [
+        1,
+        17
+      ],
+      "source_text_sha256": "d18bd08afb57081df28db7d9b49c7f28be7cb9b25114db1dd6b29d3564523395",
+      "checked": "章名、题记、集群导言、算力定义与95页衔接"
+    },
+    {
+      "pdf_page": 95,
+      "translation_lines": [
+        18,
+        36
+      ],
+      "source_text_sha256": "9ba2fc9596cbd300d4617690c444f5fd4827e466351b3b78db8d9a518aa91ec7",
+      "checked": "TFLOPS/PFLOPS/EFLOPS换算、精度限定、图2.1全部图例与模型标签"
+    },
+    {
+      "pdf_page": 96,
+      "translation_lines": [
+        37,
+        55
+      ],
+      "source_text_sha256": "9c602851248fadc129cc08a3e1d0cfa147d0492606ce7735183be4264656e0f5",
+      "checked": "集群定义、三项扩展能力、图2.2与节点内/间带宽单位"
+    },
+    {
+      "pdf_page": 97,
+      "translation_lines": [
+        56,
+        78
+      ],
+      "source_text_sha256": "18df614fb7637434da730c15f6ecad6dc3e6e0c5b807f13751bbe59d45634740",
+      "checked": "96页续句、HPC比较、训练/推理需求、拓扑约束"
+    },
+    {
+      "pdf_page": 98,
+      "translation_lines": [
+        79,
+        107
+      ],
+      "source_text_sha256": "5458a39fa9554e2a744aec3bfda711452ed0a08c2b655f2c7b9620f63dcd5d96",
+      "checked": "MFU公式与860/2/430/989/43%示例、6N估算、扩展效率公式"
+    },
+    {
+      "pdf_page": 99,
+      "translation_lines": [
+        108,
+        147
+      ],
+      "source_text_sha256": "6181b00a25d1cb6558bb80e93c8562f920c76bf78292e3fe7f29b9ee421efd97",
+      "checked": "利用率命令、通信效率、两种吞吐量公式、资源时间比例"
+    },
+    {
+      "pdf_page": 100,
+      "translation_lines": [
+        148,
+        178
+      ],
+      "source_text_sha256": "cb680393a9994f0b3af6814016dc00ab3810f8426dc031da06d607320ab9abc5",
+      "checked": "能效/PUE公式、MTBF/可用性/MTTR、延迟与规模数值"
+    },
+    {
+      "pdf_page": 101,
+      "translation_lines": [
+        179,
+        197
+      ],
+      "source_text_sha256": "f35934e327beeee2c08fee41b162a28e0574dc6442cbae5fb0947e742240ec75",
+      "checked": "CPU架构、8–64核心、三项职责、数据加载瓶颈"
+    },
+    {
+      "pdf_page": 102,
+      "translation_lines": [
+        198,
+        218
+      ],
+      "source_text_sha256": "c6755ab20502fb2b7677a34b19f7ce94960f72a8d2f2449a39a67c8119b0fc0b",
+      "checked": "图2.3方向与文字、三项交互、PCIe带宽、NUMA引入"
+    },
+    {
+      "pdf_page": 103,
+      "translation_lines": [
+        219,
+        246
+      ],
+      "source_text_sha256": "6f4e940657558ef871a0b92308bc75db4d59f1db7eb2faa5f9545c089ba1d3af",
+      "checked": "numactl、CPU/内存/PCIe/NVMe四项要求、GPU导言"
+    },
+    {
+      "pdf_page": 104,
+      "translation_lines": [
+        247,
+        274
+      ],
+      "source_text_sha256": "fafa16d0df5142f7c454e85074cae5648d3ac4f6c233431037a78652de0d44c0",
+      "checked": "图2.4四层数字、带宽限制解释、规格查询命令"
+    },
+    {
+      "pdf_page": 105,
+      "translation_lines": [
+        275,
+        315
+      ],
+      "source_text_sha256": "a88c93a1f2aba1d5dad5af66c359afe04de6271912a29deaada4bb8f41e34c36",
+      "checked": "H200/4090输出、拓扑标记、NV18矩阵两行"
+    },
+    {
+      "pdf_page": 106,
+      "translation_lines": [
+        316,
+        343
+      ],
+      "source_text_sha256": "b43710d76454e7dd94f02774afc740ffb14589b97841022a3b7cfccf76cf0d52",
+      "checked": "架构里程碑、年份、显存容量/带宽、107页续句"
+    },
+    {
+      "pdf_page": 107,
+      "translation_lines": [
+        344,
+        367
+      ],
+      "source_text_sha256": "f11d79131b74ac337707da65824e90f93a55f27776d54ab8c696dd1ca0e0db74",
+      "checked": "算力与6倍声明、HGX/DGX/SuperPOD/NVL72各项数字"
+    },
+    {
+      "pdf_page": 108,
+      "translation_lines": [
+        368,
+        389
+      ],
+      "source_text_sha256": "3af94378a09d73c8a28b34684a77ef6e38b516289844cb3344d43b86f66d4698",
+      "checked": "107页续句、三款GPU选型、供应条件、Tensor Core/TE"
+    },
+    {
+      "pdf_page": 109,
+      "translation_lines": [
+        390,
+        409
+      ],
+      "source_text_sha256": "b1bdc52305570b573059d22f489673fea8d1522a406ab2e43449fcdb6485f6d3",
+      "checked": "MIG、C2C 900/512/608/96、TPU缘起与15个月"
+    },
+    {
+      "pdf_page": 110,
+      "translation_lines": [
+        410,
+        431
+      ],
+      "source_text_sha256": "7001176182b9cd1ee73a9371320d68f6d3cbdab3909c7094aaf37bb98c4a5187",
+      "checked": "MXU/PE、256×256与128×128、代际、TPU文档URL、二维环面"
+    },
+    {
+      "pdf_page": 111,
+      "translation_lines": [
+        432,
+        461
+      ],
+      "source_text_sha256": "7d220335432d288b6f743fe617eb3acca706d70ec6f9e6b468212b091ae4868a",
+      "checked": "三维环面/OCS、TPU/GPU选择条目、275与990 TFLOPS"
+    },
+    {
+      "pdf_page": 112,
+      "translation_lines": [
+        462,
+        486
+      ],
+      "source_text_sha256": "3e6bf66625ed3e397b8624695565fe010cd6b8c71b9039d6c3225667d7248b4f",
+      "checked": "性能续项、调试/成本、JAX API、Sparse Core跨页"
+    },
+    {
+      "pdf_page": 113,
+      "translation_lines": [
+        487,
+        512
+      ],
+      "source_text_sha256": "b88119bfd868f51df01bfbdfe95532e7eab0fe3a4d3ac209d2d183ed6de59fe2",
+      "checked": "Sparse Core续文、NPU定义/趋同、厂商格局跨页"
+    },
+    {
+      "pdf_page": 114,
+      "translation_lines": [
+        513,
+        548
+      ],
+      "source_text_sha256": "837c6913a8f8f79ad28a6b9509aeb97bc42ae4803bfe9894364ef627b31e62f7",
+      "checked": "Edge TPU续文、AI Core三项、64–128+/200–300、训练/推理四项"
+    },
+    {
+      "pdf_page": 115,
+      "translation_lines": [
+        549,
+        582
+      ],
+      "source_text_sha256": "46c753dd7afc7ab2889285b9a728e4ef77858ad021994d8e6274008892db34e7",
+      "checked": "NPU软件锁定、选择条目、性能/成本与互连"
+    },
+    {
+      "pdf_page": 116,
+      "translation_lines": [
+        583,
+        608
+      ],
+      "source_text_sha256": "7e59659f07d1eec8c2513ccfd827e50bdd4218a8e8a025c155ef9a31f73156e6",
+      "checked": "分层互连、产业格局、PCIe与NVLink参数"
+    },
+    {
+      "pdf_page": 117,
+      "translation_lines": [
+        609,
+        630
+      ],
+      "source_text_sha256": "389d8f1fc05f06d4c7d5cf87f861612e40e5aa82d928b220ecda28cc8a98b036",
+      "checked": "NVSwitch、IB/RDMA/GPUDirect、TCP/RoCE与DCB/PFC"
+    },
+    {
+      "pdf_page": 118,
+      "translation_lines": [
+        631,
+        656
+      ],
+      "source_text_sha256": "fea4f2369740234fa8767d8a0554bdb66c488f2b377e98dea72b5f0d5e8d13b6",
+      "checked": "网络选型、DGX/HGX、基准脚本、编程/执行模型、SPMD"
+    },
+    {
+      "pdf_page": 119,
+      "translation_lines": [
+        657,
+        694
+      ],
+      "source_text_sha256": "0a66bf57122bc2418a306aa9e4911bb050e33a804a90db1d819b7f67660df446",
+      "checked": "vectorAdd与启动代码、SPMD/SIMD、32线程与128–1024线程"
+    },
+    {
+      "pdf_page": 120,
+      "translation_lines": [
+        695,
+        731
+      ],
+      "source_text_sha256": "0e55a6e783004610659f07df0f02ad5f3e338fe73e0f346253cddf349fd0f243",
+      "checked": "FGMT、SIMT四项比较、线程索引四项与一维公式"
+    },
+    {
+      "pdf_page": 121,
+      "translation_lines": [
+        732,
+        776
+      ],
+      "source_text_sha256": "0dc519376deaed526e490d57bf720d276bf9a7f66c9e52a751242fba781867c5",
+      "checked": "二维索引、五级内存、matmul、框架优化与跨页列表"
+    },
+    {
+      "pdf_page": 122,
+      "translation_lines": [
+        777,
+        808
+      ],
+      "source_text_sha256": "2ce929730f8e8a6f74c25bd0b12a3fced754789dc2e9dd78383094fc607264d4",
+      "checked": "列表续项、分布式SPMD、AMD CU四个SIMD、集合通信映射"
+    },
+    {
+      "pdf_page": 123,
+      "translation_lines": [
+        809,
+        830
+      ],
+      "source_text_sha256": "0b327f85a6a60b4a3a071981482c6039b397417b756d00bbb62265e1dd17a467",
+      "checked": "通信映射续文、NCCL三环境变量与IFNAME、并行引入"
+    },
+    {
+      "pdf_page": 124,
+      "translation_lines": [
+        831,
+        847
+      ],
+      "source_text_sha256": "4793f14517c7d1630cd54d3ab8b7b91b97133ca1067efcde8aeb3d2a69bd1a4f",
+      "checked": "计算/状态区分、分类表前六行及章节引用"
+    },
+    {
+      "pdf_page": 125,
+      "translation_lines": [
+        848,
+        871
+      ],
+      "source_text_sha256": "d9ea273e6014012895f90bb298d91d4b7d736790765e9f788bf792ffb69c7e04",
+      "checked": "分类表后五行、分类三个问题及跨页答案"
+    },
+    {
+      "pdf_page": 126,
+      "translation_lines": [
+        872,
+        900
+      ],
+      "source_text_sha256": "afc553b3ed08e872662b9e229e384d478496c1eeca59eb50f66199c16e4e93b1",
+      "checked": "状态/数据分类、DDP/FSDP/ZeRO、4096×4096拆分、序列/上下文"
+    },
+    {
+      "pdf_page": 127,
+      "translation_lines": [
+        901,
+        922
+      ],
+      "source_text_sha256": "e735c35813623778f7dfae896d5533796e2c20f71909d5f53bc60b1b9565519a",
+      "checked": "PP层号、64专家/8GPU、策略组合、混合表前五行"
+    },
+    {
+      "pdf_page": 128,
+      "translation_lines": [
+        923,
+        949
+      ],
+      "source_text_sha256": "90a5dd9d36b45da23db694412b5745bd524cdbc001321055921b21dbacdfb7e7",
+      "checked": "混合表后两行、框架说明、训练决策步骤1–2"
+    },
+    {
+      "pdf_page": 129,
+      "translation_lines": [
+        950,
+        978
+      ],
+      "source_text_sha256": "7d5cc0330bd61a89d8b4c3b9a9b4eeb544f1a8cef19517dcbb7111c55b376357",
+      "checked": "训练决策步骤3–6、四种拆分与四种混合、两项系统优化"
+    },
+    {
+      "pdf_page": 130,
+      "translation_lines": [
+        979,
+        990
+      ],
+      "source_text_sha256": "f093aeb1086ce58a0819ce44139c6e182ae8b56f5801422c08cf34d2db9aca37",
+      "checked": "图2.5全部节点/条件/箭头关系与文字对照"
+    },
+    {
+      "pdf_page": 131,
+      "translation_lines": [
+        991,
+        1026
+      ],
+      "source_text_sha256": "4170b3d5699e29453c00445d295e05476410fc7de203044ee9583750026b4af7",
+      "checked": "训练四项考量、推理引入、步骤1–2及优化列表"
+    },
+    {
+      "pdf_page": 132,
+      "translation_lines": [
+        1027,
+        1047
+      ],
+      "source_text_sha256": "d590973f3516bc0e3bf82feb09b3e286f2e42d36be069a11425cb23f991d156f",
+      "checked": "推理步骤3四类拆分、步骤4三项KV/卸载技术"
+    },
+    {
+      "pdf_page": 133,
+      "translation_lines": [
+        1048,
+        1068
+      ],
+      "source_text_sha256": "a153f910fb61be49c2537ebb6c5a65e8d6189f38f323b46e26c56e444f203e26",
+      "checked": "图2.6全部节点/条件、推理五项考量"
+    },
+    {
+      "pdf_page": 134,
+      "translation_lines": [
+        1069,
+        1101
+      ],
+      "source_text_sha256": "129d074b9a00de8de263ec18c193c5204adbd3d2476428576bcb152c7b385ae6",
+      "checked": "实用五项建议、克隆/目录命令、环境要求、检查脚本"
+    },
+    {
+      "pdf_page": 135,
+      "translation_lines": [
+        1102,
+        1151
+      ],
+      "source_text_sha256": "0f18a2f6050144129efcc029a549abab4c0dae3d1cb6ce4c4bd5f5f2feaaa607",
+      "checked": "check_cuda十行与说明/输出、版本输出差异、拓扑命令"
+    },
+    {
+      "pdf_page": 136,
+      "translation_lines": [
+        1152,
+        1189
+      ],
+      "source_text_sha256": "d264adeabb2d552cffeb4bffe1d6d9a7f57c1a3995aaa34d133c4f5069d576d6",
+      "checked": "NV18矩阵、PCIe查询、64MB/200次、复制代码起始跨页"
+    },
+    {
+      "pdf_page": 137,
+      "translation_lines": [
+        1190,
+        1244
+      ],
+      "source_text_sha256": "9b43f6dde93822486073fad673f9e76f13c377c2fdeeae81e306a6390bfffd10",
+      "checked": "复制代码续段/20行、1980.45输出、三GPU范围、AllReduce引入"
+    },
+    {
+      "pdf_page": 138,
+      "translation_lines": [
+        1245,
+        1287
+      ],
+      "source_text_sha256": "8f4178408091251fb0447927472be895c251c6bf7dfd3e7804fe53f91fafdc04",
+      "checked": "torchrun两命令、AllReduce 18行含ranks原错、两种流量公式"
+    },
+    {
+      "pdf_page": 139,
+      "translation_lines": [
+        1288,
+        1322
+      ],
+      "source_text_sha256": "55213b63b0fa664165e7a89427def100797437ca9b10e0f36a000994ff485e62",
+      "checked": "输出40322.58/39.38/0.248、n=2/4比例、范围、结果表前两行"
+    },
+    {
+      "pdf_page": 140,
+      "translation_lines": [
+        1323,
+        1348
+      ],
+      "source_text_sha256": "7cee349eecc45355f5bcd7376c62a7af8126e8adb1ff86833a63e0879f3a2bdd",
+      "checked": "结果表末行、三项解释、章末过渡、代码总结前五项"
+    },
+    {
+      "pdf_page": 141,
+      "translation_lines": [
+        1349,
+        1371
+      ],
+      "source_text_sha256": "7e381ef4fe44f53a3ba068495cd7e857598fb1733ed2152897bb54226de7df8c",
+      "checked": "代码总结后四项、三条参考全文/URL、第一练习引入"
+    },
+    {
+      "pdf_page": 142,
+      "translation_lines": [
+        1372,
+        1412
+      ],
+      "source_text_sha256": "7e4c52b2f95ed700ab3d45b835384c363b72920a99ebf637efe968340020dd8a",
+      "checked": "GPU检查器六字段/空列表/打印表、完整测试、第二练习引入"
+    },
+    {
+      "pdf_page": 143,
+      "translation_lines": [
+        1413,
+        1459
+      ],
+      "source_text_sha256": "24d2ad0212645625ef9592fe31040ecc45b1ab97231af7ef25bc216eeae4725d",
+      "checked": "显存计算签名/四项/激活公式/精度/返回值/测试、第三练习引入"
+    },
+    {
+      "pdf_page": 144,
+      "translation_lines": [
+        1460,
+        1507
+      ],
+      "source_text_sha256": "7369c727b3e076e4b7b1a80db5921681d9c43c376ec2e193d2a2de4aa99ed4cb",
+      "checked": "拓扑函数/识别三项/返回五项/测试、第四练习签名"
+    },
+    {
+      "pdf_page": 145,
+      "translation_lines": [
+        1508,
+        1540
+      ],
+      "source_text_sha256": "0393ae320fc764aba9a30961fd36f078b997fb2d2337970cc8a8951ac0d72436",
+      "checked": "策略三项考量/五字段/140GB与8GPU测试"
+    },
+    {
+      "pdf_page": 146,
+      "translation_lines": [
+        1541,
+        1553
+      ],
+      "source_text_sha256": "1570fd96e7ef3c01a3a35bdbdc10df179d300d0e573413aedb1b125327d34f3b",
+      "checked": "六项预期学习成果"
+    },
+    {
+      "pdf_page": 147,
+      "translation_lines": [
+        1554,
+        1556
+      ],
+      "source_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "checked": "空白页：源文本为空，实际渲染全白"
+    }
+  ],
+  "images": [
+    "../assets/original/page-095-image-01.png",
+    "../assets/original/page-096-image-01.png",
+    "../assets/original/page-102-image-01.png",
+    "../assets/original/page-104-image-01.png",
+    "../assets/original/page-130-image-01.png",
+    "../assets/original/page-133-image-01.png"
+  ],
+  "external_uris": [
+    "https://cloud.google.com/tpu/docs",
+    "https://developer.nvidia.com/blog/breaking-mlperf-training-records-with-nvidia-h100-gpus/",
+    "https://resources.nvidia.com/en-us-hopper-architecture"
+  ],
+  "python_blocks_ast_parsed": 12,
+  "scope": "Static translation fidelity; no GPU execution; no translated PDF rendering."
+}

@@ -1,0 +1,38 @@
+"session_id": session_id
+})
+print(f"First request: {response1.elapsed.total_seconds()}s")
+# Second request reuses KV cache from first request
+response2 = requests.post(router_url, json={
+"model": model,
+"messages": [{"role": "user", "content": "What did I say?"}],
+"session_id": session_id
+})
+print(f"Second request: {response2.elapsed.total_seconds()}s")
+print(f"Speedup: {response1.elapsed / response2.elapsed:.2f}x")
+The speedup you observe depends on the overlap between requests. If the second request's
+prefix matches the first request's full context (system prompt + conversation history),
+RadixAttention can skip prefill entirely for the shared portion. In multi-turn conversations
+with long system prompts, this can reduce TTFT by 50-90%. The router's
+idx_ab9e9c52 session affinity
+ensures these requests land on the same worker where the KV cache resides.
+For applications without natural session boundaries (e.g., batch processing), you can still
+benefit from prefix sharing by sorting requests to group those with common prefixes together,
+then using the cache-aware routing policy.
+MoE model with EP+TP
+MoE (Mixture of Experts) models 
+idx_a9f0e960require expert parallelism to distribute experts across GPUs,
+combined with tensor parallelism for the dense layers. This configuration, detailed in the
+Expert Parallelism for MoE Models section, demonstrates SGLang's support for hybrid
+parallelism strategies.
+python -m sglang.launch_server \
+    --model-path microsoft/Phi-tiny-MoE-instruct \
+    --tp 8 --ep 16 \
+    --moe-a2a-backend deepep \
+    --moe-runner-backend deep_gemm \
+    --enable-dp-attention \
+    --enable-two-batch-overlap
+The flags break down as follows: ‑‑tp 8 shards dense layers across 8 GPUs using tensor
+parallelism; ‑‑ep 16 distributes experts across 16 GPUs (with 2 GPUs per expert group in this
+case). The ‑‑moe‑a2a‑backend deepep flag selects the DeepEP backend for all-to-all
+Chapter 7
+352

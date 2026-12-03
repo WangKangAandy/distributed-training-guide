@@ -1,0 +1,38 @@
+easily. BF16 uses an 8-bit exponent (as in FP32) and a 7-bit mantissa, so it is more stable with
+less precision loss. For training, BF16 is often preferred; for inference, FP16 is commonly used
+and can be faster. To use BF16 when the hardware supports it:
+# Use BF16 (if supported)
+with autocast(dtype=torch.bfloat16):
+    output = model(data)
+With DDP, the scaler 
+idx_ed6eab7eshould be created before wrapping the model in DDP, and scaler.step()
+and scaler.update() must be called on every process. The scaler skips the optimizer step
+when it detects overflow.
+Gradient accumulation
+Gradient accumulation simulates a larger 
+idx_192cca66batch size without increasing memory use:
+parameters are updated only every few steps, while gradients are accumulated over those
+steps. The pattern looks like this:
+accumulation_steps = 4
+optimizer.zero_grad()
+for i, (data, target) in enumerate(dataloader):
+    output = model(data)
+    loss = criterion(output, target) / accumulation_steps
+# AllReduce only on the last micro-batch in each window
+if (i + 1) % accumulation_steps != 0:
+with model.no_sync():
+            loss.backward()
+else:
+        loss.backward()
+        optimizer.step()
+        optimizer.zero_grad()
+# If the epoch ends mid-window, step the remaining gradients once
+if (i + 1) % accumulation_steps != 0:
+    optimizer.step()
+    optimizer.zero_grad()
+It is useful when the desired batch size does not fit in memory, when a larger effective batch
+size is needed for training stability, or when the dataset size is not divisible by the per-step
+batch size. With DDP, backward() triggers AllReduce by default, so wrap intermediate micro-
+batches in model.no_sync() and run AllReduce only on the last backward in each
+149
+Distributed Training with PyTorch DDP

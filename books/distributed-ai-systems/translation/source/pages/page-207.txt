@@ -1,0 +1,25 @@
+# Test different sizes
+for size_mb in [1, 10, 100, 500]:
+    time_ms, bw = profile_allreduce(size_mb)
+print(f"Size: {size_mb:4d} MB, Time: {time_ms:6.2f} ms, Bandwidth: {bw:.1f}
+GB/s")
+Expected learning outcomes
+After completing these exercises, you should be able to:
+Understand how gradient synchronization works at a low level
+Compare and contrast DP vs DDP performance characteristics
+Implement gradient bucketing for communication optimization
+Build fault-tolerant distributed training systems
+Profile and analyze NCCL communication patterns
+Identify and resolve communication bottlenecks in DDP training
+Get this book's PDF version and more
+Scan the QR code (or go to packtpub.com/unlock). Search for this book by name, confirm the
+edition, and then follow the steps on the page.
+Note: Keep your invoice handy. Purchases made directly from Packt don't require an invoice.
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 3
+170

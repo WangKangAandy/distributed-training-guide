@@ -1,0 +1,31 @@
+Cost optimization
+GPU instances are expensive, so cost
+idx_7e5a1faa optimization matters. Spot instances (or preemptible
+VMs) cost 60-90% less than on-demand but can be terminated
+idx_b7730c67 with short notice—a typical
+strategy uses 50% spot instances for baseline capacity, with on-demand instances absorbing
+traffic when spot instances are preempted. Model selection routes 
+idx_c3b71e69cost-sensitive requests to
+smaller, cheaper models; a 7B model might cost half as much per token as a 13B model, and for
+many use cases the quality difference doesn't justify the cost.
+A sample implementation of warmup, autoscaling, request queuing, and cost-optimized
+routing is available in code/basic/fault_tolerance.py.
+Deploying LLM serving on kubernetes
+The concepts we've covered so far—routing, load balancing, canary deployments,
+observability, and fault tolerance—are platform-agnostic patterns. You could implement them
+on bare metal servers, with Docker Compose, or on any cloud platform. However, Kubernetes
+(K8s) has emerged as the dominant platform for production LLM serving.
+Kubernetes (Kubernetes official site: https://kubernetes.io/) is an 
+idx_783d87abopen-source container
+orchestration system originally developed by Google and now maintained by the Cloud Native
+Computing Foundation (CNCF). At its core, Kubernetes 
+idx_a2f0416cmanages containerized workloads
+across a cluster of machines, handling scheduling, scaling, networking, and storage. You
+describe your desired state in YAML manifests—how many replicas of a service you want, how
+much CPU and memory each needs, how they should be exposed to the network—and
+Kubernetes continuously works to make the actual state match your desired state. This
+declarative model, combined with self-healing capabilities (automatically restarting failed
+containers, rescheduling workloads when nodes die), makes Kubernetes well-suited for
+production systems that need high availability.
+Chapter 9
+416

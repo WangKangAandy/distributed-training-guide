@@ -1,0 +1,45 @@
+FSDP2 (fully_shard()): The 
+idx_c6c45b6fnewer per-parameter-sharding design, accessed via 
+fully_shard(). Simpler, more flexible, and the direction PyTorch is moving.
+FSDP via SPMD (SpmdFullyShardedDataParallel): For XLA/TPU devices, using
+GSPMD for automatic 
+idx_17042fd0parallelization.
+Throughout this chapter, we use FSDP (without a number) when discussing the general
+technique—sharding parameters, all-gather, reduce-scatter—that applies to both APIs. When
+the distinction matters, we say FSDP1 or FSDP2 explicitly.
+This chapter focuses on FSDP2 for GPU training—it's the recommended approach for new
+projects on CUDA devices. FSDP1 still works and remains in use in production codebases; for
+example, Wan2.2 uses PyTorch FSDP together with DeepSpeed Ulysses for multi-GPU
+inference.[1] We summarize FSDP1 below and then concentrate on FSDP2. For TPU training, see
+FSDP via SPMD for TPU/XLA.
+Why FSDP enables Larger-Than-Memory models
+The basic idea is straightforward: instead of keeping the full model on every GPU, you split it
+up. Each GPU holds a shard of the parameters. During forward pass, you all-gather the idx_6a873620
+parameters you need. During backward, you compute gradients on the local shard, then 
+reduce-scatter to 
+idx_2c72518eaggregate across GPUs.
+But let's dig deeper into why this matters. When training a large model with DDP, each GPU
+needs to store:
+Model parameters: The weights themselves. For a 7B parameter model in BF16, that's
+7B × 2 bytes = 14 GB.
+Gradients: Same size as parameters. Another 14 GB for BF16.
+Optimizer states: For Adam, momentum and variance are 2× the parameter size in
+FP32. That's 7B × 4 bytes × 2 = 56 GB.
+Activations: Depends on batch size and sequence length, but can easily be tens of GB
+for large models
+So for a 7B model with Adam, parameters, gradients, and optimizer states alone are 14 + 14 + 56
+= 84 GB per GPU—more than an 80 GB H100 can hold, and activations are not yet counted.
+Mixed-precision Adam also keeps an FP32 master copy of the weights (~28 GB more for 7B), so
+the realistic DDP footprint is closer to 112 GB. With FSDP, those components are sharded across
+GPUs: each device holds 1/N of each (N = number of GPUs). With 8 GPUs, that is 84 / 8 = 10.5
+GB per GPU for the three items above, leaving headroom for activations. In practice, that is the
+difference between fitting the same 7B model on 8 GPUs with FSDP versus not fitting on a
+single 80 GB GPU with DDP.
+• 
+• 
+1. 
+2. 
+3. 
+4. 
+Chapter 4
+172

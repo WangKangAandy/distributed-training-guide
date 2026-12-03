@@ -1,0 +1,38 @@
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --port 30000
+Then configure the router to distribute requests across workers:
+python -m sglang_router.launch_router \
+    --worker-urls \
+        http://node1:30000 \
+        http://node2:30000 \
+        http://node3:30000 \
+    --policy cache_aware \
+    --port 8080
+The cache_aware policy
+idx_5c32c75b routes requests based on prefix matching, maximizing RadixAttention
+cache hits. For session-based workloads, requests with the same session_id are routed to the
+same worker, maintaining KV cache locality across conversation turns.
+Router policies and load balancing
+The router's policy 
+idx_6b9a20ad etermines how requests are distributed across workers. SGLang provides
+several policies 
+idx_db09f51foptimized for different scenarios.
+The cache-aware policy is 
+idx_0630f8fcrecommended for most workloads. It maintains an approximate
+radix tree for each worker, tracking which prefixes are likely cached. When a request arrives,
+the router finds the worker with the best prefix match. If the match exceeds a threshold, the
+request goes to that worker (cache hit). Otherwise, it falls back to load balancing. This policy
+maximizes RadixAttention benefits while preventing any single worker from becoming
+overloaded.
+python -m sglang_router.launch_router \
+    --worker-urls http://node1:30000 http://node2:30000 \
+    --policy cache_aware \
+    --cache-threshold 0.5 \
+    --balance-abs-threshold 10 \
+    --balance-rel-threshold 1.5
+The round-robin policy distributes requests evenly across workers without considering cache
+state. It's simple and predictable, useful 
+idx_3b315dd3when requests don't share prefixes or when you want
+uniform load distribution.
+Chapter 7
+344

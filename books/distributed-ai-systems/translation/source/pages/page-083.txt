@@ -1,0 +1,28 @@
+# Each rank has input of size world_size * N
+input_list = [torch.tensor([rank * 10 + i, rank * 10 + i + 1], device=device)
+for i in range(world_size)]
+input_tensor = torch.cat(input_list)
+# Each rank receives a chunk of the reduced result
+output_tensor = torch.zeros(2, device=device)
+dist.reduce_scatter(output_tensor, input_list, op=dist.ReduceOp.SUM)
+Run the demo:
+OMP_NUM_THREADS=1 torchrun --nproc_per_node=2 code/collective-operation/
+demo_reducescatter.py
+The communication cost of ReduceScatter is similar to AllReduce, but the output is distributed
+rather than replicated. Each rank sends world_size × N values (for reduction) and receives N
+values (its shard), resulting in more efficient memory usage than AllReduce when only shards
+are needed. ReduceScatter followed by AllGather is equivalent to AllReduce, and some systems
+use this decomposition for optimization, particularly in FSDP where the operations can be
+overlapped with computation.
+AlltoAll
+Figure 1.20: AlltoAll Operation: All-to-All Communication
+As illustrated in Figure 1.20, AlltoAll 
+idx_d6edfa31is the most general operation. Each rank sends different
+data to every other rank. Each rank 
+idx_19c24834provides world_size chunks and receives world_size chunks
+—one from each rank. This creates a complete all-to-all communication pattern where every
+rank exchanges data with every other rank simultaneously.
+AlltoAll is the most complex and general collective operation, enabling sophisticated
+communication patterns that other collectives cannot express. Unlike AllGather, which
+Chapter 1
+46

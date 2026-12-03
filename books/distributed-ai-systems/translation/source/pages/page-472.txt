@@ -1,0 +1,41 @@
+workloads), you specify target queries per second, and llm-d's variant autoscaler handles the
+rest.
+The accompanying code directory (code/llmd/) contains complete, tested deployment
+configurations. The llm‑d‑multi‑engine/ subdirectory demonstrates deploying the same
+model (Qwen2.5-0.5B-Instruct) with both vLLM and SGLang backends, showcasing llm-d's
+engine-agnostic routing. The llm‑d‑multi‑model/ subdirectory shows multi-model
+deployments with different Llama variants. Each directory includes deployment scripts, Helm
+values files, and troubleshooting guides—everything you need to replicate these setups in your
+own environment.
+Well-Lit paths
+The llm-d project uses the idx_9d3da0e9 term "well-lit paths" to describe deployment patterns that have
+been thoroughly idx_56fb8008tested and benchmarked. Rather than leaving users to figure out optimal
+configurations through trial and error, these paths represent battle-tested recipes for common
+scenarios.
+Intelligent Inference Scheduling is 
+idx_c9d5c3bcthe starting point for most deployments. By placing vLLM
+behind the Inference Gateway, you immediately gain access to smarter load balancing than
+round-robin. The IGW predicts request latency based on prompt length and routes
+accordingly, preventing long requests from blocking short ones. It also tracks which vLLM
+instances have which prefixes cached, routing repeat requests to instances that can serve them
+faster. For teams just beginning their production LLM journey, this path offers the best balance
+of simplicity and performance improvement.
+Prefill/Decode Disaggregation becomes 
+idx_bc3d8836valuable when serving large models with long
+prompts. Consider a 70B parameter model processing a 10,000-token document: the prefill
+phase (computing attention over all input tokens) is compute-intensive and parallelizable,
+while the decode phase (generating output tokens one by one) is memory-bandwidth-bound
+and sequential. By separating these onto different server pools, each can be optimized
+independently. Prefill servers can batch aggressively for throughput; decode servers can be
+tuned for minimal latency. The result is reduced time-to-first-token (TTFT) and more
+predictable time-per-output-token (TPOT). The catch is that KV cache must be transferred
+between servers, which requires fast interconnects—this path shines with InfiniBand or
+NVLink, but may not be worth the complexity on slower networks.
+Wide Expert-Parallelism targets
+idx_fc267359 Mixture-of-Experts (MoE) models like Mixtral or DeepSeek.
+These models activate only a subset of parameters for each token, making them efficient at
+inference time but challenging to deploy. Expert parallelism distributes different experts across
+different GPUs, while data parallelism handles multiple requests simultaneously. llm-d
+coordinates this complex dance, routing tokens to the right experts while maximizing
+435
+Production LLM Serving Stack

@@ -1,0 +1,34 @@
+A) 85% of GPU memory is utilized B) The job achieves 85% of ideal linear speedup (6.8x instead
+of 8x) C) 85% of time is spent on computation D) 15% of gradients are dropped
+4. Which metric best captures user-perceived responsiveness in a streaming LLM
+application?
+A) Tokens Per Second (TPS) B) End-to-End Latency (E2E) C) Time to First Token (TTFT) D)
+GPU Utilization
+5. In PyTorch Profiler output, which operations indicate communication overhead?
+A) aten::matmul and aten::linear B) nccl:all_reduce and nccl:all_gather C) aten::relu
+and aten::gelu D) cuda::memcpy only
+6. What does Amdahl's Law predict about scaling efficiency?
+A) Linear scaling is always achievable with more GPUs B) Sequential portions of code limit
+maximum speedup regardless of parallelization C) Communication overhead decreases with
+more GPUs D) Memory usage scales linearly with GPU count
+7. When benchmarking inference throughput, why is it important to test with varying
+concurrency levels?
+A) To find the maximum batch size B) To identify the saturation point where adding more
+requests doesn't increase throughput C) To measure cold start latency D) To test model
+accuracy
+8. Which approach correctly measures communication time separately from
+computation in DDP training?
+A) Measure total training time and divide by number of GPUs B) Use 
+torch.cuda.synchronize() before and after gradient synchronization C) Count the number of
+parameters in the model D) Measure only the forward pass time
+9. What is the relationship between Inter-token Latency (ITL) and Time Per Output
+Token (TPOT)?
+A) ITL measures the first token, TPOT measures subsequent tokens B) They measure the same
+thing - the time between consecutive output tokens C) ITL is for training, TPOT is for inference
+D) TPOT includes network latency, ITL does not
+10. When comparing model accuracy between distributed and single-GPU training, what
+indicates a problem?
+A) Identical loss curves B) Statistically significant accuracy degradation beyond expected
+variance C) Faster convergence with more GPUs D) Lower memory usage per GPU
+Chapter 10
+470

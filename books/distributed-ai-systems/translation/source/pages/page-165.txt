@@ -1,0 +1,28 @@
+            optimizer.zero_grad()
+            output = model(data)
+            loss = criterion(output, target)
+            loss.backward()
+            optimizer.step()
+if rank == 0 and batch_idx % 100 == 0:
+print(f'Epoch {epoch}, Batch {batch_idx}, Loss: {loss.item():.
+4f}')
+if rank == 0:
+print('Training finished')
+    cleanup()
+if __name__ == '__main__':
+    main()
+A idx_b9776ac0 runnable version is in code/train_ddp_cifar10.py. From the chapter directory, run:
+torchrun --nproc_per_node=4 code/train_ddp_cifar10.py
+Use your number of 
+idx_24f0cf53GPUs in place of 4; to limit which devices are used, set 
+CUDA_VISIBLE_DEVICES before the command. On first run, CIFAR-10 is downloaded into ./
+data (relative to the current working directory). Only rank 0 prints loss and the final message;
+the other ranks run silently. The example uses a fixed 10 epochs; for production, make the
+number of epochs (and other hyperparameters) configurable via config or the command line.
+Same pattern as the minimal example: one entry point, environment variables set by torchrun.
+Setting up Multi-Node DDP
+Multi-node DDP runs idx_a709a385one process per GPU across multiple machines. You get both scale
+(models that don't fit on one node, or faster training with many GPUs) and a clear layout: each
+machine is a node, and the total number of processes is the world size.
+Chapter 3
+128

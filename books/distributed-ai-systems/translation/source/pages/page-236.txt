@@ -1,0 +1,34 @@
+Checkpointing on multi-node
+With FSDP2, checkpointing 
+idx_cd99e388is straightforward even on multi-node. Each rank saves its shard,
+so you need shared storage accessible from all nodes.
+Option 1: Shared filesystem (NFS, Lustre, etc.)
+If all nodes mount the same filesystem, each rank can write directly:
+checkpoint_dir = "/shared/checkpoints"
+# Mounted on all nodes
+save_checkpoint_dcp(model, optimizer, epoch, checkpoint_dir)
+Option 2: Parallel writes to local storage
+Each node writes locally, then you sync later:
+# Each node writes to local storage
+local_checkpoint_dir = f"/local/checkpoints/node_{node_rank}"
+save_checkpoint_dcp(model, optimizer, epoch, local_checkpoint_dir)
+Then sync to shared storage after training (or use a distributed filesystem).
+Option 3: Object storage (S3, etc.)
+Use a library like s3fs to write directly to S3:
+import s3fs
+fs = s3fs.S3FileSystem()
+checkpoint_path = f"s3://bucket/checkpoints/epoch_{epoch}"
+# Save using DCP with S3 backend
+The sharded approach helps since each rank only writes its shard (smaller files, less
+bandwidth).
+SLURM integration
+Most HPC clusters use
+idx_7d30e050 SLURM for job scheduling. Below is a minimal example for multi-node
+FSDP:
+#!/bin/bash
+#SBATCH --job-name=fsdp_train
+#SBATCH --nodes=4
+#SBATCH --ntasks-per-node=8
+#SBATCH --gres=gpu:8
+199
+Scaling with Fully Sharded Data Parallel (FSDP)

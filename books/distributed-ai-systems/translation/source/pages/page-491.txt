@@ -1,0 +1,41 @@
+Scaling Efficiency answers 
+idx_f7fc60dda fundamental question: when you double your hardware, do you
+double your performance? If 8 GPUs deliver only 6.5x throughput instead of 8x, your scaling
+efficiency is 81.25%—meaning nearly 20% of your additional hardware investment is lost to
+coordination costs.
+Memory Efficiency measures 
+idx_0d33a46ehow effectively you utilize GPU memory. Memory
+fragmentation can leave you with 20GB "free," yet unable to allocate a 10GB tensor because
+that free space is scattered across non-contiguous regions.
+Cost per Token/Sample translates technical metrics into business reality. This metric
+combines performance measurements with actual 
+idx_b94c406binfrastructure costs—cloud instance
+pricing, electricity consumption, cooling requirements—to answer the question that
+ultimately matters: how much does each unit of useful work cost?
+Benchmarking methodology
+Rigorous methodology separates 
+idx_4314c2f6meaningful benchmarks from noise. Three critical practices
+apply to both training and inference:
+Warmup before measurement. CUDA operations are lazily compiled—the first execution
+triggers JIT compilation, memory allocation, and cache population. Run enough warmup
+iterations that timings stabilize: roughly 5–10 for standard eager PyTorch, or 20–50 when 
+torch.compile or CUDA graphs spend early steps on capture and compilation. Start the timer
+only after warmup, with torch.cuda.synchronize() completing before you record the start
+time.
+Measure multiple iterations with statistics. A single measurement tells you almost nothing.
+Performance varies due to thermal throttling, background processes, memory fragmentation,
+and network congestion. Run at least 100 iterations and report mean, standard deviation, and
+percentiles.
+Isolate what you're measuring. Pre-load your data, call torch.cuda.synchronize() before
+starting the timer, and call it again before stopping. The synchronization ensures all GPU
+operations have completed, not just been queued.
+See code/benchmark_warmup.py for a complete implementation demonstrating proper
+warmup, synchronization, and statistics reporting.
+Training benchmarking
+Training a 
+idx_3b523d47distributed 
+idx_e65a7d74model involves a complex pipeline: data loading, forward pass,
+backward pass, gradient synchronization, and optimizer updates. Each component contributes
+to overall training time, and bottlenecks can hide in any of them. Effective training
+Chapter 10
+454

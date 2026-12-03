@@ -1,0 +1,37 @@
+self.checkpoint_dir = checkpoint_dir
+def save(self, step: int, full_state: bool = True):
+"""Save checkpoint."""
+pass
+def load(self, step: int) -> dict:
+"""Load checkpoint and return metadata."""
+pass
+def validate(self, step: int) -> bool:
+"""Validate checkpoint integrity."""
+pass
+# Test saving and loading
+checkpointer = FSDPCheckpointer(fsdp_model, optimizer, "./checkpoints")
+# Train for a few steps
+train_steps(fsdp_model, optimizer, num_steps=10)
+# Save checkpoint
+checkpointer.save(step=10)
+# Validate
+assert checkpointer.validate(step=10), "Checkpoint validation failed!"
+# Load and resume
+metadata = checkpointer.load(step=10)
+print(f"Resumed from step {metadata['step']}")
+Expected learning outcomes
+After completing these exercises, you should be able to:
+Understand how FSDP shards parameters across GPUs
+Compare and choose appropriate sharding strategies for your workload
+Implement custom wrapping policies for transformer models
+Configure mixed precision training with FSDP
+Build robust checkpointing systems for distributed training
+Optimize memory usage while maintaining training throughput
+• 
+• 
+• 
+• 
+• 
+• 
+215
+Scaling with Fully Sharded Data Parallel (FSDP)

@@ -1,0 +1,49 @@
+Optimizer
+Optimizer States
+Memory
+Adagrad
+Accumulated gradient squares
+1×
+RMSProp
+vt-1 (second moment)
+1×
+Adam
+mt-1 (first moment) + vt-1 (second moment)
+2×
+AdamW
+mt-1 (first moment) + vt-1 (second moment)
+2×
+Adafactor
+Row and column statistics (factorized)
+~0.5×
+LAMB
+mt-1 (first moment) + vt-1 (second moment)
+2×
+Lion
+mt-1 (first moment only)
+1×
+Nadam
+mt-1 (first moment) + vt-1 (second moment)
+2×
+AMSGrad
+mt-1 (first moment) + vt-1 (second moment) + vmax
+3×
+SparseAdam
+mt-1 (first moment) + vt-1 (second moment, sparse)
+2×
+Shampoo
+Left and right preconditioner matrices per
+parameter
+>2× (varies)
+AdaBelief
+mt-1 (first moment) + st-1 (belief term)
+2×
+The table shows optimizer states only. You still need to store model weights (1×) and gradients
+(1×) regardless of which optimizer you use.
+Activation Output
+Activation
+idx_b85c55db layers (like ReLU, GELU, sigmoid) don't have parameters—they're just functions
+applied element-wise. But their idx_3192621foutputs (activation outputs, often shortened to "activations")
+need to be stored in memory during training.
+Chapter 1
+8

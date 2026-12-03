@@ -1,0 +1,49 @@
+    --host 0.0.0.0 \
+    --port 30000
+SGLang supports Llama, Mistral, Qwen, Gemma, Phi, and other HuggingFace architectures;
+legacy causal LMs such as facebook/opt‑125m work too, though chat endpoints expect
+instruct-tuned checkpoints. Some models require ‑‑trust‑remote‑code. See the SGLang
+documentation https://docs.sglang.io for the full list.
+Here are some small
+idx_313626a6 models suitable for learning purposes:
+Model Name
+Type
+Parameter Size
+Qwen/Qwen2.5‑0.5B‑Instruct
+Chat/Instruct
+0.5B
+meta‑llama/Llama‑3.2‑1B‑Instruct
+Chat/Instruct
+1B
+meta‑llama/Llama‑3.2‑1B
+Base
+1B
+microsoft/Phi‑tiny‑MoE‑instruct
+MoE/Instruct
+3.8B total, ~1.1B active
+Qwen/Qwen3‑Embedding‑0.6B
+Embedding
+0.6B
+Qwen/Qwen2‑VL‑2B‑Instruct
+VLM/Multimodal
+2B
+BAAI/bge‑reranker‑v2‑m3
+Rerank
+0.6B
+jason9693/Qwen2.5‑1.5B‑apeach
+Reward/Classify
+1.5B
+To use any of these models, replace the model name in the Docker command. For example, to
+serve meta‑llama/Llama‑3.2‑1B‑Instruct, change ‑‑model‑path $SGLANG_MODEL to 
+‑‑model‑path meta‑llama/Llama‑3.2‑1B‑Instruct.
+The Docker flags deserve explanation. The ‑‑runtime nvidia ‑‑gpus all flag enables GPU
+access; replace ‑‑gpus all with ‑‑gpus '"device=0"' for a single GPU or ‑‑gpus
+'"device=0,1"' for specific GPUs. The volume mount ‑v $HOME/.cache/huggingface:/
+root/.cache/huggingface shares your local Hugging Face cache with the container, avoiding
+repeated model downloads. The ‑‑ipc=host flag allows the container to access the host's
+shared memory, which PyTorch uses for efficient data sharing during tensor parallel inference.
+Finally, ‑‑shm‑size 32g sets the shared memory size, which is important for SGLang's KV
+cache management and RadixAttention features.
+Verify the Setup
+Chapter 7
+322

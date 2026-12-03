@@ -1,0 +1,40 @@
+if rank == 0:
+print(f'Checkpoint loaded: {filepath}')
+print(f'Resuming from epoch {start_epoch}')
+return start_epoch, best_loss
+Saving RNG state for reproducibility
+Fully reproducible resumes
+idx_890601e6 require saving and restoring random number generator state
+(PyTorch, CUDA, and optionally Python and NumPy). The following stores RNG state in the
+checkpoint:
+def save_checkpoint_with_rng(model, optimizer, epoch, filepath):
+    rank = dist.get_rank()
+if rank == 0:
+        checkpoint = {
+'epoch': epoch,
+'model_state_dict': model.module.state_dict(),
+'optimizer_state_dict': optimizer.state_dict(),
+'rng_state': torch.get_rng_state(),
+'cuda_rng_state': torch.cuda.get_rng_state_all(),
+        }
+# Also save Python and NumPy RNG if used
+import random
+import numpy as np
+        checkpoint['python_rng_state'] = random.getstate()
+        checkpoint['numpy_rng_state'] = np.random.get_state()
+        torch.save(checkpoint, filepath)
+def load_checkpoint_with_rng(model, optimizer, filepath):
+    rank = dist.get_rank()
+    checkpoint = torch.load(filepath, map_location=f'cuda:{rank}')
+    model.module.load_state_dict(checkpoint['model_state_dict'])
+    optimizer.load_state_dict(checkpoint['optimizer_state_dict'])
+# Restore RNG states
+    torch.set_rng_state(checkpoint['rng_state'])
+    torch.cuda.set_rng_state_all(checkpoint['cuda_rng_state'])
+import random
+import numpy as np
+    random.setstate(checkpoint['python_rng_state'])
+    np.random.set_state(checkpoint['numpy_rng_state'])
+return checkpoint['epoch']
+Chapter 3
+154

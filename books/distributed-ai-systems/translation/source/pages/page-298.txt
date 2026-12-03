@@ -1,0 +1,35 @@
+        throughput = benchmark_throughput(engine, num_steps=10)
+print(f"{size}: GPU={gpu_mem:.1f}GB, CPU={cpu_mem:.1f}GB, {throughput:.
+1f} tok/s")
+except RuntimeError as e:
+print(f"{size}: OOM - {e}")
+break
+Implement Tensor Parallelism
+Implement a simplified tensor parallel linear layer to understand Megatron-style parallelism.
+Requirements:
+Class signature: 
+class ColumnParallelLinear(nn.Module):
+"""Linear layer with column-wise parallelism."""
+def __init__(self, in_features: int, out_features: int, world_size: 
+int, rank: int):
+pass
+def forward(self, x: torch.Tensor) -> torch.Tensor:
+pass
+class RowParallelLinear(nn.Module):
+"""Linear layer with row-wise parallelism."""
+def __init__(self, in_features: int, out_features: int, world_size: 
+int, rank: int):
+pass
+def forward(self, x: torch.Tensor) -> torch.Tensor:
+pass
+Column parallel: Split output features across ranks
+Row parallel: Split input features across ranks
+Implement AllReduce for row parallel output
+Verify correctness against standard linear layer
+• 
+• 
+• 
+• 
+• 
+261
+Beyond State Sharding with DeepSpeed and Megatron

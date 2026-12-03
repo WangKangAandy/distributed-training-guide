@@ -1,0 +1,15 @@
+1
+Introduction to Modern
+Distributed AI
+Building scalable AI systems from a single GPU to distributed clusters
+A distributed system is one in which the failure of a computer you didn't even know
+existed can render your own computer unusable.
+Leslie Lamport, 1987
+Overview
+Modern AI models have 
+idx_8049aa50grown beyond what single GPUs can handle. Large language models
+now range from several billion to over a trillion parameters. Training models with tens of
+billions of parameters on a single GPU would take months, if they even fit in memory. Serving
+these models at scale requires distributed architectures.
+This chapter walks through resource estimation, decision frameworks for choosing between
+distributed training, fine-tuning, or inference, and practical examples to get you started.

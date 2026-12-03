@@ -1,0 +1,19 @@
+rows indicate overlap; events on the same stream are sequential regardless of horizontal
+alignment.
+AllReduce operations: nccl:all_reduce or similar gradient synchronization across
+ranks.
+Overlap indicators: Backward compute kernels (e.g., ConvolutionBackward0, 
+LinearBackward) running concurrently with AllReduce on a different stream.
+Communication overhead: AllReduce time as a share of total step time—under 20% is
+good, 20–40% is acceptable, over 40% suggests a bottleneck. These bands depend on
+model size and cluster topology (a small model on NVLink might sit near 5%; a large
+model over Ethernet can land near 50% and still be expected).
+Bucket boundaries: Multiple AllReduce operations during backward pass—one per
+gradient bucket.
+Figure 3.10: Chrome Tracing View of a DDP Run
+• 
+• 
+• 
+• 
+Chapter 3
+144

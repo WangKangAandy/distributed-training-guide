@@ -1,0 +1,30 @@
+Run the baseline training script:
+python code/single_gpu_baseline.py
+After 3 epochs, you should see output similar to this:
+Epoch 1/3, Loss: 0.4164, Accuracy: 84.94%
+Epoch 2/3, Loss: 0.2936, Accuracy: 89.17%
+Epoch 3/3, Loss: 0.2531, Accuracy: 90.58%
+Total training time: 8.78s
+Your exact results will vary depending on your hardware, but the loss and accuracy values
+should be similar. This baseline gives us a reference point—we'll use the same model
+architecture in the distributed version for a fair comparison.
+Multi-GPU distributed training
+Now let's run the
+idx_0171209c distributed version. The script uses the same ResNet18 model on
+FashionMNIST, but splits the work across multiple GPUs.
+torchrun --nproc_per_node=2 code/multi_gpu_ddp.py
+Or use the launch script:
+bash code/launch_torchrun.sh
+ResNet18 and FashionMNIST
+ResNet18 from 
+idx_3ba15296torchvision is designed for 3-channel RGB images, but FashionMNIST
+uses 1-channelidx_6250101e grayscale images. To adapt ResNet18 for FashionMNIST, we modify two
+layers: (1) Replace the first convolutional layer to accept 1 input channel instead of 3: 
+model.conv1 = nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3,
+bias=False). (2) Replace the final fully connected layer to output 10 classes for
+FashionMNIST: model.fc = nn.Linear(model.fc.in_features, 10). These
+minimal changes allow ResNet18 to process FashionMNIST's grayscale images while
+preserving the rest of the architecture's proven design.
+Note
+Chapter 1
+26

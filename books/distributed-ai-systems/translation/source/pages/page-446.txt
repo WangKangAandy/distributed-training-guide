@@ -1,0 +1,13 @@
+Figure 9.1: Production LLM serving architecture
+Figure 9.1 shows 
+idx_41d2f7b6how these components fit together. Clients send requests to the API Gateway,
+which routes them to the appropriate model runner based on the requested model and current
+load. All components report metrics and traces to the observability stack.
+A simplified implementation is available in code/basic/. The examples use Qwen2.5-1.5B-
+Instruct as the default model, which runs comfortably on most GPUs with 8GB+ VRAM. For
+even smaller footprints, you can substitute Qwen2.5-0.5B-Instruct or TinyLlama-1.1B-Chat by
+modifying the model name in the code.
+To try them out, first install the dependencies. We tested with the following versions in a
+conda environment:
+409
+Production LLM Serving Stack

@@ -1,0 +1,40 @@
+weights (14 GB) plus optimizer states (28 GB) plus gradients (14 GB), totaling 56 GB.
+Activations are no longer needed.
+The peak memory idx_4b5a3f8dof 68 GB occurs during loss.backward() (line 4) when both activations and
+gradients are simultaneously in memory. This is why reducing batch size, using gradient
+accumulation (run several smaller micro-batches and call optimizer.step() only after the
+last one—same
+idx_60e88e6e effective batch size, lower peak activation memory), or using gradient
+checkpointing helps when you hit out-of-memory errors: the first two shrink activation
+memory during the backward pass; checkpointing trades extra compute for less activation
+storage.
+Memory breakdown:
+For the same 7B Adam setup (BF16 throughout): model weights (14 GB) + gradients (14 GB) +
+optimizer states (28 GB) = 56 GB fixed before activations. Activations add 8–16 GB depending
+on batch size and sequence length—the timeline uses 12 GB, giving a peak of 68 GB (56 + 12)
+during backward. The full range is therefore 64–72 GB per GPU (56 GB + 8–16 GB activations),
+not a separate estimate from the figure. With SGD you'd save 28 GB on optimizer states, but
+Adam's adaptive learning rates usually converge faster, so the trade-off is worth it in most
+cases. That's why a 7B model needs at least an A100 (80 GB) for training with Adam under this
+idx_c5841331
+footprint; FP32 optimizer states or master weights push requirements higher. Smaller GPUs
+won't cut it without sharding (FSDP, DeepSpeed) or other techniques covered later in the
+book.
+Inference memory requirements
+Inferenceidx_7068b0fc memory requirements differ from training in that they primarily consist of model
+weights and the key-value (KV) cache used for attention computation. The KV cache stores
+precomputed key-value pairs from previous tokens in the sequence, enabling efficient
+autoregressive generation by avoiding redundant attention computations over the entire
+sequence history. While this optimization significantly accelerates inference, the KV cache
+introduces a memory overhead that scales linearly with batch size, sequence length, and
+model depth—Chapter 6 covers sizing it in detail.
+The memory footprint of inference scales with three primary factors: model size, batch size,
+and sequence length. For a 70B parameter model using BF16 precision, the model weights
+consume approximately 140 GB. With a batch size of 32 and sequence length of 2048, the KV
+cache adds an additional 20-40 GB, resulting in a total memory requirement of 160-180 GB.
+This exceeds the capacity of a single A100 GPU (80 GB), necessitating multi-GPU
+configurations or model parallelism strategies for inference workloads.
+The memory requirements become substantially more demanding for models with ultra-long
+context windows. The meta‑llama/Llama‑4‑Scout‑17B‑16E‑Instruct model, for instance,
+Chapter 1
+16

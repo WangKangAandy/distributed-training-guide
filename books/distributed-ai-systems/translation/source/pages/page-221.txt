@@ -1,0 +1,58 @@
+For FLAN-T5-XXL (11B parameters), single-GPU training runs out of memory (OOM) even on
+an H200 (140 GB). Table 4.2 compares FSDP1 and FSDP2 on 2 GPUs.
+Mode
+GPUs
+Mem/GPU
+Peak mem/
+GPU
+Throughput
+Time/epoch
+Single
+1
+OOM
+OOM
+—
+—
+FSDP1
+2
+~84 GB
+~105 GB
+~1.96 it/s
+~101 s
+FSDP2
+2
+~84 GB
+~105 GB
+~1.86 it/s
+~106 s
+Table 4.2: Comparison of single-GPU, FSDP1, and FSDP2 on FLAN-T5-XXL (11B). Example runs on H200 GPUs
+The table shows near-identical memory and throughput for FSDP1 and FSDP2 on this setup.
+The case for FSDP2 here is not raw speed—it is the simpler API, tighter torch.compile
+integration, and sharded checkpoints through DCP, which matter more as jobs and codebases
+grow.
+Code Analysis: The following snippets show how the T5 example implements loading,
+hierarchical sharding, and mixed precision.
+FSDP1: policies and wrapper. In FSDP1, a policy is a 
+idx_7b2a32b0configuration object you pass into the
+wrapper: the mixed-precision policy specifies dtypes for parameters and gradients (e.g.
+bfloat16) to save memory and speed up 
+idx_71a48b8ecompute; the wrap policy is a callable that tells FSDP
+which submodules
+idx_1dad1903 to wrap as 
+idx_1358d401separateidx_82c3536f FSDP units (here, each T5Block), so sharding is
+hierarchical and all-gather/reduce-scatter happen at block boundaries. The script obtains both
+from get_policies, then wraps the already-loaded model with the FSDP wrapper class. The
+code snippet below is from T5_training_FSDP1.py and policies/wrapping.py.
+# get_policies (T5_training_FSDP1.py): mixed precision + wrap policy
+def get_policies(cfg, rank):
+    mixed_precision_policy = None
+if cfg.mixed_precision:
+# e.g. policies.bfSixteen for bfloat16
+        mixed_precision_policy = policies.bfSixteen
+    wrapping_policy = policies.get_t5_wrapper()  # targets T5Block
+return mixed_precision_policy, wrapping_policy
+# Wrap policy (policies/wrapping.py): wrap each T5Block as an FSDP unit
+def get_t5_wrapper():
+from torch.distributed.fsdp.wrap import transformer_auto_wrap_policy
+Chapter 4
+184

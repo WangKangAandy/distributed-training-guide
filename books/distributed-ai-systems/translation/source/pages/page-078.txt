@@ -1,0 +1,27 @@
+Figure 1.16: Reduce Operation: Reduction to Root Rank Only
+The primary use case for Reduce is collecting metrics and statistics from all ranks to rank 0.
+During training, each rank computes local metrics (loss, accuracy, gradient norms) on its data
+shard. Reduce aggregates these metrics so rank 0 can log the global statistics, save checkpoints
+with aggregated values, or make training decisions (early stopping, learning rate scheduling)
+based on global state. Other common use cases include collecting validation results from all
+ranks, aggregating profiling data for performance analysis, and gathering error counts or
+convergence indicators for distributed monitoring.
+Unlike AllReduce, which ensures all ranks have synchronized state, Reduce leaves other ranks'
+buffers unchanged. This means after
+idx_e589f1cc Reduce, only the root rank has the aggregated result—
+other ranks still have their original
+idx_b6daf127 local values. If you need all ranks to have the result, use
+AllReduce instead or follow Reduce with a Broadcast operation.
+root = 0
+tensor = torch.tensor([rank + 1, rank + 2, rank + 3], device=device)
+dist.reduce(tensor, dst=root, op=dist.ReduceOp.SUM)
+# Only root has the sum; other ranks unchanged
+Run the demo:
+OMP_NUM_THREADS=1 torchrun --nproc_per_node=2 code/collective-operation/
+demo_reduce.py
+Reduce followed by Broadcast is equivalent to AllReduce. However, NCCL optimizes AllReduce
+as a single operation, making it more efficient than the explicit two-step sequence. Use Reduce
+only when you specifically need the aggregated result on a single rank and don't need to
+distribute it back to others.
+41
+Introduction to Modern Distributed AI

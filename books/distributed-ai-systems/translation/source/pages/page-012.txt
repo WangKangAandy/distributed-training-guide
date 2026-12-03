@@ -1,0 +1,43 @@
+Table of Contents
+Preface
+xxxi
+Free benefits with your book
+............................................................................
+ xxxv
+Chapter 1: Introduction to Modern Distributed AI
+1
+Overview
+.............................................................................................................
+ 1
+Why modern AI requires distribution
+....................................................................
+ 2
+The scale challenge • 4
+Estimating model resource requirements • 5
+Training memory requirements • 6
+Inference memory requirements • 16
+GPU requirements estimation • 17
+Real-World considerations • 17
+The evolution from classic ML to foundation models • 18
+The modern AI model lifecycle
+.............................................................................
+ 19
+Training: the learning phase • 20
+Inference: the prediction/generation phase • 20
+Serving: the production system • 21
+Decision framework: when do you need distributed systems?
+...............................
+ 21
+Decision tree: quick reference • 22
+Understanding the decision tree • 22
+Hands-On: running distributed training
+.............................................................
+ 23
+Environment setup • 24
+Single-GPU baseline • 25
+Multi-GPU distributed training • 26
+Extended training: CIFAR-10 with 20 epochs • 28
+Distributed inference: throughput scaling • 30
+Distributed AI fundamentals with PyTorch
+..........................................................
+ 31

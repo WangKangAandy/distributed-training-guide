@@ -1,0 +1,42 @@
+For a 2D grid (common for image processing):
+int row = blockIdx.y * blockDim.y + threadIdx.y;
+int col = blockIdx.x * blockDim.x + threadIdx.x;
+The key insight: you use these indices to determine which data each thread processes. If you
+have N elements and launch M threads, thread i processes element i (with bounds checking).
+Memory hierarchy in CUDA
+CUDA exposes a memory hierarchy
+idx_9df92f9f that maps to hardware:
+Registers: Fastest, private to each thread. Limited quantity (typically 64KB per SM).
+Shared memory: Fast, shared within a block. Used for communication and caching.
+Typically 48KB or 96KB per SM.
+Global memory: Slow but large. All threads can access it. This is GPU DRAM (HBM).
+Constant memory: Read-only, cached. Good for values that don't change.
+Texture memory: Cached, optimized for 2D access patterns.
+For distributed training, you're mostly using global memory (model weights, activations,
+gradients). But understanding shared memory helps when writing custom kernels or
+optimizing data loading.
+How frameworks use CUDA
+When you 
+idx_031c2b3dwrite PyTorch code like:
+output = torch.matmul(input, weight)
+PyTorch doesn't generate CUDA kernels on the fly. Instead, it calls pre-compiled kernels from
+libraries like cuBLAS (for matrix multiplication) or cuDNN (for convolutions). These libraries
+are highly optimized and use techniques like:
+Kernel fusion: Combining multiple operations into one kernel to reduce memory
+traffic
+Tile-based algorithms: Breaking large matrices into tiles that fit in shared memory
+Tensor Core usage: Automatically using Tensor Cores when available
+You rarely write CUDA kernels directly for distributed training. But understanding how CUDA
+works helps when:
+Debugging performance issues (why is my GPU utilization low?)
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 2
+84

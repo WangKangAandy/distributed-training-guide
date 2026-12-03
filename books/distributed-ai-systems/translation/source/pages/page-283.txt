@@ -1,0 +1,38 @@
+This configuration trains a LLaMA-3 8B model with 8K context on a single 8-GPU node
+(A100-80GB, H100, H200, etc.).
+CUDA_DEVICE_MAX_CONNECTIONS=1 torchrun --nproc_per_node=8 pretrain_gpt.py \
+    --use-mcore-models \
+    --num-layers 32 \
+    --hidden-size 4096 \
+    --ffn-hidden-size 14336 \
+    --num-attention-heads 32 \
+    --group-query-attention \
+    --num-query-groups 8 \
+    --seq-length 8192 \
+    --tensor-model-parallel-size 1 \
+    --context-parallel-size 2 \
+    --sequence-parallel \
+    --fp8-format hybrid \
+    --fp8-param-gather \
+    --use-distributed-optimizer \
+    --overlap-grad-reduce \
+    --overlap-param-gather \
+    --micro-batch-size 1 \
+    --global-batch-size 128 \
+    --max-position-embeddings 8192 \
+    --mock-data \
+    --bf16
+The model architecture flags define the LLaMA-3 8B structure. ‑‑group‑query‑attention with
+‑‑num‑query‑groups 8 enables Grouped-Query Attention, where 32 query heads share 8 KV
+heads—reducing KV cache memory significantly. For parallelism, we skip tensor parallelism
+(‑‑tensor‑model‑parallel‑size 1) since each layer fits on one GPU, but use context
+parallelism (‑‑context‑parallel‑size 2) to split the 8K sequence across 2 GPUs. With 8
+GPUs total, the effective data-parallel size is 8 / (1 × 1 × 2) = 4—the three factors are tensor,
+pipeline (both 1 here), and context parallelism. That makes ‑‑global‑batch‑size 128 work
+out to 128 / 4 = 32 samples per data-parallel replica, or 32 / ‑‑micro‑batch‑size 1 = 32 micro-
+batches per gradient-accumulation cycle. The FP8 flags (‑‑fp8‑format, ‑‑fp8‑param‑gather)
+provide speedup on Hopper and newer GPUs; remove them for A100s. For 40GB GPUs, reduce
+model size by lowering ‑‑num‑layers, ‑‑hidden‑size, and ‑‑ffn‑hidden‑size.
+GPT-3 175B Scale (128 GPUs):
+Chapter 5
+246

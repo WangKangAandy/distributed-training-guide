@@ -1,0 +1,40 @@
+return {
+"throughput": throughput,
+"latency": elapsed / batch_size,
+"ttft": outputs[0].metrics.first_token_time,
+    }
+# Run benchmarks
+results = []
+for batch_size in [1, 4, 8, 16]:
+for input_len in [128, 512, 1024]:
+        metrics = benchmark_vllm(
+"Qwen/Qwen2.5-0.5B-Instruct",
+            batch_size, input_len, output_len=128
+        )
+        results.append({"batch": batch_size, "input": input_len, **metrics})
+print(f"Batch={batch_size}, Input={input_len}: {metrics['throughput']:.
+1f} tok/s")
+Implement speculative decoding
+Create a simple speculative decoding implementation to understand the technique.
+Requirements:
+Use a small draft model to generate candidate tokens
+Verify candidates with the target model
+Implement rejection sampling for correctness
+Measure speedup vs standard decoding
+Handle variable acceptance rates
+Test your implementation:
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+class SpeculativeDecoder:
+def __init__(self, target_model, draft_model, tokenizer, num_speculative: int
+= 4):
+self.target = target_model
+self.draft = draft_model
+self.tokenizer = tokenizer
+• 
+• 
+• 
+• 
+• 
+315
+Distributed Inference and vLLM

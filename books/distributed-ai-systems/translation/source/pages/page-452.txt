@@ -1,0 +1,43 @@
+Observability
+In a distributed LLM serving 
+idx_64562e54system, a single request might touch the API gateway, tokenizer
+service, and model runner—without proper observability, debugging issues becomes nearly
+impossible. Production LLM serving requires three types of observability:
+Distributed tracing with OpenTelemetry tracks requests as they flow through multiple
+services. Each service creates "spans" that
+idx_f2dfe24b record timing and metadata, linked together by a
+trace ID that 
+idx_54b1fa96propagates through HTTP headers. When a request is slow, you can see exactly
+which service contributed the latency.
+Metrics collection withidx_29f2aff4 Prometheus tracks aggregate statistics: request counts, latency
+histograms, error rates, and resource utilization. Unlike traces (which are sampled), metrics
+capture every request, making them 
+idx_b25f6be6essential for alerting and SLO monitoring. Key metrics for
+LLM serving include requests per second by model, latency percentiles (p50, p95, p99), active
+request count, and GPU utilization.
+Structured logging captures detailed 
+idx_60f34f2finformation about individual requests in a machine-
+parseableidx_4c3d7dfb format (typically JSON). Unlike traditional logs, structured logs can be queried and
+aggregated—for example, finding all requests for a specific
+idx_0919bd08 user that took longer than 5
+seconds.
+A sample implementation of all three is available in code/basic/observability.py.
+Reliability and fault tolerance
+Cold start mitigation. LLMidx_5a0b2acd inference has 
+idx_9439d6f4significant cold start latency—loading a model and
+warming up the idx_95a14a6f GPU can take 30-60 seconds. Two strategies help: warmup on startup
+(sending dummy requests through the model immediately after loading) and keep-alive
+requests (periodic dummy requests to prevent the model from going cold during idle periods).
+Autoscaling. Request-based autoscaling
+idx_d734cf22 adjusts replica count based on traffic. Key parameters
+include target RPS, scale-up threshold (typically 120% of target), scale-down threshold
+(typically 50% of target), and cooldown period. For LLM serving, be conservative with scale-
+down—spinning up a new GPU instance takes minutes, so it's better to have slightly excess
+capacity than to be caught short.
+Backpressure. When traffic 
+idx_eea1e860exceeds capacity, a bounded request queue provides backpressure
+—when the queue is full, new requests are rejected immediately with a 503 error rather than
+timing out after a long wait. This gives clients a clear signal to retry later or route to a different
+backend.
+415
+Production LLM Serving Stack

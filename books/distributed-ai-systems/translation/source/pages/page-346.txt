@@ -1,0 +1,38 @@
+across GPU memory and reclaimed when requests complete—PagedAttention eliminates the
+fragmentation that plagued earlier serving systems. The block-based design also eliminates
+padding FLOPs: attention kernels iterate only over blocks that exist, never wasting compute on
+padded positions. Together, these innovations enable 2-4x higher throughput compared to
+traditional approaches.
+We then explored the three fundamental parallelism strategies. Tensor parallelism splits each
+layer horizontally across GPUs, reducing per-GPU memory requirements and latency at the
+cost of all-reduce communication every layer. Data parallelism replicates the model across
+GPUs, scaling throughput linearly with zero communication overhead, but requiring each
+replica to store complete weights. Pipeline parallelism splits the model vertically along layers,
+enabling multi-node deployments where inter-node bandwidth is limited, but introducing
+pipeline bubbles that must be mitigated with request groups and chunked prefill.
+For MoE models, expert parallelism modifies how experts are distributed and how tokens are
+routed. Choose TP+EP when you want all GPUs on every request (lower latency); choose
+DP+EP when you want request-partitioned KV cache and higher throughput—especially for
+MLA/MQA models.
+The decision framework is straightforward: start with the minimum parallelism needed to fit
+your model (TP first, then PP for multi-node), then add DP to scale throughput. Profile your
+workload to understand the communication-to-computation ratio, and tune 
+max_num_batched_tokens based on your prefill-to-decode mix. Don't set parameters
+arbitrarily—measure, iterate, and optimize for your specific deployment.
+Looking ahead, vLLM continues to evolve with disaggregated prefill/decode (separating the
+compute-bound prefill from the memory-bound decode onto different hardware), improved
+EP stability across model/quantization/hardware combinations, and tighter integration with
+emerging hardware like AMD MI300X and Intel Gaudi.
+vLLM's model parallelism approach excels for large models and high-throughput workloads.
+But what if you need ultra-low latency for interactive applications, or you want to handle
+thousands of concurrent requests with sophisticated routing and session persistence? The next
+chapter introduces SGLang, which takes a different approach: rather than focusing on model
+sharding, SGLang emphasizes request-level routing, prefix caching, and workload
+disaggregation to achieve different performance characteristics.
+Code summary
+vllm.LLM: vLLM LLM class for model loading and inference
+vllm.SamplingParams: Configuration for text generation sampling
+• 
+• 
+309
+Distributed Inference and vLLM

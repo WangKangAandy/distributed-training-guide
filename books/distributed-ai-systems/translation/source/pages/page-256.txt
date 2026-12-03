@@ -1,0 +1,35 @@
+Unlike PyTorch's native DDP which requires minimal setup, DeepSpeed uses a configuration
+dictionary (or JSON file) to control all training settings—optimizer, precision, ZeRO stage, and
+more. Our examples enable FP16 for portability; on Hopper-and-newer GPUs, BF16 is often the
+better default (wider dynamic range, no loss scaling). Pass the config to 
+deepspeed.initialize(), which returns a wrapped model engine that handles distributed
+training automatically:
+import deepspeed
+ds_config = {
+"train_batch_size": 32,
+"optimizer": {"type": "Adam", "params": {"lr": 1e-4}},
+"fp16": {"enabled": True},
+"zero_optimization": {"stage": 1}  # Enable ZeRO-1
+}
+model_engine, optimizer, _, _ = deepspeed.initialize(
+    model=model,
+    model_parameters=model.parameters(),
+    config=ds_config
+)
+# Training loop uses model_engine instead of model
+for batch in dataloader:
+    loss = model_engine(batch)
+    model_engine.backward(loss)
+    model_engine.step()
+The key difference from DDP: DeepSpeed builds the optimizer from your config, not from a
+separate torch.optim.Adam(...) you may have created earlier—that external optimizer is
+ignored. The model_engine wraps your model and provides backward() and step() methods.
+ZeRO-1 fits scenarios where the model itself fits in GPU memory, but adding optimizer states
+pushes it over the limit. It requires minimal changes to the training loop and is the easiest to
+debug, making it a natural first step when migrating from DDP to ZeRO.
+To experience the DeepSpeed API, run this minimal example:
+pip install deepspeed
+# Single GPU (for API familiarization)
+deepspeed --num_gpus=1 code/zero_minimal.py --zero_stage 1
+219
+Beyond State Sharding with DeepSpeed and Megatron

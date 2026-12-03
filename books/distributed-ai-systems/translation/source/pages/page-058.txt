@@ -1,0 +1,53 @@
+Serving: the production system
+Serving
+idx_234681f3 is about 
+idx_116deaf5providing reliable, scalable access to models. It's not just
+idx_08678663 running inference—
+it's building a production system with a model runner, API gateway, load balancer, and
+monitoring. The requirements include high availability, fault tolerance, and observability. At
+scale, you're dealing with multi-model, multi-tenant systems.
+The challenges include system reliability and uptime, multi-model routing and load balancing,
+cost optimization through GPU utilization and autoscaling, and observability for debugging. A
+production LLM serving platform might include multiple model variants (different sizes, fine-
+tuned versions), A/B testing infrastructure, canary deployment pipelines, and distributed
+tracing and monitoring.
+Here is a table of Training vs Inference vs Serving:
+Aspect
+Training
+Inference
+Serving
+Goal
+Learn parameters
+Generate
+predictions
+Provide access
+Memory
+High (activations +
+gradients)
+Medium (weights +
+KV cache)
+Variable
+Computation
+Iterative, intensive
+Single forward pass
+Request-driven
+Communication
+Frequent
+(gradients)
+Medium
+API-level
+Latency
+Hours to days
+Milliseconds to
+seconds
+Milliseconds
+Throughput
+Samples per second
+Tokens per second
+Requests per second
+Decision framework: when do you need distributed
+systems?
+Distributed systems add complexity, communication overhead, and cost. Use them when you
+have to, not when you want to.
+21
+Introduction to Modern Distributed AI

@@ -1,0 +1,40 @@
+The memory savings scale with data-parallel size. With 8-way data parallelism using bf16
+parameters and fp32 gradients, per-GPU memory drops from 18 bytes per parameter to roughly
+7.5 bytes—a 2.4x reduction. The exact formula depends on your precision configuration:
+Config
+Without distributed
+Distributed (d GPUs)
+fp16 params, fp16 grads
+20 bytes/param
+4 + 16/d bytes/param
+bf16 params, fp32 grads
+18 bytes/param
+6 + 12/d bytes/param
+fp32 params, fp32 grads
+16 bytes/param
+8 + 8/d bytes/param
+The implementation includes several optimizations beyond basic sharding. Gradients are
+copied into contiguous buffers as they're computed, enabling efficient reduce-scatter
+operations. The communication can be overlapped with backward computation
+(‑‑overlap‑grad‑reduce) and with the next forward pass (‑‑overlap‑param‑gather), hiding
+much of the latency.
+--use-distributed-optimizer
+--overlap-grad-reduce
+--overlap-param-gather
+FP8 training: Next-Generation precision
+The progression from FP32 to FP16/BF16 
+idx_509c544fbrought significant speedups and memory savings.
+NVIDIA's latest GPUs (Hopper, Ada, Blackwell) take this further with native FP8 support—8-
+bit floating point that halves memory and doubles throughput compared to FP16.
+FP8 training isn't as simple as changing a dtype flag. The dynamic range of 8-bit floats is much
+narrower than 16-bit, so values must be carefully scaled to avoid overflow and underflow.
+Megatron handles this through Transformer Engine, which tracks the maximum absolute
+values (amax) of tensors and adjusts scaling factors dynamically. The 
+‑‑fp8‑amax‑history‑len parameter controls how many recent amax values to consider when
+computing scales.
+--fp8-format hybrid
+--fp8-amax-history-len 1024
+--fp8-amax-compute-algo max
+--fp8-param-gather          # Gather parameters in FP8 to save communication
+Chapter 5
+244

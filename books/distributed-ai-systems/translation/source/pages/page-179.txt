@@ -1,0 +1,41 @@
+Here's a complete example of profiling DDP training:
+import torch
+import torch.nn as nn
+from torch.nn.parallel import DistributedDataParallel as DDP
+from torch.profiler import profile, record_function, ProfilerActivity
+import torch.distributed as dist
+def train_with_profiling(model, dataloader, optimizer, criterion, 
+num_iterations=10):
+"""Train with profiling to analyze DDP performance."""
+    rank = dist.get_rank()
+# Create profiler
+with profile(
+        activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
+        record_shapes=True,
+        profile_memory=True,
+        with_stack=True,  # Enable stack traces for deeper analysis
+    ) as prof:
+with record_function("training_loop"):
+for i, (data, target) in enumerate(dataloader):
+if i >= num_iterations:
+break
+                data = data.cuda(rank, non_blocking=True)
+                target = target.cuda(rank, non_blocking=True)
+# Forward pass
+with record_function("forward_pass"):
+                    output = model(data)
+                    loss = criterion(output, target)
+# Backward pass (where DDP communication happens)
+with record_function("backward_pass"):
+                    loss.backward()
+# Optimizer step
+with record_function("optimizer_step"):
+                    optimizer.step()
+                    optimizer.zero_grad()
+# Print profiling results (only on rank 0 to avoid duplicate output)
+if rank == 0:
+# Print key averages sorted by CUDA time
+print("=" * 20)
+print("DDP Performance Profile - Key Averages")
+Chapter 3
+142

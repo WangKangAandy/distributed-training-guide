@@ -1,0 +1,31 @@
+Mesh-based sharding: Uses PyTorch/XLA's Mesh abstraction with named dimensions
+(e.g., ('fsdp', 'model'))
+Compiler-driven: The XLA compiler handles communication optimization, similar to
+how JAX's pmap works
+A complete example is in code/fsdp_spmd_tpu.py. Note that this requires TPU hardware—it
+will not run on GPU:
+# On a TPU VM:
+python code/fsdp_spmd_tpu.py
+The core pattern:
+import torch_xla.runtime as xr
+import torch_xla.distributed.spmd as xs
+from torch_xla.experimental.spmd_fully_sharded_data_parallel import (
+    SpmdFullyShardedDataParallel as FSDPv2
+)
+xr.use_spmd()  # Enable SPMD mode
+# Create mesh with 'fsdp' axis
+num_devices = xr.global_runtime_device_count()
+mesh = xs.Mesh(np.array(range(num_devices)), (num_devices, 1), ('fsdp', 'model'))
+# Shard inputs and wrap model
+x = xs.mark_sharding(x, mesh, ('fsdp', None))
+model = FSDPv2(model, mesh)
+Use FSDP via SPMD when training on TPU devices or when you want compiler-optimized
+communication patterns. The XLA compiler handles communication optimization
+automatically, similar to JAX's pmap. For GPU training, use the fully_shard() API covered in
+this chapter—it gives you explicit control over communication patterns and doesn't require
+XLA.
+For more details, see the PyTorch/XLA SPMD documentation.[5]
+• 
+• 
+Chapter 4
+206

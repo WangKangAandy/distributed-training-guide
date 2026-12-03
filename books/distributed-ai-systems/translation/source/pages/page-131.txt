@@ -1,0 +1,44 @@
+Key considerations for training
+Network topology matters. If you're on a system 
+idx_6c81e4aawhere some GPU pairs are connected via
+NVLink and others via PCIe, try to keep communication-heavy operations (like tensor
+parallelism) on the NVLink-connected pairs. PyTorch and most frameworks don't do this
+automatically, so you might need to set process groups or device placement manually.
+Interconnect speed determines what's feasible. Tensor parallelism requires communication
+every layer, so you need fast interconnects (NVLink for intra-node, InfiniBand for inter-node).
+If you only have PCIe, avoid tensor parallelism—stick with FSDP/ZeRO or pipeline parallelism.
+Memory vs. throughput tradeoff. FSDP/ZeRO maximize memory efficiency but don't
+necessarily improve throughput. Tensor parallelism can improve throughput (by splitting large
+layers) but uses more memory per GPU. Pipeline parallelism can improve throughput if you
+have enough GPUs and can keep the pipeline full.
+Start simple, add complexity only if needed. Most models can be trained with just DDP or
+FSDP. Each additional parallelism strategy 
+idx_d7ce2224adds complexity and potential failure modes.
+Inference strategy decision tree
+Inference has different constraints than 
+idx_6ad83d1dtraining (see Chapter 6 and Chapter 9). You don't need
+to store gradients or optimizer states, but you do need to handle KV cache for attention, and
+latency matters more than throughput in many cases. Figure 2.6 provides a systematic decision
+tree to guide your inference strategy selection.
+Step 1: Are you scaling a single request or multiple requests?
+If you're serving multiple
+idx_3b454e19 requests, start with request-level parallelism (see Chapter 7):
+Batching: Group multiple requests into batches for better GPU utilization
+Multiple model replicas: Run multiple copies of the model to serve more concurrent
+requests
+Load-balanced serving: Distribute requests across replicas
+If you're scaling a single request (e.g., very large model or long context), move to model
+parallelism.
+Step 2: Does the model computation fit on one device?
+If yes, use single-GPU inference with optimized kernels:
+FlashAttention: Optimized attention kernels that reduce memory and improve speed
+Quantization: INT8/INT4 quantization to reduce memory and increase throughput
+Kernel fusion: Combine operations to reduce kernel launch overhead
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 2
+94

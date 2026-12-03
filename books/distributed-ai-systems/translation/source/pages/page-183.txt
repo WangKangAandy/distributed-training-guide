@@ -1,0 +1,37 @@
+else:
+print("⚠ Limited overlap: Communication time is significant")
+print("  
+Consider: larger bucket size, faster interconnects, or larger models")
+# Export trace for detailed visualization
+        prof.export_chrome_trace("ddp_overlap_trace.json")
+A runnable script that does only this overlap analysis is in code/profile_ddp_overlap.py.
+From the chapter directory run:
+torchrun --nproc_per_node=2 code/profile_ddp_overlap.py
+Rank 0 prints the AllReduce vs backward times and writes ddp_overlap_trace.json. With the
+script's minimal model (a single linear layer), backward compute is negligible, so you will
+typically see "Total backward compute time: 0.00 ms" and "Limited overlap"—that is
+expected; with larger models, backward time dominates, and 
+idx_8b62e19coverlap becomes visible.
+Example output:
+DDP Overlap Analysis
+=====================
+AllReduce operations found: 1
+Backward operations found: 1
+Total AllReduce time: 1.06 ms
+Total backward compute time: 0.00 ms
+⚠ Limited overlap: Communication time is significant
+  Consider: larger bucket size, faster interconnects, or larger models
+...
+Profiling Multi-Node DDP
+For multi-node training, you 
+idx_4e518a97want to profile communication between nodes separately from
+intra-node communication:
+def profile_multi_node_ddp(model, dataloader, optimizer, criterion):
+"""Profile DDP with focus on inter-node vs intra-node communication."""
+    rank = dist.get_rank()
+    local_rank = rank % torch.cuda.device_count()
+with profile(
+        activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
+        record_shapes=True,
+Chapter 3
+146

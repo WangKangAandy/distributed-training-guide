@@ -1,0 +1,35 @@
+super().__init__()
+self.use_checkpoint = use_checkpoint
+self.attention_norm = nn.LayerNorm(args.dim)
+self.attention = Attention(args)
+self.ffn_norm = nn.LayerNorm(args.dim)
+self.feed_forward = FeedForward(
+            args.dim, hidden_dim=4 * args.dim, dropout_p=args.dropout_p
+        )
+def forward(self, x):
+if self.use_checkpoint:
+# Checkpoint the entire block
+return checkpoint(self._forward_impl, x)
+else:
+return self._forward_impl(x)
+def _forward_impl(self, x):
+        h = x + self.attention(self.attention_norm(x))
+        out = h + self.feed_forward(self.ffn_norm(h))
+return out
+Then
+idx_7b17c08f enable checkpointing for some layers:
+# Checkpoint every other layer to balance memory and speed
+for i, layer in enumerate(model.layers):
+    layer.use_checkpoint = (i % 2 == 0)
+CPU offloading
+CPU offloading moves
+idx_a38937ca parameters, gradients, and optimizer states to CPU memory, freeing
+GPU memory at the cost of slower training. The FSDP2 API supports this:
+from torch.distributed.fsdp import CPUOffloadPolicy
+fully_shard(
+    model,
+    mesh=mesh,
+    offload_policy=CPUOffloadPolicy(pin_memory=True),
+)
+Chapter 4
+194

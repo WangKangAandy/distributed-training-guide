@@ -1,0 +1,37 @@
+If your model's layers fit on one GPU and compute efficiently, use state sharding alone (FSDP or
+ZeRO-3). This is the simplest setup and works for most models under 10–15B parameters on
+modern GPUs.
+If layers are too large or too slow on one GPU, add tensor parallelism. Keep TP within a node to
+leverage NVLink. TP=2, 4, or 8 are common choices depending on layer size.
+If the model is very deep or you need to scale across many nodes, add pipeline parallelism. PP
+introduces bubbles, so use it when necessary rather than by default.
+If sequence length is your bottleneck (8K+ tokens), enable sequence parallelism or context
+parallelism. These reduce activation memory proportionally to the parallelism degree.
+If you're training an MoE
+idx_10830502 model, expert parallelism distributes experts naturally. EP often
+replaces TP for the expert layers since the experts are already separate computations.
+Operational realities
+Hybrid parallelism adds 
+idx_831af42eoperational complexity. Tensor parallel groups must be placed on
+GPUs with fast interconnects—putting a TP group across nodes will cripple performance.
+Pipeline parallelism requires tuning the number of micro-batches to minimize bubble
+overhead. Checkpointing becomes more complex: a checkpoint from a TP=4, PP=2
+configuration can't be directly loaded into a TP=8, PP=1 setup without resharding.
+Debugging also becomes harder. A bug might only manifest with specific parallelism
+configurations, making reproduction difficult. For these reasons, start with the simplest
+configuration that meets your needs and add parallelism dimensions incrementally.
+Performance optimization best practices
+Once you have a working 
+idx_e25c198chybrid configuration, there are several optimizations that can
+significantly improve throughput.
+The most impactful is communication overlap. By default, communication and computation
+happen sequentially—the GPU computes, then communicates, then computes again. With
+overlap enabled, communication happens in the background while the next computation
+proceeds. Megatron provides several overlap flags:
+--overlap-grad-reduce          # Overlap gradient all-reduce with backward
+--overlap-param-gather         # Overlap parameter gather with forward
+--tp-comm-overlap              # Overlap tensor parallel all-reduce
+For memory optimization, sequence parallelism reduces activation memory by sharding along
+the sequence dimension for LayerNorm and Dropout. The distributed optimizer shards
+251
+Beyond State Sharding with DeepSpeed and Megatron

@@ -1,0 +1,32 @@
+Figure 3.3 illustrates the overlap. DDP achieves overlap by:
+Launching AllReduce operations asynchronously
+Using CUDA streams to overlap communication kernels with compute kernels
+Processing buckets in the order they're ready (not necessarily parameter order)
+For overlap to work, you need enough computation between bucket boundaries. If your model
+has very few parameters or very 
+idx_14fdc14fsmall layers, there might not be enough work to overlap. In
+that case, you'll see communication time dominate, and overlap won't help much.
+You can check if overlap is working by profiling. If you see AllReduce operations happening
+concurrently with backward compute, overlap is working. If AllReduce happens sequentially
+after all gradients are computed, overlap isn't happening (maybe your model is too small or
+there's a synchronization point blocking it).
+The AllReduce operation
+AllReduce is the
+idx_2a5a379e core collective
+idx_6c51e424 operation that makes DDP work. As detailed in Chapter 1 (see
+the "Collective Operations" section), AllReduce takes gradients from all processes, sums them,
+and distributes the result back to all processes. On GPUs, DDP uses NCCL (NVIDIA Collective
+Communications Library) to implement AllReduce efficiently using algorithms
+idx_4e04dd80 like ring 
+AllReduce and tree AllReduce, which NCCL selects automatically
+idx_1becba60 based on your hardware
+topology.
+Figure 3.4: Ring AllReduce: four ranks with clockwise data flow
+Figure 3.4 shows the ring topology: ranks 
+idx_60c0bed9are arranged in a logical ring, and data flows in one
+direction (e.g., clockwise). In ring AllReduce, each rank holds a chunk of the full tensor. In the
+• 
+• 
+• 
+115
+Distributed Training with PyTorch DDP

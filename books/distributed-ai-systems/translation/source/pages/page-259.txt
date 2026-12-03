@@ -1,0 +1,37 @@
+"stage": 3,
+"overlap_comm": True,
+"contiguous_gradients": True,
+"stage3_prefetch_bucket_size": 5e8,
+"stage3_max_live_parameters": 1e9
+    }
+}
+To see the full progression from ZeRO-1 to ZeRO-3:
+deepspeed --num_gpus=2 code/zero_minimal.py --zero_stage 1
+deepspeed --num_gpus=2 code/zero_minimal.py --zero_stage 2
+deepspeed --num_gpus=2 code/zero_minimal.py --zero_stage 3
+ZeRO-3 is the right choice when even replicated parameters don't fit in GPU memory, or when
+you want maximum memory efficiency and can tolerate some communication overhead. On a
+single node with NVLink, the performance gap versus ZeRO-2 is often modest (10-20%); across
+many nodes the all-gather cost grows and the gap widens.
+ZeRO-Offload: CPU memory extension
+Even with ZeRO-3, you might run out of 
+idx_6bf675baGPU memory—especially on consumer hardware like
+an RTX 4090 with 24GB VRAM. ZeRO-Offload addresses this by moving optimizer states (and
+optionally parameters) to CPU memory, which is typically much larger and cheaper.
+The idea is simple: keep forward and backward passes on the GPU where they're fast, but
+offload the memory-hungry optimizer states to CPU RAM. After gradients are computed,
+they're transferred to the CPU via PCIe, the optimizer step runs on the CPU, and updated
+parameters are sent back to the GPU. DeepSpeed overlaps these transfers with computation—
+while the GPU processes the next batch's forward pass, the CPU is simultaneously running the
+optimizer step from the previous batch.
+The bottleneck is PCIe bandwidth (~32 GB/s for PCIe 4.0, versus ~2 TB/s for GPU HBM). Expect
+a 20-40% throughput reduction compared to GPU-only training. This isn't a performance
+optimization—it's a feasibility solution that enables training models that wouldn't otherwise
+fit.
+ds_config = {
+"train_batch_size": 32,
+"optimizer": {"type": "Adam", "params": {"lr": 1e-4}},
+"fp16": {"enabled": True},
+"zero_optimization": {
+Chapter 5
+222

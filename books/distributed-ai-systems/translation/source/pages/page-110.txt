@@ -1,0 +1,51 @@
+TPU architecture: systolic arrays
+The core of a TPU is the Matrix Multiply Unit (MXU), which uses 
+idx_35cacf5ba systolic array
+architecture. Unlike GPUs that use thousands of CUDA cores 
+idx_f33935dewith registers and caches, a
+systolic array is a grid of 
+idx_ad40ec7aprocessing elements (PEs) where data flows through the array like a
+heartbeat—hence "systolic."
+Here's how it works: instead of storing intermediate results in registers and fetching them
+later, data flows directly from one PE to the next. Each PE multiplies two values and passes
+results to neighbors. This eliminates most memory accesses because data is reused as it flows
+through the array. For matrix multiplication, this is incredibly efficient—you read each input
+value once and reuse it many times.
+TPU v1 had a 256×256 systolic array (65,536 PEs) running at 700 MHz, giving about 92 TOPS
+for INT8 operations. TPU v2 and later use 128×128 arrays but have multiple MXUs per chip. The
+systolic design means TPUs excel at dense matrix multiplication but aren't as flexible as GPUs
+for other operations.
+TPU generations
+Google's line evolved in a few jumps
+idx_418541fa that still show up in papers and pod design: v1 (2016) was
+inference-only (INT8 over PCIe); v2 added BF16 training, HBM, and chip-to-chip links; v4
+added Sparse Core for
+idx_c4bad080 embeddings, 3D torus pods at
+idx_cc7f7fbd thousands of chips, and optical circuit
+switching (OCS). Early generations
+idx_78a3044b are no longer offered on GCP, but those milestones
+explain the vocabulary in older write-ups.
+On Google Cloud, the currently relevant public TPU families
+idx_96cfa740 include v5e/v5p, Trillium, 
+TPU7x/Ironwood, and the 
+idx_5a8a30e5newer eighth-generation TPU 8t/8i line, though 
+idx_ac47f011availability
+depends on region, quota, and deployment mode. Peak 
+idx_2f2c448bFLOPS, memory per chip, pod size, and
+regional availability
+idx_851430e6 change every generation, but the stack stays the same: JAX or TensorFlow
+through XLA, with jax.jit and 
+idx_8e56dabepod sharding as in the section below. Check Google Cloud
+TPU documentation https://cloud.google.com/tpu/docs for which SKUs you can bind.
+TPU pod architecture
+A TPU Pod is Google's 
+idx_287e8a1fterm for a TPU cluster. Unlike GPU clusters that use InfiniBand
+switches, TPU Pods use custom interconnects. Newer generations scale pod size and fabric
+details; the ideas below come from v2–v4 designs but still describe how traffic tends to flow on
+a torus:
+2D torus (early pods): Chips
+idx_d5bce998 on a grid, each with four neighbors (edges wrap). Good
+local bandwidth; distant pairs take more hops.
+• 
+73
+GPU Hardware, Networking, and Parallelism Strategies

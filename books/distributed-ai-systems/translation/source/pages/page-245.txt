@@ -1,0 +1,45 @@
+features that extend beyond what FSDP2 currently offers—and when to choose DeepSpeed
+over PyTorch-native solutions.
+Code Summary
+torch.distributed.fsdp.fully_shard(module, mesh=..., mp_policy=...): Shard
+a module in place with per-parameter sharding (DTensor)
+torch.distributed.fsdp.MixedPrecisionPolicy: Mixed precision configuration for
+FSDP2
+torch.distributed.device_mesh.init_device_mesh("cuda", (world_size,)):
+Create a device mesh for sharding
+torch.distributed.checkpoint: Distributed Checkpoint (DCP) API for saving/
+loading sharded state dicts
+torch.distributed.fsdp.FullyShardedDataParallel(module, ...): Wrapper class
+for sharding with FlatParameter
+torch.distributed.fsdp.wrap(): Wrap submodules with FSDP1
+torch.distributed.fsdp.MixedPrecision: Mixed precision configuration for FSDP1
+torch.distributed.fsdp.set_state_dict_type(): Configure state dict type for
+checkpointing
+torch.distributed.fsdp.StateDictConfig / OptimStateDictConfig: State dict
+configuration
+Useful links
+PyTorch FSDP documentation
+PyTorch FSDP Documentation: https://pytorch.org/docs/stable/fsdp.html
+PyTorch FSDP Tutorial: https://docs.pytorch.org/tutorials/intermediate/
+FSDP_tutorial.html
+Per-Parameter-Sharding FSDP RFC: https://github.com/pytorch/pytorch/issues/
+114299
+TorchTitan FSDP Guide: https://github.com/pytorch/torchtitan/blob/main/
+docs/fsdp.md
+PyTorch XLA SPMD: https://docs.pytorch.org/xla/master/spmd.html
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 4
+208

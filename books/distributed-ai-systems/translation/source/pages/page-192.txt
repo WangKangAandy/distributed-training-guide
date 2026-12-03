@@ -1,0 +1,38 @@
+Atomic checkpointing
+If the process crashes while
+idx_bb8000af writing, a partially written file can corrupt the checkpoint. Atomic
+writes—writing to a temporary file then renaming it to the final path—ensure the on-disk
+checkpoint is either complete or absent:
+import os
+import tempfile
+def save_checkpoint_atomic(model, optimizer, epoch, filepath):
+    rank = dist.get_rank()
+if rank == 0:
+# Write to temporary file first
+        temp_file = filepath + '.tmp'
+        checkpoint = {
+'epoch': epoch,
+'model_state_dict': model.module.state_dict(),
+'optimizer_state_dict': optimizer.state_dict(),
+        }
+        torch.save(checkpoint, temp_file)
+# Atomic rename
+        os.rename(temp_file, filepath)
+print(f'Checkpoint saved: {filepath}')
+    dist.barrier()
+Checkpointing best practices
+Checkpoints should be written on a
+idx_a0ad08d2 regular schedule (e.g. every N epochs or every N
+iterations), and multiple checkpoints should be retained rather than overwriting a single file.
+Only rank 0 should write to storage to avoid race conditions; after it finishes, a 
+dist.barrier() ensures all processes see the checkpoint before training continues.
+Periodically verifying that saved checkpoints load correctly avoids surprises when resuming or
+recovering from failure.
+The same checkpoint patterns (rank‑0‑only writes, barriers, atomic saves, load at startup) are
+reused for fault-tolerant and elastic training, where workers may be restarted after failures; see 
+Elastic data parallelism.
+Now that we've covered the essentials of DDP setup, debugging, profiling, optimization, and
+checkpointing, let's explore some advanced features that DDP provides for specialized use
+cases.
+155
+Distributed Training with PyTorch DDP

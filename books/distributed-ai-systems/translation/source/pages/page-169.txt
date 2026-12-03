@@ -1,0 +1,39 @@
+Environment variables for Multi-Node
+Multi-node uses idx_bada57fc the same variables as single-node—RANK, LOCAL_RANK, WORLD_SIZE, 
+MASTER_ADDR, and MASTER_PORT—all set by torchrun or your job launcher (see "Understanding
+the Environment Variables"). On multiple nodes, MASTER_ADDR must be the master node's real
+IP address, not localhost, and every node must use the same MASTER_PORT (pick a free port on
+the master—reusing 29500 across back-to-back jobs can hit "address already in use" while the
+socket is in TIME_WAIT). Torchrun also sets NODE_RANK (this node's index from 0 to
+num_nodes−1) and NNODES. When you launch with SLURM, you usually pass the node index
+and node count into torchrun from $SLURM_NODEID and $SLURM_NNODES.
+Before your first multi-node run, verify a few cluster basics that might otherwise produce
+hangs or mysteriously slow jobs:
+Matching software stack: CUDA driver, NCCL, and PyTorch builds should match on
+every node. A rank on an older driver—or a different PyTorch build—is a common
+source of init_process_group hangs and cryptic NCCL errors.
+MASTER_ADDR is an IP, not a hostname: Every node must reach the same address on the
+cluster network. Hostnames that resolve differently per node (or only on the master)
+break rendezvous even when the launch command looks correct.
+Pick the right network interface: On machines with multiple NICs (management
+Ethernet plus InfiniBand), NCCL may bind to the wrong one. Set NCCL_SOCKET_IFNAME
+to the cluster fabric interface (e.g. ib0; check with ip addr). See the Performance Issues
+section for an example when debugging slow cross-node AllReduce.
+A complete Multi-Node example
+The same 
+idx_dd16e35ctraining script can be used for both single-node and multi-node; only the launch
+command changes. A runnable version is in code/train_ddp_multi_mini.py. Its structure
+looks like this:
+import os
+import torch
+import torch.distributed as dist
+import torch.nn as nn
+from torch.nn.parallel import DistributedDataParallel as DDP
+def setup():
+"""Initialize process group. Works for both single-node and multi-node 
+(torchrun sets env vars)."""
+• 
+• 
+• 
+Chapter 3
+132

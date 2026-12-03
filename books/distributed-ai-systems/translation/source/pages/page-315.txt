@@ -1,0 +1,31 @@
+with causal masking, and a feed-forward network (FFN). Residual connections and layer
+normalization tie everything together, ensuring stable training, and inference.
+The self-attention mechanism is where the magic happens—and where KV cache becomes
+essential. Attention uses three learned linear projections to transform the input: Query (Q), 
+Key (K), and Value (V). For each token at position i, the model computes:
+Qi = xi × WQ, Ki = xi × WK, Vi = xi × WV
+where xi is the token embedding (or hidden state from the previous layer) and WQ, WK, WV are
+learned weight matrices. The intuition is that Query represents "what am I looking for?", Key
+represents "what do I contain?", and Value represents "what information do I provide?" The
+attention mechanism then computes:
+The Q × KT term computes similarity scores between all pairs of tokens—how relevant is each
+previous token to the current one? The softmax normalizes these scores into a probability
+distribution, and the result is used to weight the Value vectors. The 
+ scaling factor prevents
+the dot products from growing too large, which would push the softmax into regions with
+vanishing gradients.
+For autoregressive generation, we apply a causal mask that sets attention scores to -∞ for
+future positions before the softmax. This ensures that when predicting token i, the model can
+only attend to tokens 0, 1, …, i-1—it cannot "peek" at future tokens that don't exist yet during
+generation.
+Figure 6.1 shows a typical decoder-only architecture. Each layer consists of two sub-layers: a
+masked multi-head self-attention mechanism and a position-wise feed-forward network
+(FFN). The masked attention ensures that position i can only attend to positions ≤ i, enforcing
+the autoregressive property. The FFN typically expands the hidden dimension by 4x (or uses
+SwiGLU with ~2.7x expansion in modern architectures like LLaMA), applies a non-linearity,
+and projects ack. Residual connections and layer normalization stabilize training. Note that
+this diagram follows the original Transformer's "Add & Norm" order; modern LLMs like 
+idx_df8e561c GPT
+and LLaMA use "Pre-Norm" (normalize before attention/FFN) for better training stability.
+Chapter 6
+278

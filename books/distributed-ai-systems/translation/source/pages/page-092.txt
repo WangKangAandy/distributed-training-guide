@@ -1,0 +1,42 @@
+for epoch in range(3):
+for batch in dataloader:
+pass
+# Process batch
+print(f"Epoch {sampler.get_epoch()} completed")
+Gradient synchronization timing
+Write a script that measures the time taken for gradient synchronization using AllReduce.
+Requirements:
+Function signature: measure_sync_time(model, num_iterations=10)
+Create a model with configurable size (number of parameters)
+Run forward and backward pass
+Time the dist.all_reduce() operation for all gradients
+Return average synchronization time in milliseconds
+Test with different model sizes (1M, 10M, 100M parameters) and different world sizes
+Print results showing how sync time scales with model size and world size
+Test your function:
+import torch
+import torch.nn as nn
+import time
+import torch.distributed as dist
+def create_model(num_params):
+"""Create a simple model with approximately num_params parameters"""
+# Simple linear layers to approximate parameter count
+    layers = []
+# Rough calculation: for Linear(in, out), params = in * out + out
+# This is simplified - adjust as needed
+return nn.Sequential(
+        nn.Linear(1000, num_params // 2000),
+        nn.ReLU(),
+        nn.Linear(num_params // 2000, 10)
+    ).cuda()
+model_sizes = [1e6, 10e6, 100e6]  # 1M, 10M, 100M parameters
+for size in model_sizes:
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+55
+Introduction to Modern Distributed AI

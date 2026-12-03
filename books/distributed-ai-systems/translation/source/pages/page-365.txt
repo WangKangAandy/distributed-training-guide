@@ -1,0 +1,25 @@
+The cache also integrates with session affinity. When requests from the same session are
+routed to the same worker, the radix tree on that worker accumulates the conversation history.
+Follow-up messages in a conversation benefit from the cached KV from previous turns,
+dramatically reducing latency for multi-turn interactions. But what happens as conversations
+grow and memory fills up?
+Figure 7.4: RadixAttention tree evolution and LRU eviction-1. Source: Zheng et al., 2023
+Figure 7.4, Figure 7.5, and Figure 7.6 trace the lifecycle of a radix tree from birth to maturity. In
+panel (1), the tree is empty—no requests have arrived yet. Panel (2) shows the first chat
+session: "You are a helpful assistant. User: Hello! Assistant: Hi!" becomes a single node. When a
+follow-up message extends this conversation in panel (3), something interesting happens: the
+tree restructures itself. The original content splits into a shared prefix node and a new branch
+for the continuation "User: Solve this problem...".
+As more users arrive, the tree reveals its true power. Panel (4) shows multiple chat sessions—
+each starting with "You are a helpful assistant."—branching from a single shared prefix node.
+One user asks "Hello!", another asks "What can you do?", and a third poses a different
+question. The system prompt is stored once and shared by all.
+Figure 7.5: RadixAttention tree evolution and LRU eviction-2. Source: Zheng et al., 2023
+But memory is finite. Panels (5), (8), and (9) show what happens under pressure. When a new
+request needs space, SGLang's
+idx_db129de2 LRU (Least Recently Used) policy kicks in. In panel (5), node (c)
+—an older, inactive
+idx_324a60df conversation—gets evicted (marked with an orange dashed box and "X")
+to make room for "Write a story...".
+Chapter 7
+328

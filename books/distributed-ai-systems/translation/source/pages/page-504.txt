@@ -1,0 +1,44 @@
+See code/accuracy_benchmark.py for
+idx_b1d0dc28 functions to evaluate quantization impact and test
+statistical significance.
+Summary
+This chapter has equipped you with the tools and techniques to systematically benchmark and
+optimize distributed AI systems. The key takeaways are:
+Methodology matters: Proper warmup, multiple runs, and variance analysis separate
+meaningful benchmarks from noise
+Right tools for the job: PyTorch Profiler and Nsight for training; genai-bench for
+inference; GLUE, MMLU, and HumanEval for accuracy
+Dual benchmarking: Both performance (speed, throughput) and accuracy (quality,
+correctness) must be measured—optimizations that degrade accuracy are not
+optimizations
+Network is often the bottleneck: Communication overhead grows with scale. Profile
+it, understand it, optimize it.
+Scaling has limits: Amdahl's Law sets theoretical bounds. Measure your scaling
+efficiency to understand where you stand.
+Reproducibility enables progress: Document everything. Version control benchmark
+scripts. Fix random seeds.
+Skills you've gained:
+Design reproducible benchmark experiments with proper warm-up and measurement
+Profile training workloads using PyTorch Profiler and Nsight Systems
+Benchmark inference systems using genai-bench with realistic traffic patterns
+Evaluate model accuracy using standard benchmarks
+Comparing Inference Engines
+When choosing between inference engines (vLLM, SGLang, TensorRT-LLM), define
+your metrics first: throughput, latency percentiles (P50/P95/P99), and memory usage.
+Create a realistic workload using production request patterns, run benchmarks with
+genai-bench for consistency, then analyze tradeoffs. Higher throughput often comes
+with higher memory usage; lower latency may sacrifice batching efficiency. The "best"
+engine depends on your specific constraints.
+Note
+1. 
+2. 
+3. 
+4. 
+5. 
+6. 
+• 
+• 
+• 
+• 
+467
+Distributed Benchmarking and Performance Optimization

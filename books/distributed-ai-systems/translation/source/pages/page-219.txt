@@ -1,0 +1,26 @@
+Figure 4.6: Hierarchical vs flat sharding
+A complete working example: T5 summarization with
+FSDP
+A complete runnable example in code/FSDP/ trains T5 (FLAN-T5)[4] for text summarization
+with both FSDP1 and FSDP2, including checkpointing, mixed
+idx_ee28ffd1 precision, and example training
+logs.
+The example provides three entry points so you can compare single-GPU training, FSDP1, and
+FSDP2 on the same task and model:
+FSDP1: T5_training_FSDP1.py wrapsidx_c01d61eb FLAN-T5 with FullyShardedDataParallel, 
+ShardingStrategy.FULL_SHARD, mixed precision, and FSDP1-style state dict handling.
+Use it when working with codebases that still rely on the original FSDP API.
+FSDP2: T5_training_FSDP2.py uses fully_shard() and the Distributed Checkpoint
+(DCP) API; this is the
+idx_3b65bd53 recommended script for new projects.
+Single-GPU baseline: T5_training_Single.py trains the same model on one GPU (no
+FSDP), useful for checking
+idx_ae9c9dc6 correctness and for comparing memory and throughput.
+All scripts live in code/FSDP/. Before running the training scripts, download the WikiHow
+dataset from the code/FSDP/ directory by running:
+bash download_dataset.sh
+• 
+• 
+• 
+Chapter 4
+182

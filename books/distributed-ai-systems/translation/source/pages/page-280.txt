@@ -1,0 +1,36 @@
+Megatron-FSDP is NVIDIA's implementation of fully sharded data parallelism, designed to
+work seamlessly with Megatron's other parallelism dimensions. In NVIDIA's published
+benchmarks, it delivers roughly 15-25% higher throughput and about 23% memory savings
+versus PyTorch FSDP2.[13] These gains come from optimizations that are only possible when
+the FSDP implementation understands the surrounding context—better bucketing of
+parameters, smarter buffer management, and more aggressive overlap of communication with
+computation.
+One technical detail worth noting: Megatron-FSDP uses NCCL's userbuffer feature to reduce
+GPU Streaming Multiprocessor (SM) consumption during communication. In large-scale
+training, SMs spent on communication are SMs not available for computation. This
+optimization keeps more SMs free for the actual matrix multiplications.
+Enabling Megatron-FSDP in your training script looks like this:
+--use-megatron-fsdp
+--data-parallel-sharding-strategy optim_grads_params  # Equivalent to ZeRO-3
+--overlap-grad-reduce
+--overlap-param-gather
+When should you choose Megatron-FSDP over PyTorch FSDP2? If you're already using
+Megatron's tensor parallelism, context parallelism, or expert parallelism, Megatron-FSDP
+integrates naturally and delivers better performance. If you need FP8 training with
+Transformer Engine, Megatron-FSDP has native support. On the other hand, if you want a pure
+PyTorch stack with torch.compile support and no external dependencies, PyTorch FSDP2 is the
+cleaner choice.
+Distributed optimizer: Memory-Efficient optimization
+Even with tensor parallelism and pipeline parallelism handling the computation, optimizer
+states remain a significant memory burden. Adam, for example, stores two additional tensors
+(momentum and variance) for every parameter—that's 8 bytes per parameter on top of the
+parameters and gradients themselves. For a 70B model, optimizer states alone can consume
+over 500GB.
+Megatron's distributed optimizer addresses 
+idx_975a64e1this by sharding optimizer states across data-
+parallelidx_55c172f7 ranks, conceptually similar to ZeRO Stage 1. Each GPU only stores the optimizer states
+for a fraction of the parameters. During the optimizer step, gradients are reduce-scattered
+(each GPU gets the reduced gradient for its shard), the local optimizer updates its shard, and
+the updated parameters are all-gathered back.
+243
+Beyond State Sharding with DeepSpeed and Megatron

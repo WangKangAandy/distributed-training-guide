@@ -1,0 +1,39 @@
+Return True if successful, False otherwise
+Print a message indicating successful initialization with rank and world_size
+Test your function:
+import torch.distributed as dist
+import os
+# Simulate rank and world_size from environment
+rank = int(os.environ.get('RANK', 0))
+world_size = int(os.environ.get('WORLD_SIZE', 1))
+if setup_distributed(rank, world_size):
+print(f"Rank {rank}/{world_size} initialized successfully")
+    dist.destroy_process_group()
+Manual AllReduce implementation
+Implement a manual gradient averaging function using AllReduce, simulating what DDP does
+internally.
+Requirements:
+Function signature: average_gradients(model, world_size)
+Iterate through all parameters in the model
+For each parameter with requires_grad=True: 
+Use dist.all_reduce() with op=dist.ReduceOp.SUM to sum gradients across all
+ranks
+Divide the gradient by world_size to get the average
+Handle the case where gradients might be None (skip those parameters)
+Test your function:
+import torch
+import torch.nn as nn
+import torch.distributed as dist
+# Create a simple model
+model = nn.Linear(10, 1).cuda()
+loss_fn = nn.MSELoss()
+• 
+• 
+• 
+• 
+• 
+◦ 
+◦ 
+• 
+Chapter 1
+52

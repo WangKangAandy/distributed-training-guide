@@ -1,0 +1,45 @@
+InfiniBand inter-node) allow them to work together as a unified system for large-scale AI
+workloads.
+Clusters 
+idx_e13c0ca6aren't new—they've been used in high-performance computing (HPC) for decades.
+What's different for AI is the communication patterns. HPC workloads often do large,
+infrequent data exchanges. AI training does frequent, smaller exchanges (gradient
+synchronization every step), which makes network bandwidth and latency critical. We will
+discuss how to run distributed training jobs on SLURM-managed clusters in Chapter 8.
+AI clusters: built for training and inference
+An AI cluster is a
+idx_228401e9 cluster specifically designed for AI workloads. Unlike general-purpose cloud
+data centers that handle diverse workloads, AI clusters are optimized for the unique
+characteristics of deep learning:
+For training, AI clusters need:
+High-bandwidth interconnects: Gradient 
+idx_18103802synchronization happens every training
+step. If communication is slow, GPUs sit idle waiting for gradients. NVLink (300-900
+GB/s per GPU on Ampere–Hopper, up to 1.8 TB/s on Blackwell B200) intra-node and
+InfiniBand (200-400 Gb/s per link) inter-node are standard.
+Large aggregate memory: Model parameters, gradients, and optimizer states are
+sharded across GPUs. A 70B model might need 8-16 GPUs just to fit in memory, even
+with techniques like FSDP (see Chapter 4).
+Fast storage: Training datasets are large (ImageNet is 150 GB, text datasets can be
+terabytes). You need fast parallel filesystems or object storage inter-node, plus fast
+local NVMe per node (see CPU pairing below).
+For inference, the 
+idx_97ca614arequirements shift (see Chapter 6 and Chapter 9):
+Lower latency networking: While training cares about bandwidth, inference cares
+about latency. Users expect responses in milliseconds, not seconds.
+Efficient memory usage: KV caches for attention mechanisms can consume significant
+memory. You need to balance cache size (for longer context) against memory limits.
+Load balancing: Inference workloads are bursty. You need to route requests efficiently
+across GPUs and handle traffic spikes.
+The hardware topology—how GPUs connect intra-node and how nodes connect inter-node—
+directly impacts what parallelism strategies work. A cluster where all GPUs are connected via
+NVSwitch (all-to-all connectivity) can use tensor parallelism effectively. A cluster where GPUs
+are only connected via PCIe will struggle with communication-heavy strategies.
+• 
+• 
+• 
+• 
+• 
+• 
+Chapter 2
+60

@@ -1,0 +1,50 @@
+Figure 8.5 illustrates the common pattern: SLURM allocates nodes and GPUs, launches
+processes across the cluster, and sets environment variables that each framework reads to
+establish distributed communication. The differences lie in how each framework wraps this
+process.
+The table below summarizes the key differences in SLURM integration:
+Framework
+Launcher
+Distributed Init
+SLURM Env
+Handling
+DDP
+torchrun or srun
+Manual
+Export to RANK, 
+WORLD_SIZE, etc.
+FSDP
+torchrun
+Manual
+Same as DDP
+DeepSpeed
+python
+Automatic
+Reads SLURM vars
+directly
+Megatron-LM
+torchrun
+Automatic
+Reads SLURM vars
+directly
+"Manual" initialization means you call dist.init_process_group() explicitly in your training
+script and handle environment variable setup in your SLURM batch script. "Automatic" means
+the framework handles distributed initialization internally—DeepSpeed via 
+deepspeed.init_distributed() and Megatron-LM through its own launcher infrastructure—
+reading SLURM environment variables without requiring explicit setup code.
+For detailed explanations of each framework's concepts and internals, refer to the earlier
+chapters: DDP in Chapter 3, FSDP in Chapter 4, and DeepSpeed in Chapter 5. Here we focus
+specifically on the SLURM launch patterns and provide complete working examples.
+DDP with SLURM
+As covered in
+idx_57cc609b Chapter 3, PyTorch DDP replicates the entire model on each GPU, distributes
+idx_aa838ffa data
+across processes, and synchronizes gradients via AllReduce during the backward pass. Because
+each GPU holds a complete copy of the model, DDP works best when your model fits
+comfortably in a single GPU's memory. Here we focus on the SLURM-specific launch patterns.
+The training script structure is straightforward (full version in code/train_ddp.py):
+import os
+import torch
+import torch.distributed as dist
+377
+Running Distributed Training with SLURM

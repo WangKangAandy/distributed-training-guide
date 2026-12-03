@@ -1,0 +1,26 @@
+Figure 4.1: Per-GPU memory: DDP vs. FSDP for a 7B model
+Figure 4.1 illustrates the comparison: with DDP, each GPU holds the full 84 GB (parameters,
+gradients, and optimizer state) and exceeds an 80 GB device; with FSDP, memory per GPU falls
+as 84/N, and at 8 GPUs the 10.5 GB per GPU leaves room for activations.
+How FSDP works
+The core idea 
+idx_6a4403bb ehind FSDP comes from the ZeRO (Zero Redundancy Optimizer) paper from
+Microsoft Research (2019).[2] ZeRO observed that in data-parallel training, each GPU holds a
+full copy of the model, gradients, and optimizer state—most of which is redundant. By
+partitioning these across GPUs and gathering them only when needed, you can train much
+larger models without changing the underlying data-parallel algorithm. We cover ZeRO in
+detail in Chapter 5; here we focus on PyTorch's native implementation of these ideas.
+PyTorch's FSDP implements
+idx_e4c7a03f this idea using two collective operations. During forward pass,
+when a layer needs its parameters, FSDP all-gathers them from all GPUs—temporarily
+reconstructing the full parameter tensor (see Chapter 1). After the layer 
+idx_e531efe0finishes, the gathered
+Activations are not sharded
+FSDP shards only parameters, gradients, and optimizer state—not activations. Each
+GPU still stores activations for its share of the batch during forward and backward, so
+activation memory remains a per-GPU cost. Techniques like activation checkpointing
+(recomputing activations in backward instead of storing them) are often used with
+FSDP to free headroom for the temporarily all-gathered parameters.
+Note
+173
+Scaling with Fully Sharded Data Parallel (FSDP)

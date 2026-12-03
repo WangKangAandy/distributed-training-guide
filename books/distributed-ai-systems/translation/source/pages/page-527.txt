@@ -1,0 +1,35 @@
+This allows multiple teams or services to share GPU resources fairly, with priorities reflecting
+business importance.
+Gradient compression
+At scale, communication overhead can 
+idx_6fb7d0c5dominate computation time. GradientCompression in 
+code/resource_management.py reduces this overhead:
+Top-k Sparsification[18]: Keep idx_ccf0d5faonly the k largest gradient values. With k=1% of gradients, you
+achieve 100x compression. Error feedback—accumulating dropped gradients for the next
+iteration—preserves convergence.
+Quantization: Reduce 
+idx_6330e22cprecision to 8-bit. This achieves 4x compression with minimal impact
+on training dynamics. Can be combined with sparsification for even higher compression.
+The key insight is that gradients are highly compressible. Most gradient values are small and
+contribute little to learning. By focusing communication on the largest values and
+accumulating the rest, you can dramatically reduce bandwidth requirements without
+sacrificing convergence.
+Preparing for the future
+Skills to develop
+MoE and Sparse Architectures: Understanding expert routing strategies (TopK, ReLU-based),
+load balancing mechanisms, and elastic expert scaling at inference time is increasingly
+essential as MoE becomes the default architecture.
+Edge-Cloud Coordination: Speculative decoding implementation, memory bandwidth
+optimization for mobile, and quantization techniques (GPTQ, AWQ) open new deployment
+options that weren't practical until recently.
+Large-Scale Communication: Torchcomms API and NCCLX/RCCLX backends, async
+checkpointing strategies, and heterogeneous hardware deployments enable bigger training
+runs and more efficient infrastructure utilization.
+Inference Optimization: RadixAttention and PagedAttention internals, pipeline parallelism
+for long contexts, and multi-tenant GPU scheduling improve serving efficiency and reduce
+costs.
+Agentic Systems: Multi-agent orchestration patterns, distributed tool execution, and
+reasoning chain optimization represent the next application frontier where distributed AI
+meets complex problem-solving.
+Chapter 11
+490

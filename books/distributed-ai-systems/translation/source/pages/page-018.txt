@@ -1,0 +1,54 @@
+Code summary
+..................................................................................................
+ 163
+References
+.........................................................................................................
+ 164
+Exercises
+...........................................................................................................
+ 164
+Implement manual gradient synchronization • 164
+Compare DP vs DDP performance • 165
+Implement gradient bucketing • 166
+Implement Fault-Tolerant DDP training • 167
+Analyze communication patterns with NCCL • 168
+Expected learning outcomes • 170
+Chapter 4: Scaling with Fully Sharded Data Parallel (FSDP)
+171
+From DDP to FSDP
+.............................................................................................
+ 171
+Why FSDP enables Larger-Than-Memory models
+...............................................
+ 172
+How FSDP works • 173
+FSDP1 vs FSDP2: the evolution • 174
+Original FSDP (FSDP1) • 175
+FSDP2: the per-parameter sharding API
+.............................................................
+ 177
+Device mesh: the foundation • 178
+Key parameters • 179
+Hierarchical sharding • 181
+A complete working example: T5 summarization with FSDP
+..............................
+ 182
+Checkpointing with FSDP2
+................................................................................
+ 187
+Using the DCP API (recommended) • 187
+Manual sharded checkpointing • 188
+Full state dict for evaluation • 190
+Prefetching: optimizing communication
+............................................................
+ 191
+Forward prefetching • 191
+Backward prefetching • 192
+When to use prefetching • 192
+Activation checkpointing and offloading
+............................................................
+ 192
+Why activation checkpointing matters with FSDP • 193
+Using activation checkpointing • 193
+xvii
+Table of Contents

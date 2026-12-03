@@ -1,0 +1,36 @@
+Handle rank 0 saving with barrier synchronization
+Test recovery by killing and restarting training
+Test your implementation:
+import torch
+import torch.distributed as dist
+from torch.nn.parallel import DistributedDataParallel as DDP
+class FaultTolerantTrainer:
+def __init__(self, model, optimizer, checkpoint_dir, save_every=100):
+self.model = model
+self.optimizer = optimizer
+self.checkpoint_dir = checkpoint_dir
+self.save_every = save_every
+self.step = 0
+self.epoch = 0
+def save_checkpoint(self):
+"""Save checkpoint (rank 0 only)."""
+pass
+def load_checkpoint(self) -> bool:
+"""Load latest checkpoint if exists. Return True if loaded."""
+pass
+def train_step(self, batch):
+"""Single training step with periodic checkpointing."""
+pass
+# Usage
+trainer = FaultTolerantTrainer(model, optimizer, "./checkpoints")
+if trainer.load_checkpoint():
+print(f"Resumed from step {trainer.step}")
+for epoch in range(trainer.epoch, num_epochs):
+for batch in dataloader:
+        trainer.train_step(batch)
+Analyze communication patterns with NCCL
+Write a script that profiles NCCL communication patterns during DDP training.
+• 
+• 
+Chapter 3
+168

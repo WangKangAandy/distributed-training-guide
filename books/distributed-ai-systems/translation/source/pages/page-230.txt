@@ -1,0 +1,35 @@
+Why activation checkpointing matters with FSDP
+With FSDP, you're 
+idx_a60582bealready sharding parameters, gradients, and optimizer states. Activations
+can still be a memory bottleneck, especially for large batch sizes or long sequences. Activation
+checkpointing trades computation for memory: you recompute activations during backward
+instead of storing them.
+Activation memory scales with model architecture and batch size. A back-of-the-envelope
+estimate for a transformer is:
+Activation Memory ≈ L × B × S × H × bytes per element × k
+where L is the number of layers, B is batch size, S is sequence length, H is hidden dimension,
+and k is a factor (typically 10–20) accounting for intermediate tensors in attention and MLP
+blocks. This is not a precise formula—actual memory depends on implementation details like
+whether attention scores are materialized, MLP expansion ratio, and framework overhead. But
+it gives you the right order of magnitude. For a 7B model (L=32, H=4096) with sequence length
+2048 and batch size 8 in fp16:
+32 × 8 × 2048 × 4096 × 2 × 12 ≈ 52 GB
+With activation 
+idx_409d5f8fcheckpointing, you store only the inputs to each checkpointed block rather
+than all intermediate tensors, reducing memory by 50–80%. The tradeoff is recomputing
+activations during backward (roughly 30% slower forward pass, but backward is similar since
+you'd compute gradients anyway).
+Using activation checkpointing
+The simplest approach is to 
+idx_a7d1b6eacheckpoint the entire model:
+from torch.utils.checkpoint import checkpoint
+# After applying FSDP
+fully_shard(model, mesh=mesh)
+# Wrap forward pass with checkpointing
+def forward_with_checkpoint(x):
+return checkpoint(model, x)
+But you can be more selective. For transformers, you typically checkpoint individual layers:
+class TransformerBlockWithCheckpoint(nn.Module):
+def __init__(self, args: ModelArgs, use_checkpoint=False):
+193
+Scaling with Fully Sharded Data Parallel (FSDP)

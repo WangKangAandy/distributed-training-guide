@@ -1,0 +1,34 @@
+Pipeline Parallelism: layer sharding
+Pipeline parallelism (PP) splits
+idx_17124f06 model depth across GPUs or nodes. Unlike TP which splits each
+layer horizontally, PP 
+idx_42de663bassigns contiguous layers to different stages. Stage 0 might handle layers
+0-7, Stage 1 handles layers 8-15, and so on.
+The communication pattern is simpler than TP: point-to-point transfers between adjacent
+stages, rather than all-reduce across all ranks. This makes PP more suitable for cross-node
+deployment where bandwidth is limited.
+The challenge with PP is pipeline bubbles—idle time at the start and end of processing when
+the pipeline isn't full. During startup, later stages wait for earlier stages to produce output.
+During drain, earlier stages finish before later stages. Various techniques (micro-batching,
+virtual pipeline parallelism) help minimize these bubbles, but they can't be eliminated
+entirely.
+PP is typically combined with TP: use TP within nodes (where NVLink provides high
+bandwidth) and PP across nodes (where lower-bandwidth interconnects are acceptable):
+python -m sglang.launch_server \
+    --model-path Qwen/Qwen2.5-0.5B-Instruct \
+    --tp 8 \
+    --pp 4 \
+    --dist-init-addr 172.16.4.52:20000 \
+    --nnodes 2 \
+    --node-rank 0
+Data Parallelism: Request-level replication
+Data parallelism (DP) replicates the 
+idx_6ab46758model across multiple workers, with each worker
+processing different requests. Unlikeidx_4b380aca TP and PP, there's no communication between workers
+during inference—each operates independently.
+This is where SGLang's router-based architecture shines. Traditional DP (as used in training)
+requires gradient synchronization, but for inference, workers are truly independent. SGLang's
+router provides intelligent request distribution without any synchronization overhead.
+The trade-offs between DP and TP are clear:
+339
+Cross-Request Optimization with SGLang

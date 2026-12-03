@@ -1,0 +1,24 @@
+connected via InfiniBand). Within each node, GPUs are sharded along dim 1 (the green arrow),
+so R0–R3 in N0 each hold different parameter shards. Across nodes, GPUs at the same position
+share identical shards along dim 0 (the red arrow)—R0 in N0 and R4 in N1 hold the same data.
+This hybrid approach keeps the heavy all-gather traffic within the fast intra-node interconnect
+(NVLink) while only exchanging gradients across the slower inter-node network.
+Key parameters
+The fully_shard() function 
+idx_751207a3accepts several parameters that control sharding behavior. The 
+mesh parameter specifies the DeviceMesh over which to shard—typically a 1D mesh for
+standard FSDP or a 2D mesh for hybrid sharding (HSDP).
+The most important parameter is reshard_after_forward, which controls the memory-
+communication tradeoff. When set to True (the default), parameters are resharded
+immediately after each layer's forward pass, freeing memory but requiring an additional all-
+gather during backward. This corresponds to ZeRO-3 behavior. Setting it to False keeps
+parameters in memory after forward, which uses more memory but eliminates the backward
+all-gather—similar to ZeRO-2. You can also pass an integer to reshard to an intermediate size;
+for example, reshard_after_forward=2 shards across only 2 GPUs instead of all GPUs,
+mimicking ZeRO++'s hybrid parameter zero (hpZ).
+For most memory-constrained 
+idx_90ca057bscenarios, the default True is the right choice. If you have
+memory headroom and communication is your bottleneck, try False.
+Figure 4.5: reshard_after_forward: True vs. False
+179
+Scaling with Fully Sharded Data Parallel (FSDP)

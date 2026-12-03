@@ -1,0 +1,36 @@
+    ) as prof:
+# Training step
+for data, target in dataloader:
+            data = data.cuda(local_rank)
+            target = target.cuda(local_rank)
+            output = model(data)
+            loss = criterion(output, target)
+            loss.backward()
+            optimizer.step()
+            optimizer.zero_grad()
+break
+# Profile just one iteration
+if rank == 0:
+        events = prof.key_averages()
+# Analyze NCCL operations
+        nccl_ops = [e for e in events if 'nccl' in e.key.lower()]
+print("=" * 20)
+print("Multi-Node DDP Communication Analysis")
+print("=" * 20)
+for op in nccl_ops[:10]:  # Top 10 NCCL operations
+print(f"{op.key}: {op.cuda_time_total / 1000:.2f} ms")
+# Export for detailed analysis
+        prof.export_chrome_trace(f"ddp_multinode_rank{rank}.json")
+A runnable script is in code/profile_ddp_multinode.py. From the chapter directory run:
+torchrun --nproc_per_node=2 code/profile_ddp_multinode.py
+Rank 0 prints the top 10 NCCL operations and writes ddp_multinode_rank0.json.
+Example output:
+Multi-Node DDP Communication Analysis
+====================================
+nccl:all_reduce: 0.18 ms
+ncclKernel_AllReduce_Sum_f32_RING_LL: 0.18 ms
+Example: Profiling ResNet50 on CIFAR-10
+To practice profiling a larger model, use the script in code/profile_ddp_resnet50.py. It runs
+ResNet50 on CIFAR-10 with DDP for 5 iterations under the profiler. Rank 0 prints a table of the
+147
+Distributed Training with PyTorch DDP

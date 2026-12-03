@@ -1,0 +1,39 @@
+for target in range(1, world_size):
+            tensor = torch.zeros(1).cuda()
+            start = time.time()
+for _ in range(100):
+                dist.send(tensor, dst=target)
+                dist.recv(tensor, src=target)
+            elapsed = time.time() - start
+            latency_us = (elapsed / 200) * 1e6
+print(f"  Rank 0 <-> Rank {target}: {latency_us:.1f} us")
+else:
+        tensor = torch.zeros(1).cuda()
+for _ in range(100):
+            dist.recv(tensor, src=0)
+            dist.send(tensor, dst=0)
+    dist.destroy_process_group()
+if __name__ == "__main__":
+    diagnose_nccl()
+Implement job array for hyperparameter search
+Create a SLURM job array for parallel hyperparameter search.
+Requirements:
+Define hyperparameter grid
+Map array task ID to hyperparameters
+Run independent training jobs
+Collect and compare results
+Find best hyperparameters
+Test your implementation:
+#!/bin/bash
+#SBATCH --job-name=hp-search
+#SBATCH --array=0-11
+#SBATCH --nodes=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=01:00:00
+• 
+• 
+• 
+• 
+• 
+Chapter 8
+402

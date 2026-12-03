@@ -1,0 +1,28 @@
+{
+  "pages": 60,
+  "page_sequence_ok": true,
+  "images": 12,
+  "missing_images": [],
+  "source_uris": [
+    "https://docs.pytorch.org/docs/stable/distributed.elastic.html",
+    "https://github.com/karpathy/nanoGPT",
+    "https://packtpub.com/unlock",
+    "https://pytorch.org/docs/stable/elastic/errors.html"
+  ],
+  "missing_uris": [],
+  "python_blocks": 53,
+  "syntax_exceptions": [
+    {
+      "block": 10,
+      "pdf_page": "173",
+      "error": "expected an indented block after 'for' statement on line 3 (<unknown>, line 6)"
+    },
+    {
+      "block": 49,
+      "pdf_page": "203",
+      "error": "positional argument follows keyword argument (<unknown>, line 21)"
+    }
+  ],
+  "sha256": "37a184a21de758c8ee258ec785c8d1b2898edabe1d37535aa812d8253e53d67c",
+  "source_pdf_sha256": "004bb6ccf8353c77c066bb90acfacb2766bed383c36a380ed804a2d0577d1ed0"
+}

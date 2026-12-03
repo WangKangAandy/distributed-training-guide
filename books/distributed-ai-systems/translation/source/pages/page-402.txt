@@ -1,0 +1,21 @@
+8
+Running Distributed Training with
+SLURM
+Managing GPU resources and coordinating multi-node jobs with SLURM
+In a room full of top software designers, if two agree on the same thing, that's a
+majority.
+Bill Curtis
+Introduction to clusters for HPC and AI training
+The previous idx_e3408fdfchapters covered the theory and implementation of distributed training—DDP
+for gradient synchronization, FSDP for memory efficiency, DeepSpeed for ZeRO optimization,
+and Megatron for model parallelism. But understanding these frameworks is only half the
+challenge. The other half is actually running them on real hardware: allocating GPUs across
+nodes, coordinating processes, managing job queues, and handling the inevitable failures that
+occur at scale.
+Modern AI training happens on clusters—collections of interconnected machines that pool
+their compute resources. A typical GPU cluster consists of compute nodes (each containing
+multiple GPUs, CPUs, and memory), a high-speed interconnect (InfiniBand or high-bandwidth
+Ethernet) linking the nodes, shared storage accessible from all nodes, and a head node that
+manages job submission and scheduling. The cluster might have dozens to thousands of
+nodes, representing millions of dollars in hardware that must be shared efficiently among
+many users and projects.

@@ -1,0 +1,32 @@
+Figure 4.5 compares the two modes. Each row shows the forward (Fwd) and backward (Bwd)
+passes for a two-layer model. The colored blocks represent: AG (All-Gather, purple) for
+collecting sharded parameters, L1/L2 (Compute, yellow) for layer computation, and RS
+(Reduce-Scatter, red) for distributing gradients. With reshard_after_forward=True (top),
+parameters are freed after each layer's forward pass (marked "free") and must be all-gathered
+again in backward—this keeps memory low but doubles the all-gather communication. With 
+False (bottom), parameters stay in memory after forward (marked "keep"), so the backward
+pass skips all-gather entirely—higher peak memory but less communication.
+Mixed precision is configured through mp_policy. You specify param_dtype for parameter
+storage (e.g., torch.bfloat16), reduce_dtype for gradient reduction (often torch.float32 for
+numerical stability), and optionally output_dtype for layer outputs:
+mp_policy = MixedPrecisionPolicy(
+    param_dtype=torch.bfloat16,
+    reduce_dtype=torch.float32,
+)
+Because FSDP2 shards per-parameter rather than flattening into a single buffer, you can mix
+dtypes freely—some layers in fp8, others in bf16. The original FSDP required all parameters in a
+group to share the same dtype.
+Finally, offload_policy enables CPU offloading when GPU memory is exhausted:
+from torch.distributed.fsdp import CPUOffloadPolicy
+fully_shard(
+    model,
+    mesh=mesh,
+    offload_policy=CPUOffloadPolicy(pin_memory=True),
+)
+Offloading introduces a 
+idx_17c4331cperformance cost, so treat it as a last resort after exhausting other
+memory optimizations. The slowdown varies widely depending on PCIe generation, CPU
+memory bandwidth, and optimizer state size—rough empirical ranges are 20–50% for CPU
+offloading.
+Chapter 4
+180

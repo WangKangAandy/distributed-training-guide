@@ -1,0 +1,30 @@
+conda create -n usao python=3.12
+conda activate usao
+pip install fastapi==0.133.1 uvicorn==0.35.0 httpx==0.28.1 \
+    pydantic==2.12.5 transformers==4.57.3 vllm==0.15.1
+Your environment may require different versions—adjust as needed for compatibility with
+your CUDA and PyTorch setup.
+If you encounter a 401 Client Error or 403 Forbidden when downloading models, you need
+to set your Hugging Face token:
+export HF_TOKEN=your_huggingface_token
+You can get a token from huggingface.co/settings/tokens https://huggingface.co/settings/
+tokens. Some models require accepting license agreements on their model page before access is
+granted.
+Start the model runner in one terminal (this will download and load the model):
+cd code/basic
+uvicorn model_runner:app --host 0.0.0.0 --port 8002
+The model runner (code/basic/model_runner.py) is a FastAPI service that wraps vLLM for
+inference. It loads the model on startup and exposes a /generate endpoint. The model loading
+takes a minute or two on first run as it downloads weights and compiles CUDA graphs.
+In another terminal, start the API gateway:
+uvicorn api_gateway:app --host 0.0.0.0 --port 8000
+The API gateway (code/basic/api_gateway.py) is the public-facing entry point. In this
+simplified example, it provides rate limiting and routes requests to the model runner. A
+production gateway would add authentication, load balancing across replicas, and request
+queuing.
+You can then send requests to the gateway:
+curl -X POST http://localhost:8000/generate \
+  -H "Content-Type: application/json" \
+  -d '{"prompt": "What is machine learning?", "max_tokens": 100}'
+Chapter 9
+410

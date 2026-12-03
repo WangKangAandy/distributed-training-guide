@@ -1,0 +1,44 @@
+Requirements:
+Function signature: 
+analyze_gpu_topology()
+Use subprocess to run nvidia‑smi topo ‑m and capture output
+Parse the topology matrix to identify: 
+GPUs connected via NVLink (look for NV18, NV12, NV4)
+GPUs connected only via PCIe (look for PIX, PXB)
+All-to-all connectivity (all GPUs can reach all other GPUs via NVLink)
+Return a dictionary with: 
+num_gpus: Number of GPUs
+nvlink_pairs: List of GPU pairs connected via NVLink
+pcie_only_pairs: List of GPU pairs connected only via PCIe
+has_all_to_all_nvlink: Boolean indicating if all GPUs have NVLink to all others
+recommended_parallelism: Suggested parallelism strategy based on topology
+Test your function:
+import subprocess
+topology = analyze_gpu_topology()
+print(f"Number of GPUs: {topology['num_gpus']}")
+print(f"NVLink pairs: {topology['nvlink_pairs']}")
+print(f"PCIe-only pairs: {topology['pcie_only_pairs']}")
+print(f"All-to-all NVLink: {topology['has_all_to_all_nvlink']}")
+print(f"Recommended strategy: {topology['recommended_parallelism']}")
+Parallelism strategy selector
+Implement a function that recommends parallelism strategies based on model size, hardware
+topology, and training requirements.
+Requirements:
+Function signature: 
+recommend_parallelism_strategy(model_size_gb, num_gpus, topology_info, 
+has_nvlink_all_to_all, training_type='training')
+• 
+• 
+• 
+◦ 
+◦ 
+◦ 
+• 
+◦ 
+◦ 
+◦ 
+◦ 
+◦ 
+• 
+107
+GPU Hardware, Networking, and Parallelism Strategies

@@ -1,0 +1,36 @@
+A typical configuration looks like this:
+--pipeline-model-parallel-size 4          # 4 pipeline stages
+--num-layers-per-virtual-pipeline-stage 2 # VPP: 2 layers per virtual stage
+Pipeline parallelism shines in a specific 
+idx_e265366ascenario: multi-node training. Within a node, GPUs
+are connected by fast NVLink (~600 GB/s). Across nodes, you're limited to InfiniBand (~400
+GB/s) or worse. Tensor parallelism requires frequent all-reduce operations within each layer—
+fine over NVLink, painful over InfiniBand. Pipeline parallelism only requires point-to-point
+communication of activations between stages, which is much more tolerant of slower
+interconnects.
+The practical guideline is: use tensor parallelism within a node (where NVLink keeps
+communication fast), and pipeline parallelism across nodes (where the communication
+pattern is more forgiving). This combination—TP within nodes, PP across nodes—is the
+standard approach for training models at the 100B+ scale.
+To see pipeline parallelism in action with a simplified implementation:
+# Pipeline parallelism demo with 2 stages
+torchrun --nproc_per_node=2 code/pipeline_parallel_simple.py
+This example demonstrates model partitioning, micro-batch scheduling, and forward/
+backward coordination across pipeline stages.
+Sequence parallelism and context parallelism: long contexts
+So far we've discussed parallelism strategies that address model size—sharding parameters,
+gradients, optimizer states, and computation. But there's another dimension that's becoming
+increasingly important: sequence length. Modern 
+idx_5a3151efmodels are trained with context windows
+of 8K, 32K, even 128K tokens. At these lengths, activation memory—the intermediate values
+stored during the forward pass for use in the backward pass—can exceed the memory needed
+for the model itself.
+Consider a Transformer
+idx_a2f18bbd with hidden dimension 4096 processing a 32K token sequence. Each
+layer stores activations of shape (batch, 32K, 4096), and with 32 layers, the activation memory
+can easily reach tens of gigabytes per GPU. This is
+idx_e5bf6c99 where sequence parallelism and context
+parallelism come
+idx_c4352d5c in.
+233
+Beyond State Sharding with DeepSpeed and Megatron

@@ -1,0 +1,48 @@
+CUDA's execution model: SIMT • 82
+Why SIMT over SIMD? • 83
+CUDA thread indexing • 83
+Memory hierarchy in CUDA • 84
+How frameworks use CUDA • 84
+SPMD in distributed training • 85
+AMD and other alternatives • 85
+Distributed communication: patterns and primitives
+..........................................
+ 85
+Parallelism: core strategies
+.................................................................................
+ 86
+Parallelism taxonomy table • 87
+The three questions for parallelism determination • 88
+Data parallelism: replicated and sharded • 89
+Model parallelism: compute sharding • 89
+Combining Strategies • 90
+Composition patterns (hybrid parallelism) • 90
+Strategy selection: choosing the right approach
+...................................................
+ 91
+Training strategy decision tree • 91
+Key considerations for training • 94
+Inference strategy decision tree • 94
+Key considerations for inference • 96
+Practical tips • 97
+Hands-On: hardware inspection and bandwidth testing
+......................................
+ 97
+Environment Setup • 97
+Step 1: inspect GPU hardware • 97
+Step 2: inspect hardware topology • 98
+Step 3: measure Single-GPU memory bandwidth • 99
+Step 4: benchmark Inter-GPU communication • 100
+Step 5: analyze results • 102
+Code summary
+..................................................................................................
+ 103
+Notes and references
+.........................................................................................
+ 104
+Exercises
+..........................................................................................................
+ 104
+GPU hardware inspector • 104
+Table of Contents
+xiv

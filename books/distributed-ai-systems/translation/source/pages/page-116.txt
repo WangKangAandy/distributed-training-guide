@@ -1,0 +1,41 @@
+The interconnect topology matters. NPU systems typically use a hierarchical architecture with
+chip-to-chip, node-to-node, and cluster-level interconnects. Understanding this topology
+helps when designing distributed training strategies.
+One challenge: NPU interconnects are often proprietary. Unlike InfiniBand which is an open
+standard, NPU interconnects are vendor-specific. This can make multi-vendor clusters difficult.
+The NPU landscape
+NPUs don't look like GPUs. NVIDIA 
+idx_bc2054c8still dominates global GPU training; NPUs split across
+hyperscalers, regions, and short product cycles. Tesla has wound down Dojo; Graphcore was
+acquired by SoftBank and is no longer a standalone comparison point. What you'll actually
+idx_715eacca
+encounter idx_527bd4d3 are hyperscaler stacks—Trainium on AWS, Ascend SuperPoD onidx_0d6f9203 Huawei Cloud
+—and edge parts like Google's Edge TPU, each with its own collectives and 
+idx_5b11a629compilers.
+For distributed training, NPUs are viable where the vendor stack matches your framework and
+region, but expect more porting work than CUDA/NCCL. GPUs remain the default for multi-
+cloud and research flexibility; NPUs can win on cost, locality, or tuned workloads in specific
+deployments.
+Now that we've covered the compute hardware (CPUs, GPUs, TPUs, and NPUs), we need to
+understand how these components communicate. The interconnect technology—how chips
+talk to each other—is often the bottleneck in distributed training. Fast interconnects enable
+efficient gradient synchronization and data movement, while slow interconnects can cripple
+performance regardless of how powerful your compute hardware is.
+High-Speed interconnects: the network backbone
+There are several ways GPUs 
+idx_c8bf5aeeconnect, and which one matters depends on whether you're
+talking about intra-node or inter-node communication.
+Within a single server:
+PCIe is what 
+idx_85763fc5you get by default. Every GPU connects to the CPU via PCIe, and if there's no
+NVLink, GPUs talk to each other through the CPU too. It works, but it's the slowest option—
+typically 16-64 GB/s depending on PCIe generation. The latency is also higher since everything
+goes through the CPU.
+NVLink is NVIDIA's
+idx_07bc9b10 direct GPU-to-GPU interconnect. When two GPUs have NVLink between
+them, they can talk directly without involving the CPU. Bandwidth is much higher—300-900
+GB/s per GPU on Ampere–Hopper (up to 1.8 TB/s on Blackwell B200), aggregate bidirectional.
+The catch is that not all systems have it, and even when they do, not all GPU pairs might be
+connected.
+79
+GPU Hardware, Networking, and Parallelism Strategies

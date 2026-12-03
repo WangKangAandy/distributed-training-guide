@@ -1,0 +1,34 @@
+This book focuses on the 
+idx_99351ff2distributed technologies you need for training, inference,
+benchmarking, and deployment. Data engineering gets a brief overview but isn't the main
+focus. Distributed data processing is important, but it's a well-established topic. Spark, Dask,
+and Ray have been around for years. This book's main focus is on AI-specific distributed
+challenges: training large models, optimizing inference, and serving them at scale.
+Training: the learning phase
+Trainingidx_e2320a89 is about 
+idx_dc4a6547learning model parameters from data. The process follows a pattern: forward 
+idx_39b690fdpass through the model, loss computation, backward pass to compute gradients, and gradient
+update to adjust parameters. This happens iteratively over multiple epochs until the model
+converges.
+Training requires storing activations, gradients, and optimizer states in memory. The compute
+is intensive and iterative. In distributed training, you need frequent gradient synchronization
+across devices to keep all model copies consistent. The challenges include gradient
+synchronization overhead, memory constraints for large models, long training times that can
+span days to weeks, and the need for fault tolerance and checkpointing.
+Training a 7B parameter model on 1 trillion tokens typically requires 8 A100 GPUs (80GB each)
+and about 2 weeks of continuous training. You need careful gradient synchronization to
+maintain training stability across all GPUs.
+Inference: the prediction/generation phase
+Inferenceidx_deae23bd is about generating predictions from a trained model. Unlike training, you 
+idx_71a9773donly need
+a forward pass—no gradients, no backward pass, no optimizer states. Memory requirements
+are lower because you only need model weights and KV cache for attention mechanisms. The
+compute per idx_21a30eef request is lower, but you need high throughput to serve many requests at once.
+Communication is minimal, mostly only for distributed inference.
+The challenges include latency (sub-second for interactive apps), throughput (thousands of
+requests per second), efficient memory usage through KV cache management, and effective
+batching and scheduling. Serving a 70B parameter model for chat requires optimized inference
+engines like vLLM or SGLang, continuous batching to maximize GPU utilization, and careful
+KV cache management for variable-length sequences.
+Chapter 1
+20

@@ -1,0 +1,34 @@
+AllGather is essential when you need every rank to have a complete view of data distributed
+across all ranks. Unlike AllReduce, which aggregates data (sum, max, min), AllGather preserves
+all individual contributions and concatenates them. This makes AllGather ideal for collecting
+embeddings, feature representations, or intermediate activations from all GPUs for global
+operations like attention mechanisms, batch normalization across ranks, or distributed
+evaluation metrics.
+In Fully Sharded Data Parallel (FSDP) training, AllGather is used to reconstruct full parameter
+shards before forward and backward passes. Each rank holds a shard of the model parameters,
+and AllGather collects all shards so each rank can compute on the complete model. After
+computation, the shards are redistributed using ReduceScatter. This pattern allows training
+models larger than single-GPU memory while maintaining parameter consistency.
+Other common use cases include collecting predictions from all ranks for ensemble evaluation,
+gathering feature maps for cross-rank attention in transformer models, collecting statistics for
+distributed batch normalization, and synchronizing embeddings or token representations in
+language model training. AllGather is also used in pipeline parallelism to collect outputs from
+different pipeline stages.
+# Each rank has different input
+input_tensor = torch.tensor([rank * 10 + 1, rank * 10 + 2], device=device)
+# Prepare output list
+output_list = [torch.zeros_like(input_tensor) for _ in range(world_size)]
+dist.all_gather(output_list, input_tensor)
+# All ranks now have: [rank0_data, rank1_data, ..., rankN_data]
+Run the demo:
+OMP_NUM_THREADS=1 torchrun --nproc_per_node=2 code/collective-operation/
+demo_allgather.py
+The communication cost of AllGather scales with data size and world size. Each rank sends N
+values and receives world_size × N values, so the total data movement is world_size² × N. This
+quadratic scaling makes AllGather expensive for large world sizes, which is why FSDP and
+other sharding strategies use AllGather selectively and combine it
+idx_04c38876 with ReduceScatter to
+idx_1fd1fdd1
+minimize communication overhead.
+Chapter 1
+38

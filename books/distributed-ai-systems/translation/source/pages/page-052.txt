@@ -1,0 +1,21 @@
+Figure 1.4: Training Memory Timeline
+As illustrated in Figure 1.4, the timeline 
+idx_decc8bddshows memory usage across the training loop for a 7B
+model with Adam, assuming BF16 throughout—weights, gradients, and optimizer states (m,
+v) all stored at 2 bytes per parameter. This is a clean teaching example. Many production
+setups use mixed precision differently: forward and backward in BF16 (via torch.autocast),
+but optimizer states—and 
+idx_4b4e88b9sometimes a master copy of weights—in FP32, which pushes
+optimizer memory toward 56 GB (4 bytes × 2 states × 7B parameters) rather than 28 GB.
+Here's how each stage maps to the code. On line 2 (y_hat = model(x_batch)), the forward
+pass computes and stores activations. Memory usage is weights (14 GB) plus optimizer states
+(28 GB) plus activations (12 GB), totaling 54 GB. Gradients don't exist yet.
+On line 4 (loss.backward()), the backward pass is where peak memory occurs. During
+backpropagation, you need both activations to compute gradients and the gradients being
+computed. Memory usage is weights (14 GB) plus optimizer states (28 GB) plus activations (12
+GB) plus gradients (14 GB), totaling 68 GB. This is the peak because activations and gradients
+overlap in memory.
+On line 5 (optimizer.step()), after the backward pass completes, activations can be freed.
+The optimizer uses gradients and its internal states to update parameters. Memory usage is
+15
+Introduction to Modern Distributed AI

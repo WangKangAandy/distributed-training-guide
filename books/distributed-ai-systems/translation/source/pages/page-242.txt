@@ -1,0 +1,34 @@
+Advanced topics
+Hybrid sharding (HSDP)
+At very large scale, you might want
+idx_3c3fe913 to shard within a node but replicate across nodes—this
+reduces inter-node communication, which is typically slower than intra-node (NVLink vs
+InfiniBand). Use a 2D mesh:
+mesh = init_device_mesh("cuda", (4, 8))  # 4 nodes × 8 GPUs per node
+fully_shard(model, mesh=mesh)  # 2D mesh: replicate dim 0, shard dim 1 (HSDP)
+This shards parameters across 8 GPUs within each node, but replicates them across 4 nodes.
+The tradeoff: more memory usage (4× replication) but less cross-node traffic.
+Compiler integration
+FSDP2 works well with torch.compile—apply 
+idx_b36696ccFSDP first, then compile:
+fully_shard(model, mesh=mesh)
+model = torch.compile(model)
+The per-parameter design helps here. The compiler can see individual parameters rather than
+a flattened buffer, so it can optimize all-gather and reduce-scatter patterns more effectively.
+Other integrations
+FSDP2 works 
+idx_5f77e25bnaturally with gradient accumulation and learning rate scheduling—no special
+handling needed. For mixed precision, use MixedPrecisionPolicy instead of the standard
+AMP context manager. Custom communication hooks are available for fine-grained control,
+but most users won't need them.
+FSDP via SPMD for TPU/XLA
+This 
+idx_67889384chapter has focused on FSDP2 for GPU training using CUDA devices. However, PyTorch
+also provides FSDP via SPMD for TPU/XLA devices, which uses a different approach based on
+GSPMD (Generalized Single-Program Multiple-Data) for automatic parallelization.
+Key differences from GPU FSDP2:
+Uses SPMD mode: The XLA compiler automatically partitions computation based on
+sharding annotations, rather than explicit all-gather/reduce-scatter operations
+• 
+205
+Scaling with Fully Sharded Data Parallel (FSDP)

@@ -1,0 +1,37 @@
+For models that need both computation sharding and aggressive state sharding, combine
+Megatron's tensor parallelism with Megatron-FSDP by adding these flags:
+--use-megatron-fsdp \
+--data-parallel-sharding-strategy optim_grads_params \
+--tensor-model-parallel-size 4 \
+--overlap-grad-reduce \
+--overlap-param-gather
+This combination gives you the best of both worlds: tensor parallelism splits large matrix
+multiplications across GPUs, while FSDP shards parameters, gradients, and optimizer states
+across the data-parallel dimension. The overlap flags ensure that communication happens
+concurrently with computation whenever possible.
+A few additional optimizations are worth enabling in production. ‑‑tp‑comm‑overlap overlaps
+tensor parallelism's all-reduce with computation. ‑‑sequence‑parallel reduces activation
+memory by sharding along the sequence dimension for LayerNorm and Dropout.
+‑‑calculate‑per‑token‑loss optimizes gradient scaling for variable-length sequences.
+Beyond these flags, Megatron offers several advanced features. Virtual pipeline parallelism
+(interleaved scheduling) reduces pipeline bubbles by having each GPU handle multiple non-
+contiguous stages. Distributed checkpointing saves and loads sharded model states up to 50x
+faster than naive PyTorch checkpointing, with support for resharding—you can save a
+checkpoint from a 64-GPU run and load it on 128 GPUs. CUDA graphs capture entire training
+iterations and replay them with minimal CPU overhead. Activation recomputation lets you
+selectively recompute activations during the backward pass to trade compute for memory
+when needed.
+Hybrid Parallelism in practice
+We've now covered the
+idx_56a43669 individual parallelism techniques: ZeRO's state sharding, Megatron's
+tensor and pipeline parallelism, sequence and context parallelism for long sequences, and
+expert parallelism for MoE models. But real training systems rarely use just one. A 70B model
+might use tensor parallelism within nodes, pipeline parallelism across nodes, and FSDP for
+optimizer state sharding—all simultaneously. How do these pieces fit together?
+The Two-Axis view
+The key insight is 
+idx_7ed587a9that state sharding and computation sharding operate on orthogonal axes.
+State sharding (FSDP, ZeRO) addresses memory redundancy: instead of every GPU storing all
+parameters and optimizer states, each GPU stores a fraction. Computation sharding (tensor
+249
+Beyond State Sharding with DeepSpeed and Megatron

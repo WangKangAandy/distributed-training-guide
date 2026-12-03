@@ -1,0 +1,32 @@
+DDP wraps a model for data-parallel distributed training. When you wrap a model with DDP,
+PyTorch automatically synchronizes gradients across all processes. Each process computes
+gradients on its local data, then DDP averages these gradients before updating the model.
+DDP assumes each process has a complete copy of the model. Only the data is partitioned—
+each process trains on a different subset, but all processes maintain identical model
+parameters after each training step. DDP works well when your model fits on a single GPU. For
+larger models, FSDP (Fully Sharded Data Parallel) shards the model across GPUs while still
+using data parallelism. Later chapters will cover FSDP and other parallelism strategies like
+tensor parallelism and pipeline parallelism.
+Wrap a model with DDP:
+from torch.nn.parallel import DistributedDataParallel as DDP
+model = YourModel().cuda(rank)
+model = DDP(model, device_ids=[rank])
+After wrapping, use the model exactly 
+idx_579b7316as you would in single-GPU training. DDP handles
+synchronization during loss.backward().
+DistributedSampler
+Each process should train on 
+idx_4ba16cfadifferent data, so you need a DistributedSampler. It splits the
+dataset so each process gets a unique subset. Without it, all processes see the same data,
+defeating the purpose of distributed training.
+from torch.utils.data import DataLoader, DistributedSampler
+sampler = DistributedSampler(
+    dataset,
+    num_replicas=world_size,  # Total number of processes
+    rank=rank  # This process's rank
+)
+dataloader = DataLoader(dataset, batch_size=32, sampler=sampler)
+Call sampler.set_epoch(epoch) at the start of each epoch to ensure data shuffling works
+correctly across epochs.
+49
+Introduction to Modern Distributed AI

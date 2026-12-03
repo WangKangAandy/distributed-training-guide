@@ -1,0 +1,30 @@
+Compile, install, and run from local source
+For developers who want to modify vLLM's source code or need the latest unreleased features,
+building from source is the way to go. Clone the repository and install in editable mode:
+git clone https://github.com/vllm-project/vllm.git
+cd vllm
+pip install -e .
+For a full development setup that includes testing and linting tools, use the dev extras:
+pip install -e ".[dev]"
+Offline inference
+With vLLM installed, you 
+idx_81cf3dcecan test it with a simple offline inference example. The following
+script (code/offline_inference.py) demonstrates the basic usage pattern: create an LLM
+instance with a model name, configure sampling parameters, and call generate() with your
+prompts:
+from vllm import LLM, SamplingParams
+# Initialize the model
+llm = LLM(model="facebook/opt-125m")
+# Define prompts and sampling parameters
+prompts = ["Hello, my name is", "The capital of France is"]
+sampling_params = SamplingParams(temperature=0.8, top_p=0.95)
+# Generate outputs
+outputs = llm.generate(prompts, sampling_params)
+# Print results
+for output in outputs:
+Building from source requires all build dependencies (including the CUDA toolkit and a
+C++ compiler) and takes significantly longer than package manager installation. This
+approach is primarily for contributors and advanced users.
+Note
+Chapter 6
+274

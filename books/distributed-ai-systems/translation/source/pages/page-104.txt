@@ -1,0 +1,23 @@
+The memory hierarchy matters. Registers are fastest but tiny. Shared memory (L1 cache) is fast
+but limited. L2 cache sits between shared memory and device DRAM, which is your main GPU
+memory. When you see "out of memory" errors, it's usually the device DRAM that's full, not
+the caches.
+Figure 2.4: GPU Memory Hierarchy Architecture
+As illustrated in Figure 2.4, the GPU memory hierarchy consists of multiple levels, each with
+different characteristics: registers provide the highest bandwidth and lowest latency but have
+minimal capacity; L1/shared memory offers fast access with limited capacity per streaming
+multiprocessor (SM); L2 cache provides a larger shared cache with moderate bandwidth; and
+VRAM (HBM/GDDR) offers the largest capacity but with higher latency and lower bandwidth
+relative to the smaller memory levels. This hierarchy reflects the fundamental tradeoff in
+memory design: higher bandwidth and lower latency come at the cost of reduced capacity,
+while larger capacity requires accepting higher latency and lower bandwidth.
+One thing that trips people up: memory bandwidth often becomes the bottleneck before
+compute does. If your kernels are memory-bound, adding more compute won't help. You can
+spot this by profiling—if your GPU utilization is low but memory bandwidth is maxed out,
+you're memory-bound.
+To see what you're working with, check your GPU specs:
+nvidia-smi \
+  --query-gpu=name,memory.total,pcie.link.gen.max,pcie.link.width.max \
+  --format=csv
+67
+GPU Hardware, Networking, and Parallelism Strategies

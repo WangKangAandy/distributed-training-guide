@@ -1,0 +1,35 @@
+Once the container is running, verify it's working correctly. First, check that the server is
+responding:
+curl -w "HTTP Status: %{http_code}\n" http://localhost:30000/health
+List the available models:
+curl http://localhost:30000/v1/models
+Test a base model 
+idx_221a3885completion:
+curl http://localhost:30000/v1/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "'"$SGLANG_MODEL"'",
+    "prompt": "The result of 1+1 is",
+    "max_tokens": 3
+  }'
+Test a chat model:
+curl http://localhost:30000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "'"$SGLANG_MODEL"'",
+    "messages": [
+      {"role": "user", "content": "Hello, how are you?"}
+    ]
+  }'
+For deterministic output (same result every time), add "temperature": 0:
+curl http://localhost:30000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "'"$SGLANG_MODEL"'",
+    "messages": [
+      {"role": "user", "content": "Hello, how are you?"}
+    ],
+    "temperature": 0
+  }'
+323
+Cross-Request Optimization with SGLang

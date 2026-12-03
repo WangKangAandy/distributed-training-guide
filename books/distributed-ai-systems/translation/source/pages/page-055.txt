@@ -1,0 +1,52 @@
+Quick Reference Table[6]:
+Model Size
+FP32 Weights
+BF16 Weights
+Training
+(BF16+Adam)
+Inference
+(BF16)
+1B
+4 GB
+2 GB
+~8 GB
+2–4 GB
+7B
+28 GB
+14 GB
+~60–70 GB
+14–20 GB
+13B
+52 GB
+26 GB
+~110–130 GB
+26–35 GB
+70B
+280 GB
+140 GB
+~600–700 GB
+140–180 GB
+The evolution from classic ML to foundation models
+The progression from classic machine learning to modern 
+idx_f69114d7foundation models represents a
+fundamental shift in computational requirements and architectural paradigms. Classic
+machine learning models were designed to operate on single machines, with traditional
+algorithms—including linear regression, logistic regression, decision trees, random forests,
+support vector machines (SVM), and gradient boosting methods (XGBoost, LightGBM)—
+typically comprising thousands to millions of parameters and training on datasets that fit
+entirely in system memory.
+The deep learning era introduced models with hundreds of millions of parameters, exemplified
+by architectures such as ResNet and BERT. While these models necessitated GPU acceleration,
+they remained manageable on single-device configurations. The contemporary foundation
+model era has fundamentally altered this landscape: models now span billions to trillions of
+parameters (e.g., GPT-4, Gemini, LLaMA), requiring distributed systems as an architectural
+prerequisite rather than an optimization.
+This transition to distributed AI 
+idx_0521f77dhas enabled breakthrough capabilities, including models
+capable of understanding and generating human-like text, code, and multimodal content. The
+shift has also catalyzed enterprise adoption, with organizations deploying AI systems at scale
+for production workloads. Furthermore, distributed architectures have accelerated research
+progress through faster iteration cycles enabled by parallel experimentation across multiple
+compute nodes.
+Chapter 1
+18

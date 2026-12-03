@@ -1,0 +1,39 @@
+Requirements:
+Detect SLURM checkpoint signals: SIGUSR1 from #SBATCH ‑‑signal=SIGUSR1@90
+(grace period before time limit) and SIGTERM from scancel or preemption
+Save checkpoint before job ends
+Implement automatic job resubmission
+Resume from latest checkpoint
+Track total training time across restarts
+Test your implementation:
+import signal
+import os
+import torch
+import torch.distributed as dist
+class SLURMCheckpointer:
+def __init__(self, checkpoint_dir: str, model, optimizer):
+self.checkpoint_dir = checkpoint_dir
+self.model = model
+self.optimizer = optimizer
+self.step = 0
+self.should_stop = False
+# Register signal handlers
+        signal.signal(signal.SIGTERM, self._handle_signal)
+        signal.signal(signal.SIGUSR1, self._handle_signal)
+def _handle_signal(self, signum, frame):
+"""Handle SLURM checkpoint or cancel signals."""
+print(f"Received signal {signum}, saving checkpoint...")
+self.should_stop = True
+def save(self):
+"""Save checkpoint (rank 0 only)."""
+pass
+def load(self) -> bool:
+"""Load latest checkpoint. Return True if loaded."""
+pass
+• 
+• 
+• 
+• 
+• 
+399
+Running Distributed Training with SLURM
